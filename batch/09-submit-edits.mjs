@@ -58,6 +58,7 @@ if (!picked.length) {
   process.exit(0);
 }
 
+const EFFORT = 'medium';
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const system = buildSystem(read('batch/prompts/edit-instructions.md'), {
   langName: LANG_CONFIG[lang].name,
@@ -68,13 +69,16 @@ const requests = picked.map((s) => ({
   customId: `edit-${lang}-${s.id}`,
   model,
   maxTokens: 16000,
+  // Fixed so two models are compared at the same effort (Sonnet 5.5 defaults
+  // to high, Opus 5.5 to medium).
+  outputConfig: { effort: EFFORT },
   // Identical for every request, so the batch shares one cached prefix.
   system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
   messages: [{ role: 'user', content: buildUserMessage(editorFindings(s.content, lang), s.content) }],
 }));
 
 const estTok = (s) => Math.round(s.length / 4);
-console.log(`${requests.length} edit requests, model ${model}`);
+console.log(`${requests.length} edit requests, model ${model}, effort ${EFFORT}`);
 console.log(`Instructions ~${estTok(system)} tokens (shared); stories ~${estTok(picked.map((s) => s.content).join(''))} tokens in total (rough: 4 chars per token)`);
 console.log(`Ids, worst first: ${picked.map((s) => `${s.id} (${s.scan.per100.toFixed(1)})`).join(', ')}`);
 

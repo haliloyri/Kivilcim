@@ -37,7 +37,7 @@ const asJson = async (res, label) => {
 
 /**
  * Submit a batch of message requests.
- * @param {{customId: string, model: string, maxTokens: number, system?: string, messages: object[]}[]} requests
+ * @param {{customId: string, model: string, maxTokens: number, system?: string, outputConfig?: object, messages: object[]}[]} requests
  */
 export const submitBatch = async (requests) => {
   const body = {
@@ -47,6 +47,7 @@ export const submitBatch = async (requests) => {
         model: r.model,
         max_tokens: r.maxTokens,
         ...(r.system ? { system: r.system } : {}),
+        ...(r.outputConfig ? { output_config: r.outputConfig } : {}),
         messages: r.messages,
       },
     })),
