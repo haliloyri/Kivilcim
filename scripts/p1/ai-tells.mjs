@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COLON_MAX } from './lang-config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -68,6 +69,8 @@ const WARN_RULES = {
     ['süslü metafor', 2, ['\\bpusula\\b', '\\bteklif defteri\\b', '\\bkapı aralar\\b', '\\bbir ayna\\b', '\\bbir mercek\\b']],
     ['kaçırma korkusu', 2, ['\\btreni kaçır', '\\bfırsatı kaçırma korkusu\\b']],
     ['genel geçer iddia', 2, ['\\bnormal şartlarda\\b', '\\binsanlar tam olarak bunu yapar\\b', '\\bçoğu insan böyle yapar\\b', '\\bherkes böyle yapar\\b']],
+    // Calque of "according to published accounts": a hedge no Turkish writer uses.
+    ['kaçamak atıf', 2, ['\\byayımlanmış (bir )?anlatım']],
   ],
   de: [
     ['aufgeblasene Einleitung', 3, ['in der heutigen (schnelllebigen )?(welt|zeit)', 'im heutigen digitalen zeitalter', 'in der hektischen welt von heute', 'in einer welt, in der', '\\bgrundsätzlich gilt\\b', '\\bbetrachten wir zunächst\\b']],
@@ -104,12 +107,17 @@ const sectionOf = (text, name) => {
   return m ? m[1].trim() : '';
 };
 
+// JS \b only knows ASCII letters, so "\\bşüphesiz" or "noktası\\b" never matched
+// a standalone Turkish phrase. This is the same boundary for any script.
+const LETTER = '[\\p{L}\\p{N}_]';
+const WORD_BOUNDARY = `(?:(?<=${LETTER})(?!${LETTER})|(?<!${LETTER})(?=${LETTER}))`;
+
 const hitsFor = (plain, rules) => {
   const out = [];
   rules.forEach(([label, weight, pats]) => {
     pats.forEach((p) => {
       if (p.startsWith('^')) return; // opener rules are matched separately
-      const re = new RegExp(p, 'giu');
+      const re = new RegExp(p.replaceAll('\\b', WORD_BOUNDARY), 'giu');
       const found = plain.match(re);
       if (found) out.push({ label, weight, sample: found[0], count: found.length });
     });
@@ -178,6 +186,18 @@ export const scanAiTells = (text, lang, variantsText = '') => {
   if (lang === 'en') {
     const triples = (plain.match(/\b[\w'-]+, [\w' -]{2,30}, (and|or) [\w' -]{2,30}[.,;]/g) || []).length;
     if (triples > 5) { warnings.push(`${triples} "A, B, and C" lists (rule-of-three habit)`); hits.push({ label: 'rule of three', weight: 1, count: 1 }); }
+  }
+  // Turkish habits a phrase list cannot catch: each is fine once, a tell when
+  // it repeats. Counted on the story text only (variants JSON has its own colons).
+  if (lang === 'tr') {
+    const body = stripMarkup(text);
+    const bodyLower = body.toLocaleLowerCase('tr');
+    const contrast = (bodyLower.match(/(?<!\p{L})değil(?:,\s|(?:di|dir)?\.\s+[^.!?]{3,45}[.!?])/gu) || []).length;
+    if (contrast > 1) { warnings.push(`"X değil, Y" ×${contrast} (keep ≤ 1)`); hits.push({ label: 'olumsuz paralellik', weight: 2, count: 1 }); }
+    const colons = (body.match(/:(?!\s*["“”«*\d])/g) || []).length;
+    if (colons > COLON_MAX) { warnings.push(`Turkish: ${colons} colons outside quotes (keep ≤ ${COLON_MAX})`); hits.push({ label: 'iki nokta', weight: 2, count: 1 }); }
+    const tekBir = (bodyLower.match(/(?<!\p{L})tek bir(?!\p{L})/gu) || []).length;
+    if (tekBir > 2) { warnings.push(`"tek bir" ×${tekBir}: the "a single" calque keeps repeating (keep ≤ 2)`); hits.push({ label: 'tek bir', weight: 1, count: 1 }); }
   }
   // Decoration: emoji and heavy bold outside lesson titles.
   if (/\p{Extended_Pictographic}/u.test(text)) { warnings.push('emoji in story text'); hits.push({ label: 'emoji', weight: 2, count: 1 }); }

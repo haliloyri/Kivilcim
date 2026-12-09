@@ -3,6 +3,7 @@
 //
 // Imported by:
 //   scripts/p1/validate.mjs          (word ranges, banned phrases, hard limits)
+//   scripts/p1/ai-tells.mjs          (Turkish colon limit)
 //   scripts/p1/score-models.mjs      (model comparison report)
 //   scripts/p1/check-docs.mjs        (doc/prompt drift guard)
 //   batch/05-submit-stories.mjs      ({LEN_*} prompt placeholders)
@@ -62,6 +63,10 @@ export const VOICE = { longMin: 18, shortMax: 8 };
 
 // Turkish: at most two semicolons in the whole entry (see story-instructions).
 export const SEMICOLON_MAX = 2;
+
+// Turkish: at most two colons outside quotes. With em dashes capped, the colon
+// reveal ("Savı şuydu: …") took their place.
+export const COLON_MAX = 2;
 
 // Phrases that make text read as machine-written or padded. Case-insensitive.
 export const BANNED = {

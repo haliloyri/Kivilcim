@@ -184,7 +184,9 @@ These are the tells of machine-written text. Avoid them.
 
 - The "not X, but Y" move ("It isn't X. It's Y.", "Not one big change.
   Hundreds of small ones.", "doesn't just A; it B"): at most ONE in the whole
-  entry, and only when the book itself draws that contrast.
+  entry, and only when the book itself draws that contrast. In Turkish the
+  same move is "X değil, Y" and "X değil. Y."; the limit covers the lesson and
+  the pocket line too.
 - Announcer transitions: "Here is the catch", "Then something striking
   happened", "The answer came faster than anyone expected", "What happened
   next surprised everyone". Just say what happened. The same goes for
@@ -210,7 +212,15 @@ These are the tells of machine-written text. Avoid them.
   run four or more short sentences of equal length in a row ("Same work. Same
   profit. Only the offer changes."). Do not repeat a character's or concept's
   name every sentence: use a pronoun or the role after the first mention in a
-  paragraph. In Turkish use at most two semicolons in the whole entry.
+  paragraph. In Turkish use at most two semicolons and at most two colons in
+  the whole entry; a colon that introduces a direct quote does not count. A
+  colon reveal ("Savı şuydu: …", "Sonuç kayıtlarda duruyor: …") is an em dash
+  in disguise. State the point instead.
+- Turkish calques: write Turkish, not English in Turkish words. Never hedge a
+  source as "yayımlanmış anlatımlara göre" ("according to published
+  accounts"); name the source the brief gives or state the fact. Do not turn
+  every "a single" into "tek bir" (at most twice in the entry), and drop "bir"
+  where Turkish needs no article.
 - Texture: prefer the brief's own concrete nouns and mechanisms (the balance
   sheet, the closed door, the warning sound) to commentary about them. Give one
   such concrete detail in every paragraph of [[story]].
