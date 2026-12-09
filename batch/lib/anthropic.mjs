@@ -91,7 +91,7 @@ export const fetchBatchResults = async (batch) => {
       if (result?.type === 'succeeded') {
         const content = result.message?.content || [];
         const text = content.map((c) => c.text || '').join('\n').trim();
-        return { customId, status: 'succeeded', text, usage: result.message?.usage };
+        return { customId, status: 'succeeded', text, usage: result.message?.usage, stopReason: result.message?.stop_reason };
       }
       return { customId, status: result?.type || 'unknown', error: JSON.stringify(result?.error || result) };
     });
@@ -101,6 +101,7 @@ export const MODEL_PRICES_USD_PER_MTOK = Object.freeze({
   // [input, output] — Batch API price (half the standard rate).
   'claude-opus-5-5': [2, 10],
   'claude-sonnet-5': [1, 5],
+  'claude-sonnet-5-5': [1, 5],
   'claude-fable-5-1': [5, 25],
   'claude-haiku-4-5-20251001': [0.5, 2.5],
 });

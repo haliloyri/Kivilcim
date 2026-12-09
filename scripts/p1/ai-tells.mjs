@@ -83,6 +83,11 @@ const WARN_RULES = {
   ],
 };
 
+// Rules that question a fact, not the prose (the "Honesty and caveats" bans
+// above). An editor without the brief cannot settle them, so the edit pass
+// (batch/09-submit-edits.mjs) does not pass these findings on.
+export const FACT_RULES = new Set(['oran / pay uydurma', 'kişilik etiketi', 'iç muhakeme / niyet', 'yazarın sorduğu soru', 'resepsiyon iddiası']);
+
 // Errors: text that is chatbot correspondence, a training-cutoff disclaimer
 // or flattery. These never belong in a story.
 const ERROR_RULES = {

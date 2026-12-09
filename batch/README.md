@@ -136,6 +136,9 @@ okumanızla karşılaştırmanızı öneririm.
 | `05-submit-stories.mjs` | Belirli bir dil için hikâye+variants batch'ini gönderir. |
 | `06-fetch-stories.mjs` | Bitmiş batch'i indirir, `.md` + `.variants.json` yazar, `validate.mjs`'i otomatik çalıştırır. |
 | `07-status.mjs` | **İlerleme raporu** (API çağrısı yok, ücretsiz): dil başına kaç hikâye yazıldı / DB'de / kaldı; `--list` ile id'ler, ayrıntı `staging/p1/status-<lang>.csv`. |
+| `prompts/edit-instructions.md` | Düzenleme geçişi talimatı: mevcut hikâyede yalnızca makine izlerini ve çeviri kokan cümleleri düzeltir, olgu eklemez. İz kurallarını `story-instructions.md`'nin "Keep the prose human" bölümünden alır. |
+| `09-submit-edits.mjs` | **Düzenleme batch'i**: DB'deki mevcut hikâyeyi brief olmadan düzeltmeye gönderir. `--sample N` tarayıcının işaretlediği hikâyelerden eşit aralıklı N tanesini seçer (iki modeli aynı kümede denemek için); id listesi de verilebilir. `--dry` ile API çağrısı yapmaz. |
+| `10-fetch-edits.mjs` | Bitmiş düzenleme batch'ini `staging/p1-edit/<model>/<lang>/` altına yazar (`<id>.orig.md` + `<id>.md`), önce/sonra tablosu ve gerçek maliyeti basar. DB'ye ve `staging/p1`'e yazmaz. |
 
 Sonrası zaten var olan hat: `scripts/p1/validate.mjs` (kural kontrolü) →
 `scripts/p1/apply-to-db.mjs` (yerel SQLite'a yedekli yazım). Supabase'e
