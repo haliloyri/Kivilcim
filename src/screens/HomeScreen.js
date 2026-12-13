@@ -13,6 +13,8 @@ import { useCareerPath } from '../context/CareerPathContext';
 import { FEATURE_FLAGS } from '../config/featureFlags';
 import { resolveCareerActionDestination } from '../utils/careerNavigation';
 import { getCareerPathIconName } from '../utils/careerProgress';
+import { buildHomePath } from '../utils/homePath';
+import { toLocalDay } from '../utils/localDate';
 import { getSelectedCategories } from '../db/db';
 import StoryCard from '../components/StoryCard';
 import NativeAdCard from '../components/NativeAdCard';
@@ -22,6 +24,7 @@ import CategoryPill from '../components/CategoryPill';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import DawnGlow from '../components/DawnGlow';
 import Albi from '../components/Albi';
+import HomeHorizon from './HomeHorizon';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Line } from 'react-native-svg';
@@ -288,14 +291,16 @@ const DATE_LOCALES = { tr: 'tr-TR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 
 const HomeScreen = ({ navigation }) => {
   const { colors, typography, layout, isDark, lang, setLang, selectedCategories, setSelectedCategories } = useTheme();
-  const { isPremium, isOnboarded, inProgressStories, history, earnedBadges, totalReads, todayReadsCount, streak, longestStreak, categoryStats, shareCount, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead } = useUserData();
+  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, earnedBadges, totalReads, todayReadsCount, streak, longestStreak, categoryStats, shareCount, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead } = useUserData();
   const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline } = useStories();
-  const { career, requestConditions } = useCareerPath();
+  const { career, careerEvents, requestConditions } = useCareerPath();
   const insets = useSafeAreaInsets();
   const { width: viewportWidth } = useWindowDimensions();
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
+  // Discover now opens on the path-first HomeHorizon design.
+  const showHorizonHome = true;
   const [visibleCount, setVisibleCount] = useState(11);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
   const [badgeCardIndex, setBadgeCardIndex] = useState(0);
@@ -349,12 +354,11 @@ const HomeScreen = ({ navigation }) => {
     outputRange: ['0deg', '180deg']
   });
 
-  // Visible categories: all + user-selected parent category IDs
+  // Keep the browse filters aligned with selected parent categories.
   const visibleCategoriesList = React.useMemo(() => {
-    let filteredParents = parentCategories;
-    if (selectedCategories && selectedCategories.length > 0) {
-      filteredParents = parentCategories.filter((p) => selectedCategories.includes(Number(p.id)));
-    }
+    const filteredParents = selectedCategories?.length
+      ? parentCategories.filter((parent) => selectedCategories.includes(Number(parent.id)))
+      : parentCategories;
     return [
       { key: 'all', label: t('Tümü', lang), rawName: 'Tümü' },
       ...filteredParents.map((p) => ({ key: Number(p.id), label: p.name, rawName: p.raw_name })),
@@ -639,11 +643,10 @@ const HomeScreen = ({ navigation }) => {
     return yearStr <= todayStr.slice(0, 4);
   });
 
-  // 2. Preferences Filter: Sadece takip edilen Ebeveyn kategorileri gösteririz.
+  // Keep the story flow and category pills aligned with selected interests.
   let prefFiltered = publishedStories;
-  if (selectedCategories && selectedCategories.length > 0) {
-    prefFiltered = publishedStories.filter((s) => selectedCategories.includes(Number(s.parent_cat_id)));
-    // If no stories found in selected categories, fallback to all published
+  if (selectedCategories?.length) {
+    prefFiltered = publishedStories.filter((story) => selectedCategories.includes(Number(story.parent_cat_id)));
     if (prefFiltered.length === 0) prefFiltered = publishedStories;
   }
 
@@ -773,7 +776,7 @@ const HomeScreen = ({ navigation }) => {
     .replace('{{stories}}', String(Math.max(personalizedTarget, firstSessionCategoryStoryCount)));
 
   useEffect(() => {
-    if (personalizedStories.length === 0 || hasTrackedPersonalizedFeedRef.current) {
+    if (showHorizonHome || personalizedStories.length === 0 || hasTrackedPersonalizedFeedRef.current) {
       return;
     }
 
@@ -961,6 +964,34 @@ const HomeScreen = ({ navigation }) => {
     ...locked.map((story) => ({ key: story.story_id, kind: 'locked', story })),
   ];
   const gridEntries = nativeAdsOn ? insertAdSlots(gridCards, 5, Infinity) : gridCards;
+
+  const homePathRecommended = React.useMemo(() => {
+    const byId = new Map();
+    [...(personalizedStories || []), ...(sortedStories || [])].forEach((story) => {
+      byId.set(String(story.story_id), story);
+    });
+    return [...byId.values()];
+  }, [personalizedStories, sortedStories]);
+
+  const homeReadIds = React.useMemo(() => new Set([
+    ...Object.entries(readCountsByStory || {})
+      .filter(([, count]) => Number(count) > 0)
+      .map(([id]) => String(id)),
+    ...(history || []).map((item) => String(typeof item === 'object' ? item?.story_id ?? item?.id ?? '' : item)).filter(Boolean),
+  ]), [readCountsByStory, history]);
+  const homePathToday = toLocalDay(new Date());
+  const homePath = React.useMemo(() => buildHomePath({
+    career: careerHomeEnabled ? career : null,
+    careerEvents,
+    stories: publishedStories,
+    recommended: homePathRecommended,
+    parentCategories,
+    readIds: homeReadIds,
+    canOpen: (storyId) => Boolean(isPremium || canOpenStoryFree(storyId)),
+    isOnline: !isOffline,
+    today: homePathToday,
+  }), [careerHomeEnabled, career, careerEvents, publishedStories, homePathRecommended, parentCategories, homeReadIds, isPremium, canOpenStoryFree, isOffline, homePathToday]);
+
   const dailyDeck = (personalizedStories.length > 0 ? personalizedStories : sortedStories).slice(0, 3);
   const primaryHomeAction = React.useMemo(() => {
     const nextStory = personalizedStories.find((story) => !historySet.has(String(story.story_id))) || personalizedStories[0] || sortedStories[0] || null;
@@ -1085,6 +1116,20 @@ const HomeScreen = ({ navigation }) => {
     navigation.navigate('Search');
   };
 
+  const openHomePath = () => navigation.navigate('ProgressTab');
+
+  const openHomePathStep = () => {
+    const step = homePath?.step;
+    if (step?.story) {
+      openStory(step.story, { source: 'home_path_step' });
+      return;
+    }
+    if (step?.route === 'ProgressTab' && career?.nextAction?.targetNodeId) {
+      requestConditions(career.nextAction.targetNodeId);
+    }
+    if (step?.route) navigation.navigate(step.route);
+  };
+
   const personalizedModuleCard = React.useMemo(() => {
     const firstStory = personalizedStories[0] || null;
 
@@ -1128,6 +1173,7 @@ const HomeScreen = ({ navigation }) => {
   }, [personalizedStories, personalizedModule.type, forYouLabel, forYouSubtitle, startQuicklyCta, todayRecommendationCta, continueCta, lang]);
 
   useEffect(() => {
+    if (showHorizonHome) return;
     const isVisible = !isPersonalizedModuleDismissed && !isPersonalizedModuleSnoozed && personalizedStories.length > 0;
     if (!isVisible) return;
 
@@ -2320,8 +2366,43 @@ const HomeScreen = ({ navigation }) => {
   });
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
+    <SafeAreaView edges={showHorizonHome ? ['left', 'right'] : ['top', 'left', 'right']} style={styles.safe}>
+      {/* Always mounted: the base status bar entry, also underneath HomeHorizon's own. */}
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
+      {showHorizonHome ? (
+        <HomeHorizon
+          navigation={navigation}
+          homePath={homePath}
+          nextRankTitle={career?.nextNode?.titleKey ? t(career.nextNode.titleKey, lang) : ''}
+          onOpenPath={openHomePath}
+          onStepPress={openHomePathStep}
+          isLocked={(storyId) => Boolean(!isPremium && !canOpenStoryFree(storyId))}
+          streak={streak}
+          loading={loading}
+          isOffline={isOffline && stories.length > 0}
+          resumeItem={resumeItem ? {
+            ...resumeItem,
+            minutesLeft: Math.max(1, Math.ceil((Number(resumeItem.story.min || resumeItem.story.possible_read_minutes) || personalizedMinutes) * (1 - resumeItem.percent / 100))),
+          } : null}
+          openStory={openStory}
+          getCategoryLabel={(story) => toPascalCase(t(story.parent_cat || story.cat, lang) || '')}
+          getDurationLabel={(story) => `${Number(story?.min || story?.possible_read_minutes) || personalizedMinutes} ${t('minLabel', lang)}`}
+          doneCount={doneCount}
+          dailyTarget={Math.max(personalizedTarget, 1)}
+          defaultMinutes={personalizedMinutes}
+          categories={visibleCategoriesList}
+          activeFilter={activeFilter}
+          onSelectFilter={setActiveFilter}
+          entries={gridEntries}
+          hasStories={publishedStories.length > 0}
+          isSearchActive={isSearchActive}
+          checkIfRead={checkIfRead}
+          onLockedPress={openPaywallFromFreeLimit}
+          onLoadMore={handleLoadMore}
+          isFetchingMore={isFetchingMore}
+        />
+      ) : (
+      <>
       <DawnGlow strength={0.8} top={-insets.top} height={380 + insets.top} />
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -3221,6 +3302,8 @@ const HomeScreen = ({ navigation }) => {
 
         <View style={{ height: 100 }} />
       </ScrollView>
+      </>
+      )}
 
       {/* FAB */}
       {(personalizedStories.length > 0 || (sortedStories && sortedStories.length > 0)) && (
@@ -3231,7 +3314,7 @@ const HomeScreen = ({ navigation }) => {
           native Modal could end up "presented" but never drawn (e.g. when another
           modal was on screen at the same time), leaving an invisible layer that
           swallowed every touch and scroll on this tab. */}
-      {showProfilePrompt && (
+      {!showHorizonHome && showProfilePrompt && (
         <View style={{
           ...StyleSheet.absoluteFillObject,
           zIndex: 10,
