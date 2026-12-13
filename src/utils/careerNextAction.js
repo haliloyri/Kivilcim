@@ -29,7 +29,13 @@ export const getMissingRequirement = (node) => {
 
 export const buildCareerNextAction = ({ commonNodes = [], pathNodes = [], activePath = null }) => {
   const nextCommon = commonNodes.find((node) => node.status !== 'completed');
-  if (nextCommon) return makeAction('advance', nextCommon, getMissingRequirement(nextCommon));
+  if (nextCommon) {
+    const missingRequirement = getMissingRequirement(nextCommon);
+    if (missingRequirement === 'activeDays' && nextCommon.hasMeaningfulActivityToday) {
+      return makeAction('today_complete', nextCommon, missingRequirement);
+    }
+    return makeAction('advance', nextCommon, missingRequirement);
+  }
   if (!activePath) return makeAction('choose_path');
 
   const nextPathNode = pathNodes.find((node) => node.status !== 'completed');

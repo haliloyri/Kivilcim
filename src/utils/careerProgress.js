@@ -191,11 +191,12 @@ export const buildCareerViewModel = ({
 } = {}) => {
   const calculation = Array.isArray(events) ? calculateCareerMetrics(events) : null;
   const normalizedMetrics = normalizeCareerMetrics(calculation?.metrics || metrics);
+  const activityToday = calculation ? calculation.hasMeaningfulActivityToday : meaningfulActivityToday;
   const earnedNodeIds = asEarnedNodeIds(earnedNodes);
-  const commonNodes = buildPathNodes({ pathId: COMMON_PATH_ID, metrics: normalizedMetrics, earnedNodeIds, availableCategoryCount, meaningfulActivityToday });
+  const commonNodes = buildPathNodes({ pathId: COMMON_PATH_ID, metrics: normalizedMetrics, earnedNodeIds, availableCategoryCount, meaningfulActivityToday: activityToday });
   const paths = Object.fromEntries(Object.values(PATH_IDS).map((pathId) => [
     pathId,
-    buildPathNodes({ pathId, metrics: normalizedMetrics, earnedNodeIds, availableCategoryCount, meaningfulActivityToday }),
+    buildPathNodes({ pathId, metrics: normalizedMetrics, earnedNodeIds, availableCategoryCount, meaningfulActivityToday: activityToday }),
   ]));
   const safeActivePath = Object.values(PATH_IDS).includes(activePath) ? activePath : null;
   const activePathNodes = safeActivePath ? paths[safeActivePath] : [];
