@@ -1,0 +1,12 @@
+{
+ "story_id": 2402,
+ "verdict": "keep",
+ "verify_note": "Facts taken from the verified fact_pack of staging/batch-VAKA-002.json (SEC 10-K405, Newsweek, CNBC/NBC, Independent/Yahoo, Fortune, Businesswire/HBR, Netflix press release, Engadget, Bloomberg). No new web research. Randolph's and Antioco's versions of the 2000 meeting are kept separate; the laughing scene is attributed to Randolph's impression only. Dropped from the old text: the Christensen 'different customers' clause (not in the pack), the second ## highlight (format allows one), 'global' streaming service (not in the pack).",
+ "title_changed": { "en": true },
+ "en": {
+  "title": "Blockbuster's $50 Million No",
+  "description": "Blockbuster's first no to Netflix was defensible. What it did with its own online service afterwards is the part worth studying.",
+  "hook": "A Netflix co-founder says Blockbuster turned down a $50 million offer. Was that no the real mistake?",
+  "one_minute_summary": "In 2000, Netflix was a cash-strapped DVD-by-mail startup. According to co-founder Marc Randolph, he and Reed Hastings flew to Dallas and offered it to Blockbuster for $50 million. Blockbuster's chief executive, John Antioco, says there were never serious talks. Blockbuster launched its own online rentals in 2004 and was closing the gap by 2006. After Antioco left in 2007 following clashes with investor Carl Icahn, new management scaled online back to pay down debt. Blockbuster filed for bankruptcy protection in September 2010."
+ }
+}

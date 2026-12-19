@@ -1,0 +1,26 @@
+{
+  "book_no": 213,
+  "title": "The Simple Path to Wealth",
+  "authors": ["J. L. Collins"],
+  "year": "2016",
+  "sources": [
+    "https://jlcollinsnh.com/2012/12/07/stocks-part-xiii-withdrawal-rates-how-much-can-i-spend-anyway/",
+    "https://www.shortform.com/blog/the-simple-path-to-wealth-by-j-l-collins/",
+    "https://en.wikipedia.org/wiki/Trinity_study"
+  ],
+  "facts": [
+    { "id": "f1", "claim": "The book grew out of letters Collins wrote to his daughter; it runs from first steps (F-You Money, getting out of debt) through stock market behaviour and portfolio tools to tax-advantaged accounts, withdrawals, Social Security and a closing plan.", "source": "Shortform overview", "confidence": "medium" },
+    { "id": "f2", "claim": "In the book's framing, financial independence is the point where you can live on 4% of your nest egg a year without working.", "source": "Shortform overview", "confidence": "medium" },
+    { "id": "f3", "claim": "Collins's withdrawal-rate chapter ('Withdrawal Rates: How Much Can I Spend Anyway?') is built on the 4% rule and a study that tested stock/bond mixes over 30-year periods, with and without inflation-adjusted withdrawals; it grew out of his 2012 blog post 'Stocks — Part XIII' with the same subtitle.", "source": "jlcollinsnh.com Stocks Part XIII; Shortform overview", "confidence": "medium" },
+    { "id": "f4", "claim": "Collins reports that a 50/50 stock/bond portfolio drawing 4% a year, raised each year for inflation, was still intact at the end of 30 years 96% of the time.", "source": "jlcollinsnh.com Stocks Part XIII; Shortform overview", "confidence": "high" },
+    { "id": "f5", "claim": "In the blog post, the 4% plan failed in only two of the 55 starting years measured: 1965 and 1966.", "source": "jlcollinsnh.com Stocks Part XIII (blog, not confirmed in book text)", "confidence": "medium" },
+    { "id": "f6", "claim": "Collins concludes that withdrawing 3% or less a year is as close to a safe bet as you can get.", "source": "jlcollinsnh.com Stocks Part XIII; Shortform overview", "confidence": "high" },
+    { "id": "f7", "claim": "Collins says you can withdraw as much as 7% if you watch the market and cut back on spending when it drops; in the blog he adds that straying much beyond 7% might mean 'dining on dog food'.", "source": "Shortform overview; jlcollinsnh.com Stocks Part XIII", "confidence": "medium" },
+    { "id": "f8", "claim": "Collins's own practice: he withdraws around 5% (blog: 'somewhere north of 5%'), and reduces to 4% if the market drops.", "source": "Shortform overview; jlcollinsnh.com Stocks Part XIII", "confidence": "medium" },
+    { "id": "f9", "claim": "Collins writes that choosing your rate has less to do with the numbers than with your personal flexibility: people who can cut expenses, earn side income or relocate are more secure; in the blog: '4% is only a guide. Sensible flexibility is what provides security.'", "source": "jlcollinsnh.com Stocks Part XIII", "confidence": "high" },
+    { "id": "f10", "claim": "Collins cites Wade Pfau: the same plan had a 96% success rate without fees, 84% with 1% fees and 65% with 2% fees; Collins says the study's projections are invalid for portfolios built from anything other than low-cost index funds.", "source": "jlcollinsnh.com Stocks Part XIII", "confidence": "medium" },
+    { "id": "f11", "claim": "For his daughter, Collins's recommended path was to invest half of her income in VTSAX or a similar fund.", "source": "Shortform overview", "confidence": "medium" },
+    { "id": "f12", "claim": "Independent: the 'Trinity study' is a 1998 paper by Trinity University finance professors Cooley, Hubbard and Walz that backtested stock/bond mixes and withdrawal rates on 1925-1995 market data; the authors called the rate a planning tool needing mid-course adjustments.", "source": "Wikipedia: Trinity study", "confidence": "high" },
+    { "id": "f13", "claim": "Independent critique: Kotlikoff said the 4% rule 'has no connection to economics', and Pye (2010) found that adding emergency expenses could lower a sustainable rate from about 4% to around 3%.", "source": "Wikipedia: Trinity study", "confidence": "high" }
+  ]
+}

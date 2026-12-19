@@ -1,0 +1,124 @@
+{
+ "book_no": 4,
+ "title": "Deep Work",
+ "authors": [
+  "Cal Newport"
+ ],
+ "year": "2016",
+ "sources": [
+  "https://archive.org/download/deep-work-by-carl-newport/Deep%20Work%20by%20Carl%20Newport_djvu.txt",
+  "https://archive.seattletimes.com/archive/20050329/gatesthink29/microsofts-thoreau-takes-to-woods-to-ponder-future",
+  "https://learn.microsoft.com/en-us/archive/blogs/alexbarn/about-bill-gates-think-week",
+  "https://www.asianefficiency.com/productivity/bill-gates-astonishing-power-deep-work/"
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "Kitaba göre (Introduction): Microsoft CEO Bill Gates famously conducted 'Think Weeks' twice a year, isolating himself, often in a lakeside cottage, to do nothing but read and think big thoughts.",
+   "source": "archive.org full text, Introduction",
+   "confidence": "high"
+  },
+  {
+   "id": "f2",
+   "claim": "Kitaba göre (Introduction): it was during a 1995 Think Week that Gates wrote his 'Internet Tidal Wave' memo, which turned Microsoft's attention to Netscape Communications.",
+   "source": "archive.org full text, Introduction",
+   "confidence": "high"
+  },
+  {
+   "id": "f3",
+   "claim": "Kitaba göre (Rule #1, 'grand gesture'): during his time as CEO Gates left behind normal work and family obligations to retreat to a cabin with a stack of papers and books, to think deeply, without distraction, about the big issues for his company.",
+   "source": "archive.org full text, Rule #1",
+   "confidence": "high"
+  },
+  {
+   "id": "f4",
+   "claim": "Kitaba göre: nothing physically stopped Gates from thinking deeply in his office at Microsoft's Seattle headquarters; Newport says the novelty of the weeklong retreat helped him reach the concentration he wanted.",
+   "source": "archive.org full text, Rule #1",
+   "confidence": "high"
+  },
+  {
+   "id": "f5",
+   "claim": "Kitaba göre: the 'grand gesture' is a radical change of environment, perhaps with a significant investment of effort or money, devoted to a deep work task; it raises the task's perceived importance, which reduces the urge to procrastinate and adds motivation.",
+   "source": "archive.org full text, Rule #1",
+   "confidence": "high"
+  },
+  {
+   "id": "f6",
+   "claim": "Newport's source for the Think Weeks is Robert A. Guth, 'In Secret Hideaway, Bill Gates Ponders Microsoft's Future', Wall Street Journal, March 28, 2005.",
+   "source": "archive.org full text, notes",
+   "confidence": "high"
+  },
+  {
+   "id": "f7",
+   "claim": "WSJ (Guth, reprinted Seattle Times 2005-03-29): Think Week is a twice-yearly, seven-day seclusion; the reporter was the first journalist allowed to visit, on condition the location stay secret.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f8",
+   "claim": "WSJ: the hideaway is a two-story clapboard cottage on a quiet waterfront in a cedar forest in the Pacific Northwest; Gates typically arrives by helicopter or seaplane.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f9",
+   "claim": "WSJ: during the week he bars all visitors, family and staff included, except a caretaker who brings two simple meals a day.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f10",
+   "claim": "WSJ: he starts the morning in bed reading papers and writing notes on their covers, skips breakfast, then reads upstairs in his stocking feet; lunch and dinner at the kitchen table overlooking the Olympic Mountains.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f11",
+   "claim": "WSJ: Gates said his main staple for the week is a steady stream of Diet Orange Crush; a small upstairs refrigerator (Diet Orange Crush, Diet Coke) and a bathroom were added so he need not go downstairs.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f12",
+   "claim": "WSJ: the upstairs study has a desk facing the water and two Dell monitors showing a database of nearly 300 papers that week; printed copies had orange covers stamped 'Microsoft Confidential' and covered the floor; his hands were ink-stained.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f13",
+   "claim": "WSJ: the papers came mostly from Microsoft engineers, executives and product managers via an open call for papers run by technical assistant Alex Gounares; topics that week included Internet video, digital photography, speech synthesis, video games, mapping and software security.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f14",
+   "claim": "WSJ: four days into that February 2005 Think Week he had read 56 papers, some days working 18 hours straight; his record is 112 papers and he aimed for about 100 that week.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f15",
+   "claim": "WSJ: Gates e-mailed comments to executives and employees, sometimes dozens at once (one example: 'I love the vision here'); he said afterwards 'things will be re-orged, engineers will move.'",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f16",
+   "claim": "WSJ: Gates has held some form of Think Week since the 1980s, first as quiet time to visit his grandmother while reading and strategizing; ideas linked to Think Weeks include the Tablet PC, more secure software and an online video-game business.",
+   "source": "Seattle Times reprint of WSJ",
+   "confidence": "high"
+  },
+  {
+   "id": "f17",
+   "claim": "Çelişki: Newport's Introduction says the 1995 Think Week is when Gates 'wrote' the Internet Tidal Wave memo; the WSJ says a 1995 Think Week 'inspired' that paper. Newport also says 'lakeside cottage' / 'cabin', the WSJ says waterfront cottage.",
+   "source": "archive.org full text; Seattle Times reprint of WSJ",
+   "confidence": "medium"
+  },
+  {
+   "id": "f18",
+   "claim": "Asian Efficiency says 'one week per year' in a 'secluded cottage'; this conflicts with both Newport and the WSJ ('twice a year') and is not used.",
+   "source": "asianefficiency.com",
+   "confidence": "low"
+  }
+ ]
+}

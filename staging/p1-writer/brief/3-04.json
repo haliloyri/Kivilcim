@@ -1,0 +1,96 @@
+{
+  "key": "3-04",
+  "story_id": null,
+  "queue_title": "Berkeley Doktora Grubunda Tezi Duran Öğrenci Alan",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "The Now Habit",
+    "author": "Neil Fiore",
+    "year": "1989",
+    "list_no": 3
+  },
+  "confidence": "medium",
+  "confidence_note": "The archive.org copy is lending-restricted; the Alan case was seen only as Open Library search-inside snippets, never as a continuous page. The queue title ties Alan to a Berkeley doctoral group; no read source makes that link. The book places Fiore at UC Berkeley's Counseling Center and says client names, jobs and situations are changed, so do not say Alan was in a Berkeley group, and present Alan as Fiore's client under a changed name. Not known: Alan's field, age, how long he had been stalled, the wording he used about the dissertation (a snippet shows only '...to\" whenever he thought about his doctoral dissertation'), who 'the authorities' were, and whether or when he finished. The 'within two years, 15 to 25 quality hours a week' group finding appears only in a search-engine summary of SuperSummary (the page returned 429 and was not read), so it is left out. Year: the edition copyright reads 1989 (KUYRUK.md says 1988). Opening moves deviate from the profile rule: tr takes quote instead of place because no place in Alan's case is documented.",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=Fiore%20dissertation%20%22two%20years%22",
+    "https://openlibrary.org/search/inside.json?q=Alan%20%22twenty%20hours%22%20Fiore",
+    "https://openlibrary.org/search/inside.json?q=Alan%20%22five%20hours%22%20Fiore%20dissertation",
+    "https://openlibrary.org/search/inside.json?q=doctoral%20dissertation%20%22within%20two%20years%22%20Fiore%20Berkeley",
+    "https://cdn.penguin.co.uk/dam-assets/books/9781529146684/9781529146684-sample.pdf"
+  ],
+  "facts": [
+    "Fiore (The Now Habit): Alan, a doctoral student and one of his clients, insisted that he wanted to complete his doctoral dissertation.",
+    "Fiore was not totally convinced that Alan was fully committed, so he told Alan he would work with him on a condition.",
+    "The condition capped Alan's dissertation work at twenty hours a week and less than five hours a day.",
+    "Alan protested: 'It's my dissertation.' Fiore replied: 'Yes, it's your dissertation, and you are…' (the rest of the reply was not seen; do not complete it).",
+    "The twenty-hour limit was 'another shock' for Alan.",
+    "Fiore told Alan to resist the urge to do more than twenty hours of work the next week.",
+    "Fiore writes of 'putting one to two years' worth of research and writing into a dissertation' as something Alan began to realize about (the rest of that sentence was not seen; do not state what he concluded).",
+    "Fiore writes that with this same system he completed his own doctoral dissertation in one year while working a full-time job.",
+    "The book's client stories use changed names, jobs and situations; Fiore worked for many years with UC Berkeley's Counseling Center."
+  ],
+  "scene_details": [
+    "Alan's protest, said aloud: 'It's my dissertation.'",
+    "the cap spoken as two numbers: no more than twenty hours a week, less than five hours a day",
+    "Fiore's instruction for the coming week: resist the urge to do more than twenty hours of work",
+    "the scale Alan faced: one to two years' worth of research and writing going into one dissertation"
+  ],
+  "tension": "A student who swore he wanted to finish his dissertation came for help and was told to work less on it, not more, and the limit shocked him.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "Fiore tells a doctoral student who wants to finish his dissertation to resist the urge to work on it more than twenty hours next week."
+    },
+    "es": {
+      "move": "object",
+      "idea": "A dissertation meant to hold one to two years' worth of research and writing, still not done, and its owner insisting he wants to finish it."
+    },
+    "tr": {
+      "move": "quote",
+      "idea": "'It's my dissertation,' Alan says, protesting a limit his counselor has just put on his own work."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Twenty hours a week, less than five a day: the ceiling, not the minimum, set for a student who wanted to finish."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Alan said he wanted to finish, yet Fiore was not convinced he was committed, and the condition for working together had not been named yet.",
+    "answer_fact": "The condition capped Alan's dissertation work at twenty hours a week and less than five hours a day."
+  },
+  "mirror_moment": {
+    "scene": "Alan, told he may work no more than twenty hours a week and under five a day, protests 'It's my dissertation.'",
+    "reader_parallel": "A half-painted room waits for the one free weekend when it will all get done at once; the roller dries in its tray while that weekend keeps not coming."
+  },
+  "lessons": [
+    {
+      "idea": "Putting a ceiling on work for a stalled project, not a quota, can make it feel safe enough to start again.",
+      "anchor": "Fiore made a stalled doctoral student promise to work no more than twenty hours a week and under five a day, and the limit shocked him."
+    }
+  ],
+  "reflect_final": "What is the most time you would allow yourself, per day, on the project that keeps waiting for a big free stretch?",
+  "use_cases": [
+    {
+      "situation": "A long project has stalled because you keep waiting for a huge block of time, the way Alan's dissertation stalled while he insisted he wanted to finish.",
+      "move": "Set a maximum, not a target: no more than one hour on it tonight, then stop even if it is going well.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend says they will finally finish their thesis or book by working every evening and weekend this month.",
+      "move": "'What if you capped it instead? Pick the most hours you're allowed, not the least.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "A team member keeps promising to clear an overdue piece of work with a weekend marathon that never happens.",
+      "move": "'Give it no more than two hours a day this week, and tell me where it stands on Friday.'",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "Alan wanted to finish his dissertation; what moved things was being told he could not work on it more than twenty hours a week.",
+  "conversation_variants": {
+    "punchline_idea": "A psychologist's answer to a student who couldn't finish his dissertation was a speed limit: no more than twenty hours a week, and the student was shocked.",
+    "thirty_sec_idea": "Alan says he wants to finish his doctoral dissertation; Fiore isn't sure he's committed and agrees to work with him only if Alan caps it at twenty hours a week and under five a day; Alan protests 'It's my dissertation'; Fiore, who wrote his own in a year while working full time, holds the line.",
+    "key_contrast_idea": "a minimum you keep failing versus a maximum you're not allowed to pass"
+  }
+}

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RANGES, TOTAL, VOICE, STORY_SHARE } from './lang-config.mjs';
+import { RANGES, TOTAL, VOICE, STORY_SHARE, KINDS, CATEGORY_PROFILES, OPENING_MOVES, BANNED, LANGS } from './lang-config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -69,6 +69,54 @@ check('plan: 3.5 total matches lang-config', plan.includes(`${TOTAL.tr[0]}–${T
 
 // ── conversation plan ──────────────────────────────────────────────────────
 check('conversation plan: question format no longer listed', !/30 saniye \/ Soru/.test(convo), 'the screen shows punchline + thirty_sec only');
+
+// ── skill writing line (.claude/skills/hikaye-*) ───────────────────────────
+const SKILLS = '.claude/skills';
+const MODELS = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-fable-5-2'];
+const skill = (name) => { try { return read(`${SKILLS}/${name}/SKILL.md`); } catch { return ''; } };
+const skillNames = ['hikaye-moderator', 'hikaye-brief', 'hikaye-yaz', 'hikaye-denetle', 'hikaye-yayin'];
+const skills = Object.fromEntries(skillNames.map((n) => [n, skill(n)]));
+skillNames.forEach((n) => check(`skill: ${n} exists and states its model up front`, /^\*\*Model:\*\*/m.test(skills[n].split('\n').slice(0, 12).join('\n')), 'no "**Model:**" line in the first 12 lines'));
+const modelIds = skillNames.flatMap((n) => skills[n].match(/claude-[a-z]+-\d[\w-]*/g) || []);
+check('skills: only current model ids', modelIds.every((m) => MODELS.includes(m)), [...new Set(modelIds.filter((m) => !MODELS.includes(m)))].join(', '));
+check('skill: brief is Opus, publish is Haiku', /\*\*Model:\*\* `claude-opus-5-5`/.test(skills['hikaye-brief']) && /\*\*Model:\*\* `claude-haiku-5-5`/.test(skills['hikaye-yayin']));
+check('skill: writer is Opus for en/es and Sonnet for tr/de', /`en`, `es` → `claude-opus-5-5` · `tr`, `de` → `claude-sonnet-5-5`/.test(skills['hikaye-yaz']));
+
+const yaz = skills['hikaye-yaz'];
+const refs = `${SKILLS}/hikaye-yaz/references`;
+const refText = (f) => { try { return read(`${refs}/${f}`); } catch { return ''; } };
+const writerDocs = [yaz, refText('tur-anekdot.md'), refText('tur-kavram.md'), ...CATEGORY_PROFILES.map((c) => refText(`kat-${c}.md`))];
+check('writer: lengths come from print-lang, none hardcoded', writerDocs.every((d) => !/\d{2,4}\s?[–-]\s?\d{2,4}\s*(%|words|kelime)/.test(d)), 'a word range or percentage band is typed into the writer skill or a profile');
+check('writer: no banned phrase is copied into the skill', LANGS.every((l) => BANNED[l].every((b) => !writerDocs.join('\n').toLowerCase().includes(b))), 'banned phrases live in lang-config.mjs only');
+check('writer: reads print-lang', yaz.includes('node scripts/p1/print-lang.mjs'));
+check('writer: one language per call, brief only', /ONE language/.test(yaz) && /Do not read another language's story|another language's story/.test(yaz));
+check('writer: six sections in order', yaz.includes('`[[open]]` `[[story]]` `[[lessons]]` `[[reflect]]` `[[use]]` `[[pocket]]`'));
+check('writer: one lesson, one question, three cards, one pocket', /Exactly one `\$\$/.test(yaz) && /Exactly one, inside `\[\[reflect\]\]`/.test(yaz) && /Exactly 3\./.test(yaz) && /Exactly one, inside `\[\[pocket\]\]`/.test(yaz));
+check('writer: every opening move is defined', OPENING_MOVES.every((m) => yaz.includes(`- \`${m}\`:`)));
+check('writer: lesson and question template breakers', ['lesson_sentence_max_words', 'lesson_example_must_not_open_with', 'lesson_template_phrases', 'reflect_must_not_open_with'].every((k) => yaz.includes(k)));
+check('writer: story has no question marks, lesson has no office scene', /No question marks in `\[\[story\]\]`/.test(yaz) && yaz.includes('lesson_office_words') && yaz.includes('midpoint_turn.open_point'));
+check('writer: keeps the $$ lesson marker the app parser needs', /never replace it with bold alone/.test(yaz));
+check('profiles: lesson example is never an office scene', CATEGORY_PROFILES.every((c) => refText(`kat-${c}.md`).includes('Never an office scene.')));
+check('review skill: one source for tells (reads the writer skill)', skills['hikaye-denetle'].includes('.claude/skills/hikaye-yaz/SKILL.md') && skills['hikaye-denetle'].includes('uzun olamaz'));
+check('review skill: runs the cross-story check', skills['hikaye-denetle'].includes('check-group.mjs'));
+check('writer: uses opening_moves, midpoint_turn, mirror_moment', ['opening_moves', 'midpoint_turn', 'mirror_moment'].every((k) => yaz.includes(k)));
+KINDS.forEach((k) => check(`writer: type profile for ${k}`, refText(k === 'anecdote' ? 'tur-anekdot.md' : 'tur-kavram.md').includes(`\`kind: ${k}\``)));
+const PROFILE_FIELDS = ['**Opening moves', '**Mid hook type:**', '**Lesson example field:**', '**Use card context weight:**', '**Talk register:**', '**Limits**'];
+CATEGORY_PROFILES.forEach((c) => {
+  const t = refText(`kat-${c}.md`);
+  const moves = (t.match(/^- `(\w+)`:/gm) || []).map((m) => m.replace(/[^a-z]/g, ''));
+  check(`profile: kat-${c}.md has all six fields and three valid opening moves`,
+    PROFILE_FIELDS.every((f) => t.includes(f)) && moves.length === 3 && new Set(moves).size === 3 && moves.every((m) => OPENING_MOVES.includes(m)),
+    `fields or moves are off (moves: ${moves.join(', ') || 'none'})`);
+  check(`profile: kat-${c}.md stays short`, t.split('\n').length <= 30, `${t.split('\n').length} lines`);
+});
+check('profile: is-finans bans investment advice and return promises', /No personal investment advice/.test(refText('kat-is-finans.md')) && /No promise or estimate of returns/.test(refText('kat-is-finans.md')));
+check('brief skill: maps every category profile', CATEGORY_PROFILES.every((c) => skills['hikaye-brief'].includes(`| \`${c}\` |`)));
+check('brief skill: new fields and the gate', ['opening_moves', 'midpoint_turn', 'mirror_moment', 'category_profile', 'validate-brief.mjs', 'ikinci kaynak gerek'].every((k) => skills['hikaye-brief'].includes(k)));
+check('brief skill: names its sources', ['Open Library', 'Internet Archive', 'Google Books', 'Crossref', 'OpenAlex', 'Quote Investigator'].every((k) => skills['hikaye-brief'].includes(k)));
+check('review skill: scripts first, 4-Edit cap, rewrite fallback', ['validate-dir.mjs', 'ai-tells.mjs', '4 `Edit`', 'REWRITE_NEEDED'].every((k) => skills['hikaye-denetle'].includes(k)));
+check('publish skill: only on "DB\'ye yaz", via apply-writer', skills['hikaye-yayin'].includes('"DB\'ye yaz"') && skills['hikaye-yayin'].includes('apply-writer.mjs'));
+check('moderator: does not write, uses general sub-agents, has the gates', /yazmazsın/.test(skills['hikaye-moderator']) && skills['hikaye-moderator'].includes('general-purpose') && skills['hikaye-moderator'].includes('ikinci-kaynak-gerek'));
 
 // ── config sanity ──────────────────────────────────────────────────────────
 check('config: reflect range is 15–30 in every language', Object.values(RANGES).every((r) => r.reflect[0] === 15 && r.reflect[1] === 30));

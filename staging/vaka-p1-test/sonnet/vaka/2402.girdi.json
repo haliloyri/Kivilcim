@@ -1,0 +1,134 @@
+{
+  "story_id": 2402,
+  "version": "VAKA1",
+  "sensitive": 0,
+  "flag_note": null,
+  "format_now": "legacy",
+  "batch_file": "staging/batch-VAKA-002.json",
+  "queue_title": "Netflix ve Blockbuster: Reddedilen 50 milyon dolar",
+  "topic": {
+    "id": "K-001",
+    "hat": "marka",
+    "baslik": "Netflix ve Blockbuster: Reddedilen 50 milyon dolar",
+    "olay": "2000'de Reed Hastings ve Marc Randolph, Netflix'i 50 milyon dolara Blockbuster'a satmayı teklif etti; teklif reddedildi. Blockbuster 2010'da iflas etti.",
+    "acilis": "Dallas'taki toplantı odası; teklifin küçümsendiği an.",
+    "ders": "Küçük rakibi küçümsemek, büyük oyuncunun en pahalı hatası olabilir.",
+    "risk": "yok",
+    "durum": "staging/batch-VAKA-002.json"
+  },
+  "sources": [
+    "https://www.newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557",
+    "https://www.nbcsandiego.com/news/business/money-report/netflix-didnt-kill-blockbuster-how-netflix-almost-lost-the-movie-rental-wars/2493680/",
+    "https://www.engadget.com/2010-09-23-blockbuster-files-for-chapter-11.html",
+    "https://www.sec.gov/Archives/edgar/data/0001085734/000093066101000794/0001.txt",
+    "https://www.yahoo.com/news/blockbuster-ceo-struggled-not-laugh-191553438.html",
+    "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/",
+    "https://www.businesswire.com/news/home/20110318006089/en/Happened-Blockbuster-Story-John-Antioco-Carl-Icahn",
+    "https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their",
+    "https://www.bloomberg.com/news/2010-09-23/blockbuster-video-rental-chain-files-for-bankruptcy-protection.html"
+  ],
+  "fact_pack": [
+    {
+      "id": "F1",
+      "text": "2000: Netflix DVD'leri postayla kiralayan, zarar eden bir girisimdi; dot-com cokusu sirasinda nakit sikintisi vardi. Kurucular Reed Hastings ve Marc Randolph, karsilayamayacaklari bir kiralik ucakla Dallas'taki Blockbuster genel merkezine gitti. [Independent/Yahoo (Randolph kitabindan Vanity Fair alintisi), Newsweek, CNBC/NBC]"
+    },
+    {
+      "id": "F2",
+      "text": "Toplantida Blockbuster CEO'su John Antioco ve danismani Ed Stead vardi. Hastings guc birlesimi onerdi: Netflix Blockbuster'in internet isini yonetecek, Blockbuster magazalara odaklanacakti. Stead rakam sordu; Hastings 'Fifty million' (50 milyon dolar) dedi. [Independent/Yahoo; Randolph, 'That Will Never Work', 2019] Randolph'a gore havaalanina donus yolu sessiz gecti."
+    },
+    {
+      "id": "F3",
+      "text": "Randolph'a gore Antioco dot-com histerisinin 'completely overblown' oldugunu soyledi; Stead online islerin surdurulebilir olmadigini soyledi; Randolph, Antioco'nun 'struggling not to laugh' oldugunu dusundu (izlenim, alinti degil). Eski Netflix CFO'su Barry McCarthy 2008'de 'laughed us out of their office' dedi. [Independent/Yahoo, CNBC/NBC, Fortune]"
+    },
+    {
+      "id": "F4",
+      "text": "Antioco'nun karsi anlatimi: Ocak 2022'de Newsweek'e ciddi satin alma gorusmesi olmadigini soyledi; LinkedIn'de 'it doesn't appear that anyone, including Netflix, felt their company was worth $50 million at that time' yazdi. Newsweek iddiayi 'True' olarak degerlendirdi. [Newsweek]"
+    },
+    {
+      "id": "F5",
+      "text": "Blockbuster FY2000 (SEC 10-K405): toplam gelir 4.960,1 milyon dolar, net zarar 75,9 milyon dolar (1999: -69,2 milyon, 1998: -336,6 milyon). 2000'de gecikme cezalarindan yaklasik 800 milyon dolar (CNBC/NBC). Metinde 'cok karli' yerine 'gelir ~5 milyar, gecikme cezasi ~800 milyon, o yil net zarar' kullanildi. [SEC, CNBC/NBC]"
+    },
+    {
+      "id": "F6",
+      "text": "Antioco Newsweek/LinkedIn: toplantinin parcasi olmadigini, yalnizca ziyaretcileri selamlamak icin ugradigini soyledi. [Newsweek]"
+    },
+    {
+      "id": "F7",
+      "text": "Netflix o donem karli degildi; Christensen 2015 HBR'de Blockbuster'in Netflix'i gormezden gelmesinin o an icin dogru olabilecegini yazdi. [Fortune]"
+    },
+    {
+      "id": "F8",
+      "text": "2004: Viacom'dan ayrilan Blockbuster yaklasik 1 milyar dolar borcla yola cikti ve Blockbuster Online'i baslatti. 2006: Total Access (postayla kiralama + magazada iade ve yeni film alma). Hastings 2009'da gazeteci Gina Keating'e: 'If it hadn't been for their debt, they could have killed us.' [CNBC/NBC, Businesswire/HBR]"
+    },
+    {
+      "id": "F9",
+      "text": "2005'te Carl Icahn yaklasik %10 hisse ve 3 yonetim kurulu koltugu aldi; strateji ve prim kavgasi sonrasi Antioco Mart 2007'de ayrildi; yerine Jim Keyes geldi, cevrim ici yatirim geri cekildi. Antioco 2011 HBR: online strateji terk edilmeseydi Blockbuster Online'in 10 milyon abonesi olabilirdi. [CNBC/NBC, Businesswire/HBR]"
+    },
+    {
+      "id": "F10",
+      "text": "16 Ocak 2007: Netflix 'Watch Now' ile internetten anlik izlemeyi baslatti. [Netflix basin bulteni]"
+    },
+    {
+      "id": "F11",
+      "text": "23 Eylul 2010: Blockbuster Inc. ve 12 istiraki New York Guney Bolgesi Iflas Mahkemesi'nde Chapter 11 basvurusu yapti; Netflix ve Redbox karsisinda pazar kaybi ve borc. [Engadget, Bloomberg]"
+    },
+    {
+      "id": "F12",
+      "text": "Kullanilmayan/tartismali: Toplantidaki 'gulme' sahnesi yalnizca Randolph'un izlenimi; Blockbuster yonetim kurulu kaydi ya da term sheet yok. Zirvede yaklasik 9.000 magaza bilgisi metne alinmadi."
+    },
+    {
+      "id": "F13",
+      "text": "2004 analist gorusmesi: Hastings, Blockbuster'in 'thrown everything but the kitchen sink at us' dedi. 2006 sonu: Netflix ~6 milyon, Blockbuster Online ~2 milyon abone; Blockbuster toplamda hala geride ama yeni abone kazanim hizi yakindi (2007'de bir ceyrekte Netflix 55.000 abone kaybetti, Blockbuster buyudu). [CNBC/NBC]"
+    },
+    {
+      "id": "F14",
+      "text": "Yeni yonetimin gerekcesi: Total Access her magaza degisiminde yaklasik 2 dolar kaybettiriyordu; kar etmeyen online ise yaklasik 200 milyon dolar yatirilmisti; yaklasik 1 milyar dolar borc; Icahn ve Keyes borcu magaza geliriyle odemek icin odagi magazalara kaydirdi. Keyes 2018: borcu cevirememek 'the death blow'. [CNBC/NBC]"
+    }
+  ],
+  "old": {
+    "tr": {
+      "title": "Netflix ve Blockbuster: Reddedilen 50 Milyon Dolar",
+      "description": "2000'de Netflix kendini Blockbuster'a satmak istedi. Ret tek başına sonu getirmedi; asıl kırılma yıllar sonra geldi.",
+      "hook": "Netflix bir zamanlar kendini 50 milyon dolara satmak istedi; Blockbuster neden hayır dedi?",
+      "one_minute_summary": "2000 yılında Netflix, DVD'leri postayla gönderen ve para kaybeden küçük bir şirketti. Kurucuları Reed Hastings ve Marc Randolph, Dallas'ta Blockbuster yöneticileriyle buluştu. Şirketi 50 milyon dolara satmayı ve Blockbuster'ın internet işini yönetmeyi önerdiler. Blockbuster kabul etmedi. Yıllar sonra kendi çevrim içi hizmetini kurup Netflix'i zorladı. Ancak 2007'de CEO John Antioco, yatırımcı Carl Icahn ile yaşadığı anlaşmazlığın ardından ayrıldı ve şirket yeniden mağazalara yöneldi. Borçlarla boğuşan Blockbuster 2010'da iflas koruması istedi. Netflix ise internetten film ve dizi yayınına geçerek büyüdü.",
+      "content": "Yıl 2000. Kaliforniya'dan kalkan kiralık küçük bir uçak Dallas'a iniyor. İçinde Netflix'in kurucuları Reed Hastings ve Marc Randolph var. Şirketleri DVD'leri postayla gönderen, para kaybeden genç bir girişim. İnternet balonu sönmeye başlamış, kasadaki para hızla eriyor; uçağın kirası bile bütçelerini zorlamış. Karşılarında video kiralama devi Blockbuster'ın CEO'su John Antioco ve danışmanı Ed Stead oturuyor.\n\nHastings önerisini anlatıyor: Güçlerini birleştirsinler. Netflix, Blockbuster'ın internet tarafını yönetsin, Blockbuster da mağazalarına odaklansın. Stead bir rakam soruyor. Hastings'in cevabı kısa: 50 milyon dolar.\n\nRandolph'un 2019'da yayımlanan anılarına göre Antioco, internet çılgınlığının fazlasıyla abartıldığını söylüyor. Randolph onun gülmemek için kendini zor tuttuğunu düşünüyor. Anlaşma çıkmıyor ve havaalanına dönüş yolu sessiz geçiyor. Bu sahneyi büyük ölçüde Netflix cephesinin ağzından biliyoruz. Antioco yıllar sonra toplantıya katılmadığını, yalnızca selam vermek için uğradığını söyledi. Ona göre ciddi bir satın alma görüşmesi olmadı ve o dönemde Netflix dahil kimse şirkete bu değeri biçmiyordu.\n\nO günün şartlarında reddin mantığı vardı. Netflix kâr etmiyordu, internet şirketleri art arda batıyordu. Blockbuster'ın yıllık geliri ise beş milyar dolara yakındı ve yalnızca gecikme cezalarından yaklaşık 800 milyon dolar topluyordu. Şirket o yıl net zarar etmişti, yine de video kiralamanın açık ara en büyük oyuncusuydu. İşletme düşünürü Clayton Christensen de yıllar sonra, iki şirket farklı müşterilere hitap ettiği için Netflix'i başta görmezden gelmenin doğru olabileceğini yazdı.\n\nBlockbuster birkaç yıl sonra internete kendisi girdi. 2004'te çevrim içi kiralama hizmetini kurdu; Hastings analistlere, rakibin onlara karşı akla gelen her şeyi denediğinden yakındı. 2006'da gelen Total Access ile filmi postayla kiralayıp mağazada yenisiyle değiştirebiliyordun. Toplam abonede Netflix hâlâ çok öndeydi, ama Blockbuster artık yeni aboneleri neredeyse onun kadar hızlı kazanıyordu. Hastings sonradan gazeteci Gina Keating'e, Blockbuster'ın borçları olmasaydı Netflix'i bitirebileceklerini anlattı.\n\n##Blockbuster, Netflix kadar hızlı abone kazanmaya başladığı anda internet atağını frenledi.##\n\n2007'de yatırımcı Carl Icahn ile strateji ve prim kavgasına tutuşan Antioco şirketten ayrıldı, yerine Jim Keyes geldi. Yeni yönetimin de gerekçeleri vardı: Total Access mağazadaki her değişimde yaklaşık 2 dolar kaybettiriyordu, kâr etmeyen internet işine 200 milyon dolar gitmişti ve şirketin bir milyar dolar civarında borcu vardı. Bu tabloda internet işi, kısa vadede para yakan bir deney gibi görünüyordu. Borcu mağazaların geliriyle ödemek için çevrim içi atak geri çekildi. Aynı yıl Netflix, abonelerine filmleri internetten anında izletmeye başladı. 2010'da Blockbuster ABD'de iflas koruması için mahkemeye başvurdu. Netflix ise dünyaya açılan bir yayın devine dönüştü.\n\n$$Makul bir hayır bile, şartlar değiştiğinde yeniden tartılmazsa ya da hızla abone kazanan bir dönüşüm yarıda kesilirse pahalıya patlayabilir.$$\n\n&&Bir zamanlar haklı sebeplerle hayır dediğin hangi fikir, bugün yeniden bakmayı hak ediyor olabilir?&&",
+      "punchline": "Blockbuster, Netflix kadar hızlı abone kazanmaya başladığı anda internet atağını frenledi ve yarışı orada bıraktı.",
+      "thirty_sec": "Netflix'in bir zamanlar kendini 50 milyon dolara satmaya çalıştığını biliyor muydun? 2000'de kurucular Dallas'a uçup bu teklifi Blockbuster'a götürdü ve geri çevrildi. İşin ilginci, Blockbuster sonra kendi internet hizmetini kurdu ve Netflix'i epey sıkıştırdı. Ama 2007'de CEO bir yatırımcıyla kavga edip ayrıldı, şirket yeniden mağazalarına döndü ve borç yükü sırtında kaldı. 2010'da Blockbuster iflas koruması istedi, Netflix ise dünya çapında bir yayın devi oldu.",
+      "question": "Geçmişte verdiğin bir kararı ne zaman yeniden açman gerektiğini nasıl anlarsın?",
+      "key_contrast": "Makul ret, pahalı geri çekiliş"
+    },
+    "en": {
+      "title": "Netflix, Blockbuster and the $50 Million No",
+      "description": "In 2000 Netflix offered itself to Blockbuster for $50 million. Turning it down made sense at the time; what came later is the real story.",
+      "hook": "Netflix once offered to sell itself for $50 million. Why did Blockbuster say no?",
+      "one_minute_summary": "In 2000, Netflix was a loss-making DVD-by-mail startup. Co-founders Reed Hastings and Marc Randolph flew to Dallas and offered Blockbuster a deal: buy Netflix for $50 million and let it run Blockbuster's online business. Blockbuster declined. Years later the chain launched its own online rentals and put real pressure on Netflix. But in 2007 chief executive John Antioco left after a clash with investor Carl Icahn, and Blockbuster pulled back toward its stores. Burdened by debt, it filed for bankruptcy protection in 2010, while Netflix grew into a global streaming service.",
+      "content": "In 2000, Blockbuster was the giant of home video. It brought in close to five billion dollars a year, about $800 million of it from late fees alone, even though the company booked a net loss that year. Netflix, by contrast, was a money-losing startup that mailed DVDs and was running short of cash as the dot-com bubble burst.\n\nSo Netflix's founders, Reed Hastings and Marc Randolph, chartered a plane they could barely afford and flew to Dallas. Across the table sat Blockbuster's chief executive, John Antioco, and his adviser Ed Stead. Hastings pitched a partnership: Netflix would run Blockbuster's online business while Blockbuster stuck to its stores. Stead asked for a number. Hastings said $50 million.\n\nIn Randolph's telling, from a memoir published in 2019, Antioco replied that the dot-com hysteria was completely overblown, and Randolph had the impression he was trying not to laugh. The ride back to the airport was quiet. Antioco remembers it differently. He has said he only stopped by to say hello, that there were never serious acquisition talks, and that nobody, Netflix included, thought the company was worth that much at the time.\n\n##For Blockbuster, passing on a money-losing startup in the middle of a dot-com crash was a defensible call.## Clayton Christensen, the Harvard professor known for his theory of disruption, later wrote that ignoring Netflix may well have been right at first, since the two companies served different customers.\n\nBlockbuster's own move online came in 2004, and Hastings soon complained to analysts that his rival had thrown everything but the kitchen sink at Netflix. In 2006 it added Total Access, letting customers rent by mail and swap discs in a store. Netflix still had far more subscribers, but Blockbuster was now signing up new ones nearly as fast. Hastings later told the journalist Gina Keating that if Blockbuster hadn't been carrying so much debt, it could have killed Netflix.\n\nThen came the boardroom fight. In 2007, after clashing with the activist investor Carl Icahn over strategy and his bonus, Antioco left, and Jim Keyes took over. The new team had its reasons. Each in-store Total Access exchange lost Blockbuster about $2, some $200 million had gone into an online business that wasn't yet profitable, and the company owed roughly a billion dollars. Keyes and Icahn wanted store revenue to pay that down, so the online push was scaled back. That same year, Netflix began letting subscribers stream movies over the internet.\n\n##Blockbuster eased off online just when it was finally signing up subscribers as fast as Netflix.##\n\nBlockbuster filed for bankruptcy protection in 2010. Netflix became a global streaming service.\n\n$$A sensible no can still become a costly one if you never revisit it as circumstances change, or if you stop a shift just as it starts winning customers.$$\n\n&&What decision from a few years ago would you make differently if you had to make it again today?&&",
+      "punchline": "Turning Netflix down was defensible; walking away from its own online comeback is what really hurt Blockbuster.",
+      "thirty_sec": "Did you know Netflix once tried to sell itself to Blockbuster for $50 million? In 2000 the founders flew to Dallas with the offer, and Blockbuster passed. Here's the twist: Blockbuster later built its own online rental service and put serious pressure on Netflix. Then in 2007 its CEO left after a fight with an investor, the chain retreated to its stores, and the debt stayed heavy. In 2010 Blockbuster filed for bankruptcy.",
+      "question": "How do you decide when an old decision deserves to be reopened?",
+      "key_contrast": "A reasonable no, a costly retreat"
+    },
+    "es": {
+      "title": "Netflix y Blockbuster: el no de los 50 millones",
+      "description": "En 2000 Netflix se ofreció a Blockbuster por 50 millones de dólares. El rechazo tenía lógica; el error llegó después.",
+      "hook": "¿Y si te dijera que Netflix pudo haber sido de Blockbuster por 50 millones de dólares?",
+      "one_minute_summary": "En 2000, Netflix era una pequeña empresa que alquilaba DVD por correo y perdía dinero. Sus fundadores, Reed Hastings y Marc Randolph, viajaron a Dallas y propusieron a Blockbuster comprarla por 50 millones de dólares y dejar que gestionara su negocio en internet. Blockbuster dijo que no. Más tarde lanzó su propio servicio en línea y presionó a Netflix, pero en 2007 su consejero delegado, John Antioco, salió tras un choque con el inversor Carl Icahn y la cadena se replegó hacia las tiendas. Endeudada, Blockbuster se declaró en bancarrota en 2010. Netflix se convirtió en un gigante del streaming.",
+      "content": "Cuando Blockbuster se declaró en bancarrota en Estados Unidos en 2010, la explicación favorita fue muy sencilla: diez años antes había despreciado a Netflix. La historia real tiene bastantes más matices.\n\nTodo empieza en 2000. Netflix alquilaba DVD por correo, perdía dinero y el estallido de las puntocom le había cerrado el grifo de la financiación. Reed Hastings y Marc Randolph, sus fundadores, alquilaron un avión privado que casi no podían pagar y volaron a Dallas, sede de Blockbuster. Allí los recibieron el consejero delegado, John Antioco, y su asesor Ed Stead. La propuesta era unir fuerzas: Netflix llevaría el negocio en internet de Blockbuster y la cadena se centraría en sus tiendas. Cuando Stead preguntó por la cifra, Hastings respondió: 50 millones de dólares.\n\nSegún las memorias de Randolph, publicadas en 2019, Antioco dijo que la histeria de las puntocom estaba exageradísima, y a Randolph le pareció que hacía esfuerzos por no reírse. No hubo trato, y el trayecto de vuelta al aeropuerto fue silencioso. Antioco cuenta otra versión: asegura que solo pasó a saludar, que nunca hubo negociaciones serias de compra y que entonces nadie, ni siquiera Netflix, creía que la empresa valiera esa cantidad.\n\nSus razones no eran absurdas. Blockbuster facturaba casi cinco mil millones de dólares al año y solo en recargos por retraso ingresaba unos 800 millones, aunque ese año cerró con pérdidas netas. Netflix, en cambio, no ganaba dinero. Años más tarde, Clayton Christensen, el profesor de Harvard que popularizó la idea de la innovación disruptiva, escribió que ignorar a Netflix al principio pudo ser lo correcto, porque ambas empresas atendían a clientes distintos.\n\nLa cadena dio su propio paso hacia internet en 2004, con un servicio de alquiler en línea, y Hastings llegó a quejarse ante los analistas de que Blockbuster les estaba lanzando todo lo que tenía. En 2006 llegó Total Access, que permitía recibir películas por correo y cambiarlas en una tienda por otras. Netflix seguía teniendo muchos más suscriptores, pero Blockbuster ya captaba nuevos a un ritmo parecido. Hastings le contó después a la periodista Gina Keating que, de no ser por sus deudas, Blockbuster podría haberlos hundido.\n\n##Blockbuster empezó a captar clientes al ritmo de Netflix y, justo entonces, dejó de correr.##\n\nEn 2007, tras un duro enfrentamiento con el inversor Carl Icahn por la estrategia y por su bonus, Antioco dejó la compañía y llegó Jim Keyes. La nueva dirección tenía argumentos: cada cambio de Total Access en tienda costaba unos 2 dólares, se habían invertido 200 millones en un negocio en línea que aún no daba beneficios y la deuda rondaba los mil millones. Para pagarla, volvió a apostar por las tiendas. Ese mismo año, Netflix empezó a ofrecer películas por internet a sus suscriptores, sin esperar al cartero. Blockbuster fue perdiendo terreno hasta pedir protección por bancarrota, mientras Netflix se convertía en un gigante mundial del streaming.\n\n$$Un rechazo razonable puede salir caro si no se revisa cuando cambian las circunstancias, o si se frena un cambio justo cuando empieza a ganar clientes.$$\n\n&&¿Qué decisión que tomaste hace años con buenas razones merecería que la revisaras hoy?&&",
+      "punchline": "Blockbuster frenó su servicio en línea justo cuando empezaba a ganar clientes al ritmo de Netflix.",
+      "thirty_sec": "En 2000, los fundadores de Netflix volaron a Dallas para ofrecer su empresa a Blockbuster por 50 millones de dólares. La respuesta fue no. Lo que casi nadie cuenta es que Blockbuster creó después su propio alquiler por internet y puso a Netflix contra las cuerdas. Pero en 2007 su consejero delegado se fue tras pelearse con un inversor, la cadena volvió a sus tiendas y la deuda pesó demasiado. En 2010 quebró.",
+      "question": "¿Cómo sabes cuándo conviene revisar una decisión que en su momento parecía correcta?",
+      "key_contrast": "Un rechazo lógico, una retirada cara"
+    },
+    "de": {
+      "title": "Netflix, Blockbuster und das 50-Millionen-Angebot",
+      "description": "2000 bot sich Netflix Blockbuster für 50 Millionen Dollar an. Die Absage war nachvollziehbar, der eigentliche Fehler kam später.",
+      "hook": "Netflix wollte sich einst für 50 Millionen Dollar an Blockbuster verkaufen. Warum lehnte Blockbuster ab?",
+      "one_minute_summary": "Im Jahr 2000 war Netflix ein kleines Start-up, das DVDs per Post verlieh und Verluste machte. Die Gründer Reed Hastings und Marc Randolph flogen nach Dallas und boten Blockbuster an, Netflix für 50 Millionen Dollar zu kaufen und ihnen das Onlinegeschäft zu überlassen. Blockbuster lehnte ab. Jahre später startete die Kette einen eigenen Onlineverleih und setzte Netflix zu. 2007 verließ Konzernchef John Antioco jedoch nach einem Streit mit dem Investor Carl Icahn das Unternehmen, und Blockbuster konzentrierte sich wieder auf die Läden. 2010 beantragte der hoch verschuldete Konzern Gläubigerschutz. Netflix wurde zum weltweiten Streamingdienst.",
+      "content": "Ende der Neunzigerjahre war Blockbuster der unangefochtene König der Videotheken. Wer am Freitagabend einen Film sehen wollte, ging in eine der blau-gelben Filialen. Netflix dagegen war ein kleines kalifornisches Start-up, das DVDs per Post verschickte und Verluste schrieb.\n\nIm Jahr 2000 platzte die Dotcom-Blase, und den Netflix-Gründern Reed Hastings und Marc Randolph ging das Geld aus. Sie charterten ein Flugzeug, das sie sich eigentlich nicht leisten konnten, und flogen in die Blockbuster-Zentrale nach Dallas. Dort trafen sie Konzernchef John Antioco und seinen Berater Ed Stead. Hastings schlug vor, die Kräfte zu bündeln: Netflix sollte das Onlinegeschäft von Blockbuster führen, Blockbuster sich auf die Filialen konzentrieren. Stead wollte eine Zahl hören. Hastings sagte: 50 Millionen Dollar.\n\nSo schildert es Randolph in seinen Erinnerungen, die 2019 erschienen. Antioco habe den Dotcom-Hype für völlig übertrieben gehalten, und Randolph hatte den Eindruck, dass er sich das Lachen verkneifen musste. Auf der Fahrt zurück zum Flughafen sprach kaum jemand. Antioco erzählt es anders: Er sei nur kurz zur Begrüßung vorbeigekommen, ernsthafte Übernahmegespräche habe es nie gegeben, und damals habe niemand, auch Netflix selbst nicht, das Unternehmen für so viel wert gehalten.\n\nAus damaliger Sicht war die Absage vertretbar. Blockbuster setzte fast fünf Milliarden Dollar im Jahr um und kassierte allein an Säumnisgebühren rund 800 Millionen Dollar, auch wenn unterm Strich ein Verlust stand. Netflix verdiente gar kein Geld. Der Harvard-Professor Clayton Christensen hielt es später sogar für möglich, dass es anfangs richtig war, Netflix zu ignorieren, weil beide Firmen ganz unterschiedliche Kunden bedienten.\n\nSieben Jahre nach dem Treffen verließ Antioco das Unternehmen. Er hatte sich 2007 mit dem Investor Carl Icahn über Strategie und Bonus überworfen, Nachfolger wurde Jim Keyes. Dabei war Blockbuster online gerade in Fahrt gekommen. Den eigenen Onlineverleih gab es seit 2004, und Hastings klagte vor Analysten, Blockbuster werfe alles gegen Netflix, was es habe. 2006 folgte Total Access: Du konntest Filme per Post leihen und im Laden gegen neue tauschen. Insgesamt hatte Netflix zwar noch deutlich mehr Abonnenten, doch Blockbuster gewann neue inzwischen fast ebenso schnell. Hastings sagte später der Journalistin Gina Keating, ohne seine Schulden hätte Blockbuster Netflix erledigen können.\n\n##Als Blockbuster online endlich so schnell Abonnenten gewann wie Netflix, fuhr der Konzern sein Onlinegeschäft zurück.##\n\nDie neue Führung rechnete anders. Jeder Tausch im Laden kostete rund 2 Dollar, 200 Millionen Dollar steckten in einem Onlinegeschäft ohne Gewinn, und die Schulden lagen bei rund einer Milliarde. Mit dem Geld aus den Läden sollten sie abgebaut werden, also wurde die Onlineoffensive zurückgefahren. Im Jahr von Antiocos Abgang begann Netflix, Filme direkt im Internet zum Anschauen anzubieten.\n\nBelastet von Schulden und Verlusten, beantragte Blockbuster 2010 in den USA Gläubigerschutz. Netflix wurde zu einem weltweiten Streamingdienst.\n\n$$Auch ein vernünftiges Nein kann teuer werden, wenn du es nie überprüfst, obwohl sich die Lage ändert, oder einen Wandel genau dann stoppst, wenn er Kunden gewinnt.$$\n\n&&Welches Nein von früher würdest du heute, mit dem Wissen von jetzt, noch einmal überdenken?&&",
+      "punchline": "Blockbuster ließ Netflix davonziehen, als es den Rivalen online gerade ernsthaft unter Druck setzte.",
+      "thirty_sec": "Wusstest du, dass Netflix sich im Jahr 2000 für 50 Millionen Dollar an Blockbuster verkaufen wollte? Die Gründer flogen extra nach Dallas und bekamen eine Absage. Später baute Blockbuster einen eigenen Onlineverleih auf und setzte Netflix ordentlich unter Druck. Doch 2007 ging der Konzernchef nach einem Streit mit einem Großinvestor, die Kette setzte wieder auf ihre Läden, und die Schulden drückten. 2010 beantragte Blockbuster Gläubigerschutz.",
+      "question": "Woran erkennst du, dass eine alte Entscheidung es verdient, neu überdacht zu werden?",
+      "key_contrast": "Vernünftige Absage, teurer Rückzug"
+    }
+  }
+}

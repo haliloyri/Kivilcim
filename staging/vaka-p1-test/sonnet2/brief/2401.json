@@ -1,0 +1,50 @@
+{
+  "story_id": 2401,
+  "kind": "anecdote",
+  "book": { "title": "", "author": "", "year": "" },
+  "confidence": "medium",
+  "confidence_note": "Dropped from the old text because no fact-pack line supports it: 'cameras earned thin margins next to film'; 'the whole company was organized around selling prints'; 'most valuable business melted away'; 'executives were asked to risk a sure thing for a blurry experiment nobody asked for'; 'most leaders in that chair would hesitate'; 'film, chemicals and photo prints' as a profit list; the 'he was not allowed to show it outside the company' wording is kept only as the pack states it (could not show or discuss it outside). The 1981 Barabba report and the 'why would anyone look at their photos on TV' remark are unverified and left out. Management's reaction is Sasson's own recollection (2008), not a record of one named executive. The 2001 'late to digital' claim is some analysts' view.",
+  "facts": [
+    "Steven J. Sasson, an electrical engineer at Eastman Kodak in Rochester, New York, was assigned to the project in 1974; the first image was taken in December 1975 (one source says 12 December), of lab technician Joy Marshall. [F1]",
+    "The picture was black-and-white, 100 by 100 pixels (0.01 megapixels), from a Fairchild CCD sensor. The device was about as big as a toaster, roughly 3.6 kg (8 lb), and ran on 16 AA batteries. [F2]",
+    "Capturing the image took 50 milliseconds; writing it to a digital audio cassette took about 23 seconds. The picture was viewed with a separate playback unit on a television. [F3]",
+    "In the first test the outline of the hair could be made out but the face was blurred or missing; a technician said it needed work. [F4]",
+    "In 2008 Sasson told The New York Times: 'My prototype was big as a toaster, but the technical people loved it. But it was filmless photography, so management's reaction was, that's cute — but don't tell anyone about it.' This is his own summary of management's reaction, not a record attributed to one executive. [F5]",
+    "Despite several demonstrations, managers saw no market; Sasson could not show or discuss the camera outside the company, and it never went into production. His own estimate was that consumer quality (about 2 megapixels) would come around 1990 to 1995. [F6]",
+    "The National Inventors Hall of Fame says Kodak was reluctant to embrace digital because its film business in the US was so profitable. [F7]",
+    "US patent 4,131,919, 'Electronic still camera', inventors Gareth A. Lloyd and Steven J. Sasson, filed 20 May 1977, granted 26 December 1978, owned by Eastman Kodak. [F8]",
+    "Kodak DCS 100, May 1991: a Nikon F3 body with a Kodak digital back, 1.3 megapixels, aimed at professionals; generally regarded as the first commercial digital SLR (secondary source). [F9]",
+    "IDC data: in 2005 Kodak was number one in the US digital camera market for the second year running, with a 24.9 percent share (21 percent in 2004). 2005 was also the first year Kodak's digital revenue passed its film revenue. Some analysts said Kodak was slow to enter digital cameras in 2001 because it was unwilling to give up film. [F10]",
+    "Scott D. Anthony of Innosight argued the real mistake was clinging to the core business: after buying the photo-sharing site Ofoto in 2001, Kodak used it to steer people toward printing photos. [F11]",
+    "On 19 January 2012 Eastman Kodak and its US affiliates filed for Chapter 11 in the Southern District of New York bankruptcy court. [F12]",
+    "On 3 September 2013 Kodak emerged from Chapter 11 as a much smaller company focused on commercial printing and packaging. [F13]"
+  ],
+  "scene_details": [
+    "A camera about the size of a toaster, 16 AA batteries, a digital audio cassette. [F2][F3]",
+    "A separate playback unit that showed the picture on a television. [F3]",
+    "Hair outline visible, face blurred or missing. [F4]"
+  ],
+  "tension": "Kodak's own engineer built a digital camera in 1975, at a company whose film business was extremely profitable.",
+  "opening_idea": "A camera as big as a toaster at a company that made its money from film, and a first picture with a blurred or missing face.",
+  "lessons": [
+    {
+      "idea": "A new idea that only serves the old business is never tested on its own terms; give it a job of its own.",
+      "anchor": "Kodak's film profits made digital unattractive [F7], and Ofoto was used to steer people toward printing [F11].",
+      "example": "A bakery that puts its menu online only to send customers back to the counter."
+    }
+  ],
+  "reflect": [],
+  "reflect_final": "Which part of your work do you protect so carefully that you have never let a newer way of doing it compete with it?",
+  "use_cases": [
+    { "situation": "Someone proposes a side project that could cut into the main product's revenue.", "move": "Kodak's engineer could not show his filmless camera outside the company [F6]. Let's give this one a real test with real numbers before we decide it's too small.", "context": "meeting" },
+    { "situation": "A colleague's new idea cuts across what the team sells today.", "move": "Ask what it would take to try the idea on one small job and see what it does.", "context": "oneonone" },
+    { "situation": "You keep putting off a different way of working because the current one pays the bills.", "move": "A blurry first picture is not a verdict [F4]. Try the new way on one small task and note what happens.", "context": "self" }
+  ],
+  "pocket_idea": "Kodak used its photo site to sell prints [F11]; give a new idea a job the old business cannot do.",
+  "conversation_variants": {
+    "punchline_idea": "Top US digital camera seller in 2004 and 2005, bankrupt in January 2012. [F10][F12]",
+    "thirty_sec_idea": "Sasson builds a toaster-sized filmless camera in 1975; management shrugs; Kodak goes digital but files for bankruptcy in 2012. [F2][F5][F7][F10][F12]",
+    "question_idea": "",
+    "key_contrast_idea": "Film profits versus a new camera. [F7]"
+  }
+}

@@ -11,10 +11,16 @@ Plan: `docs/superpowers/plans/2026-11-17-app-store-gorselleri.md`
 | `screenshots/<dil>/6.9/` | ASC'ye yüklenecek kareler, 1320×2868 |
 | `screenshots/<dil>/6.5/` | Aynı kareler, 1284×2778 (ASC 6.5" isterse) |
 | `screenshots/<dil>/6.3/` | Aynı kareler, 1206×2622 (orta Dynamic Island) |
+| `header/<dil>.png` | ASC "Header" görseli, 5244×2950 |
+| `search/<dil>.png` | ASC "Search Results" görseli, 3840×2560 (3:2) |
+| `screenshots/<dil>/duo-outer/` | iPhone Duo dış ekran kareleri, 1398×2034 |
+| `screenshots/<dil>/duo-inner/` | iPhone Duo iç ekran kareleri, 2007×2853 |
 | `preview/<dil>/albor-preview.mp4` | Önizleme videosu, 886×1920 |
 | `build/` | Ara dosyalar (şerit PNG, şablon verisi); git'e girmez |
 
 Başlıklar: `scripts/store-shots/captions.json`. Şablon: `scripts/store-shots/strip.html`.
+
+**Tasarım (18 Kasım 2026):** `source/tr-panorama.webp` referansı. Her karede altın yıldız, başlık (`frames`, uygulamadaki özellik adı), altın italik alt başlık (`subs`), ortada gerçek ekran; krem zemin, kare sınırlarında yeşil dalgalar, son karede Albi.
 
 ## Ekran görüntüsü üretimi
 
@@ -50,4 +56,32 @@ Başlıklar: `scripts/store-shots/captions.json`. Şablon: `scripts/store-shots/
 
 Ana hikâye: **1456 — Ayna kutusu** (4 dilde metin ve sohbet varyantı var). Kullanılmayacak id'ler: 1300-1302, 1438-1440, 1480-1482, 1651.
 
-Her karede başlık (`frames`) ve alt başlık (`subs`) vardır; `tagline` kare 1'in üstünde durur. Başlıkta `*yıldız arası*` metin vurgulanır. Bir başlık 2 satırı aşarsa ya da metin, öne çıkan kart, Albi kare sınırını geçerse betik durur: metni kısalt, punto küçültme. Öne çıkan kartların kesim alanları `strip.html` içindeki `POPS` dizisindedir; bir dilde ekran düzeni kayarsa orayı güncelle.
+Başlık tek satıra sığmazsa 104 px'e kadar küçülür. Alt başlık 2 satırı aşarsa, başlık 104 px'te de sığmazsa ya da Albi kare sınırını geçerse betik durur: metni kısalt.
+
+## Header görseli
+
+ASC → Product Page Information → Header and Search Results → Header. Şablon: `scripts/store-shots/header.html`. Veriyi `build/<dil>-data.js`'ten alır, yani önce `npm run store:shots -- <dil>` çalışmış olmalı.
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=5244,2950 --virtual-time-budget=8000 --screenshot=/tmp/header.png "file://$PWD/scripts/store-shots/header.html?lang=tr"
+```
+
+```bash
+ffmpeg -y -i /tmp/header.png -frames:v 1 -update 1 -pix_fmt rgb24 docs/app-store/header/tr.png
+```
+
+Search Results görseli header'ın ortasından 3:2 kırpılır:
+
+```bash
+ffmpeg -y -i docs/app-store/header/tr.png -vf "crop=4425:2950,scale=3840:2560:flags=lanczos" -frames:v 1 -update 1 -pix_fmt rgb24 docs/app-store/search/tr.png
+```
+
+## iPhone Duo kareleri
+
+`npm run store:shots -- <dil>` sonrasında:
+
+```bash
+node scripts/store-shots/duo.mjs tr
+```
+
+Aynı şablonu (`strip.html?w=1398&h=…`) Duo ölçüsünde çizer; telefon karenin altından taşar. Kareler iPhone çekimlerinden kurulur, gerçek Duo çekimi değildir (Xcode 26.6'da Duo simülatörü yok).

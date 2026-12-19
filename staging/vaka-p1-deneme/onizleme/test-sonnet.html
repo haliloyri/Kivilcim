@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaka Hikâyeleri Önce ve Sonra</title>
+<meta name="claude:search" content="Vaka hikâyelerinin eski ve yeniden yazılmış sürümlerini yan yana gösteren karşılaştırma sayfası. Üstteki sekmelerden hikâye seçilir; solda uygulamanın bugün gösterdiği metin, sağda bölümlü yeni sürüm okunur. Kâğıt zemin, petrol vurgu, serif başlıklar. Önce/sonra, before/after, editoryal karşılaştırma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* layout: masthead with four before→after figures, story tabs, then for the chosen
+   story: change notes, home-card pair, two reading columns (before | after), variants table */
+:root {
+  --paper: #F7F3EC;
+  --card: #FFFDF9;
+  --ink: #24211E;
+  --ink-2: #6B625A;
+  --line: #E6DED3;
+  --petrol: #1F5F5B;
+  --petrol-soft: #E2EDEA;
+  --dawn: #8A5A0E;
+  --hidden: #B3261E;
+  --hidden-soft: #FBEDEA;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141413;
+    --card: #201F1D;
+    --ink: #F2EEE8;
+    --ink-2: #A8A29A;
+    --line: #3A3936;
+    --petrol: #7CC0B6;
+    --petrol-soft: #1F3634;
+    --dawn: #F0C170;
+    --hidden: #F06A4A;
+    --hidden-soft: #2E1C18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141413;
+  --card: #201F1D;
+  --ink: #F2EEE8;
+  --ink-2: #A8A29A;
+  --line: #3A3936;
+  --petrol: #7CC0B6;
+  --petrol-soft: #1F3634;
+  --dawn: #F0C170;
+  --hidden: #F06A4A;
+  --hidden-soft: #2E1C18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+
+.masthead { display: flex; flex-direction: column; gap: 14px; }
+.lede { max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 10px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.figures > div { padding: 14px 16px 14px 0; display: flex; flex-direction: column; gap: 4px; }
+.figures > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.figures dt { font-size: 13px; color: var(--ink-2); }
+.figures dd { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.figures dd s { text-decoration: none; color: var(--ink-2); font-weight: 600; }
+.figures dd .arrow { color: var(--ink-2); padding: 0 6px; font-family: var(--font-body); font-size: 18px; }
+.figures dd b { color: var(--petrol); font-weight: 700; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button {
+  font: 500 15px/1.2 var(--font-body);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.tabs button:hover { border-color: var(--petrol); }
+.tabs button[aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); color: var(--paper); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--petrol); outline-offset: 3px; }
+
+#view { display: flex; flex-direction: column; gap: 36px; }
+.block { display: flex; flex-direction: column; gap: 14px; }
+.changes ul { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-direction: column; gap: 6px; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.tag.before { color: var(--ink-2); }
+.tag.after { color: var(--petrol); }
+.colhead { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.colhead .sub { font-size: 14px; color: var(--ink-2); }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.homecard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.homecard h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.homecard p { color: var(--ink-2); font-size: 15px; }
+
+.reader { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+.reader > * { max-width: 62ch; }
+.reader h3.title { font-size: 26px; line-height: 1.2; font-weight: 700; }
+.reader p { font-size: 17px; line-height: 1.7; }
+.reader p.open { font-style: italic; border-left: 3px solid var(--petrol); padding-left: 14px; color: var(--ink); }
+.sechead { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.sechead::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--petrol); flex: none; }
+.sechead h4 { font: 600 19px/1.3 var(--font-display); margin: 0; }
+.quotebox { border-left: 3px solid var(--petrol); background: var(--petrol-soft); border-radius: 0 10px 10px 0; padding: 14px 16px; font-size: 18px; line-height: 1.55; font-weight: 500; }
+.sayline { margin: 0; border-left: 2px solid var(--line); padding-left: 14px; font-style: italic; font-size: 17px; line-height: 1.6; }
+.lesson { border: 1px solid var(--line); border-left: 4px solid var(--petrol); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.lesson strong.lt { font-size: 18px; line-height: 1.35; }
+.reflect { border: 1px solid var(--petrol); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.minilabel { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--petrol); }
+.pocket { background: var(--petrol-soft); border: 1px solid var(--line); border-left: 5px solid var(--petrol); border-radius: 10px; padding: 18px 20px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; font-weight: 600; }
+.usecard { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--card); }
+.usecard .sit { font-weight: 600; font-size: 15px; }
+.usecard .say { font-size: 16px; line-height: 1.55; }
+.chip { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dawn); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; }
+.side { display: flex; flex-direction: column; gap: 10px; }
+.side > p.note { font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+.ghost { border: 1px dashed var(--hidden); background: var(--hidden-soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.ghost .minilabel { color: var(--hidden); }
+.ghost p { font-size: 16px; line-height: 1.55; color: var(--ink); }
+.hide-ghosts .ghost { display: none; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.toggle input { width: 16px; height: 16px; accent-color: var(--petrol); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+tr:last-child td { border-bottom: 0; }
+thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+tbody th { width: 150px; font-weight: 600; color: var(--ink-2); }
+td .flag { display: block; margin-top: 4px; font-size: 13px; color: var(--hidden); }
+td.same { color: var(--ink-2); }
+
+.foot { border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 14px; }
+.foot ul { margin: 0; padding-left: 18px; max-width: 76ch; display: flex; flex-direction: column; gap: 4px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+
+@media (max-width: 860px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .figures > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .reader { padding: 20px 16px 22px; }
+  .wrap { padding: 28px 16px 56px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Albor · vaka serisi · İngilizce metinler</p>
+    <h1>Vaka hikâyeleri, önce ve sonra</h1>
+    <p class="lede">2 vaka hikâyesi bölümlü P1 formatında yeniden yazıldı. Solda uygulamanın bugün gösterdiği metin, sağda yeni sürüm duruyor.</p>
+    <dl class="figures" id="figures"></dl>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Hikâye seç"></nav>
+
+  <main id="view"></main>
+
+  <footer class="foot">
+    <ul>
+      <li>Uygulama kodu ve veritabanı değişmedi. Yeni metinler <code>staging/vaka-p1-test/sonnet/en</code> klasöründe duruyor.</li>
+      <li>Olgular yalnız staging olgu paketlerinden alındı. Kaynaklar yeniden taranmadı.</li>
+      <li>Sağ sütun, P1 okuma sayfasının yaklaşık bir canlandırmasıdır; ekran görüntüsü değildir.</li>
+    </ul>
+  </footer>
+</div>
+
+<script type="application/json" id="data">{"lang":"en","figures":[{"label":"Dersi ve sorusu ekranda görünen hikâye","before":"0 / 2","after":"2 / 2"},{"label":"Kullanım kartı","before":"0","after":"6"},{"label":"Hikâye başına ortalama kelime","before":"496","after":"732"},{"label":"Cep cümlesi","before":"0","after":"2"}],"stories":[{"id":2402,"slug":"2402","label":"Netflix ve Blockbuster","notes":["Eski başlıktaki 'X and the Y' kalıbı gitti; yeni başlık Dallas'a giden kiralık uçağı gösteriyor.","Eski dersteki 'küçük rakibi küçümsemek' tezi paketle örtüşmediği için, 2000'deki hayırın o gün savunulabilir olduğu ve sonradan değerlendirilmesi gerektiği fikrine çevrildi.","Toplantı sahnesi artık Randolph'un anlatımı ve Antioco'nun karşı anlatımı olarak ayrı ayrı veriliyor; 'gülmemeye çalışıyordu' yalnızca Randolph'un izlenimi olarak kaldı.","Christensen'in 'farklı müşterilere hizmet ediyorlardı' gerekçesi paketle desteklenmediği için silindi.","Eski metinde olmayan borç, Icahn, 2 dolarlık takas kaybı ve Watch Now ayrıntıları eklendi; son cümle iflas tarihiyle bitiyor, yorumla değil."],"before":{"title":"Netflix, Blockbuster and the $50 Million No","hook":"Netflix once offered to sell itself for $50 million. Why did Blockbuster say no?","content":"In 2000, Blockbuster was the giant of home video. It brought in close to five billion dollars a year, about $800 million of it from late fees alone, even though the company booked a net loss that year. Netflix, by contrast, was a money-losing startup that mailed DVDs and was running short of cash as the dot-com bubble burst.\n\nSo Netflix's founders, Reed Hastings and Marc Randolph, chartered a plane they could barely afford and flew to Dallas. Across the table sat Blockbuster's chief executive, John Antioco, and his adviser Ed Stead. Hastings pitched a partnership: Netflix would run Blockbuster's online business while Blockbuster stuck to its stores. Stead asked for a number. Hastings said $50 million.\n\nIn Randolph's telling, from a memoir published in 2019, Antioco replied that the dot-com hysteria was completely overblown, and Randolph had the impression he was trying not to laugh. The ride back to the airport was quiet. Antioco remembers it differently. He has said he only stopped by to say hello, that there were never serious acquisition talks, and that nobody, Netflix included, thought the company was worth that much at the time.\n\n##For Blockbuster, passing on a money-losing startup in the middle of a dot-com crash was a defensible call.## Clayton Christensen, the Harvard professor known for his theory of disruption, later wrote that ignoring Netflix may well have been right at first, since the two companies served different customers.\n\nBlockbuster's own move online came in 2004, and Hastings soon complained to analysts that his rival had thrown everything but the kitchen sink at Netflix. In 2006 it added Total Access, letting customers rent by mail and swap discs in a store. Netflix still had far more subscribers, but Blockbuster was now signing up new ones nearly as fast. Hastings later told the journalist Gina Keating that if Blockbuster hadn't been carrying so much debt, it could have killed Netflix.\n\nThen came the boardroom fight. In 2007, after clashing with the activist investor Carl Icahn over strategy and his bonus, Antioco left, and Jim Keyes took over. The new team had its reasons. Each in-store Total Access exchange lost Blockbuster about $2, some $200 million had gone into an online business that wasn't yet profitable, and the company owed roughly a billion dollars. Keyes and Icahn wanted store revenue to pay that down, so the online push was scaled back. That same year, Netflix began letting subscribers stream movies over the internet.\n\n##Blockbuster eased off online just when it was finally signing up subscribers as fast as Netflix.##\n\nBlockbuster filed for bankruptcy protection in 2010. Netflix became a global streaming service.\n\n$$A sensible no can still become a costly one if you never revisit it as circumstances change, or if you stop a shift just as it starts winning customers.$$\n\n&&What decision from a few years ago would you make differently if you had to make it again today?&&","wordsVisible":445,"punchline":"Turning Netflix down was defensible; walking away from its own online comeback is what really hurt Blockbuster.","thirty_sec":"Did you know Netflix once tried to sell itself to Blockbuster for $50 million? In 2000 the founders flew to Dallas with the offer, and Blockbuster passed. Here's the twist: Blockbuster later built its own online rental service and put serious pressure on Netflix. Then in 2007 its CEO left after a fight with an investor, the chain retreated to its stores, and the debt stayed heavy. In 2010 Blockbuster filed for bankruptcy.","question":"How do you decide when an old decision deserves to be reopened?","key_contrast":"A reasonable no, a costly retreat"},"after":{"title":"The chartered plane to Dallas","hook":"Netflix's founders flew to Dallas on a chartered plane they could barely afford.","content":"[[open]]\nIn a conference room in Dallas, an adviser asked the visitors for a number. Reed Hastings answered, \"Fifty million.\" His own company was a money-losing outfit that rented DVDs by mail, and the man across the table ran the biggest name in video rental. Years later, the two sides would tell the meeting differently.\n\n[[story]]\nIn 2000, Netflix mailed DVDs to customers and lost money doing it, and the dot-com crash had left it short of cash. Its founders, Reed Hastings and Marc Randolph, still chartered a plane they could not afford and flew to Blockbuster's headquarters in Dallas. Blockbuster that year took in about $5 billion, roughly $800 million of it from late fees, and ended the year with a net loss.\n\nAcross the table sat the chief executive, John Antioco, and his adviser Ed Stead. Hastings proposed a combination: Netflix would run Blockbuster's internet business, and Blockbuster would stay focused on its stores. Stead asked for a number. Hastings said fifty million.\n\nBy Randolph's account, in his 2019 book, Antioco called the dot-com hysteria completely overblown, and Stead said online businesses could not last. Randolph thought Antioco was struggling not to laugh, though that is his impression and not anything Antioco said. The ride back to the airport was quiet. Antioco tells it differently. He has said there was never a serious acquisition meeting, that he only stopped in to greet the visitors, and that nobody, Netflix included, felt the company was worth $50 million at the time.\n\n##Clayton Christensen wrote in 2015 that ignoring Netflix may have been the right call for that moment.## Netflix was not profitable then.\n\nIn 2004 it left Viacom carrying about $1 billion of debt and launched Blockbuster Online. Hastings told analysts it had thrown everything but the kitchen sink at Netflix. In 2006 came Total Access, which let a customer rent by mail, return the disc in a store and walk out with a new film. By the end of that year Netflix had about 6 million subscribers and Blockbuster Online about 2 million, but Blockbuster's pace of new sign-ups was close.\n\nThen the board changed. Carl Icahn had bought about 10 percent of the company in 2005, and after a fight over strategy Antioco left in March 2007. His successor, Jim Keyes, pulled back the online investment. Each Total Access exchange in a store lost about $2, around $200 million had gone into an online business that made no profit, and the debt stood near $1 billion. Icahn and Keyes wanted store revenue to pay it down.\n\nIn January 2007, Netflix launched Watch Now, which let people watch films instantly over the internet. Antioco wrote in 2011 that if the online strategy had not been dropped, Blockbuster Online might have reached 10 million subscribers. Hastings told a journalist two years earlier that without the debt, Blockbuster could have killed Netflix.\n\nOn 23 September 2010, Blockbuster and twelve affiliates filed for Chapter 11 bankruptcy in New York.\n\n[[lessons]]\n$$**Look again at a sound decision when conditions change.** A decision can be right on the day you make it and still deserve a second look later. A cafe owner who sensibly turned down a second shop while money was tight should ask the question again once the loan is paid off and new flats open next door. Writing down what would change your answer, at the moment you say no, lets you notice when that day has arrived. Without that note, last year's answer simply keeps running, and nobody remembers why it was given.$$\n\n[[reflect]]\n&&Which past decision of yours was right when you made it, and what would have to change before you looked at it again?&&\n\n[[use]]\n%%context:meeting | The team waves away a small competitor again :: \"Our no made sense when we made it. Blockbuster's no to Netflix looked fine at the time too. What would we need to see to look at it again?\"%%\n\n%%context:oneonone | A colleague asks why their proposal was turned down :: \"That no was about timing, not about you. Here is what has changed since, so let's look at it again properly.\"%%\n\n%%context:self | You rejected something long ago and never revisited it :: \"I said no because of how things were then. I'll write down what would change my answer and check on one set date.\"%%\n\n[[pocket]]\n@@A fair no needs a recheck date: write down what would change it, then look when it does.@@","words":749,"check":"doğrulayıcı temiz","punchline":"Netflix co-founder Reed Hastings later said that without its debt, Blockbuster could have killed Netflix.","thirty_sec":"In 2000, Netflix was a money-losing DVD-by-mail startup. Its founders chartered a plane they could barely afford, flew to Blockbuster in Dallas and floated a partnership with a fifty million dollar figure. Blockbuster said no, which was defensible at the time. Later it built its own online rental and came close to Netflix's pace of new sign-ups. Then, carrying about a billion dollars of debt, its new management pulled back to the stores. It filed for bankruptcy in 2010.","key_contrast":"Early no, later retreat"}},{"id":2405,"slug":"2405","label":"Winston Churchill","notes":["Eski başlıktaki kalıp gitti; yeni başlık Churchill'in 1916'daki taburunu gösteriyor.","Açılış artık 11 Kasım 1915 tarihli istifa mektubuyla başlıyor; 'kariyerinin bittiği yorumları' paket tarafından desteklenmediği için silindi.","Nusret'in 26 mayınlık hattı ve 18 Mart'ın seyri paketteki tarihlerle yeniden kuruldu; 'Anzac' ve 'öğleden sonra mayınlara ulaştılar' ayrıntıları çıkarıldı.","Eski ders 'hatayı sahiplenmek' diyordu; paket Churchill'in planı yıllarca savunduğunu gösterdiği için ders 'başarısızlıktan sonra bir sonraki gerçek işi üstlenmek'e çevrildi.","Mühimmat Bakanlığı ve 10 Mayıs 1940 olguyla bitiyor; eski sondaki 'ikinci dünya savaşında yenilgi eşiği' cümlesi silindi."],"before":{"title":"Churchill After Gallipoli","hook":"In 1915, many in London believed the Dardanelles had finished Winston Churchill for good.","content":"In May 1915, Winston Churchill lost the job he loved most. Lord Fisher, the First Sea Lord, had just resigned. Prime Minister Asquith was forming a coalition, and the Conservatives joining it wanted Churchill out of the Admiralty. He was handed a post with almost nothing to do, and plenty of people in Westminster decided his career was over.\n\nThe cause was the Dardanelles. After Russia appealed to its allies for help, Churchill had pressed the War Council hard for a purely naval attack on the straits. On paper, the battleships would knock out the forts one by one, minesweepers would clear a path, and the fleet would sail on to Constantinople. Fisher, the navy's senior professional, had serious misgivings. The council approved the operation anyway.\n\nThe Ottoman defenders were ready for it. One night in March 1915, the minelayer Nusret slipped into Erenköy Bay and laid 26 mines in a line along the shore. On 18 March, the Allied battleships came in under heavy fire from the coastal batteries, manned by gunners such as Corporal Seyit, whose name Turkey still honours. In the afternoon the ships reached Nusret's mines. Bouvet, Irresistible and Ocean went down, and by evening the attempt to force the straits by sea had been abandoned for good. Turks commemorate the day as the naval victory of Çanakkale.\n\nTroops went ashore on the Gallipoli peninsula on 25 April. That day at Arıburnu, Mustafa Kemal, commanding the 19th Division, took the initiative and drove the advancing Anzacs back toward the beach, then held that front for months. Tens of thousands died on each side before the last Allied soldiers left in January 1916. ##For the Ottoman soldiers who held those ridges, Gallipoli was a hard-won defence of their homeland, and Turkey still honours it that way.##\n\nChurchill took the brunt of the anger in London. That November he resigned from the government, telling Asquith in his letter that time would vindicate his record at the Admiralty. He crossed to the Western Front and, for several months, commanded an infantry battalion as a lieutenant colonel. He never conceded that the plan itself had been wrong.\n\nThe record is more mixed than either his critics or his admirers tend to allow. The Dardanelles Commission, a wartime inquiry, reported in 1917 that the main responsibility lay jointly with Asquith, the war minister Lord Kitchener and Churchill. It faulted Churchill for driving the naval attack forward when the expert advice he had was hesitant. Slow decisions and caution among commanders on the spot also cost the Allies dearly.\n\nWithin months of that report, he was back in government as Minister of Munitions. In 1940, with Britain facing defeat in a second world war, he became Prime Minister.\n\n$$Pushing past expert doubts is a gamble whose losses fall on many people, and even a remarkable comeback leaves that debt on the record.$$\n\n&&What do you think a leader owes the people affected by a decision that went badly wrong?&&","wordsVisible":457,"punchline":"The Ottoman defence at Çanakkale cost Churchill his job, though not, in the end, his career.","thirty_sec":"Picture London, May 1915. Winston Churchill, the minister behind the plan to force the Dardanelles with warships, is pushed out of the Admiralty. Ottoman mines and shore guns had wrecked the fleet's attack on 18 March, and Ottoman troops were holding Gallipoli. Churchill soon quits the government and goes to command a battalion in the trenches. An official inquiry later shares the blame among several leaders. In 1940, he becomes Prime Minister.","question":"How should a leader weigh expert doubts against a strong conviction of their own?","key_contrast":"London's blunder, Ottoman victory"},"after":{"title":"Churchill's Belgian battalion","hook":"Winston Churchill left the Admiralty in May 1915 for a post that was largely symbolic.","content":"[[open]]\nOn 11 November, Winston Churchill sat down and wrote to Prime Minister Asquith to resign from the government. The letter, as it was reported, said that time would vindicate his work at the Admiralty. A few weeks later he was in uniform, at the head of a battalion.\n\n[[story]]\nChurchill had been First Lord of the Admiralty, the political head of the Royal Navy, since 1911. When Russia asked its allies for help, he backed an attack on the Dardanelles, and the cabinet approved it. On 13 January 1915 the War Council signed off on a plan in which battleships would silence the forts one by one, minesweepers and support ships would creep forward behind them, and the goal was Istanbul. Lord Fisher, the First Sea Lord, had misgivings about a purely naval operation.\n\nThe Ottoman defenders had their own preparations. On the night of 7 to 8 March, the minelayer Nusret laid a line of 26 mines parallel to the shore in Erenköy Bay. On 18 March, the British and French fleet under Admiral de Robeck tried to force the Straits. Bouvet, Irresistible and Ocean sank, four more ships were badly damaged, and by about five in the evening the fleet pulled back. The Allies never tried a naval attack again. Turkey remembers the day as the Çanakkale Naval Victory, and Corporal Seyit stands for the gunners who fought the ships.\n\nTroops landed on the Gallipoli peninsula on 25 April. That morning Lieutenant Colonel Mustafa Kemal, commanding the 19th Division, took the initiative and pushed advancing units back toward the shore. He set up his headquarters at Kemalyeri and held the Arıburnu front for three months. Tens of thousands died on each side, and the last Allied troops left in January 1916.\n\nBack in London, Fisher resigned on 15 May. Asquith formed a coalition, and the Conservatives wanted Churchill out of the Admiralty. He lost it that month and was given the Chancellorship of the Duchy of Lancaster, a post that was largely symbolic. In November came the resignation letter. He went to the Western Front, and from 1 January 1916 he commanded the 6th Royal Scots Fusiliers as a lieutenant colonel, with the battalion at Ploegsteert in Belgium.\n\n##The Dardanelles Commission's first report, in March 1917, put the main responsibility on Asquith, Kitchener and Churchill.## It criticised Churchill for insisting on a purely naval operation despite hesitant expert advice. Churchill argued that he had less authority than that. History.com adds that the military commanders' hesitation also weakened the campaign, and that Churchill became the scapegoat, rightly or wrongly. He kept defending the plan for years.\n\nIn July 1917, Churchill became Minister of Munitions in Lloyd George's government. On 10 May 1940, he became Prime Minister.\n\n[[lessons]]\n$$**Take the next real task after a public failure.** A manager whose product launch flopped can spend a year defending the plan, or she can ask for a smaller project and do it well while the argument runs its course. The second path gives colleagues something new to judge her by, and it gives her work that is not about the last mistake. You do not need to settle who was right before you start on the next job, and the people watching will see what you do with it in the meantime. Ask yourself what the nearest useful piece of work is, and begin there.$$\n\n[[reflect]]\n&&After your last public setback, what was the next piece of work you could have taken on while people were still arguing about the old one?&&\n\n[[use]]\n%%context:meeting | A review blames one colleague for a failed project :: \"After Gallipoli the inquiry named three men, yet one became the scapegoat. Before we pin this on one person, who else signed off?\"%%\n\n%%context:oneonone | A teammate who just lost a big project looks deflated :: \"That project is finished. What is the next piece of work you would like to take on? I'll back you on it.\"%%\n\n%%context:self | You failed in public and want to hide until it passes :: \"I won't wait for the noise to end. I'll ask for one concrete task and do it properly.\"%%\n\n[[pocket]]\n@@Leaving the Admiralty, Churchill took a battalion. After a public failure, take the real task in front of you.@@","words":715,"check":"doğrulayıcı temiz","punchline":"In 1916 Churchill was commanding a battalion in Belgium, and by July 1917 he was a government minister again.","thirty_sec":"Winston Churchill backed the 1915 naval attack on the Dardanelles as First Lord of the Admiralty. It failed, the Conservatives joining Asquith's coalition wanted him out, and he was moved to a symbolic post. That November he resigned and went to the Western Front, where he commanded a battalion in Belgium from January 1916. A 1917 inquiry put the main responsibility on him, Asquith and Kitchener. By July 1917 he was Minister of Munitions. In 1940 he became prime minister.","key_contrast":"Admiralty to battalion"}}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var CONTEXT_TR = { meeting: 'Toplantı', oneonone: 'Birebir', family: 'Aile', social: 'Arkadaş ortamı', self: 'Kendime' };
+  var SECTION_EN = { story: 'The story', lessons: 'What this story teaches', reflect: 'Now, over to you', pocket: 'Keep this in your pocket' };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function inline(parent, text) {
+    var re = /\*\*([^*]+)\*\*|\*([^*\n]+)\*/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.append(text.slice(last, m.index));
+      var s = el(m[1] ? 'strong' : 'em', '', m[1] || m[2]);
+      parent.append(s);
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.append(text.slice(last));
+    return parent;
+  }
+
+  // Legacy inline markers, as the reader treats a VAKA1 story today.
+  function parseLegacy(text) {
+    var M = [['##', 'highlight'], ['$$', 'lesson'], ['&&', 'reflection']];
+    var rest = String(text || '').replace(/\r\n?/g, '\n'), out = [];
+    function pushText(s) {
+      s.trim().split(/\n{2,}/).forEach(function (p) { if (p.trim()) out.push({ type: 'text', content: p.trim() }); });
+    }
+    while (rest.length) {
+      var near = null;
+      M.forEach(function (pair) {
+        var o = rest.indexOf(pair[0]);
+        if (o !== -1 && (!near || o < near.o)) {
+          var c = rest.indexOf(pair[0], o + 2);
+          if (c !== -1) near = { m: pair[0], type: pair[1], o: o, c: c };
+        }
+      });
+      if (!near) { pushText(rest); break; }
+      pushText(rest.slice(0, near.o));
+      out.push({ type: near.type, content: rest.slice(near.o + 2, near.c).trim() });
+      rest = rest.slice(near.c + 2);
+    }
+    return out;
+  }
+
+  // P1 section format.
+  function parseP1(text) {
+    var BM = { '##': 'highlight', '$$': 'lesson', '&&': 'reflection', '%%': 'usecase', '@@': 'pocket' };
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var out = [], section = null, para = [];
+    function flush() {
+      var j = para.join(' ').trim();
+      if (j) out.push({ type: 'text', section: section, content: j });
+      para = [];
+    }
+    for (var i = 0; i < lines.length; i += 1) {
+      var tr = lines[i].trim();
+      if (!tr) { flush(); continue; }
+      var tag = /^\[\[(open|story|lessons|reflect|use|pocket)\]\]$/.exec(tr);
+      if (tag) { flush(); section = tag[1]; out.push({ type: 'section', section: section }); continue; }
+      var mk = BM[tr.slice(0, 2)] ? tr.slice(0, 2) : null;
+      if (mk) {
+        var acc = tr.slice(2), close = acc.indexOf(mk), j2 = i;
+        while (close === -1 && j2 + 1 < lines.length) { j2 += 1; acc += '\n' + lines[j2]; close = acc.indexOf(mk); }
+        if (close !== -1) {
+          flush();
+          var seg = { type: BM[mk], section: section, content: acc.slice(0, close).trim() };
+          if (seg.type === 'lesson') {
+            var lm = /^\*\*([^*]+)\*\*\s*([\s\S]*)$/.exec(seg.content);
+            seg.title = lm ? lm[1].trim() : '';
+            seg.body = lm ? lm[2].trim() : seg.content;
+          }
+          if (seg.type === 'usecase') {
+            var cm = /^\s*context:([a-z0-9]+)\s*\|\s*/i.exec(seg.content), r = seg.content;
+            seg.context = cm ? cm[1].toLowerCase() : '';
+            if (cm) r = r.slice(cm[0].length);
+            var k = r.indexOf('::');
+            seg.label = k === -1 ? '' : r.slice(0, k).trim();
+            seg.line = (k === -1 ? r : r.slice(k + 2)).trim().replace(/^["“”]+|["“”]+$/g, '');
+          }
+          out.push(seg);
+          i = j2;
+          continue;
+        }
+      }
+      if (/^>\s?/.test(tr)) { flush(); out.push({ type: 'quote', section: section, content: tr.replace(/^>\s?/, '') }); continue; }
+      para.push(tr);
+    }
+    flush();
+    return out;
+  }
+
+  function sectionHead(text) {
+    var w = el('div', 'sechead');
+    w.append(el('h4', '', text));
+    return w;
+  }
+  function useCard(seg) {
+    var c = el('div', 'usecard');
+    c.append(el('span', 'chip', CONTEXT_TR[seg.context] || seg.context));
+    if (seg.label) c.append(el('span', 'sit', seg.label));
+    c.append(el('span', 'say', '“' + seg.line + '”'));
+    return c;
+  }
+
+  function renderBefore(story) {
+    var r = el('article', 'reader');
+    r.lang = DATA.lang;
+    r.append(el('h3', 'title', story.before.title));
+    parseLegacy(story.before.content).forEach(function (seg) {
+      if (seg.type === 'text') { r.append(inline(el('p'), seg.content)); return; }
+      if (seg.type === 'highlight') { r.append(el('div', 'quotebox', '“' + seg.content + '”')); return; }
+      var g = el('div', 'ghost');
+      var lab = el('span', 'minilabel', seg.type === 'lesson' ? 'Ekranda gizli · ders' : 'Ekranda gizli · soru');
+      lab.lang = 'tr';
+      g.append(lab, el('p', '', seg.content));
+      r.append(g);
+    });
+    return r;
+  }
+
+  function renderAfter(story) {
+    var segs = parseP1(story.after.content);
+    var hasSelf = segs.some(function (s) { return s.type === 'usecase' && s.context === 'self'; });
+    var r = el('article', 'reader');
+    r.lang = DATA.lang;
+    r.append(el('h3', 'title', story.after.title));
+    var talk = [];
+    segs.forEach(function (seg) {
+      if (seg.type === 'section') {
+        if (seg.section === 'use') { if (hasSelf) r.append(sectionHead('Your first step')); return; }
+        if (SECTION_EN[seg.section]) r.append(sectionHead(SECTION_EN[seg.section]));
+        return;
+      }
+      if (seg.type === 'text') { r.append(inline(el('p', seg.section === 'open' ? 'open' : ''), seg.content)); return; }
+      if (seg.type === 'quote') { r.append(inline(el('blockquote', 'sayline'), seg.content)); return; }
+      if (seg.type === 'highlight') { r.append(inline(el('div', 'quotebox'), seg.content)); return; }
+      if (seg.type === 'lesson') {
+        var l = el('div', 'lesson');
+        if (seg.title) l.append(el('strong', 'lt', seg.title));
+        l.append(inline(el('p'), seg.body));
+        r.append(l);
+        return;
+      }
+      if (seg.type === 'reflection') {
+        var q = el('div', 'reflect');
+        q.append(el('span', 'minilabel', 'Reflect'), inline(el('p'), seg.content));
+        r.append(q);
+        return;
+      }
+      if (seg.type === 'usecase') { if (seg.context === 'self') r.append(useCard(seg)); else talk.push(seg); return; }
+      if (seg.type === 'pocket') { r.append(inline(el('div', 'pocket'), seg.content)); }
+    });
+    return { reader: r, talk: talk };
+  }
+
+  function colHead(kind, label, sub) {
+    var h = el('div', 'colhead');
+    h.append(el('span', 'tag ' + kind, label), el('span', 'sub', sub));
+    return h;
+  }
+
+  function variantRow(name, before, after, beforeFlag) {
+    var tr = el('tr');
+    tr.append(el('th', '', name));
+    var b = el('td', '', before || '—');
+    b.lang = DATA.lang;
+    if (beforeFlag) { var f = el('span', 'flag', beforeFlag); f.lang = 'tr'; b.append(f); }
+    var a = el('td', after ? '' : 'same', after || 'Üretilmiyor: uygulama bu alanı göstermiyor.');
+    if (after) a.lang = DATA.lang;
+    tr.append(b, a);
+    return tr;
+  }
+
+  function renderStory(story) {
+    var view = document.getElementById('view');
+    view.textContent = '';
+
+    var changes = el('section', 'block changes');
+    changes.append(el('h2', '', 'Ne değişti'));
+    var ul = el('ul');
+    story.notes.forEach(function (n) { ul.append(el('li', '', n)); });
+    changes.append(ul);
+    view.append(changes);
+
+    var cards = el('section', 'block');
+    cards.append(el('h2', '', 'Ana sayfa kartı: başlık ve kanca'));
+    var cp = el('div', 'pair');
+    [['before', 'Önce'], ['after', 'Sonra']].forEach(function (k) {
+      var c = el('div', 'col');
+      c.append(el('span', 'tag ' + k[0], k[1]));
+      var hc = el('div', 'homecard');
+      hc.lang = DATA.lang;
+      hc.append(el('h3', '', story[k[0]].title), el('p', '', story[k[0]].hook));
+      c.append(hc);
+      cp.append(c);
+    });
+    cards.append(cp);
+    view.append(cards);
+
+    var read = el('section', 'block');
+    read.append(el('h2', '', 'Okuma sayfası'));
+    var rp = el('div', 'pair');
+
+    var left = el('div', 'col');
+    left.id = 'col-before';
+    left.append(colHead('before', 'Önce', 'Uygulamada bugün · ekranda ' + story.before.wordsVisible + ' kelime, ders ve soru gizli'));
+    var tg = el('label', 'toggle');
+    var cb = el('input');
+    cb.type = 'checkbox';
+    cb.id = 'show-hidden';
+    cb.checked = !left.classList.contains('hide-ghosts');
+    cb.addEventListener('change', function () { left.classList.toggle('hide-ghosts', !cb.checked); });
+    tg.append(cb, document.createTextNode('Uygulamanın gizlediği ders ve soruyu göster'));
+    left.append(tg, renderBefore(story));
+
+    var right = el('div', 'col');
+    var after = renderAfter(story);
+    right.append(colHead('after', 'Sonra', 'P1 formatı · ' + story.after.words + ' kelime, ' + story.after.check));
+    right.append(after.reader);
+    if (after.talk.length) {
+      var side = el('div', 'side');
+      side.append(el('span', 'tag after', 'Sohbette kullan ekranına giden kartlar'));
+      side.append(el('p', 'note', 'Bu kartlar okuma sayfasında görünmez; “Sohbette kullan” ekranında hazır cümle olarak çıkar.'));
+      after.talk.forEach(function (s) { var c = useCard(s); c.lang = DATA.lang; side.append(c); });
+      right.append(side);
+    }
+    rp.append(left, right);
+    read.append(rp);
+    view.append(read);
+
+    var vs = el('section', 'block');
+    vs.append(el('h2', '', 'Sohbette kullan metinleri'));
+    var wrap = el('div', 'tablewrap');
+    var table = el('table');
+    var thead = el('thead');
+    var hr = el('tr');
+    hr.append(el('th', '', 'Alan'), el('th', '', 'Önce'), el('th', '', 'Sonra'));
+    thead.append(hr);
+    var tb = el('tbody');
+    tb.append(
+      variantRow('Tek cümle', story.before.punchline, story.after.punchline),
+      variantRow('30 saniye', story.before.thirty_sec, story.after.thirty_sec),
+      variantRow('Kısaca', story.before.key_contrast, story.after.key_contrast),
+      variantRow('Soru', story.before.question, '', 'Yazılmış ama hiçbir ekranda gösterilmiyor.')
+    );
+    table.append(thead, tb);
+    wrap.append(table);
+    vs.append(wrap);
+    view.append(vs);
+  }
+
+  var figures = document.getElementById('figures');
+  DATA.figures.forEach(function (f) {
+    var d = el('div');
+    var dd = el('dd');
+    dd.append(el('s', '', f.before), el('span', 'arrow', '→'), el('b', '', f.after));
+    d.append(el('dt', '', f.label), dd);
+    figures.append(d);
+  });
+
+  var tabs = document.getElementById('tabs');
+  var buttons = {};
+  DATA.stories.forEach(function (s) {
+    var b = el('button', '', s.label);
+    b.type = 'button';
+    b.id = 'tab-' + s.slug;
+    b.addEventListener('click', function () {
+      if (location.hash === '#' + s.slug) show(s.slug); else location.hash = s.slug;
+    });
+    buttons[s.slug] = b;
+    tabs.append(b);
+  });
+
+  function show(slug) {
+    var story = DATA.stories.find(function (s) { return s.slug === slug; }) || DATA.stories[0];
+    Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-pressed', String(k === story.slug)); });
+    renderStory(story);
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

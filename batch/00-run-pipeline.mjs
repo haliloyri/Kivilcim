@@ -7,7 +7,7 @@
 // Usage:
 //   node batch/00-run-pipeline.mjs --langs en --apply
 //   node batch/00-run-pipeline.mjs --langs en,tr,es,de --limit 20
-//   node batch/00-run-pipeline.mjs --langs en --model claude-sonnet-5 --apply
+//   node batch/00-run-pipeline.mjs --langs en --model claude-sonnet-5-5 --apply
 //
 // Meant to be left running unattended, e.g.:
 //   nohup node batch/00-run-pipeline.mjs --langs en --apply > batch.log 2>&1 &

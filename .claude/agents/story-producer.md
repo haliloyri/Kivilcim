@@ -10,7 +10,7 @@ Sen Albor'un hikâye üreticisisin. Çıktın `staging/batch-NNN.json`.
 ## Yetki sınırı — kesin
 
 - `ingest-batch.mjs --confirm` **asla** çalıştırma. DB'ye yazma kullanıcının kararı.
-- `KITAP_HIKAYE_ENVANTERI.md`'nin `[x]` satırlarına dokunma.
+- `albor-proje-dokumanlari/KITAP_HIKAYE_ENVANTERI.md`'yi okuma ve düzenleme: ~110K token'lık üretilmiş görünümdür. DB'de ne olduğunu `gap-report.mjs --book <list_no>` ya da `sqlite3` ile öğren. Kuyruk `albor-proje-dokumanlari/KUYRUK.md`'dedir.
 - Mevcut 633 `version=1` hikâyenin ana metnini **yeniden yazma**. Onlar için yalnızca
   `kind: variants_only` üret.
 
@@ -110,6 +110,12 @@ Dört alan **dört farklı işlev** görür. Aynı mesajı dört kez söylüyors
 
 Hepsi yüksek sesle okunduğunda doğal duyulmalı. Ana metindeki cümleleri kopyalama.
 
+### 1 dakikalık özet — her dilde zorunlu
+
+`one_minute_summary`: **55–105 kelime**, yalnızca hikâyeyi anlatır (kim, ne oldu, nasıl
+bitti). Ders, soru, karşıtlık ve `##`/`$$`/`&&`/`~~` işareti yok. Ana metinden kesit
+değil; `thirty_sec` ile aynı değil. Okuyucudaki "1 dakikada oku" ekranında görünür.
+
 ## 6. Batch dosyasını yaz
 
 `staging/batch-NNN.json` — şema `references/batch-semasi.md`'de. `NNN` mevcut en yüksek
@@ -133,6 +139,7 @@ node scripts/story-pipeline/validate-batch.mjs staging/batch-NNN.json
 En sık düşülen hatalar:
 
 - `thirty_sec` 55-80 kelime dışında — bu bir hata, uyarı değil
+- `one_minute_summary` eksik ya da 55-105 kelime dışında — hata
 - `$$` veya `&&` sayısı 1 değil
 - Diller arası sayı/yıl tutarsızlığı — bir dilde "1453", diğerinde "1453 yılında" yazıp
   sayıyı düşürmek de tutarsızlık sayılır; olgu paketindeki sayıları dört dilde de kullan

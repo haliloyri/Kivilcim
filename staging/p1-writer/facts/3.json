@@ -1,0 +1,90 @@
+{
+ "book_no": 3,
+ "title": "The Now Habit",
+ "authors": [
+  "Neil Fiore"
+ ],
+ "year": "1989",
+ "sources": [
+  "https://openlibrary.org/search/inside.json?q=Fiore%20dissertation%20%22two%20years%22",
+  "https://openlibrary.org/search/inside.json?q=Alan%20%22twenty%20hours%22%20Fiore",
+  "https://openlibrary.org/search/inside.json?q=Alan%20%22five%20hours%22%20Fiore%20dissertation",
+  "https://openlibrary.org/search/inside.json?q=doctoral%20dissertation%20%22within%20two%20years%22%20Fiore%20Berkeley",
+  "https://cdn.penguin.co.uk/dam-assets/books/9781529146684/9781529146684-sample.pdf",
+  "https://sobrief.com/books/the-now-habit"
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "Kitaba göre: Alan, a doctoral student, insisted that he wanted to complete his doctoral dissertation.",
+   "source": "Open Library search-inside snippet, archive.org nowhabitstrategi00fior_0",
+   "confidence": "medium"
+  },
+  {
+   "id": "f2",
+   "claim": "Kitaba göre: Fiore was not totally convinced that Alan was fully committed, so he told Alan he would work with him on a condition.",
+   "source": "Open Library search-inside snippet ('not totally convinced that Alan was fully committed. So I told Alan that I would work with')",
+   "confidence": "medium"
+  },
+  {
+   "id": "f3",
+   "claim": "Kitaba göre: the condition capped Alan's dissertation work at twenty hours a week and less than five hours a day.",
+   "source": "Open Library search-inside snippets ('work more than twenty hours a week'; 'hours a week and less than five hours a day?')",
+   "confidence": "medium"
+  },
+  {
+   "id": "f4",
+   "claim": "Kitaba göre: Alan protested the limit with 'It's my dissertation,' and Fiore answered 'Yes, it's your dissertation, and you are…' (rest of the reply not seen).",
+   "source": "Open Library search-inside snippet",
+   "confidence": "medium"
+  },
+  {
+   "id": "f5",
+   "claim": "Kitaba göre: the twenty-hour limit was 'another shock' for Alan.",
+   "source": "Open Library search-inside snippet ('This was another shock for Alan.')",
+   "confidence": "medium"
+  },
+  {
+   "id": "f6",
+   "claim": "Kitaba göre: Fiore told Alan to resist the urge to do more than twenty hours of work the next week.",
+   "source": "Open Library search-inside snippet ('the urge to do more than twenty hours of work next week')",
+   "confidence": "medium"
+  },
+  {
+   "id": "f7",
+   "claim": "Kitaba göre: Alan had been resisting 'the authorities' (who they were is not seen in the snippet).",
+   "source": "Open Library search-inside snippet ('Alan had been resisting the authorities')",
+   "confidence": "low"
+  },
+  {
+   "id": "f8",
+   "claim": "Kitaba göre: Alan began to realize something about putting one to two years' worth of research and writing into a dissertation (the end of the sentence is not seen).",
+   "source": "Open Library search-inside snippet",
+   "confidence": "medium"
+  },
+  {
+   "id": "f9",
+   "claim": "Kitaba göre: using this system Fiore completed his own doctoral dissertation in one year while working a full-time job.",
+   "source": "Open Library search-inside snippet ('system I was able to complete my doctoral dissertation in one year, while working a full-time')",
+   "confidence": "medium"
+  },
+  {
+   "id": "f10",
+   "claim": "Kitaba göre (Acknowledgments): the book's client stories are told with names, jobs and situations changed to protect privacy.",
+   "source": "Penguin sample PDF, Acknowledgments",
+   "confidence": "high"
+  },
+  {
+   "id": "f11",
+   "claim": "Kitaba göre (Acknowledgments): Fiore thanks the staff of UC Berkeley's Counseling Center for support over many years; the author bio says he served as a psychologist at the University of California.",
+   "source": "Penguin sample PDF, Acknowledgments and author bio",
+   "confidence": "high"
+  },
+  {
+   "id": "f12",
+   "claim": "Özet sitesine göre (sobrief): Fiore averaged about fifteen focused hours a week while finishing his dissertation alongside a full-time job; this is a summary, not the book text.",
+   "source": "sobrief.com summary",
+   "confidence": "low"
+  }
+ ]
+}

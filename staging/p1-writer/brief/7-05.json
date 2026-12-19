@@ -1,0 +1,64 @@
+{
+  "key": "7-05",
+  "story_id": null,
+  "queue_title": "Amiral Stockdale ve Noel'e Kadar Dayanamayan Mahkumlar",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": { "title": "Good to Great", "author": "Jim Collins", "year": "2001", "list_no": 7 },
+  "confidence": "high",
+  "confidence_note": "Checked against the archive.org open full text, Ch. 4 'The Stockdale Paradox', pp. 83-87, and Collins's own concept page. All quotes are Collins's first-person report of Stockdale's words. 'We're not getting out by Christmas; deal with it!' is Collins's mental image, not something Stockdale said; attribute it to Collins. 'Died of a broken heart' is Stockdale's explanation; no independent data on which prisoners died, how many, or of what was checked, so give no number of optimists and no medical cause. No lunch menu, date of the lunch, or name of the student is in the source. KUYRUK category is Verimlilik, so profile gelisim-verimlilik; the theme (enduring hardship) fits it as motivation and goals.",
+  "sources": [
+    "https://archive.org/download/good-to-great-why-some-companies-make-the-leap-and-others-dont/Good%20to%20Great%20Why%20Some%20Companies%20Make%20the%20Leap%20and%20Others%20Dont_djvu.txt",
+    "https://jimcollins.com/concepts/Stockdale-Concept.html"
+  ],
+  "facts": [
+    "Collins: Admiral Jim Stockdale was the highest-ranking US military officer in the 'Hanoi Hilton' prisoner-of-war camp during the Vietnam War, imprisoned eight years, 1965 to 1973, and tortured over twenty times.",
+    "Collins: Stockdale lived out the war with no prisoner's rights, no set release date and no certainty he would survive to see his family again.",
+    "Collins: because no one can resist torture indefinitely, Stockdale set up a stepwise system (after x minutes, you can say certain things) that gave the men milestones to survive toward.",
+    "Collins: Stockdale set up a tap code on a five-by-five letter matrix to break the isolation; during an imposed silence the prisoners swept the yard in the code, spelling 'We love you' on the third anniversary of his being shot down.",
+    "Collins: years later Stockdale, a fellow at the Hoover Institution across the street from Collins's Stanford office, invited Collins and a student to lunch; preparing, Collins read Stockdale's book 'In Love and War' on a Saturday afternoon and got depressed even though he knew the ending.",
+    "Stockdale to Collins: 'I never lost faith in the end of the story. I never doubted not only that I would get out, but also that I would prevail in the end and turn the experience into the defining event of my life, which, in retrospect, I would not trade.'",
+    "Collins: after about a hundred meters of silent walking toward the faculty club, he asked 'Who didn't make it out?' Stockdale: 'Oh, that's easy. The optimists.'",
+    "Stockdale: the optimists said 'We're going to be out by Christmas.' Christmas came and went; then Easter, then Thanksgiving, then Christmas again. 'And they died of a broken heart.'",
+    "Stockdale: 'You must never confuse faith that you will prevail in the end—which you can never afford to lose—with the discipline to confront the most brutal facts of your current reality, whatever they might be.'",
+    "Collins carries a mental image of Stockdale telling the optimists: 'We're not getting out by Christmas; deal with it!' (Collins's image, not Stockdale's words.)",
+    "Collins: in a research meeting, team member Duane Duffy said Kroger was like Stockdale and A&P like the optimists who always thought they'd be out by Christmas; Collins then named the pattern the Stockdale Paradox."
+  ],
+  "scene_details": [
+    "Stockdale limping and arc-swinging a stiff leg that never fully recovered from torture, on the slow walk to the faculty club",
+    "about a hundred meters of silence before Collins asks 'Who didn't make it out?'",
+    "the holiday cycle said aloud: Christmas, Easter, Thanksgiving, Christmas again",
+    "prisoners sweeping the yard in tap code, swish-swashing out 'We love you'",
+    "Collins in his warm office on a Saturday afternoon, depressed by a book whose ending he already knows"
+  ],
+  "tension": "Stockdale never lost faith he would get out, yet when asked who didn't, he named the people who believed most hopefully in a near release: the optimists.",
+  "opening_moves": {
+    "en": { "move": "action", "idea": "A man limps across the Stanford campus, swinging a stiff leg in an arc, next to a younger man who has not said a word for a hundred meters." },
+    "es": { "move": "object", "idea": "A prison yard broom moving in short and long strokes, sweeping out a message in tap code during a silence the guards had imposed." },
+    "tr": { "move": "place", "idea": "A warm office on a Saturday afternoon, where a man reading a prisoner's memoir is getting depressed by a story whose happy ending he already knows." },
+    "de": { "move": "quote", "idea": "Open on the answer to 'Who didn't make it out?': 'Oh, that's easy. The optimists.'" }
+  },
+  "midpoint_turn": {
+    "open_point": "Stockdale had just said he never lost faith, and Collins could not yet see why the men with the most hope were the ones who did not come home.",
+    "answer_fact": "Stockdale: the optimists said 'We're going to be out by Christmas.' Christmas came and went; then Easter, then Thanksgiving, then Christmas again. 'And they died of a broken heart.'"
+  },
+  "mirror_moment": {
+    "scene": "The optimists say they will be out by Christmas; Christmas comes and goes, and they name Easter next.",
+    "reader_parallel": "Someone promises themselves the half-painted spare room will be done by the holidays; the holidays pass with the roller drying in its tray, and a new date goes up on the fridge calendar."
+  },
+  "lessons": [
+    { "idea": "Keep the faith that you will get through, but do not tie it to a date; face what is true today and plan from there.", "anchor": "Stockdale never lost faith in the end of the story, while the optimists who bet on Christmas, then Easter, did not make it out." }
+  ],
+  "reflect_final": "What date on your calendar are you counting on for something the plain facts in front of you say won't be ready by then?",
+  "use_cases": [
+    { "situation": "You keep moving the deadline for an unfinished home project, like the prisoners moving their release from Christmas to Easter.", "move": "Write down what is actually left, then decide the next step, not the finishing date.", "context": "self" },
+    { "situation": "A friend in a long job search says 'surely by next month' for the third time.", "move": "'You'll get there. Let's look at what this month really looks like.'", "context": "oneonone" },
+    { "situation": "A team keeps saying the stuck project will be back on track after the next release.", "move": "'I believe we'll finish it. Before we set a date, let's list what's actually blocking us today.'", "context": "meeting" }
+  ],
+  "pocket_idea": "Stockdale kept faith in the end of the story but not in Christmas; the ones who bet on Christmas broke when it passed.",
+  "conversation_variants": {
+    "punchline_idea": "Asked which POWs didn't make it out of the Hanoi Hilton, Admiral Stockdale answered without hesitation: the optimists.",
+    "thirty_sec_idea": "Eight years a prisoner, no release date; Stockdale told Collins he never lost faith, but the optimists who said 'out by Christmas', then Easter, then Thanksgiving, died of a broken heart; his rule: never confuse faith in the end with facing today's brutal facts.",
+    "key_contrast_idea": "faith in the ending versus faith in a date"
+  }
+}

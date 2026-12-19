@@ -1,0 +1,32 @@
+1. SCREEN RECORDING
+Recorded on a physical [IPHONE MODEL] running iOS [VERSION]. Attached in App Review Information > Attachment.
+It starts with launching the app and shows: onboarding, reading a story, the daily free limit, the paywall, a Sandbox purchase, Restore purchases, narration, a share card, and Profile > Delete account.
+Albor has no registration, no login and no user-generated content shared between users, so there is no login, reporting or blocking flow.
+
+2. PURPOSE AND TARGET AUDIENCE
+Albor is a reading app for adults who want the key ideas of well-known non-fiction books, company cases and historical events but rarely find time for full books. Each story is a short text in our own words, in Turkish, English, Spanish and German. A daily allowance, a progress path, favorites, streaks, reminders, narration and share cards help turn reading into a daily habit.
+
+3. SETUP AND MAIN FEATURES
+No login, demo account or sample files are needed.
+- Launch the app and complete the short onboarding. The Premium paywall appears once; close it with X to reach Home.
+- Free users can open 3 new stories per day. On Home, a 4th story opens a sheet: watch a rewarded ad for that story, or go Premium. Where ads are off, and from Search, the paywall opens directly.
+- Premium: Profile > Go Premium. Monthly and yearly auto-renewable subscriptions via Apple In-App Purchase. Any free trial is shown on the paywall to eligible users.
+- Restore purchases: on the paywall and in Profile.
+- Narration: set the language to English, search for "Human-machine integration", open it and tap Listen. Narration exists for selected stories only. Free users can start it 3 times; then the paywall opens.
+- Share card: free users unlock it with a rewarded ad or Premium.
+- Data deletion: no server account exists. Profile > Delete account (bottom of the page) erases all app data on the device and resets the app.
+- Permissions: notifications (local reminders), photo library add-only (saving share cards), microphone (recording the user's own reading; recordings stay on the device), tracking (ads only; the app works fully if declined).
+
+4. EXTERNAL SERVICES
+- Apple In-App Purchase and RevenueCat: subscriptions and entitlement status (random app user ID).
+- Google AdMob and Google User Messaging Platform: ads and ad consent. Consent and App Tracking Transparency are requested before any ad request. In-feed ads start 3 days after install; optional rewarded ads are available from day one.
+- Supabase Edge Function: finds a narration file from the story number and language.
+- Cloudflare R2: streams the narration audio.
+The story catalogue is bundled in the app. No authentication service, no active analytics SDK and no AI service is used at runtime.
+AI disclosure: we use AI tools (Anthropic Claude) to help draft stories, and our team reviews them before release. Narration is pre-generated with ElevenLabs synthetic voices. Nothing is generated on demand.
+
+5. REGIONAL DIFFERENCES
+Stories and features are the same in every region. The only difference is ads: none are shown when the device region is in the EEA or the UK, so extras that can be unlocked with a rewarded ad elsewhere require Premium there. Prices follow each App Store storefront.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Albor does not operate in a regulated industry. Stories summarize and discuss ideas from published books and public events in our own words. The app does not include full book texts, chapters or cover art. Some stories contain short quotations, and book titles and authors are named as sources. Health-related stories are general information, not medical advice.

@@ -1,0 +1,48 @@
+{
+  "story_id": 2402,
+  "kind": "anecdote",
+  "book": {"title": "", "author": "", "year": ""},
+  "confidence": "medium",
+  "confidence_note": "Dropped from the old text because no fact-pack line supports it: (1) Christensen's reason, 'since the two companies served different customers'; (2) 'Netflix still had far more subscribers, but Blockbuster was signing up new ones nearly as fast' as an exact claim (pack only says new-subscriber rates were close, F13); (3) the old highlight 'Blockbuster eased off online just when it was finally signing up subscribers as fast as Netflix' (interpretive causation); (4) 'clashing with Icahn over ... his bonus' (pack says only a fight over strategy and a 'prim' dispute, wording unclear, so only strategy is used); (5) 'Netflix became a global streaming service' (pack has only the Watch Now launch). The laughing scene is Randolph's impression only; there is no board record or term sheet, and Antioco disputes that serious talks happened (F4, F6, F12). The roughly 9,000 stores figure is not used (F12). Antioco's 10 million subscriber claim is his own 2011 view.",
+  "facts": [
+    "In 2000 Netflix was a money-losing startup that rented DVDs by mail and was short of cash during the dot-com crash. Its founders Reed Hastings and Marc Randolph flew to Blockbuster's Dallas headquarters on a chartered plane they could not afford. [F1]",
+    "In the room were Blockbuster CEO John Antioco and his adviser Ed Stead. Hastings proposed a combination: Netflix would run Blockbuster's internet business and Blockbuster would focus on its stores. Stead asked for a number; Hastings said 'Fifty million.' By Randolph's account the ride back to the airport was quiet. [F2]",
+    "By Randolph's account (his 2019 book), Antioco said dot-com hysteria was 'completely overblown' and Stead said online businesses were not sustainable. Randolph thought Antioco was struggling not to laugh, which is his impression, not a quote. Netflix's former CFO Barry McCarthy said in 2008 they were 'laughed out of their office.' [F3]",
+    "Antioco's counter-account: he told Newsweek in January 2022 that there was no serious acquisition meeting, and wrote on LinkedIn: 'it doesn't appear that anyone, including Netflix, felt their company was worth $50 million at that time.' He also said he only stopped in to greet the visitors. Newsweek rated his claim 'True'. [F4][F6]",
+    "Blockbuster in fiscal 2000: about $4.96 billion in revenue, about $800 million of it from late fees, and a net loss of $75.9 million. [F5]",
+    "Netflix was not profitable then. Clayton Christensen wrote in a 2015 Harvard Business Review piece that Blockbuster ignoring Netflix may have been the right call for that moment. [F7]",
+    "In 2004 Blockbuster left Viacom carrying about $1 billion of debt and launched Blockbuster Online. Hastings told analysts Blockbuster had 'thrown everything but the kitchen sink at us.' In 2006 it added Total Access: rent by mail, return in a store and pick up a new film. [F8][F13]",
+    "At the end of 2006 Netflix had about 6 million subscribers and Blockbuster Online about 2 million. Blockbuster was still behind overall, but its pace of new sign-ups was close. [F13]",
+    "In 2005 Carl Icahn bought about 10 percent of Blockbuster and three board seats. After a fight over strategy Antioco left in March 2007; Jim Keyes replaced him and the online investment was pulled back. [F9]",
+    "The new management's reasons: each Total Access store exchange lost about $2, about $200 million had gone into an online business that did not make a profit, and the company owed about $1 billion. Icahn and Keyes shifted focus to stores to pay the debt from store revenue. Keyes said in 2018 that failing to refinance the debt was 'the death blow.' [F14]",
+    "Hastings told journalist Gina Keating in 2009: 'If it hadn't been for their debt, they could have killed us.' [F8]",
+    "On 16 January 2007 Netflix launched 'Watch Now', instant viewing over the internet. [F10]",
+    "Antioco wrote in a 2011 HBR piece that if the online strategy had not been abandoned, Blockbuster Online could have reached 10 million subscribers (his own estimate). [F9]",
+    "On 23 September 2010 Blockbuster Inc. and 12 affiliates filed for Chapter 11 in the Southern District of New York, citing lost market share to Netflix and Redbox, and debt. [F11]"
+  ],
+  "scene_details": [
+    "A chartered plane the founders could barely pay for. [F1]",
+    "An adviser asks for a number and Hastings answers 'Fifty million.' [F2]",
+    "A quiet ride back to the airport. [F2]",
+    "Total Access: rent by mail, return in a store, take a new film. [F8]"
+  ],
+  "tension": "A rejected $50 million offer looks like an obvious blunder, but the pack shows the no was defensible in 2000 and the damage came later.",
+  "opening_idea": "The Dallas meeting room: an adviser asks for a number and Hastings says 'Fifty million.' [F2]",
+  "lessons": [
+    {"idea": "A decision that was sound when you made it needs another look when conditions change.", "anchor": "The no in 2000 was defensible [F7], yet by 2007 the online push was scaled back under debt while Netflix launched streaming. [F9][F10][F14]", "example": "A cafe owner who rightly passed on a second shop when money was tight, never asks again after the loan is paid."}
+  ],
+  "reflect": [],
+  "reflect_final": "Which past decision of yours was right when you made it, and what would have to change before you looked at it again?",
+  "use_cases": [
+    {"situation": "The team waves away a small competitor again", "move": "Our no made sense when we made it. Blockbuster's no to Netflix looked fine at the time too. What would we need to see to look at it again?", "context": "meeting"},
+    {"situation": "A report asks why their proposal was turned down", "move": "That no was about the timing, not about you. Here is what has changed since, so let us look at it again properly.", "context": "oneonone"},
+    {"situation": "You rejected something long ago and never revisited it", "move": "I said no because of how things were then. I will write down what would change my answer and check it on one set date.", "context": "self"}
+  ],
+  "pocket_idea": "A fair no needs a recheck date: write down what would change it.",
+  "conversation_variants": {
+    "punchline_idea": "Hastings later said that without its debt, Blockbuster could have killed Netflix. [F8]",
+    "thirty_sec_idea": "Chartered plane, $50 million figure, defensible no, then a retreat from online under debt, bankruptcy 2010. [F1][F2][F7][F14][F11]",
+    "question_idea": "",
+    "key_contrast_idea": "Early no, later retreat"
+  }
+}

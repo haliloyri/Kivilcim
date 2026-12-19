@@ -1,0 +1,10 @@
+{
+  "story_id": 2405,
+  "verdict": "keep",
+  "verify_note": "Dropped from the old text (no fact-pack line supports it): 'plenty of people in Westminster decided his career was over'; 'a post with almost nothing to do' (pack: symbolic); 'Anzacs' as the unit driven back; 'Ottoman minesweepers'; 'in the afternoon the ships reached Nusret's mines'; 'abandoned for good' (now 'never tried a naval attack again', F4); 'Britain facing defeat in a second world war'. Resignation letter wording varies between reports, so it is paraphrased only. Approved lesson ('owning a big mistake is the first step back') is not carried: F10/F11 show Churchill defended the plan and argued he had less authority. Lesson rebuilt on taking the next real task (F9, F12), sequence only.",
+  "title_changed": {"en": true},
+  "en": {
+    "title": "Churchill's Belgian battalion",
+    "hook": "Winston Churchill left the Admiralty in May 1915 for a post that was largely symbolic."
+  }
+}

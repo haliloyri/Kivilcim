@@ -1,0 +1,83 @@
+{
+  "key": "19-05",
+  "story_id": null,
+  "queue_title": "Febreze Neden İlk Başta Satılmadı?",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": { "title": "The Power of Habit", "author": "Charles Duhigg", "year": "2012", "list_no": 19 },
+  "confidence": "medium",
+  "confidence_note": "Book text seen only as Open Library/archive.org search-inside snippets (lending-restricted), plus an excerpt quoted on Isegoria and secondary summaries; capped at medium. Not used: whether P&G added more perfume to the formula (not seen in the book text), the tagline change 'Gets bad smells out of fabrics' to 'Cleans life's smells' (only in a model-summarized excerpt), the exact timeframe of the $230 million figure ('within a year' appears only in secondary summaries), Stimson's Wall Street background (LitCharts only). The test-market start year 1996 comes from Wikipedia, not the book. Category Alışkanlıklar maps to gelisim-verimlilik; the story is a habit-loop case (cue and reward), so the profile fits.",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=Febreze",
+    "https://gwern.net/doc/www/www.isegoria.net/b299e7449b8bab6cc3b36422158fc7f367585bfc.html",
+    "https://en.wikipedia.org/wiki/Febreze",
+    "https://www.litcharts.com/lit/the-power-of-habit/chapter-2-the-craving-brain-how-to-create-new-habits"
+  ],
+  "facts": [
+    "According to Duhigg, P&G developed a colorless, odorless spray based on a substance called HPBCD that could wipe out almost any foul odor, and named it Febreze.",
+    "Drake Stimson, whom the book calls a thirty-one-year-old wunderkind, ran the marketing campaign.",
+    "The team launched Febreze in a few test markets, Phoenix among them.",
+    "An early tester was a Phoenix park ranger who trapped animals, including skunks, that wandered into homes; Febreze took the skunk smell out of her house.",
+    "The first ads sold Febreze as a fix for bad smells like cigarette smoke and pets. It barely sold, and people given free samples did not use them. Duhigg: 'Febreze was a dud.'",
+    "Stimson later said: 'The park ranger with the skunk problem sent us in the wrong direction.'",
+    "In one Phoenix home lived a woman with nine cats; the house smelled strongly of them, but she could not smell it. Stimson put his head in his hands: if he couldn't sell Febreze to a woman with nine cats, who could he sell it to?",
+    "Duhigg's explanation: people become desensitized to the smells in their own homes; even the strongest scents fade with constant exposure, so a bad smell never worked as a daily cue.",
+    "Another woman sprayed Febreze at the end of cleaning a room and called it 'like a little mini-celebration when I'm done with a room.'",
+    "P&G repositioned Febreze as the pleasant last step of cleaning rather than a cure for a smell; new ads showed women spraying freshly made beds and laundry.",
+    "A tester later said: 'If I don't smell something nice at the end, it doesn't really seem clean now.'",
+    "According to the book, the relaunch came in summer 1998; within two months sales doubled, and customers went on to spend more than $230 million on the product."
+  ],
+  "scene_details": [
+    "a skunk-trapping park ranger in Phoenix",
+    "a house with nine cats whose owner could not smell them",
+    "Stimson with his head in his hands",
+    "a spray bottle used at the end of cleaning a room",
+    "women spraying freshly made beds and laundry in the new ads",
+    "'Febreze was a dud.'"
+  ],
+  "tension": "A spray that really erased bad smells sat unused in the very homes that smelled worst, because their owners could no longer smell them.",
+  "opening_moves": {
+    "en": { "move": "action", "idea": "A park ranger in Phoenix traps a skunk that has wandered into a neighborhood, and goes home to a house that still carries its smell." },
+    "es": { "move": "object", "idea": "A free bottle of Febreze sits in a Phoenix home, almost untouched, though the product works." },
+    "tr": { "move": "place", "idea": "A house in Phoenix with nine cats, where the visitors notice the smell at once and the owner does not." },
+    "de": { "move": "quote", "idea": "Open on Stimson's own verdict: 'The park ranger with the skunk problem sent us in the wrong direction.'" }
+  },
+  "midpoint_turn": {
+    "open_point": "Stimson still had no idea why people with the smelliest homes were leaving their free bottles unused.",
+    "answer_fact": "Duhigg's explanation: people become desensitized to the smells in their own homes; even the strongest scents fade with constant exposure, so a bad smell never worked as a daily cue."
+  },
+  "mirror_moment": {
+    "scene": "A woman in a Phoenix test home finishes cleaning a room and sprays Febreze as the last step, a small celebration that the job is done.",
+    "reader_parallel": "Saturday morning, the bathroom is scrubbed, and you open the window and stand there a moment, smelling the clean air before you put the bucket away."
+  },
+  "lessons": [
+    {
+      "idea": "A new habit sticks when it gives a pleasant reward at the end of something you already do, not when it fixes a problem you no longer notice.",
+      "anchor": "Febreze failed as a cure for smells people had stopped noticing, then sold once it became the 'mini-celebration' at the end of cleaning a room."
+    }
+  ],
+  "reflect_final": "What small pleasant thing could you add at the very end of a chore you already do every week?",
+  "use_cases": [
+    {
+      "situation": "You keep promising yourself to stretch, but you never notice the stiffness until it's bad.",
+      "move": "Tie it to the end of something you already do: two minutes of stretching right after you brush your teeth, then your favorite song.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend wonders why the kids ignore the chore chart, like the nine-cat owner who no longer smelled her house.",
+      "move": "\"Maybe they just don't see the mess. What if finishing gets them something they enjoy right away?\"",
+      "context": "family"
+    },
+    {
+      "situation": "A colleague's new tool is unused because the team doesn't feel the problem it solves.",
+      "move": "\"Let's show it as the nice last step of something they already do, not as a fix.\"",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "Febreze didn't sell as a cure for smells people had stopped noticing; it sold as the little reward sprayed at the end of cleaning.",
+  "conversation_variants": {
+    "punchline_idea": "A woman with nine cats couldn't smell her own house, and that nearly killed Febreze.",
+    "thirty_sec_idea": "P&G made a spray that erased odors, but it flopped because people stop smelling their own homes; relaunched in 1998 as the finishing touch after cleaning, its sales doubled in two months.",
+    "key_contrast_idea": "Solving a problem people can't sense versus rewarding a routine they already have."
+  }
+}

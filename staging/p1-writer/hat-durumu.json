@@ -1,0 +1,268 @@
+{
+  "44-06": {
+    "title": "John Glenn'in Yörüngede Yüzü Aşmayan Nabzı",
+    "list_no": 44,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict (v3)",
+      "es": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "tr": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "de": "gecti-strict (v2, çevirisiz yeniden yazım)"
+    },
+    "note": "brief güveni medium; 'nabız 100 altı' yalnız Holiday'in iddiası",
+    "surum": "Fable52"
+  },
+  "16-06": {
+    "title": "Krispy Kreme'in Mor İneği",
+    "list_no": 16,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict (v3)",
+      "es": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "tr": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "de": "gecti-strict (v2, çevirisiz yeniden yazım)"
+    },
+    "note": "kitap bölümü arama parçalarından kuruldu",
+    "surum": "Fable52"
+  },
+  "306-06": {
+    "title": "Zor Bir Konuşmanın Aslında Üç Konuşma Olması",
+    "list_no": 306,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict (v3)",
+      "es": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "tr": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "de": "gecti-strict (v2, çevirisiz yeniden yazım)"
+    },
+    "note": "kitap yalnız arama parçalarından görüldü; güven medium sayılmalı; brief güveni medium (kitap yalnız arama parçalarından)",
+    "surum": "Fable52"
+  },
+  "4-05": {
+    "title": "Bill Gates'in Think Week Inzivası",
+    "list_no": 4,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict (v3)",
+      "es": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "tr": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "de": "gecti-strict (v2, çevirisiz yeniden yazım)"
+    },
+    "note": "",
+    "surum": "Fable52"
+  },
+  "314-06": {
+    "title": "Sam Walton'ın Cumartesi Sabahı Toplantıları",
+    "list_no": 314,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict (v3)",
+      "es": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "tr": "gecti-strict (v2, çevirisiz yeniden yazım)",
+      "de": "gecti-strict (v2, çevirisiz yeniden yazım)"
+    },
+    "note": "",
+    "surum": "Fable52"
+  },
+  "2-04": {
+    "title": "Juice Software'da Bob'u Kahve Davetiyle Kovmak",
+    "list_no": 2,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metnine ulaşılamadı, sahne The Muse uyarlamasından",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "5-05": {
+    "title": "R.U. Darby ve Altın Damarına Üç Metre Kala Bıraktığı Maden",
+    "list_no": 5,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap \"three feet\" diyor, kuyruk başlığındaki \"üç metre\" yanlış; Hill dışında doğrulama yok",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "7-05": {
+    "title": "Amiral Stockdale ve Noel'e Kadar Dayanamayan Mahkumlar",
+    "list_no": 7,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni high",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "9-04": {
+    "title": "Dropbox'ın Tek Bir Videoyla Sınanan Fikri",
+    "list_no": 9,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni high; de yazarının raporu boş geldi, model doğrulanamadı",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5 (istendi, doğrulanamadı)",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "14-05": {
+    "title": "Tesla'ya Vaat Edilen 50 Bin Dolarlık Prim",
+    "list_no": 14,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kaynaklar çelişiyor, Wikipedia hikâyeyi doğrulanmamış sayıyor",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "19-05": {
+    "title": "Febreze Neden İlk Başta Satılmadı?",
+    "list_no": 19,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap yalnız arama parçalarından",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "44-07": {
+    "title": "On Sekiz Yaşındaki Rockefeller ve 1857 Paniği",
+    "list_no": 44,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; 18 yaş doğum tarihinden hesap; 500.000 dolar yalnız Holiday",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "98-02": {
+    "title": "Her Sabah On Hedefi Sıfırdan Yazma Alıştırması",
+    "list_no": 98,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap yalnız arama parçalarından; tr bir tur yeniden yazıldı",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "213-02": {
+    "title": "Finansal Özgürlüğün Tek Yolluk Formülü",
+    "list_no": 213,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metnine ulaşılamadı, Collins'in blog yazısından",
+    "surum": "Fable52",
+    "modeller": {
+      "brief": "claude-opus-5-5",
+      "en": "claude-opus-5-5",
+      "es": "claude-opus-5-5",
+      "tr": "claude-sonnet-5-5",
+      "de": "claude-sonnet-5-5",
+      "duzeltme": "claude-opus-5-5"
+    }
+  },
+  "3-04": {
+    "title": "Berkeley Doktora Grubunda Tezi Duran Öğrenci Alan",
+    "list_no": 3,
+    "status": "ikinci-kaynak-gerek",
+    "langs": {
+      "en": "gecti, 1 uyarı (story 332)",
+      "es": "gecti-strict",
+      "tr": "GEÇMEDİ (story 205/270)",
+      "de": "gecti, 3 uyarı"
+    },
+    "note": "brief OK ama olgu az: kitap yalnız arama parçaları; Berkeley grubu, Alan'ın sonucu, Fiore'un cevabı doğrulanamadı. Kitap metni gerek."
+  }
+}

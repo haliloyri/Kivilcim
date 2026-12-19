@@ -1,0 +1,54 @@
+{
+  "story_id": 2402,
+  "kind": "anecdote",
+  "book": { "title": "", "author": "", "year": "" },
+  "confidence": "medium",
+  "confidence_note": "The meeting scene rests mostly on Marc Randolph's account; Antioco disputes it and no board record or term sheet exists [F12]. The laughing is Randolph's impression, not a quote [F3][F12]. Not in the fact pack and therefore dropped from the old text: Netflix 'became a global streaming service/giant'; the plane took off from California; Christensen's reason that the two companies 'served different customers'; Christensen described as 'the Harvard professor known for his theory of disruption'; Blockbuster as 'the giant of home video' / 'by far the biggest player in video rental'; internet companies 'going under one after another'; Icahn as an 'activist' investor; 'blue-and-yellow stores' and the 'Friday night' scene (de); 'the favourite explanation' for the bankruptcy (es). The old highlight 'signing up subscribers as fast as Netflix' is softened to 'nearly as fast' [F13]. The roughly 9,000-store peak is deliberately left out [F12].",
+  "facts": [
+    "In 2000 Netflix rented DVDs by mail, was losing money and was short of cash during the dot-com crash. [F1]",
+    "Founders Reed Hastings and Marc Randolph flew to Blockbuster's headquarters in Dallas on a chartered plane they could not afford. [F1]",
+    "In the meeting were Blockbuster CEO John Antioco and his adviser Ed Stead. Hastings proposed joining forces: Netflix would run Blockbuster's internet business, Blockbuster would focus on its stores. Stead asked for a number; Hastings said 'Fifty million.' [F2]",
+    "By Randolph's account (memoir 'That Will Never Work', 2019) the ride back to the airport was silent. [F2]",
+    "By Randolph's account Antioco said the dot-com hysteria was 'completely overblown' and Stead said online businesses were not sustainable; Randolph's sense that Antioco was 'struggling not to laugh' is his impression, not a quote. [F3]",
+    "Former Netflix CFO Barry McCarthy said in 2008 that Blockbuster 'laughed us out of their office.' [F3]",
+    "Antioco's counter-account (Newsweek, January 2022; LinkedIn): he was not part of the meeting and only stopped by to greet the visitors; there were no serious acquisition talks; 'it doesn't appear that anyone, including Netflix, felt their company was worth $50 million at that time.' Newsweek still rated the claim 'True'. [F4][F6]",
+    "Blockbuster FY2000: total revenue $4,960.1 million, net loss $75.9 million; about $800 million from late fees in 2000. [F5]",
+    "Netflix was not profitable at the time; Clayton Christensen wrote in Harvard Business Review in 2015 that ignoring Netflix may have been right at that moment. [F7]",
+    "In 2004 Blockbuster, split off from Viacom with about $1 billion of debt, launched Blockbuster Online. On a 2004 analyst call Hastings said Blockbuster had 'thrown everything but the kitchen sink at us.' [F8][F13]",
+    "In 2006 Blockbuster added Total Access: rent by mail, return the disc in a store and take a new film. At the end of 2006 Netflix had about 6 million subscribers and Blockbuster Online about 2 million, but new-subscriber growth was close; in one 2007 quarter Netflix lost 55,000 subscribers while Blockbuster grew. [F8][F13]",
+    "Hastings told journalist Gina Keating in 2009: 'If it hadn't been for their debt, they could have killed us.' [F8]",
+    "On 16 January 2007 Netflix launched 'Watch Now', instant streaming over the internet. [F10]",
+    "In 2005 Carl Icahn took about 10% of the shares and three board seats; after a fight over strategy and bonus Antioco left in March 2007, Jim Keyes replaced him and online investment was pulled back. Antioco (HBR, 2011): had the online strategy not been abandoned, Blockbuster Online could have had 10 million subscribers. [F9]",
+    "The new management's reasons: Total Access lost about $2 on each in-store exchange; about $200 million had gone into an online business that made no profit; debt was about $1 billion; Icahn and Keyes moved the focus to the stores so store revenue could pay the debt. Keyes (2018): failing to refinance the debt was 'the death blow.' [F14]",
+    "On 23 September 2010 Blockbuster Inc. and 12 subsidiaries filed for Chapter 11 in the U.S. Bankruptcy Court for the Southern District of New York, after losing market share to Netflix and Redbox and under its debt. [F11]"
+  ],
+  "scene_details": [
+    "A chartered plane the founders could not afford. [F1]",
+    "Stead asks for a number; Hastings answers 'Fifty million.' [F2]",
+    "A silent ride back to the airport. [F2]",
+    "Total Access: a disc mailed home, returned at a store counter for a new film. [F8]"
+  ],
+  "tension": "Blockbuster's no in Dallas looked defensible; the harder question is what it did years later, when its own online service was closing the gap and a billion dollars of debt was due.",
+  "opening_idea": "The founders of a cash-short DVD-by-mail startup fly to Dallas on a chartered plane they cannot afford, to make one proposal.",
+  "lessons": [
+    {
+      "idea": "Know which plan your debt will force you to cut first, before you take it on.",
+      "anchor": "Blockbuster pulled back its online push so store revenue could pay about $1 billion of debt, while Hastings said that debt was what stopped Blockbuster from killing Netflix. [F8][F13][F14]",
+      "example": "A family with a big car loan drops the evening course that would have raised a parent's wage, because it is the easiest cost to stop."
+    }
+  ],
+  "reflect": [],
+  "reflect_final": "Which project at work or at home would be the first to go if a large monthly payment suddenly had to be met?",
+  "use_cases": [
+    { "situation": "The team is deciding whether to cut a new service that is growing but not yet profitable.", "move": "Point out that Blockbuster cut its online push to pay debt just as it was nearly matching Netflix on new sign-ups, then ask to see what cutting would cost in a year.", "context": "meeting" },
+    { "situation": "You are about to sign for a big loan.", "move": "Write down the one plan you would drop first if money got tight, and ask whether you can live with losing it.", "context": "self" },
+    { "situation": "Your household is deciding what to cut to cover a new monthly payment.", "move": "List what would go first; if it is the thing that helps you earn more later, question the size of the payment.", "context": "family" }
+  ],
+  "pocket_idea": "Before borrowing, name the plan you would cut to keep paying, the way Blockbuster cut its online push.",
+  "conversation_variants": {
+    "punchline_idea": "Hastings himself said Blockbuster could have killed Netflix if not for its debt.",
+    "thirty_sec_idea": "The Dallas offer, the no, Blockbuster's own online service nearly matching Netflix on sign-ups, the pullback to pay debt, the 2010 filing.",
+    "question_idea": "What would you drop first if a big payment came due?",
+    "key_contrast_idea": "Catching up, pulling back"
+  }
+}

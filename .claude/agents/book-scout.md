@@ -11,7 +11,8 @@ Sen Albor'un kitap kâşifisin. İşin **başlık üretmek**, hikâye yazmak de�
 
 - Hikâye metni yazma. Çıktın kuyruk satırlarıdır; metni `story-producer` yazar.
 - `assets/albor.db`'ye yazma. Yeni kitap künyesini staging batch'ine koy.
-- `KITAP_HIKAYE_ENVANTERI.md`'nin `[x]` satırlarına dokunma; yalnızca `[ ]` ekle.
+- Kuyruk dosyası `albor-proje-dokumanlari/KUYRUK.md`'dir; yalnızca `[ ]` satırı ekle.
+- `albor-proje-dokumanlari/KITAP_HIKAYE_ENVANTERI.md`'yi okuma ve düzenleme: ~110K token'lık üretilmiş görünümdür. DB'de ne olduğunu `gap-report.mjs --book <list_no>` ya da `sqlite3` ile öğren.
 
 ## 1. Nereye bakacağını bul
 
@@ -84,24 +85,31 @@ Kitap başına **10 başlık**. Her başlık için:
   birden fazla sahne ve bağlam gereken olay 5 dk. Bir kitapta 10 başlığın hepsi
   aynı sürede olmasın.
 
-Aynı kitapta mevcut başlıklarla çakışma kontrolü yap — envanterdeki `[x]` satırları oku.
+Aynı kitapta mevcut başlıklarla çakışma kontrolü yap:
+
+```bash
+node scripts/story-pipeline/gap-report.mjs --book <list_no>
+```
+
+Çıktı kitabın DB'deki (`[x]`) ve kuyruktaki (`[ ]`) bütün başlıklarını verir.
 
 ## 5. Çıktı
 
 ### Başlık boşluğu kapatıyorsan
 
-`KITAP_HIKAYE_ENVANTERI.md`'deki ilgili kitabın altına satır ekle. Biçim **tam olarak**:
+`albor-proje-dokumanlari/KUYRUK.md`'deki ilgili kitabın altına satır ekle. Kitabın bloğu yoksa `# DB'de Kayitli Kitaplar`
+bölümüne `## <list_no>. <Kitap adı (tr)>` başlığıyla aç. Biçim **tam olarak**:
 
 ```
 7. [ ] **URETILECEK** — Başlık metni — **Sure:** 3 dk · **Kelime:** 475 ±75 — **Puan:** 84/100
 ```
 
-Numaralandırma kitap içinde kaldığı yerden devam eder. `**Sure:**`, `**Kelime:**`,
+Numaralandırma kitabın DB'deki hikâye sayısından devam eder (sync yeniden numaralar). `**Sure:**`, `**Kelime:**`,
 `**Puan:**` anahtarları Türkçe karaktersiz yazılır — parser bunlara bakar.
 
 ### Yeni kitap açıyorsan
 
-Kitabı envanterin **"Sisteme Eklenmemiş Kitaplar"** bölümüne ekle:
+Kitabı `albor-proje-dokumanlari/KUYRUK.md`'nin **"Sisteme Eklenmemis Kitaplar"** bölümüne ekle:
 
 ```
 ## Kitap Adı
@@ -120,7 +128,7 @@ Ayrıca kitap künyesini `story-producer`'a devredilecek biçimde raporla:
 
 ## 6. Doğrulama
 
-Envanteri düzenledikten sonra parser'ın satırlarını gördüğünü kanıtla:
+`albor-proje-dokumanlari/KUYRUK.md`'yi düzenledikten sonra parser'ın satırlarını gördüğünü kanıtla:
 
 ```bash
 node scripts/story-pipeline/gap-report.mjs --json | head -40

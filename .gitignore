@@ -69,3 +69,6 @@ ios/fastlane/
 
 # App Store görsel üretimi ara dosyaları
 docs/app-store/build/
+
+arsiv-sil-hikaye/otomatize-batch/logs/
+arsiv-sil-hikaye/otomatize-batch/.pipeline.lock

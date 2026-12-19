@@ -1,0 +1,25 @@
+{
+ "story_id": 2402,
+ "kind": "anecdote",
+ "book": { "title": "", "author": "", "year": "" },
+ "confidence": "medium",
+ "confidence_note": "Case story, no book. The 2000 meeting rests on Randolph's 2019 memoir; Antioco disputes it (no serious talks). Both versions are kept and attributed. Laughing is Randolph's impression only. Subscriber figures for end 2006 are approximate. Dropped: 9,000 stores, McCarthy quote, Antioco's 10 million subscriber claim.",
+ "facts": "see facts/405.json f1-f13",
+ "scene_details": ["a chartered plane they could barely afford", "Stead asks for a number; Hastings says fifty million dollars", "the quiet ride back to the airport", "each Total Access swap at the store counter lost about $2"],
+ "tension": "A rejected $50 million offer that Blockbuster can defend, versus a later retreat from its own online service while it was closing the gap; plus two conflicting accounts of the meeting.",
+ "opening_idea": "The chartered plane and the number said out loud, with the two accounts of the laugh split in the last sentence.",
+ "lessons": [ { "idea": "Record why you said no and recheck it when the facts move.", "anchor": "Blockbuster's 2000 no was defensible; the 2007 retreat came after its online service was closing the gap." } ],
+ "reflect_final": "Which decision you made a while ago still stands only because nobody has asked you to look at it again?",
+ "use_cases": [
+  { "situation": "Rejected project never revisited", "move": "Ask what would have to be true for the answer to change.", "context": "meeting" },
+  { "situation": "Manager says it was already tried", "move": "Cite Blockbuster's online service catching up and ask to check whether the numbers still back the no.", "context": "oneonone" },
+  { "situation": "Something turned down long ago", "move": "Set a date to look again; keep the no only if it holds.", "context": "self" }
+ ],
+ "pocket_idea": "A fair first no does not excuse never rechecking it.",
+ "conversation_variants": {
+  "punchline_idea": "Ignoring Netflix was defensible; cutting online while it caught up was not.",
+  "thirty_sec_idea": "Chartered plane, fifty million, two versions, own online service, retreat, 2010 bankruptcy.",
+  "question_idea": "(unused, empty string)",
+  "key_contrast_idea": "fair no vs costly retreat"
+ }
+}

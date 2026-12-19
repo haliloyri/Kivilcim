@@ -101,8 +101,7 @@ export const fetchBatchResults = async (batch) => {
 export const MODEL_PRICES_USD_PER_MTOK = Object.freeze({
   // [input, output] — Batch API price (half the standard rate).
   'claude-opus-5-5': [2, 10],
-  'claude-sonnet-5': [1, 5],
   'claude-sonnet-5-5': [1, 5],
-  'claude-fable-5-1': [5, 25],
-  'claude-haiku-4-5-20251001': [0.5, 2.5],
+  'claude-fable-5-2': [5, 25],
+  'claude-haiku-5-5': [0.5, 2.5],
 });

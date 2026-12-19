@@ -1,0 +1,99 @@
+{
+  "key": "14-05",
+  "story_id": null,
+  "queue_title": "Tesla'ya Vaat Edilen 50 Bin Dolarlık Prim",
+  "kind": "anecdote",
+  "category_profile": "is-finans",
+  "book": {
+    "title": "The 48 Laws of Power",
+    "author": "Robert Greene",
+    "year": "1998",
+    "list_no": 14
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text read (Law 7, archive.org OCR copy), and Tesla's own 1919 account read on Wikisource, but the two disagree and the story itself is unverified. (1) Who promised: Greene says Edison; Tesla himself wrote 'the Manager'. Wikipedia says the Edison version and the 'American humor' line come from later retellings. Attribute the Edison promise and the 'American humor' line to Greene ('Greene tells it this way...'), never state them as established fact; give Tesla's own wording as his. (2) Duration: Greene 'after only a year', Tesla 'nearly a year', Wikipedia 'about six months' at the Machine Works; do not state a firm duration, or attribute it. (3) The 'small raise' is Greene's only; no amount. (4) Westinghouse/Morgan/$12 million (f13) conflicts with Wikipedia's timeline (f14); if used at all, attribute to Greene and do not use the $12 million figure as fact. Left out: Edison epigraph quote (unverified), '$10 a week' raise (not read), the Edison Medal refusal (book and Wikipedia disagree). Category: KUYRUK 'Strateji' -> is-finans.",
+  "sources": [
+    "https://archive.org/download/the48lawsofpowerpdfdrive.com/The%2048%20Laws%20Of%20Power%20(%20PDFDrive.com%20)_djvu.txt",
+    "https://en.wikisource.org/w/index.php?title=My_Inventions&action=raw",
+    "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  ],
+  "facts": [
+    "Greene tells this story under Law 7, 'Get Others to Do the Work for You, but Always Take the Credit'.",
+    "Per Greene: Charles Batchelor, a plant manager at Continental Edison in Europe and a friend of Edison, persuaded Tesla to go to America and gave him a letter of introduction to Edison. Wikipedia: Tesla emigrated in June 1884.",
+    "Per Greene: Edison hired Tesla on the spot; Tesla worked eighteen-hour days improving the 'primitive' Edison dynamos, then offered to redesign them completely.",
+    "Per Greene: Edison thought the redesign could take years without paying off, but told Tesla, 'There's fifty thousand dollars in it for you, if you can do it.'",
+    "Per Greene: Tesla worked day and night and produced a greatly improved dynamo with automatic controls, then went to Edison to collect his $50,000.",
+    "Per Greene: Edison was pleased with the improvement, which he and his company would take credit for, but on the money said, 'Tesla, you don't understand our American humor!' and offered a small raise instead.",
+    "Tesla's own account (My Inventions, 1919): he repaired both disabled lighting dynamos of the steamer S.S. Oregon in one night; meeting him at five in the morning, Edison later remarked, 'Batchellor, this is a d-n good man.'",
+    "Tesla's own account: for nearly a year he worked from 10.30 a.m. to 5 a.m. without a day's exception; Edison told him, 'I have had many hard-working assistants but you take the cake.'",
+    "Tesla's own account: he designed twenty-four types of standard machines to replace the old ones. 'The Manager had promised me fifty thousand dollars on the completion of this task but it turned out to be a practical joke.' He writes that it gave him a painful shock and he resigned.",
+    "Wikipedia: the bonus story is not verified; in later versions Edison makes the offer and says the 'American humor' line. The sum is called odd, since the manager was known as stingy and the company did not have that much cash on hand.",
+    "Wikipedia: after leaving, Tesla worked electrical repair jobs and as a 'ditch digger for $2 per day'.",
+    "Greene's reading: the credit for an invention is as important as the invention itself; you must secure it and keep others from taking it. He casts Edison as a businessman who hired the best people to do the work, and says Tesla wore himself ragged with bitterness."
+  ],
+  "scene_details": [
+    "the steamer S.S. Oregon, both lighting dynamos dead, repaired by Tesla in one night",
+    "Fifth Avenue at five in the morning, Edison walking home as Tesla walks to the shop",
+    "working hours of 10.30 a.m. to 5 a.m., every day, for nearly a year (Tesla's account)",
+    "twenty-four types of standard machines with short cores, replacing the old ones",
+    "the spoken line, in Greene's version: 'There's fifty thousand dollars in it for you, if you can do it.'",
+    "ditch digging for $2 a day after he quit"
+  ],
+  "tension": "The promise that drove nearly a year of all-night shifts was never more than a sentence, and the man who said it could turn it into a joke once the dynamos were already finished and in his hands.",
+  "opening_moves": {
+    "en": {
+      "move": "number",
+      "idea": "Open on the figure said out loud across the shop: fifty thousand dollars, if Tesla could redesign the dynamos (Greene's version)."
+    },
+    "es": {
+      "move": "object",
+      "idea": "Open on the two dead dynamos in the hold of the S.S. Oregon and the young man who stays aboard all night to bring them back."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "Open on Tesla walking in to report the finished redesign and ask for the money he was promised."
+    },
+    "de": {
+      "move": "quote",
+      "idea": "Open with Tesla's own dry sentence from 1919: the fifty thousand dollars 'turned out to be a practical joke'."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The improved dynamos are finished and Tesla walks in to collect; whether the fifty thousand dollars will be paid, or what the year of work was worth, is still unknown.",
+    "answer_fact": "Per Greene: Edison was pleased with the improvement, which he and his company would take credit for, but on the money said, 'Tesla, you don't understand our American humor!' and offered a small raise instead."
+  },
+  "mirror_moment": {
+    "scene": "Tesla goes in to collect the fifty thousand dollars after the redesign is done, and is told the offer was a joke.",
+    "reader_parallel": "On a Saturday you rebuild the neighbour's sagging garden gate because he said over the fence there would be something in it for you, and when you knock that evening with the toolbox still in your hand he laughs and says he was only kidding."
+  },
+  "lessons": [
+    {
+      "idea": "Settle who gets paid and credited for the work before you hand the work over; once the result is in the other person's hands, so is the story about what was promised.",
+      "anchor": "Tesla delivered the improved dynamos on a spoken promise; per Greene, Edison kept the improvement and the credit and called the fifty thousand dollars a joke."
+    }
+  ],
+  "reflect_final": "Think of a job you are doing right now on someone's spoken word: what exactly did they say you would get, and when?",
+  "use_cases": [
+    {
+      "situation": "A client asks for a full rebuild of the system and says there will be a nice bonus 'if it works', the same shape as the fifty thousand dollars offered for Edison's dynamos.",
+      "move": "'Sounds good. Let's put the bonus and what counts as working in the email today.'",
+      "context": "meeting"
+    },
+    {
+      "situation": "Your manager says the raise will come up once the big project ships, and you are already staying late for it.",
+      "move": "'Happy to. What does done look like, and what figure are we talking about?'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "Your brother says he will split the cost of fixing your parents' boiler if you sort out the engineer.",
+      "move": "'Before I book it: half each, yes? I'll send you the quote now.'",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "A bonus that exists only as a sentence can be re-labelled a joke by whoever said it, once the dynamos are already built.",
+  "conversation_variants": {
+    "punchline_idea": "Tesla redesigned Edison's dynamos for a promised fifty thousand dollars and, in Greene's telling, was told it had been American humor.",
+    "thirty_sec_idea": "Tesla worked nearly a year of all-night shifts on new dynamos for a promised fifty thousand dollars; in his own words the promise was a practical joke, he quit, and soon dug ditches for two dollars a day, which Greene uses to show that credit must be secured before the work changes hands.",
+    "key_contrast_idea": "Edison's company kept the better dynamos and the credit; Tesla kept a raise offer, by Greene's account, and his resignation."
+  }
+}

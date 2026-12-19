@@ -1,0 +1,32 @@
+{
+  "book_no": 306,
+  "title": "Difficult Conversations: How to Discuss What Matters Most",
+  "authors": ["Douglas Stone", "Bruce Patton", "Sheila Heen"],
+  "year": "1999",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=%22this+thing+has+to+be+done+over%22 (Internet Archive full-text search inside, items difficultconvers0000ston, difficultconvers00ston, difficultconvers00doug, difficultconvers0000ston_t9c4; snippets only, book is lending-only)",
+    "https://publish.obsidian.md/dk/Reading/Books/Difficult+Conversations (reader's Kindle highlights with location numbers)",
+    "https://www.beyondintractability.org/bksum/stone-difficult (book summary with page quotes)",
+    "https://www.artofmanliness.com/social/social-skills/handle-difficult-conversations/ (Sheila Heen interview)",
+    "https://www.acsu.buffalo.edu/~degray/CDR18/Guide12.pdf (course reading guide: chapter 'Sort Out the Three Conversations', 2nd ed. pp. 3-20, uses the Jack and Michael case)"
+  ],
+  "source_note": "Book text seen only as short Internet Archive search-inside snippets (the scans are lending-only). Chapter-1 lines below are verbatim from those snippets. The middle of the Jack and Michael exchange was not read in full.",
+  "facts": [
+    { "id": "f1", "claim": "Chapter 1, 'Sort Out the Three Conversations' (2nd ed. pp. 3-20), opens: 'Jack is about to have a difficult conversation.' Jack tells the story himself: 'Late one afternoon I got...'", "source": "IA search inside; Buffalo reading guide", "confidence": "high" },
+    { "id": "f2", "claim": "Michael is Jack's good friend and occasional client. He told Jack: 'I'm in a tight spot. I need a financial brochure laid out and printed by tomorrow afternoon.'", "source": "IA search inside", "confidence": "high" },
+    { "id": "f3", "claim": "Jack worked late into the night on Michael's brochure; early the next morning Michael reviewed it.", "source": "IA search inside", "confidence": "high" },
+    { "id": "f4", "claim": "The call opens: Jack: 'Hi, Michael, I got your message —' Michael: 'Yeah, look Jack, this thing has to be done over.' Jack: 'Well, wait a second. I agree it's not perfect...'", "source": "IA search inside", "confidence": "high" },
+    { "id": "f5", "claim": "The book prints the exchange twice, the second time with a column 'What Jack Thought and Felt But Didn't Say' beside 'What Jack and Michael Actually Said'. Next to 'this thing has to be done over' Jack thinks: 'A total overreaction. Not even a CPA would be able to tell that the graph is off. At the same time, I'm angry with myself for...'", "source": "IA search inside", "confidence": "high" },
+    { "id": "f6", "claim": "The book says Jack doesn't know that the revenue figures are a particularly hot topic.", "source": "IA search inside (snippet ends there)", "confidence": "medium" },
+    { "id": "f7", "claim": "Later in the exchange Michael says: 'Jack, we don't need to get into that again.' (The preceding line, about whether the brochure being off 'was entirely my doing', was only partly visible; its framing is unclear.)", "source": "IA search inside", "confidence": "low" },
+    { "id": "f8", "claim": "'Months later, Jack still feels lousy about this conversation' and about his relationship with Michael.", "source": "IA search inside", "confidence": "high" },
+    { "id": "f9", "claim": "The authors write: 'there's an awful lot going on between Jack and Michael that is not being spoken.'", "source": "Obsidian highlights, loc. 634", "confidence": "high" },
+    { "id": "f10", "claim": "Section heading: 'Each Difficult Conversation Is Really Three Conversations'; the section begins 'In studying hundreds of' conversations.", "source": "IA search inside; Obsidian loc. 641", "confidence": "high" },
+    { "id": "f11", "claim": "The 'What Happened?' Conversation: 'Most difficult conversations involve disagreement about what has happened or what should happen.' It covers who is right, who meant what, and who is to blame.", "source": "Obsidian loc. 644, 702; Beyond Intractability", "confidence": "high" },
+    { "id": "f12", "claim": "The Feelings Conversation: 'Every difficult conversation also asks and answers questions about feelings. Are my feelings valid? Appropriate?' The book likens leaving feelings out to staging an opera without the music.", "source": "Obsidian loc. 647, 736", "confidence": "high" },
+    { "id": "f13", "claim": "The Identity Conversation: 'the conversation we each have with ourselves about what this situation means to us.' Three core identity questions: Am I competent? Am I a good person? Am I worthy of love?", "source": "Obsidian loc. 652, ~2105-2121; Beyond Intractability", "confidence": "high" },
+    { "id": "f14", "claim": "'Difficult conversations are almost never about getting the facts right.' and 'intentions are invisible. We assume them from other people's behavior.'", "source": "Obsidian loc. 684, 697", "confidence": "high" },
+    { "id": "f15", "claim": "'Focusing on blame is a bad idea because it inhibits our ability to learn' (p. 59); the book proposes mapping each side's contribution instead.", "source": "Beyond Intractability", "confidence": "high" },
+    { "id": "f16", "claim": "Sheila Heen, interviewed later, says the three conversations run in both people's heads and identity is often 'in play often on both sides of the conversation.'", "source": "Art of Manliness interview", "confidence": "high" }
+  ]
+}

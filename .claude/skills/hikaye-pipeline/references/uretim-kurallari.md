@@ -43,6 +43,18 @@ Kurallar:
 - Dört varyant farklı işlev görür; aynı mesajı tekrar etmez.
 - Yüksek sesle okunduğunda doğal duyulmalı.
 - Ana hikâyedeki cümleler aynen kopyalanmaz.
+
+## 1 dakikalık özet (`one_minute_summary`)
+
+Premium okuyucudaki "1 dakikada oku" ekranında görünür. `new_story` ve `new_book`
+batch'lerinde 4 dilde **zorunlu**.
+
+- **55–105 kelime**, tam cümleyle biter.
+- Yalnızca hikâyeyi anlatır: kim, ne oldu, nasıl sonuçlandı. Ders, soru ve karşıtlık yok;
+  `##`, `$$`, `&&`, `~~` işareti taşımaz.
+- Ana metinden kesit değil, kendi cümleleriyle yazılır. `thirty_sec` ile aynı olmaz:
+  `thirty_sec` sohbette anlatılır, özet okunur.
+- Olgu paketindeki sayı ve yıllar 4 dilde aynı.
 - Paylaşılabilirlik uğruna olgu abartılmaz, kesin olmayan iddia kesinleştirilmez.
 
 ## 4. Dört dilde bağımsız üretim

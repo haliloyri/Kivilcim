@@ -1,0 +1,45 @@
+{
+  "story_id": 2405,
+  "kind": "anecdote",
+  "book": {"title": "", "author": "", "year": ""},
+  "confidence": "medium",
+  "confidence_note": "Dropped from the old text because no fact-pack line supports it: 'plenty of people in Westminster decided his career was over' and 'a post with almost nothing to do' (pack says only 'symbolic'); 'Anzacs' as the unit driven back (pack says advancing units); 'Ottoman minesweepers'; 'in the afternoon the ships reached Nusret's mines' (pack says only that the line proved decisive on 18 March); 'abandoned for good' wording is kept only as 'the Allies did not try a naval attack again' (F4); 'with Britain facing defeat in a second world war' (not in pack); 'Within months of that report' is replaced with the dated fact (July 1917). The exact wording of Churchill's resignation letter varies between 1915 press reports, so it is paraphrased only (F9). Casualty figures differ between sources; only 'tens of thousands dead on each side' is used (F6). Churchill did not own the mistake: he defended the plan for years and argued he had less authority (F10, F11), so the approved lesson 'owning a big mistake' is not carried. Gallipoli is a sensitive subject for Turkish readers: both sides' accounts and losses are kept even.",
+  "facts": [
+    "Churchill was First Lord of the Admiralty, the political head of the Royal Navy, from 1911 until May 1915. After Russia asked for help he backed an attack on the Dardanelles, and the cabinet approved. [F1]",
+    "On 13 January 1915 the War Council approved the Carden plan: battleships would silence the forts step by step, with minesweepers and support ships advancing slowly, and the goal was Istanbul. First Sea Lord Fisher had misgivings about a purely naval operation. [F2]",
+    "On the night of 7 to 8 March 1915 the Ottoman minelayer Nusret laid an 11th line of 26 mines parallel to the shore in Erenkoy Bay. The line proved decisive on 18 March. [F3]",
+    "On 18 March 1915 the British-French battleship fleet under de Robeck tried to force the Straits. Bouvet, Irresistible and Ocean sank; Inflexible, Gaulois, Suffren and Agamemnon were heavily damaged; the fleet withdrew around 5 pm. The Allies did not try a naval attack again. In Turkey the day is remembered as the Canakkale Naval Victory, and Corporal Seyit is remembered as a symbol of the gunners who fought the fleet. [F4]",
+    "On 25 April 1915 Allied troops landed on Gallipoli. Lieutenant Colonel Mustafa Kemal, commanding the 19th Division, took the initiative that morning and pushed advancing units back toward the shore. He set up headquarters at Kemalyeri until 17 May and held the Ariburnu front for three months. [F5]",
+    "Tens of thousands died on each side. The last Allied troops left in January 1916. [F6][F7]",
+    "Fisher resigned on 15 May 1915. Asquith formed a coalition, and the Conservatives wanted Churchill taken out of the Admiralty. He was removed in May 1915 and given the largely symbolic post of Chancellor of the Duchy of Lancaster. [F8]",
+    "On 11 November 1915 Churchill resigned from the government in a letter to Asquith; press reports of the letter have him saying that time would vindicate his work at the Admiralty (exact wording varies, paraphrase only). He went to the Western Front and from 1 January 1916 until May 1916 commanded the 6th Royal Scots Fusiliers as a lieutenant colonel; the battalion was at Ploegsteert in Belgium. [F9]",
+    "The Dardanelles Commission's first report in March 1917 put the main responsibility on Asquith, Kitchener and Churchill. It criticised Churchill for insisting on a purely naval operation despite half-hearted, hesitant expert opinion. Churchill argued he had less authority. [F10]",
+    "History.com adds that the commanders' incompetence and hesitation also weakened the operation, and that Churchill became the scapegoat, rightly or wrongly. Churchill defended the plan for years. [F11]",
+    "In July 1917 Churchill became Minister of Munitions in Lloyd George's government. He became prime minister on 10 May 1940. [F12]"
+  ],
+  "scene_details": [
+    "A line of 26 mines laid parallel to the shore in one night. [F3]",
+    "Corporal Seyit, remembered as a symbol of the gunners. [F4]",
+    "A letter to Asquith dated 11 November 1915. [F9]",
+    "A battalion of the 6th Royal Scots Fusiliers at Ploegsteert. [F9]"
+  ],
+  "tension": "The politician who pushed the Dardanelles plan lost the Admiralty and ended up commanding a battalion in Belgium, yet within two years was a minister again.",
+  "opening_idea": "The 11 November 1915 letter to Asquith saying time would vindicate his work. [F9]",
+  "lessons": [
+    {"idea": "After a public failure, take the next real task and do it well while the argument about the old one continues.", "anchor": "Churchill resigned, took a battalion in 1916 [F9] and was Minister of Munitions in July 1917 [F12]; sequence only, the pack gives no motive or causation.", "example": "A manager whose product launch flopped asks for a smaller project and does it well."}
+  ],
+  "reflect": [],
+  "reflect_final": "After your last public setback, what was the next piece of work you could have taken on while people were still arguing about the old one?",
+  "use_cases": [
+    {"situation": "A review names several people, but one colleague takes all the blame for a failed project", "move": "After Gallipoli the inquiry named three men, yet one became the scapegoat. Before we pin this on one person, who else signed off?", "context": "meeting"},
+    {"situation": "A report who just lost a big project looks deflated", "move": "That project is finished. What is the next piece of work you would like to take on? I will back you on it.", "context": "oneonone"},
+    {"situation": "You failed publicly and want to hide until it passes", "move": "I will not wait for the noise to end. I will ask for one concrete task and do it properly.", "context": "self"}
+  ],
+  "pocket_idea": "Leaving the Admiralty, Churchill took a battalion; after a public failure, take the real task in front of you.",
+  "conversation_variants": {
+    "punchline_idea": "Commanded a battalion in Belgium in 1916 and was a minister again by July 1917. [F9][F12]",
+    "thirty_sec_idea": "Backed the naval attack, lost the Admiralty, resigned, battalion, commission blamed three men, Minister of Munitions, PM in 1940. [F1][F8][F9][F10][F12]",
+    "question_idea": "",
+    "key_contrast_idea": "Admiralty to battalion"
+  }
+}

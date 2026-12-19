@@ -1,0 +1,27 @@
+{
+  "book_no": 5,
+  "title": "Think and Grow Rich",
+  "authors": ["Napoleon Hill"],
+  "year": "1937",
+  "sources": [
+    "https://archive.org/download/think-and-grow-rich_202107/Think-And-Grow-Rich_djvu.txt"
+  ],
+  "source_note": "Book text read in full as the archive.org djvu text of a reprint of the 1937 edition (chapter 'Introduction'/'Thoughts Are Things', section 'Three Feet From Gold' and 'A Fifty-Cent Lesson in Persistence'). sacred-texts.com/nth/tgr/tgr06.htm (KUYRUK.md source) returned HTTP 403 and was not read. A web search found no independent record (mining claim, newspaper, insurance-industry source) of R. U. Darby, his uncle or the mine; the story rests on Hill alone.",
+  "facts": [
+    {"id": "f1", "claim": "Hill introduces the story under the heading 'Three Feet From Gold', calling the habit of quitting when overtaken by temporary defeat one of the most common causes of failure.", "source": "archive.org djvu text, Think and Grow Rich", "confidence": "high"},
+    {"id": "f2", "claim": "According to Hill, an uncle of R. U. Darby caught 'gold fever' in the gold-rush days, went west, staked a claim and worked it with pick and shovel.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f3", "claim": "Per the book: after weeks of labour the uncle found ore; needing machinery to bring it to the surface, he covered up the mine, went home to Williamsburg, Maryland, and told relatives and a few neighbours of the strike; they raised money for the machinery and had it shipped.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f4", "claim": "Per the book: the first car of ore was shipped to a smelter and the returns showed they had one of the richest mines in Colorado; a few more cars would clear the debts.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f5", "claim": "Per the book: the vein of gold ore then disappeared; they drilled on, trying to pick it up again, without success, and finally decided to quit.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f6", "claim": "Per the book: they sold the machinery to a junk man for a few hundred dollars and took the train back home.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f7", "claim": "Per the book: the junk man called in a mining engineer, who said the project had failed because the owners were not familiar with 'fault lines'; his calculations put the vein just three feet from where the Darbys had stopped drilling, and it was found there.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f8", "claim": "Hill writes that the junk man took millions of dollars in ore from the mine 'because he knew enough to seek expert counsel before giving up'.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f9", "claim": "Per the book: most of the money for the machinery was raised by R. U. Darby, then a very young man, from relatives and neighbours who had faith in him; he paid back every dollar, though it took him years.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f10", "claim": "Per the book: Darby later went into selling life insurance and told himself, 'I stopped three feet from gold, but I will never stop because men say \"no\" when I ask them to buy insurance.'", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f11", "claim": "Hill writes that Darby was one of fewer than fifty men who sold more than a million dollars of life insurance a year, and owed his 'stickability' to his 'quitability' in mining.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f12", "claim": "Hill claims more than five hundred of the most successful men in the country told him their greatest success came just one step beyond the point where defeat had overtaken them.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f13", "claim": "Hill quotes Darby: the stop three feet from gold 'was a blessing in disguise. It taught me to keep on keeping on, no matter how hard the going may be'.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f14", "claim": "Hill follows with a second Darby episode ('A Fifty-Cent Lesson in Persistence'): in his uncle's mill a sharecropper's small daughter refused to leave without fifty cents for her mother until the uncle, who had picked up a barrel stave, gave her half a dollar. Darby later said that whenever a prospect tried to bow him out he saw that child, and that most of his sales came after people had said no. The passage is written in 1930s racial language.", "source": "archive.org djvu text", "confidence": "high"},
+    {"id": "f15", "claim": "No independent record of R. U. Darby, the uncle or the Colorado mine was found; the account rests on Hill's book alone.", "source": "web search, no corroborating source found", "confidence": "medium"}
+  ]
+}

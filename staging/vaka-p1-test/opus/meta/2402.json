@@ -1,0 +1,11 @@
+{
+  "story_id": 2402,
+  "verdict": "keep",
+  "verify_note": "Dropped from the old text (no fact-pack line): Netflix 'became a global streaming service'; Christensen's reason that the two firms 'served different customers' and his description as 'the Harvard professor known for his theory of disruption'; Blockbuster as 'the giant of home video'; Icahn as an 'activist' investor; the plane leaving from California (tr); internet companies 'going under one after another' (tr); 'blue-and-yellow stores' and 'Friday night' (de); 'the favourite explanation' (es). Softened: 'signing up subscribers as fast as Netflix' became 'nearly as fast' [F13]. Meeting scene kept with both accounts (Randolph [F2][F3], Antioco [F4][F6]).",
+  "title_changed": { "en": true },
+  "en": {
+    "title": "Fifty million dollars in Dallas",
+    "hook": "When Blockbuster's adviser asked for a number, Reed Hastings answered with two words: fifty million.",
+    "one_minute_summary": "In 2000 Netflix was a money-losing DVD-by-mail startup short of cash. Its founders, Reed Hastings and Marc Randolph, flew to Dallas and proposed that Netflix run Blockbuster's internet business; asked for a number, Hastings said fifty million dollars. Blockbuster passed, though its chief executive, John Antioco, later said there were never serious talks. In 2004 Blockbuster launched its own online service and by 2006 was adding subscribers nearly as fast as Netflix. After Antioco left in 2007, new management pulled the online push back to pay down about a billion dollars of debt with store revenue. In 2010 Blockbuster filed for Chapter 11."
+  }
+}

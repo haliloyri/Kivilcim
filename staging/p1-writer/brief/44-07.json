@@ -1,0 +1,100 @@
+{
+  "key": "44-07",
+  "story_id": null,
+  "queue_title": "On Sekiz Yaşındaki Rockefeller ve 1857 Paniği",
+  "kind": "anecdote",
+  "category_profile": "felsefe",
+  "book": {
+    "title": "The Obstacle Is the Way",
+    "author": "Ryan Holiday",
+    "year": "2014",
+    "list_no": 44
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text read in full on archive.org (chapter 'The Discipline of Perception'); job details checked in Rockefeller's own memoir (Random Reminiscences, 1909, Gutenberg) and dates on Wikipedia. Kept at medium because several book claims could not be checked or are overstated. (1) 'Eighteen' is derived: born July 8, 1839 (Wikipedia), panic dated from August 24, 1857. (2) Holiday calls 1857 'the greatest market depression in history': do not repeat this; Wikipedia's recovery timing is mixed, so do not give a length for the depression. (3) The $500,000 oil-field episode is from the book only; attribute it to Holiday. (4) '90 percent of the oil market': Wikipedia says over 90% of U.S. refining by the end of the 1870s; say refining, not the whole market. (5) Left out as unverified: Rockefeller's quotes 'Oh, how blessed young men are...' and 'the school of adversity and stress' (not in his memoir; only traced to Chernow via reader highlights), and the book's 'alcoholic criminal' father. (6) The book does not say how the panic hit Hewitt & Tuttle or Rockefeller's own pay; do not invent a lost job, cut wages or a specific loss. Holiday's own lines below are quoted from the book text. Brieflane only summarises (seen, not relied on).",
+  "sources": [
+    "https://archive.org/download/the-obstacle-is-the-way-2014-ryan-holiday/The%20Obstacle%20Is%20the%20Way%20(2014)%20-%20Ryan%20Holiday_djvu.txt",
+    "https://www.gutenberg.org/cache/epub/17090/pg17090.txt",
+    "https://en.wikipedia.org/wiki/John_D._Rockefeller",
+    "https://en.wikipedia.org/wiki/Panic_of_1857",
+    "https://brieflane.com/en/books/the-obstacle-is-the-way"
+  ],
+  "facts": [
+    "Rockefeller's memoir: on September 26, 1855, at sixteen, after tramping the streets for weeks asking for work, he was taken on at Hewitt & Tuttle, a produce commission and forwarding firm on the Cleveland docks; no pay was mentioned when he was hired. Holiday writes that he celebrated that date as 'Job Day' for the rest of his life.",
+    "Rockefeller's memoir: in January 1856 Mr. Tuttle gave him $50 for his first three months; the next year he earned $25 a month, and when the bookkeeper left he took over the books for $500 a year. Gradually the auditing of accounts and passing on all bills was left to him.",
+    "The Panic of 1857 is dated from August 24, 1857, when the Ohio Life Insurance and Trust Company, an Ohio-based bank, announced its New York branch had suspended payments (Wikipedia). Rockefeller, born July 8, 1839, was eighteen.",
+    "Holiday writes that the panic hit Cleveland particularly hard: businesses failed, grain prices plummeted and westward expansion halted. Wikipedia: grain fell from about $2.19 a bushel in 1855 to $0.80 by 1858, and the Great Lakes region was hit hardest.",
+    "Holiday writes that the panic hit just as Rockefeller was finally getting the hang of things, and that he could have pulled out or quit finance for a less risky career.",
+    "Holiday: Rockefeller had sangfroid, 'unflappable coolness under pressure. He could keep his head while he was losing his shirt.'",
+    "According to the book, instead of bemoaning the upheaval Rockefeller treated it as a chance to learn, 'a baptism in the market': he quietly saved his money and watched what others did wrong.",
+    "According to the book, the lesson he took was that the market was unpredictable and often vicious, that speculation led to disaster, and that he must ignore the 'mad crowd'.",
+    "According to the book, at twenty-five investors offered him about $500,000 to place in oil wells; he toured the nearby oil fields and a few days later came back to Cleveland empty-handed, having invested nothing, and refunded the money.",
+    "Rockefeller's memoir: 'Since 1857 I can remember all the great panics.' Holiday writes that he later drew advantage from the Civil War and the panics of 1873, 1907 and 1929, and that by Wikipedia's account Standard Oil was refining over 90% of U.S. oil by the end of the 1870s.",
+    "Holiday: many people lived through the same bad times but few reacted as he did; what matters is not what the obstacles are but how we see them and whether we keep our composure. He says the calm was learned, not inborn."
+  ],
+  "scene_details": [
+    "the Cleveland docks, where the sixteen-year-old was told to come back after the noon meal",
+    "September 26, 'Job Day', kept as an anniversary for the rest of his life",
+    "the $50 Mr. Tuttle handed him for three months' work",
+    "the stack of bills passing across his desk for checking",
+    "grain at about $2.19 a bushel in 1855, $0.80 by 1858",
+    "coming back to Cleveland from the oil fields with the investors' money unspent"
+  ],
+  "tension": "An eighteen-year-old who had only just learned his trade watched the market around him break; he could not stop the panic, and running would have been the safe-looking choice, yet what he did with that year was still his to decide.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "Open on the Cleveland docks in 1857, the produce firm's office where the bills pass through a young bookkeeper's hands as the panic reaches the city."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open on him quietly putting money aside and watching, while the businesses around him fail."
+    },
+    "tr": {
+      "move": "quote",
+      "idea": "Open with Holiday's line: 'He could keep his head while he was losing his shirt.'"
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "Open on the odd anniversary: for the rest of his life he celebrated September 26, the day he got his first job, as 'Job Day'."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The panic had arrived just as he was getting the hang of the work, he could not make it stop, and he had not yet decided whether to stay in finance or leave it for something safer.",
+    "answer_fact": "According to the book, instead of bemoaning the upheaval Rockefeller treated it as a chance to learn, 'a baptism in the market': he quietly saved his money and watched what others did wrong."
+  },
+  "mirror_moment": {
+    "scene": "While businesses fail around him, the young bookkeeper saves quietly and watches what others are doing wrong.",
+    "reader_parallel": "At a rainy coach depot the morning trip is cancelled, and instead of joining the crowd shouting at the ticket window you stand by the timetable board and notice which passengers get rebooked first, and how."
+  },
+  "lessons": [
+    {
+      "idea": "You cannot choose the crisis, but you can choose to study it instead of only fearing it.",
+      "anchor": "Rockefeller at eighteen treating the Panic of 1857 as 'a baptism in the market', saving quietly and watching what others did wrong."
+    }
+  ],
+  "reflect_final": "Think of a plan that fell apart around you lately: what did it show you about how things work that you hadn't seen before?",
+  "use_cases": [
+    {
+      "situation": "Your summer trip is cancelled at the last minute and you are halfway through an angry message to the travel company, like the crowd Rockefeller watched panicking in 1857.",
+      "move": "Put the phone down for ten minutes and write down what actually went wrong and what is still open.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend's small shop has had its worst month and they talk about closing tomorrow.",
+      "move": "'Before you decide, what did this month show you that a good month never would?'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "At a dinner, everyone is swapping gloomy stories about prices going up.",
+      "move": "'Fine, it's bad. What's one thing you've started doing differently because of it?'",
+      "context": "social"
+    }
+  ],
+  "pocket_idea": "In a panic, the quiet saver who watches what others do wrong is in school while everyone else is in shock.",
+  "conversation_variants": {
+    "punchline_idea": "At eighteen, Rockefeller treated the Panic of 1857 as a free lesson in how markets break.",
+    "thirty_sec_idea": "A young Cleveland bookkeeper watched businesses fail in 1857; instead of fleeing finance he saved quietly and studied the mistakes around him, and Holiday says that is where his famous calm began.",
+    "key_contrast_idea": "Everyone lived through the same crash; what differed was whether they saw it as a disaster or as a classroom."
+  }
+}

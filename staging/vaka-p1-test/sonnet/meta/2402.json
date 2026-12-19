@@ -1,0 +1,12 @@
+{
+  "story_id": 2402,
+  "verdict": "keep",
+  "verify_note": "Dropped from the old text (no fact-pack line supports it): Christensen's reason 'the two companies served different customers'; 'signing up new ones nearly as fast' as an exact claim (pack: pace was close, F13); the old highlight that Blockbuster eased off online just as it was winning (interpretive); 'his bonus' in the Icahn dispute (pack wording unclear; only strategy kept); 'Netflix became a global streaming service' (pack has only Watch Now). Approved lesson ('underestimating a small rival is the costliest mistake') is not carried by the pack: F7 calls the 2000 no defensible and F8/F13 show Blockbuster did respond.",
+  "title_changed": {
+    "en": true
+  },
+  "en": {
+    "title": "The chartered plane to Dallas",
+    "hook": "Netflix's founders flew to Dallas on a chartered plane they could barely afford."
+  }
+}

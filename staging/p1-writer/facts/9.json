@@ -1,0 +1,29 @@
+{
+  "book_no": 9,
+  "title": "The Lean Startup",
+  "authors": ["Eric Ries"],
+  "year": "2011",
+  "sources": [
+    "https://techcrunch.com/2011/10/19/dropbox-minimal-viable-product",
+    "https://openlibrary.org/search/inside.json?q=%22Dropbox%20did%20something%20different%22",
+    "https://www.slideshare.net/slideshow/dropbox-startup-lessons-learned-3836587/3836587",
+    "https://en.wikipedia.org/wiki/Timeline_of_Dropbox"
+  ],
+  "source_note": "Book text seen two ways: (1) the TechCrunch piece of 19 Oct 2011 is an excerpt from The Lean Startup, bylined Eric Ries; (2) Open Library search-inside snippets of leanstartuphowco0000ries (lending-restricted) confirm the same passage in the book's MVP chapter, around p. 97-98. Houston's own Startup Lessons Learned slides and the Wikipedia timeline are secondary checks.",
+  "facts": [
+    {"id": "f1", "claim": "In The Lean Startup's minimum viable product chapter, Ries describes Dropbox: install its application and a Dropbox folder appears on your desktop; anything dragged into it is uploaded automatically and replicated across all your computers and devices.", "source": "TechCrunch excerpt; Open Library search inside, leanstartuphowco0000ries", "confidence": "high"},
+    {"id": "f2", "claim": "Per the book, the founders were engineers with no marketing experience, and the usual path would have been 'build it and they will come'. But 'Dropbox did something different.'", "source": "TechCrunch excerpt; Open Library search inside", "confidence": "high"},
+    {"id": "f3", "claim": "Per the book, Dropbox had to test its leap-of-faith question: 'if we can provide a superior customer experience, will people give our product a try?'", "source": "TechCrunch excerpt; Open Library search inside", "confidence": "high"},
+    {"id": "f4", "claim": "Per the book, the product needed integration with several platforms and operating systems (Windows, Mac, iPhone, Android), work that 'happens at a deep level of the system and requires specialized know-how', plus a highly reliable online service.", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f5", "claim": "Per the book, investors told Houston the 'market space' was crowded with existing products, none had made much money and the problem was not very important; when he asked whether those products had worked seamlessly for them, the answer was usually no.", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f6", "claim": "Ries writes that it was impossible to demonstrate the working software in prototype form, so Houston made a video: about three minutes, the technology as it is meant to work, narrated by Houston while the viewer watches his screen. 'In this case, the video was the minimum viable product.'", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f7", "claim": "Per the book, the video targeted technology early adopters; the files Houston moves around in it are full of in-jokes, and Houston says there were about a dozen Easter eggs tailored for the Digg audience, including references to Tay Zonday's 'Chocolate Rain', Office Space and XKCD.", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f8", "claim": "Houston, quoted in the book: 'Our beta waiting list went from 5,000 people to 75,000 people literally overnight. It totally blew us away.' Ries adds the video drove hundreds of thousands of people to the website.", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f9", "claim": "Ries: the goal of the MVP is to begin the process of learning, not end it; any additional work beyond what was required to start learning is waste.", "source": "TechCrunch excerpt", "confidence": "high"},
+    {"id": "f10", "claim": "Houston's Startup Lessons Learned slides: the private beta launch video got 12,000 Diggs and the waiting list went from 5,000 to 75,000 in one day, March 2008.", "source": "SlideShare, Houston deck", "confidence": "high"},
+    {"id": "f11", "claim": "Houston's slides list an earlier 3-minute screencast posted on Hacker News in April 2007 as the minimum viable product, which drew 'lots of immediate, high-quality feedback'; the book does not separate this from the 2008 Digg video.", "source": "SlideShare, Houston deck", "confidence": "high"},
+    {"id": "f12", "claim": "Houston's slide notes say a working prototype existed and the video was chosen because it could show the product at its best; this differs from the book's line that the software could not be demonstrated in prototype form.", "source": "SlideShare, Houston deck", "confidence": "medium"},
+    {"id": "f13", "claim": "Houston's slides name the biggest risk as 'making something no one wants'.", "source": "SlideShare, Houston deck", "confidence": "high"},
+    {"id": "f14", "claim": "Wikipedia timeline: Dropbox was founded in 2007 by MIT students Drew Houston and Arash Ferdowsi via Y Combinator, and launched to the public on 11 September 2008.", "source": "Wikipedia, Timeline of Dropbox", "confidence": "high"}
+  ]
+}

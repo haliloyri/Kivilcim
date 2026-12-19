@@ -1,0 +1,35 @@
+{
+  "book_no": 14,
+  "title": "The 48 Laws of Power",
+  "authors": ["Robert Greene"],
+  "year": "1998",
+  "sources": [
+    "https://archive.org/download/the48lawsofpowerpdfdrive.com/The%2048%20Laws%20Of%20Power%20(%20PDFDrive.com%20)_djvu.txt",
+    "https://en.wikisource.org/w/index.php?title=My_Inventions&action=raw",
+    "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  ],
+  "source_note": "Book text read in an archive.org OCR copy (Law 7, 'Transgression and Observance of the Law', page markers 57-58). Tesla's own account read in My Inventions (1919), chapter IV, on Wikisource. Wikipedia used for dates and for the disputed status of the $50,000 story.",
+  "facts": [
+    {"id": "f1", "claim": "Greene tells the Tesla story under Law 7, 'Get Others to Do the Work for You, but Always Take the Credit', in the section 'Transgression and Observance of the Law'.", "source": "The 48 Laws of Power, Law 7 (archive.org OCR)", "confidence": "high"},
+    {"id": "f2", "claim": "Per the book: in 1883 Tesla worked for the European division of the Continental Edison Company; Charles Batchelor, a plant manager and personal friend of Edison, persuaded him to seek his fortune in America and gave him a letter of introduction to Edison.", "source": "The 48 Laws of Power, Law 7", "confidence": "high"},
+    {"id": "f3", "claim": "Per the book: Edison hired Tesla on the spot; Tesla worked eighteen-hour days finding ways to improve the 'primitive' Edison dynamos, then offered to redesign them completely.", "source": "The 48 Laws of Power, Law 7", "confidence": "high"},
+    {"id": "f4", "claim": "Per the book: to Edison this seemed a monumental task that could last years without paying off, but he told Tesla, 'There's fifty thousand dollars in it for you, if you can do it.'", "source": "The 48 Laws of Power, Law 7", "confidence": "high"},
+    {"id": "f5", "claim": "Per the book: Tesla labored day and night and after only a year produced a greatly improved dynamo with automatic controls, then went to Edison to give the news and collect his $50,000.", "source": "The 48 Laws of Power, Law 7", "confidence": "high"},
+    {"id": "f6", "claim": "Per the book: Edison was pleased with the improvement, for which he and his company would take credit, but on the money told Tesla, 'Tesla, you don't understand our American humor!' and offered a small raise instead.", "source": "The 48 Laws of Power, Law 7", "confidence": "high"},
+    {"id": "f7", "claim": "Tesla's own account: he repaired the two disabled lighting dynamos of the steamer S.S. Oregon overnight; at five in the morning on Fifth Avenue he met Edison, who later remarked, 'Batchellor, this is a d-n good man.'", "source": "Tesla, My Inventions (1919), ch. IV", "confidence": "high"},
+    {"id": "f8", "claim": "Tesla's own account: for nearly a year his regular hours were 10.30 a.m. to 5 a.m. without a day's exception, and Edison told him, 'I have had many hard-working assistants but you take the cake.'", "source": "Tesla, My Inventions (1919), ch. IV", "confidence": "high"},
+    {"id": "f9", "claim": "Tesla's own account: he designed twenty-four types of standard machines with short cores to replace the old ones; 'The Manager had promised me fifty thousand dollars on the completion of this task but it turned out to be a practical joke.' He writes it gave him a painful shock and he resigned.", "source": "Tesla, My Inventions (1919), ch. IV", "confidence": "high"},
+    {"id": "f10", "claim": "Wikipedia: Tesla emigrated in June 1884 and worked at the Edison Machine Works on Manhattan's Lower East Side for about six months; his diary records only 'Good By to the Edison Machine Works'.", "source": "Wikipedia, Nikola Tesla", "confidence": "high"},
+    {"id": "f11", "claim": "Wikipedia: the bonus story comes from Tesla's autobiography, where the manager makes the offer; later versions have Edison himself make it and say the 'American humor' line. The amount is described as odd: manager Batchelor was known as stingy and the company lacked that much cash.", "source": "Wikipedia, Nikola Tesla (citing Carlson 2013, Jonnes 2004)", "confidence": "high"},
+    {"id": "f12", "claim": "Wikipedia: after leaving, Tesla worked electrical repair jobs and as a 'ditch digger for $2 per day'.", "source": "Wikipedia, Nikola Tesla", "confidence": "high"},
+    {"id": "f13", "claim": "Per the book: Westinghouse funded Tesla's AC research with a generous royalty agreement; later, under a takeover bid from J. P. Morgan, he persuaded Tesla to accept a buyout of his patents for $216,000, which Greene says was far less than the $12 million they were worth.", "source": "The 48 Laws of Power, Law 7", "confidence": "medium"},
+    {"id": "f14", "claim": "Wikipedia's account differs from the book's: in July 1888 Westinghouse licensed Tesla's designs for $60,000 in cash and stock plus $2.50 per AC horsepower; in 1891, after the Panic of 1890, Tesla agreed to release the royalty clause; about six years later Westinghouse bought the patent for a lump sum of $216,000 in a patent-sharing deal with General Electric.", "source": "Wikipedia, Nikola Tesla", "confidence": "high"},
+    {"id": "f15", "claim": "Greene's interpretation: the credit for an invention is as important as the invention itself; you must secure the credit and keep others from taking it. He calls Edison mainly a businessman and publicist who hired the best people to do the work, and says Tesla wore himself ragged with bitterness.", "source": "The 48 Laws of Power, Law 7, 'Interpretation' and 'Keys to Power'", "confidence": "high"},
+    {"id": "f16", "claim": "Per the book: in 1917 Tesla turned down the AIEE Edison Medal. Wikipedia lists the medal among his awards (dated 1916) and does not say he refused it.", "source": "The 48 Laws of Power, Law 7; Wikipedia, Nikola Tesla", "confidence": "low"}
+  ],
+  "rejected": [
+    "Edison epigraph 'I've stolen a lot myself. But I know how to steal' (book sidebar): attribution not checked on Quote Investigator; not used as a quote.",
+    "'$10 a week' raise: seen only in a search-result summary of a blog, not read; the book says only 'a small raise'.",
+    "Greene's claim that Tesla is the 'real father of radio' and the Marconi patent story: outside this title; not checked."
+  ]
+}

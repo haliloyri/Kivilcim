@@ -1,0 +1,93 @@
+{
+  "key": "98-02",
+  "story_id": null,
+  "queue_title": "Her Sabah On Hedefi Sıfırdan Yazma Alıştırması",
+  "kind": "concept",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "Goals!: How to Get Everything You Want, Faster Than You Ever Thought Possible",
+    "author": "Brian Tracy",
+    "year": "2003",
+    "list_no": 98
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text seen only as Open Library search-inside fragments of the 2003 edition (archive.org, lending-restricted); the 2nd edition fragments match. Several sentences are cut mid-way: what the reader selects the one goal for (f6), how 'absolutely convinced that achieving your goals...' ends, and the last word of 'writing down the same words every...'. Do not complete them. The book says 'each day' for the notebook list; 'morning' comes from Tracy's line about doing something 'right after you have rewritten your goals in your spiral notebook' in the morning and 'reviewing your goals in the morning warms up your mind'. Keep the morning framing light. The claim that the subconscious only responds to positive present-tense statements is Tracy's, not research; attribute it if used. No number of days and no result is promised by the book in the fragments seen; do not add one. Left out: the Harvard/Yale 3% study (no record exists, see 98.json f3; it belongs to 98-03) and the 'thirty days later my entire life had changed' line (fragment does not show what he wrote). Tracy's 'hundreds of thousands of seminar participants' is his own count.",
+  "sources": [
+    "https://archive.org/details/goalshowtogeteve0000trac_d0d8",
+    "https://openlibrary.org/search/inside?q=%22rewrite%20your%20goals%22%20%22previous%20list%22",
+    "https://openlibrary.org/search/inside?q=%22Three%20P%20Formula%22%20%22I%20earn%22"
+  ],
+  "facts": [
+    "In Goals! (2003) Tracy's 'Ten-Goal Exercise' asks you to take out a sheet of paper and write down ten goals you would like to accomplish in the foreseeable future, in the present tense, as though you had already achieved them.",
+    "Tracy's 'Three P Formula': goals are written personal, positive and in the present tense. Instead of a goal to earn $50,000 in the next twelve months, he says, you write 'I earn $50,000 per year', starting goals with phrases such as 'I earn' or 'I weigh'.",
+    "Tracy claims the subconscious mind is only activated by affirmative statements phrased in the present tense: 'It is only receptive to a positive, present tense statement.' (His claim, not a research finding.)",
+    "In the chapter 'Review Your Goals Daily' Tracy writes: 'Get a spiral notebook that you keep with you at all times.' Each day you open it and write down your ten to fifteen most important goals without referring to your previous list, every day, day after day.",
+    "One of the chapter's action exercises: 'Discipline yourself to rewrite your goals every day, without reviewing your previous list.'",
+    "Tracy writes that each day you write the list of ten to fifteen goals, your definitions become clearer and sharper, and that you will eventually find yourself writing down the same words each time.",
+    "Tracy writes that just as exercise in the morning warms up your body, reviewing your goals in the morning warms up your mind; he describes a further step to take in the morning 'right after you have rewritten your goals in your spiral notebook'.",
+    "Tracy says he has shared the Ten-Goal Exercise with hundreds of thousands of seminar participants."
+  ],
+  "scene_details": [
+    "a spiral notebook kept on you at all times, opened each day to a fresh list",
+    "yesterday's list left unread while today's is written from memory",
+    "the goal written as already true: 'I earn $50,000 per year', 'I weigh ...'",
+    "ten to fifteen lines, the same words starting to repeat after enough days"
+  ],
+  "tension": "Tracy forbids looking at yesterday's page: each day the list has to come out of the head, not the notebook, so whatever does not come back on its own is exposed.",
+  "opening_moves": {
+    "en": {
+      "move": "object",
+      "idea": "Open on a spiral notebook, yesterday's page full of goals and a blank page beside it that has to be filled without turning back."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open mid-act: someone writing the fourth goal of the day's list from memory, the previous page kept closed under their hand."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "Open on the first minutes of the morning, before the day's other work, when the notebook comes out and the list is rewritten."
+    },
+    "de": {
+      "move": "quote",
+      "idea": "Open on the sentence Tracy wants written instead of 'I will earn...': 'I earn $50,000 per year.'"
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "On the early days the list written from memory does not match the one from the day before, and it is not yet clear which of the goals are real.",
+    "answer_fact": "Tracy writes that each day you write the list of ten to fifteen goals, your definitions become clearer and sharper, and that you will eventually find yourself writing down the same words each time."
+  },
+  "mirror_moment": {
+    "scene": "Writing the day's ten to fifteen goals in the spiral notebook without looking at the previous list.",
+    "reader_parallel": "On a Sunday evening at the kitchen table, writing down from memory what you want to get done this month, and noticing that the language course you paid for in autumn did not make it onto the paper."
+  },
+  "lessons": [
+    {
+      "idea": "Rewriting your goals from memory, instead of rereading them, shows which ones you actually carry and makes their wording sharper each time.",
+      "anchor": "Tracy's rule to write the ten to fifteen goals each day without referring to the previous list, and his note that the definitions grow clearer until the same words repeat."
+    }
+  ],
+  "reflect_final": "If you wrote your goals from memory tomorrow morning, what thing in your home stands for a goal you would expect to leave off?",
+  "use_cases": [
+    {
+      "situation": "Your to-do app holds forty items you scroll past every morning; Tracy's notebook list is rebuilt from memory each day instead.",
+      "move": "Close the app and write the ones you remember on a scrap of paper; that is today's list.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend says they want to 'try to get fit someday' and asks how you keep at a goal.",
+      "move": "'Try writing it like it's already true. \"I run twice a week.\" See if it still shows up when you write it tomorrow.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "A planning session ends with a long shared list of priorities nobody will reread.",
+      "move": "'Before we close: everyone write the three that matter without looking at the board.'",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "The goals that come back onto a blank page from memory, day after day, are the ones you actually hold; the rest were only written once.",
+  "conversation_variants": {
+    "punchline_idea": "Tracy's rule is to rewrite your goals every day without looking at yesterday's list.",
+    "thirty_sec_idea": "Keep a spiral notebook, and each day write your ten to fifteen goals from memory in the present tense ('I earn...', not 'I will earn...'); Tracy says the wording sharpens until the same words keep coming back.",
+    "key_contrast_idea": "Rereading a list checks it; rewriting it from memory tests it."
+  }
+}

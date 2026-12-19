@@ -1,0 +1,118 @@
+{
+  "book_no": 314,
+  "title": "Sam Walton: Made in America",
+  "authors": [
+    "Sam Walton",
+    "John Huey"
+  ],
+  "year": "1992",
+  "sources": [
+    "https://archive.org/details/made-in-america-sam-walton",
+    "https://archive.org/download/made-in-america-sam-walton/Sam%20Walton_%20Made%20in%20America%20(%20PDFDrive%20)%20(1)_djvu.txt",
+    "https://talkbusiness.net/2012/07/inside-wal-marts-saturday-morning-meeting/"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Walton says that from the very start he got all his managers together once a week, early Saturday morning, in Bentonville or 'in some motel room somewhere', to review what they had bought, how many dollars they had committed, and to plan promotions; he calls this the forerunner of the Saturday morning meeting.",
+      "source": "book (archive.org full text, early-days chapter)",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "In those early meetings, when somebody made a bad mistake, 'whether it was myself or anybody else', they talked about it, admitted it, tried to correct it and moved on.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "By the time of the book (1992), Walton writes that several hundred executives, managers and associates gathered every Saturday morning at seven-thirty in Bentonville.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "Walton insisted that all executives and managers in Bentonville attend; his reason: if the people in the stores have to work Saturday, those in the general office should show up too. He adds: 'if you don't want to work weekends, you shouldn't be in retail.'",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "Helen Walton, his wife, says in the book that it is a shame parents with children in athletic programs can't be there to support them because of the meeting, and that she doesn't blame people for complaining.",
+      "source": "book (Helen Walton's own passage)",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "Walton writes that there were times when his people would have voted the meeting out if given the chance, and that there was a lot of opposition to it, including from his wife.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "Walton says he came in every Saturday around two or three in the morning to go through the weekly numbers store by store, which took about three hours, so he arrived at the meeting knowing each store's sales and wage cost.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "Walton writes that he did not want to hear only good things at the meeting; he wanted to hear the weaknesses, where they weren't doing well and why, and suggestions for fixing them. If the fix was obvious, changes were ordered right then and carried out over the weekend 'while most everybody else in the retail business is off.'",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "At the meetings they would focus on a single store against a single competitor in its market and talk about what that store was doing right and wrong.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "Associates with ideas that worked in their store were invited to share them at the meeting; under the 'Yes We Can, Sam!' program, hourly associates with money-saving ideas attended, and Walton figured those ideas saved about $8 million a year (as of the book).",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "Executive Al Miles recalls that Walton told him in front of everybody that he ought to stop and think before he talked, after Miles had been 'really sticking it' to another division; Miles says he had it coming and that the public counseling stuck.",
+      "source": "book (Al Miles passage)",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Al Miles describes the meetings as 'managed fun' used for three purposes: to share information, to lighten everybody's load, and to rally the troops.",
+      "source": "book (Al Miles passage)",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "Don Soderquist says the meeting had no real agenda; Walton came with his yellow legal pad of notes and sometimes called someone up at the start and said, 'Okay, you conduct the whole meeting today.'",
+      "source": "book (Don Soderquist passage)",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "Walton opened meetings by leading the University of Arkansas Razorback cheer ('calling the Hogs'); he argues that a meeting of only comparative numbers and a lecture would have made people revolt.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f15",
+      "claim": "In 1984 Walton lost a bet made at a Saturday morning meeting with David Glass (that pretax profit could not top 8 percent) and paid it by dancing the hula on Wall Street in a grass skirt; he writes it was one of the few company stunts that really embarrassed him.",
+      "source": "book",
+      "confidence": "high"
+    },
+    {
+      "id": "f16",
+      "claim": "Talk Business & Politics (2012) reports that the meeting began in 1962, ran about two and a half hours, and that former CEO David Glass said Wal-Mart could act on problems before the weekend ended while competitors saw their sales numbers on Monday.",
+      "source": "Talk Business & Politics, 19 July 2012",
+      "confidence": "medium"
+    },
+    {
+      "id": "f17",
+      "claim": "Talk Business & Politics (2012) reports that the meeting went from weekly to a couple of Saturdays a month and, by 2012, to once a month.",
+      "source": "Talk Business & Politics, 19 July 2012",
+      "confidence": "medium"
+    }
+  ]
+}

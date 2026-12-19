@@ -1,4 +1,4 @@
-// App Store panoramik ekran görüntüsü setini üretir.
+// App Store ekran görüntüsü setini üretir.
 // Kullanım: npm run store:shots -- <tr|en|es|de>
 // Girdi:  docs/app-store/raw/<dil>/01.png … 06.png (1320×2868, simülatör çekimi)
 // Çıktı:  docs/app-store/screenshots/<dil>/6.9/01..06.png (1320×2868)
@@ -66,9 +66,7 @@ const buildDir = path.join(ROOT, 'docs/app-store/build');
 fs.mkdirSync(buildDir, { recursive: true });
 const albi = pathToFileURL(path.join(ROOT, 'assets/albi')).href;
 const { subs, tagline } = captions[lang];
-// Dile göre değişen kart kesim alanları (ham çekimdeki piksel); yoksa strip.html içindeki varsayılan kullanılır.
-const rects = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/store-shots/pops.json'), 'utf8'))[lang] || {};
-fs.writeFileSync(path.join(buildDir, `${lang}-data.js`), `window.STRIP = ${JSON.stringify({ tagline, frames, subs, shots, albi, rects })};\n`);
+fs.writeFileSync(path.join(buildDir, `${lang}-data.js`), `window.STRIP = ${JSON.stringify({ tagline, frames, subs, shots, albi })};\n`);
 const page = `${pathToFileURL(path.join(ROOT, 'scripts/store-shots/strip.html')).href}?lang=${lang}`;
 
 // 4. Taşma denetimi

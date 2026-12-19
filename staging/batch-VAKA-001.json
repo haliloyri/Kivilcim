@@ -1,0 +1,121 @@
+{
+  "batch_id": "VAKA-001",
+  "kind": "new_book",
+  "version": "VAKA1",
+  "created": "2026-11-19",
+  "notes": "Ilk gercek vaka pilotu (UNLU_VAKA_HIKAYE_KONULARI.md konu 1, Kodak). Kitap degil, koleksiyon kaydi: 'Markalarin Dersleri' (list_no 405, author bos, category_id 2 = subcategories 'Is & Girisim'). version 'VAKA1' ve 3 dk sure kullanici karari. Yeni alanlar story.is_case=1 ve story.brand_tags=['kodak'] semada henuz yok; ingest bunlari su an yazmaz. Konu dosyasindan sapmalar: (1) Kodak dijitali tamamen gommedi; 1991'de profesyonel dijital kamera (DCS 100) cikardi, 2005'te IDC'ye gore ABD'de en cok dijital kamera satan sirketti. (2) 'That's cute — but don't tell anyone about it' sozu kayitli bir yonetici cumlesi degil; Sasson'un 2008'de NYT'ye (Claudia H. Deutsch) yonetimin tepkisini ozetleyisi. Metinde boyle atfedildi. (3) Projenin bekletilmesinin gerekceleri arasinda teknolojinin olgunlasmamasi da var (Sasson'un kendi kalite tahmini, IEEE Spectrum). Baslik onerisi: es 'Lecciones de marcas' yerine daha dogal 'Lecciones de grandes marcas' dusunulebilir; dosyada kullanici degeri birakildi.",
+  "items": [
+    {
+      "book": {
+        "list_no": 405,
+        "new": true,
+        "author": "",
+        "publish_year": "",
+        "category_id": 2,
+        "sub_category_id": null,
+        "titles": {
+          "tr": "Markaların Dersleri",
+          "en": "Lessons from Brands",
+          "es": "Lecciones de marcas",
+          "de": "Lektionen großer Marken"
+        },
+        "category_names": {
+          "tr": "İş & Girişim",
+          "en": "Business & Entrepreneurship",
+          "es": "Negocios y emprendimiento",
+          "de": "Wirtschaft & Unternehmertum"
+        }
+      },
+      "story": {
+        "story_id": null,
+        "queue_title": "Kodak: Kendi icadından korkan dev",
+        "chat_score": 90,
+        "current_read_minutes": 3,
+        "possible_read_minutes": 3,
+        "target_word_count": 475,
+        "target_word_tolerance": 75,
+        "is_case": 1,
+        "brand_tags": [
+          "kodak"
+        ],
+        "sources": [
+          "https://bendbulletin.com/2008/05/04/at-kodak-some-old-things-are-new-again",
+          "https://spectrum.ieee.org/first-digital-camera-history",
+          "https://spectrum.ieee.org/how-the-digital-camera-transformed-our-concept-of-history",
+          "https://www.nbcnews.com/id/wbna9261340",
+          "https://www.invent.org/blog/inventors/Legacy-Steve-Sasson",
+          "https://patents.google.com/patent/US4131919A/en",
+          "https://en.wikipedia.org/wiki/Kodak_DCS_100",
+          "https://www.nbcnews.com/id/wbna11258928",
+          "https://www.industryweek.com/the-economy/article/21940847/lessons-learned-from-kodak-dont-get-trapped-by-your-core-business-model",
+          "https://www.engadget.com/2012-01-19-kodak-chapter-11-bankruptcy.html",
+          "https://abcnews.com/Business/kodak-files-chapter-11-bankruptcy/story?id=15392485",
+          "https://www.wxxinews.org/economy/2013-09-03/kodak-emerges-from-chapter-11-bankruptcy"
+        ],
+        "verification_status": "verified",
+        "fact_pack": [
+          "Steven J. Sasson, Eastman Kodak (Rochester, NY) elektrik muhendisi; projeye 1974'te atandi, ilk goruntuyu Aralik 1975'te (IEEE Spectrum: 12 Aralik 1975) laboratuvar teknisyeni Joy Marshall'i cekerek aldi. [IEEE Spectrum x2, NBC 2005]",
+          "Goruntu 100x100 piksel (0,01 megapiksel), siyah-beyaz; Fairchild CCD sensor. Cihaz ekmek kizartma makinesi buyuklugunde, yaklasik 3,6 kg (8 lb), 16 AA pil. [IEEE Spectrum, NBC 2005]",
+          "Goruntu yakalama 50 ms, dijital kasete (audio cassette) yazma yaklasik 23 saniye. Goruntu ayri bir oynatma unitesiyle televizyonda izlendi. [IEEE Spectrum x2]",
+          "Ilk testte sac hatlari secilir, yuz bulanik/kayip; teknisyen 'Needs work' / 'You need work' dedi. [IEEE Spectrum, NBC 2005]",
+          "Sasson 2008'de New York Times'a (Claudia H. Deutsch, NYT News Service; Bend Bulletin 4 Mayis 2008 yayini): 'My prototype was big as a toaster, but the technical people loved it. But it was filmless photography, so management's reaction was, that's cute — but don't tell anyone about it.' Bu, Sasson'un yonetimin tepkisini kendi hatirlayisiyla ozetlemesidir; belirli bir yoneticiye atfedilmis tutanak degil.",
+          "IEEE Spectrum: birkac gosterime ragmen yoneticiler pazar gormedi; Sasson kamerayi sirket disinda gosteremedi/konusamadi; cihaz uretime gecmedi. Sasson'un kendi tahmini: tuketici kalitesi icin 1990-1995 civari (yaklasik 2 megapiksel).",
+          "National Inventors Hall of Fame: Kodak dijitali benimsemekte isteksizdi cunku ABD'deki film isi cok karliydi.",
+          "ABD patenti US 4,131,919 'Electronic still camera', mucitler Gareth A. Lloyd ve Steven J. Sasson, basvuru 20 Mayis 1977, tescil 26 Aralik 1978, sahibi Eastman Kodak.",
+          "Kodak DCS 100: Mayis 1991, Nikon F3 govdesi + Kodak dijital sirt, 1,3 MP, profesyonellere yonelik; genellikle ilk ticari dijital SLR sayilir. [Wikipedia; ikincil]",
+          "IDC verisi (AP/NBC, Subat 2006): Kodak 2005'te ABD dijital fotograf makinesi pazarinda ust uste ikinci yil 1 numara, pay %24,9 (2004: %21). 2005, Kodak'in dijital gelirinin ilk kez film gelirini gectigi yil. Bazi analistler 2001'de dijital kamera atagina film isinden vazgecme isteksizligi nedeniyle gec kaldigini soyledi.",
+          "Scott D. Anthony (Innosight): Kodak 2001'de aldigi foto paylasim sitesi Ofoto'yu insanlari fotograf bastirmaya yonlendirmek icin kullandi; asil hata isin cekirdegine sikismakti. HBR 2016 'Kodak's Downfall Wasn't About Technology'. [IndustryWeek]",
+          "19 Ocak 2012: Eastman Kodak ve ABD istirakleri New York Guney Bolgesi Iflas Mahkemesi'nde Chapter 11 basvurusu yapti. [Engadget, ABC News]",
+          "3 Eylul 2013: Kodak Chapter 11'den cikti; ticari baski ve ambalaja odakli, cok daha kucuk sirket. [WXXI]",
+          "Tartismali/kullanilmayan: 1981 Barabba raporu ('10 yil hazirlik') birincil kaynakla dogrulanamadi, metne alinmadi. 'Neden biri fotografina televizyonda baksin' sozu yalnizca ikincil aktarimlarla var, metne alinmadi."
+        ]
+      },
+      "lang": {
+        "tr": {
+          "title": "Kodak: Kendi İcadını Çekmeceye Koyan Dev",
+          "description": "Dijital fotoğraf makinesini ilk deneyenlerden biri Kodak'tı; zorlandığı şey icat değil, kârlı film işinden kopmaktı.",
+          "content": "Aralık 1975, Rochester. Kodak'ın laboratuvarında bir teknisyen, ekmek kızartma makinesi büyüklüğündeki tuhaf bir cihazın önünde poz veriyor. Cihazı yapan, şirketin genç elektrik mühendislerinden Steve Sasson. Düzenek elle toplanmış bir deney gibi duruyor: eski bir film kamerasından sökülmüş bir mercek, bir yığın pil, birbirine kablolarla bağlanmış devre kartları. Görüntü bir anda yakalanıyor, ama kasete yazılması tam 23 saniye sürüyor. Sonra kaset bir oynatıcıya takılıyor ve fotoğraf televizyon ekranında beliriyor: 100x100 piksel, yani 0,01 megapiksel, siyah beyaz. Saçların hatları seçiliyor, yüz ise bulanık bir leke. Teknisyen, daha çok çalışmak gerektiğini söyleyip odadan çıkıyor.\n\nYine de bu, filmsiz çalışan ilk dijital fotoğraf makinesi prototiplerinden biriydi. ##Fotoğraf filmi satarak büyüyen Kodak, filmi gereksiz kılabilecek makineyi kendi laboratuvarında üretmişti.##\n\nSasson cihazı şirket içinde birkaç kez gösterdi. Teknik ekipler heyecanlandı; yöneticiler çok daha mesafeliydi. Sasson'un 2008'de New York Times'a anlattığına göre, filmsiz fotoğrafa karşı yönetimin tepkisi kabaca şuydu: “Sevimli, ama kimseye söyleme.” Proje prototip olarak kaldı ve Sasson onu şirket dışında gösteremedi.\n\nBu tepkiyi tek başına körlük diye okumak kolay, ama haksız olur. Sasson'un kendi tahminine göre böyle bir cihazın film kalitesine yaklaşması uzun yıllar alacaktı. Öte yandan Kodak'ın parası filmden, kimyasaldan ve kâğıt baskıdan geliyordu; bu çok kârlı bir işti. Bir yöneticinin gözünden bakalım: elinizde dünyanın dört bir yanında satılan ve her basılan fotoğrafta yeniden para kazandıran bir ürün var. Karşınızda ise yüzü bile seçemeyen, televizyona bağlanmadan tek kare gösteremeyen bir kutu duruyor. Yöneticilerin önündeki soru şuydu: Henüz kimsenin istemediği bulanık bir deney için, bugün kazandıran işi neden riske atalım?\n\nÜstelik Kodak dijitalden kaçmadı. 1991'de profesyonel fotoğrafçılar için dijital bir fotoğraf makinesi çıkardı. 2005'te araştırma şirketi IDC'ye göre ABD'de en çok dijital fotoğraf makinesi satan şirketti. Asıl mesele başka yerdeydi: dijital makineler film kadar kâr bırakmıyordu ve şirketin bütün düzeni baskı satmaya göre kurulmuştu. İşletme yazarı Scott Anthony'nin hatırlattığı gibi, Kodak satın aldığı fotoğraf paylaşım sitesini bile insanları baskı yaptırmaya yönlendirmek için kullandı. Kısacası Kodak teknolojiyi kaçırmadı; teknolojinin getirdiği yeni iş modeline geçmekte zorlandı. Fotoğraflar kâğıt yerine ekranlarda yaşamaya başladığında en değerli işi eridi.\n\nOcak 2012'de şirket ABD'de iflas koruması için mahkemeye başvurdu. 2013'te çok daha küçük, ticari baskıya odaklı bir şirket olarak bu süreçten çıktı.\n\n$$Kâr eden bir işi korumak akıllıcadır; ama yeni bir teknolojiyi yalnızca o kârı tehdit ettiği için bekletmek değişimi durdurmaz, yalnızca onu başkasının yönetmesine izin verir.$$\n\nKodak'ın hikâyesi bir aptallık değil, bir ikilem hikâyesi. Yöneticilerin rakamları gerçekti; ama piyasa onların takvimine uymadı. Yeni bir fikri bugünün rakamlarıyla ölçmek, onu hep olduğundan küçük gösterir. Bu ikilem yalnızca dev şirketlerin değil, hepimizin karşısına çıkar.\n\n&&Bugün iyi çalıştığı için dokunmaya çekindiğin hangi alışkanlık ya da yöntem, yarın seni geride bırakabilir?&&",
+          "hook": "Dijital fotoğraf makinesini ilk deneyen şirket, dijital çağda neden zor durumda kaldı?",
+          "punchline": "Kodak dijital fotoğrafı erkenden gördü; onu zorlayan icat değil, kârlı film işinden kopamamaktı.",
+          "thirty_sec": "Şunu biliyor muydun? İlk dijital fotoğraf makinesi prototiplerinden birini 1975'te bir Kodak mühendisi yaptı. Ekmek kızartma makinesi kadardı ve tek bir siyah beyaz fotoğrafı kasete kaydetmesi 23 saniye sürüyordu. Yönetim pek heveslenmedi, çünkü şirket parasını filmden kazanıyordu ve teknoloji henüz çok ilkeldi. Kodak sonra dijital makineler de sattı, ama film kadar kârlı bir model bulamadı. 2012'de iflas koruması istedi.",
+          "question": "Hâlâ iyi kazandıran bir işi yeni bir şey uğruna riske atmanın doğru zamanı nasıl anlaşılır?",
+          "key_contrast": "Bugünün kârı, yarının fırsatı"
+        },
+        "en": {
+          "title": "Kodak and the Camera It Hesitated to Sell",
+          "description": "Kodak built one of the first digital cameras in 1975, then spent decades caught between film profits and the future.",
+          "content": "What do you do when your own engineer builds the thing that could make your best product obsolete?\n\nThat was the question waiting inside Eastman Kodak in Rochester, New York, in December 1975. Steve Sasson, a young electrical engineer, had assembled a camera that needed no film at all. It was roughly the size of a toaster. Its sensor captured a black-and-white image of 100 by 100 pixels, or 0.01 megapixels, and writing a single picture onto a cassette tape took 23 seconds. To see the result, you slid the tape into a playback unit wired to a television. The first test portrait of a lab technician showed the outline of her hair and very little of her face.\n\nEngineers who saw it were thrilled. Management was cooler. Recalling those demonstrations to The New York Times in 2008, Sasson said the reaction to filmless photography amounted to: “That's cute, but don't tell anyone about it.” The device stayed a prototype, and he was not allowed to show it outside the company.\n\nIt is tempting to call that blindness. The fuller picture is more human. Sasson himself expected the technology to need many years before it could rival film. Meanwhile, film, chemicals and photo prints were an enormously profitable business for Kodak. ##Executives were being asked to risk a sure thing for a blurry experiment nobody had asked for.## Most leaders in that chair would hesitate.\n\nAnd Kodak did not simply ignore digital. In 1991 it released a digital camera aimed at professional photographers. By 2005, according to the research firm IDC, it was the top seller of digital cameras in the United States. The trouble was that cameras earned thin margins next to film, and the whole company was organized around selling prints. As consultant Scott Anthony has pointed out, Kodak even used the photo-sharing site it bought mainly to get people to order prints. Once pictures started living on screens instead of paper, its most valuable business melted away.\n\nIn January 2012, Kodak filed for bankruptcy protection in the United States. It emerged in 2013 as a much smaller company focused on commercial printing.\n\n$$Protecting a profitable business is sensible, but holding back a new technology only because it threatens today's profits rarely stops the change; it just hands control of it to someone else.$$\n\nThat is the uncomfortable part of the Kodak story. The managers were not fools, and their numbers were real. The market simply refused to follow their timetable.\n\n&&What is something that works well for you today that you might be protecting a little too carefully from change?&&",
+          "hook": "Kodak had a working digital camera in 1975, so why did digital hit Kodak so hard?",
+          "punchline": "Kodak saw digital photography early; what it couldn't do was walk away from film profits.",
+          "thirty_sec": "Here's a strange one. In 1975 a Kodak engineer built one of the very first digital cameras. It was the size of a toaster and needed 23 seconds to save one blurry black-and-white photo onto a cassette. Managers weren't excited, because film made Kodak a fortune and the technology looked years away. Kodak later sold plenty of digital cameras, but never found a business as profitable as film, and in 2012 it filed for bankruptcy.",
+          "question": "How do you know when it's time to put a business that still works at risk for something new?",
+          "key_contrast": "Safe profits versus the next wave"
+        },
+        "es": {
+          "title": "Kodak: el gigante que inventó a su propio rival",
+          "description": "Uno de los primeros prototipos de cámara digital nació en Kodak en 1975; el dilema fue qué hacer con el negocio de la película.",
+          "content": "En enero de 2012, Eastman Kodak, la empresa que durante décadas fue sinónimo de fotografía, se acogió a la protección por bancarrota en Estados Unidos. Lo curioso es que la tecnología que más contribuyó a su caída había nacido, décadas antes, en su propio laboratorio.\n\nHay que volver a diciembre de 1975, en Rochester. Steve Sasson, un joven ingeniero eléctrico de Kodak, terminó un aparato del tamaño de una tostadora capaz de tomar fotos sin película. La imagen, en blanco y negro, tenía 100x100 píxeles: 0,01 megapíxeles. Guardarla en una cinta de casete tardaba 23 segundos, y para verla había que conectar un reproductor a un televisor. En la primera prueba posó una técnica del laboratorio; en la pantalla se distinguía el contorno de su pelo, pero apenas su cara.\n\n##Kodak, que vivía de vender película, había construido en casa la máquina capaz de volver innecesaria la película.##\n\nSasson enseñó el prototipo en varias demostraciones internas. A los técnicos les encantó; la dirección se mostró mucho más fría. Según contó el propio Sasson a The New York Times en 2008, la reacción ante esa fotografía sin película fue más o menos esta: «Qué simpático, pero no se lo cuentes a nadie». El aparato nunca pasó de prototipo y él no pudo mostrarlo fuera de la empresa.\n\nSería injusto reducirlo todo a ceguera. El propio Sasson calculaba que faltaban muchos años para que una cámara así se acercara a la calidad de la película. Mientras tanto, la película, los químicos y las copias en papel le daban a Kodak enormes beneficios. ¿Quién arriesga un negocio seguro por un experimento borroso que nadie está pidiendo?\n\nAdemás, Kodak sí entró en lo digital. En 1991 lanzó una cámara digital para fotógrafos profesionales y, en 2005, según la consultora IDC, era la empresa que más cámaras digitales vendía en Estados Unidos. El problema estaba en otra parte: una cámara digital dejaba mucho menos margen que la película, y toda la compañía estaba organizada para vender copias impresas. Como recordó el consultor Scott Anthony, Kodak llegó a usar el sitio para compartir fotos que había comprado sobre todo para que la gente encargara copias en papel. Cuando las fotos pasaron a vivir en las pantallas, su negocio más valioso se esfumó.\n\nEn 2013, Kodak salió de la bancarrota convertida en una empresa mucho más pequeña, centrada en la impresión comercial.\n\n$$Proteger un negocio rentable es razonable, pero frenar una tecnología nueva solo porque amenaza las ganancias de hoy no detiene el cambio: solo deja que otro lo dirija.$$\n\nLos directivos de Kodak no eran tontos; sus cifras eran reales. Simplemente, el mercado no esperó a que estuvieran listos.\n\n&&¿Qué parte de tu trabajo o de tu vida cuidas tanto porque hoy funciona que quizá te impide ver lo que viene?&&",
+          "hook": "La empresa que tuvo una cámara digital en 1975 acabó en bancarrota por culpa de lo digital.",
+          "punchline": "Kodak tuvo la cámara digital en sus manos antes que casi nadie y aun así perdió la carrera.",
+          "thirty_sec": "¿Sabías que una de las primeras cámaras digitales la construyó un ingeniero de Kodak en 1975? Era del tamaño de una tostadora y tardaba 23 segundos en guardar una sola foto en blanco y negro en un casete. A la dirección no le entusiasmó: la película daba muchísimo dinero y la técnica estaba muy verde. Kodak acabó vendiendo cámaras digitales, pero nunca ganó tanto como con la película. En 2012 se declaró en bancarrota.",
+          "question": "¿Cómo decides cuándo vale la pena arriesgar algo que hoy funciona por algo que todavía no existe?",
+          "key_contrast": "Negocio seguro frente a futuro incierto"
+        },
+        "de": {
+          "title": "Kodak und die Kamera, die im Labor blieb",
+          "description": "Bei Kodak entstand 1975 einer der ersten Digitalkamera-Prototypen – doch das Geld kam aus dem Film.",
+          "content": "Jahrzehntelang verdiente Eastman Kodak sein Geld nach einem einfachen Prinzip: Kameras waren der Einstieg, das eigentliche Geschäft steckte im Film, in den Chemikalien und in den Papierabzügen. Jedes entwickelte Foto brachte Umsatz. Ausgerechnet in diesem Unternehmen entstand eine Erfindung, die genau dieses Prinzip infrage stellte.\n\nIm Dezember 1975 stellte der junge Elektroingenieur Steve Sasson in einem Kodak-Labor in Rochester einen Apparat fertig, ungefähr so groß wie ein Toaster. Er brauchte keinen Film. Sein Sensor lieferte ein Schwarz-Weiß-Bild mit 100x100 Pixeln, also 0,01 Megapixel. Das Speichern auf einer Kassette dauerte 23 Sekunden, und ansehen ließ sich das Bild nur über ein Abspielgerät am Fernseher. Beim ersten Test posierte eine Laborantin. Auf dem Bildschirm erkannte man die Umrisse ihrer Haare, von ihrem Gesicht kaum etwas.\n\nDie Techniker waren begeistert, das Management deutlich weniger. Sasson erinnerte sich 2008 gegenüber der New York Times, die Reaktion auf die filmlose Fotografie sei sinngemäß gewesen: „Niedlich – aber erzählen Sie niemandem davon.“ Der Apparat blieb ein Prototyp, und außerhalb des Unternehmens durfte Sasson ihn nicht zeigen.\n\nMan könnte das als Kurzsichtigkeit abtun. Gerecht wäre es nicht. Sasson selbst rechnete damit, dass es noch viele Jahre dauern würde, bis eine solche Kamera an die Qualität von Film heranreicht. Gleichzeitig war das Filmgeschäft hochprofitabel. ##Die Manager sollten ein sicheres, glänzend laufendes Geschäft für ein unscharfes Experiment aufs Spiel setzen.## Wer hätte an ihrer Stelle sofort zugegriffen?\n\nVerschlafen hat Kodak die Digitalfotografie trotzdem nicht. 1991 brachte das Unternehmen eine Digitalkamera für Profifotografen auf den Markt, und 2005 war Kodak laut dem Marktforscher IDC der größte Verkäufer von Digitalkameras in den USA. Das Problem lag tiefer: An Digitalkameras verdiente man viel weniger als an Film, und der ganze Konzern war darauf ausgerichtet, Abzüge zu verkaufen. Der Berater Scott Anthony weist darauf hin, dass Kodak sogar seine zugekaufte Foto-Sharing-Seite vor allem nutzte, um Kunden zum Bestellen von Abzügen zu bewegen. Als Fotos auf Bildschirmen statt auf Papier zu leben begannen, schmolz das wertvollste Geschäft dahin.\n\nIm Januar 2012 beantragte Kodak in den USA Gläubigerschutz. 2013 kam das Unternehmen deutlich kleiner und auf kommerziellen Druck ausgerichtet aus dem Verfahren heraus.\n\n$$Ein profitables Geschäft zu schützen ist vernünftig; eine neue Technik aber nur deshalb zurückzuhalten, weil sie heutige Gewinne bedroht, hält den Wandel nicht auf, sondern überlässt ihn anderen.$$\n\nKodak ist deshalb weniger ein Lehrstück über Dummheit als über ein echtes Dilemma: Die Zahlen der Manager stimmten, nur hielt sich der Markt nicht an ihren Zeitplan.\n\n&&Welche Gewohnheit, die heute gut funktioniert, schützt du vielleicht zu sorgfältig vor jeder Veränderung?&&",
+          "hook": "Kodak baute 1975 eine Digitalkamera – warum traf ausgerechnet das digitale Zeitalter Kodak so hart?",
+          "punchline": "Kodak hatte die Digitalkamera früh im Labor und verlor trotzdem den Anschluss ans digitale Zeitalter.",
+          "thirty_sec": "Wusstest du, dass eine der ersten Digitalkameras 1975 bei Kodak gebaut wurde? Sie war so groß wie ein Toaster und brauchte 23 Sekunden, um ein einziges Schwarz-Weiß-Bild auf Kassette zu speichern. Das Management blieb zurückhaltend, denn Film brachte enorme Gewinne und die Technik war noch weit von Filmqualität entfernt. Später verkaufte Kodak durchaus Digitalkameras, fand aber kein so profitables Modell wie den Film. 2012 beantragte das Unternehmen Gläubigerschutz.",
+          "question": "Woran merkt man, dass es Zeit ist, ein funktionierendes Geschäft für etwas Neues zu riskieren?",
+          "key_contrast": "Sichere Gewinne gegen den nächsten Wandel"
+        }
+      }
+    }
+  ],
+  "ingested_at": "2026-11-19T10:53:25.338Z",
+  "ingested_story_ids": [
+    2401
+  ]
+}

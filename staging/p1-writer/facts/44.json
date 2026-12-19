@@ -1,0 +1,254 @@
+{
+  "book_no": 44,
+  "title": "The Obstacle Is the Way",
+  "authors": [
+    "Ryan Holiday"
+  ],
+  "year": "2014",
+  "sources": [
+    "https://archive.org/download/the-obstacle-is-the-way-2014-ryan-holiday/The%20Obstacle%20Is%20the%20Way%20(2014)%20-%20Ryan%20Holiday_djvu.txt",
+    "https://www.nasa.gov/missions/project-mercury/mercury-atlas-6",
+    "https://en.wikipedia.org/wiki/Mercury-Atlas_6",
+    "https://app.heroic.us/note/the-obstacle-is-the-way-ryan-holiday",
+    "https://www.gutenberg.org/cache/epub/17090/pg17090.txt",
+    "https://en.wikipedia.org/wiki/John_D._Rockefeller",
+    "https://en.wikipedia.org/wiki/Panic_of_1857",
+    "https://brieflane.com/en/books/the-obstacle-is-the-way"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "In the chapter 'Control Your Emotions', Holiday writes that when America raced to send the first men into space, the astronauts were trained in one skill more than any other: the art of not panicking.",
+      "source": "book full text (archive.org djvu), chapter 'Control Your Emotions'",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "The chapter's epigraph is attributed to Publius Syrus: 'Would you have a great empire? Rule over yourself.'",
+      "source": "book full text, chapter epigraph (attribution not checked on Quote Investigator)",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "Holiday lists what panicked people do: they override systems, disregard procedures, ignore rules, deviate from the plan and stop thinking clearly.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "Holiday writes that at 150 miles above Earth, in a spaceship smaller than a VW, panic is suicide.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "According to the book, before the first launch NASA re-created the day for the astronauts step by step, hundreds of times, from what they would have for breakfast to the ride to the airfield, in a graded series of 'exposures', holding back nothing but the liftoff itself.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "Holiday writes: 'Uncertainty and fear are relieved by authority. Training is authority.'",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "Kitaba göre: John Glenn, the first American to orbit the Earth, kept his heart rate under a hundred beats per minute while in space.",
+      "source": "book full text; same sentence quoted on app.heroic.us note",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "The book says Glenn 'spent nearly a day in space'. NASA records the flight as 4 hours, 55 minutes, 23 seconds. The book's duration is wrong.",
+      "source": "book full text vs nasa.gov Mercury-Atlas 6 page",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "Wikipedia's Mercury-Atlas 6 article states that at liftoff Glenn's pulse rate climbed to 110 beats per minute. This qualifies the book's 'under a hundred' claim for the launch moment.",
+      "source": "en.wikipedia.org/wiki/Mercury-Atlas_6 (secondary)",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "Holiday says Glenn had what Tom Wolfe later called 'the Right Stuff'.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "Holiday writes that the question for astronauts was not how skilled a pilot you are, but 'Can you keep an even strain?', can you fight the urge to panic and focus only on what you can change.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Holiday names the Greek word apatheia: calm equanimity from the absence of irrational or extreme emotions, not the loss of feeling altogether.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "Holiday asks: 'Does getting upset provide you with more options?' and says an emotion that cannot change the situation is likely unhelpful.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "Holiday says no one said you cannot feel it or cry; the point is not to confuse emoting about a problem with dealing with it.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f15",
+      "claim": "Holiday suggests repeating 'I am not going to die from this' when anxiety starts.",
+      "source": "book full text",
+      "confidence": "high"
+    },
+    {
+      "id": "f16",
+      "claim": "NASA: Friendship 7 (Mercury-Atlas 6) launched February 20, 1962 from Cape Canaveral, made 3 orbits, and lasted 4 hours, 55 minutes, 23 seconds.",
+      "source": "nasa.gov Mercury-Atlas 6",
+      "confidence": "high"
+    },
+    {
+      "id": "f17",
+      "claim": "NASA: a yaw attitude control jet apparently clogged at the end of the first orbit, and Glenn switched from the automatic system to manual fly-by-wire control.",
+      "source": "nasa.gov Mercury-Atlas 6; Wikipedia adds he flew fly-by-wire for the rest of the flight",
+      "confidence": "high"
+    },
+    {
+      "id": "f18",
+      "claim": "NASA: a faulty switch signal suggested the heat shield clamp had released early; the retropack was kept on during reentry as a precaution, and the signal was later found to be false.",
+      "source": "nasa.gov Mercury-Atlas 6; Wikipedia names the sensor 'Segment 51' and says tracking sites asked Glenn to confirm the landing-bag deploy switch was off",
+      "confidence": "high"
+    },
+    {
+      "id": "f19",
+      "claim": "During reentry Glenn radioed 'a real fireball outside' (flight transcript as cited in search results; not read in full).",
+      "source": "mercury6.spacelog.org search snippet only",
+      "confidence": "low"
+    },
+    {
+      "id": "f20",
+      "claim": "Kitaba göre: before he was an oilman, Rockefeller was a bookkeeper and aspiring investor, a small-time financier in Cleveland, Ohio; he took his first job in 1855 at sixteen, at fifty cents a day.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f21",
+      "claim": "Kitaba göre: Rockefeller celebrated the day of his first job as 'Job Day' for the rest of his life.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f22",
+      "claim": "Rockefeller's own memoir dates his first job to September 26, 1855, at Hewitt & Tuttle, a wholesale produce commission and forwarding firm on the Cleveland docks; no pay was discussed when he was hired.",
+      "source": "Random Reminiscences of Men and Events (1909), Project Gutenberg text, 'Starting at Work'",
+      "confidence": "high"
+    },
+    {
+      "id": "f23",
+      "claim": "Rockefeller's memoir: in January 1856 Mr. Tuttle gave him $50 for his first three months; the next year he earned $25 a month, and when the firm's bookkeeper left he took over the bookkeeping for $500 a year.",
+      "source": "Random Reminiscences, 'Starting at Work'",
+      "confidence": "high"
+    },
+    {
+      "id": "f24",
+      "claim": "Rockefeller's memoir: the firm shipped by rail, canal and lake; he collected rents, and gradually the auditing of accounts and passing on all bills was left to him.",
+      "source": "Random Reminiscences, 'Starting at Work'",
+      "confidence": "high"
+    },
+    {
+      "id": "f25",
+      "claim": "Wikipedia gives Rockefeller's birth date as July 8, 1839; the Panic of 1857 is dated from August 24, 1857, so he was eighteen when it began.",
+      "source": "en.wikipedia.org John_D._Rockefeller; Panic_of_1857 (derived)",
+      "confidence": "high"
+    },
+    {
+      "id": "f26",
+      "claim": "Kitaba göre: the Panic of 1857 was a massive national financial crisis that originated in Ohio and hit Cleveland particularly hard; businesses failed, grain prices plummeted, westward expansion halted, and a depression lasted several years.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f27",
+      "claim": "Wikipedia: the panic began August 24, 1857 when the Ohio-based Ohio Life Insurance and Trust Company announced its New York branch had suspended payments; grain fell from about $2.19 a bushel in 1855 to $0.80 by 1858; westward expansion essentially halted; the Great Lakes region was hit hardest. Wikipedia's timing of the recovery is mixed (levelling off by 1859, full recovery delayed to 1861).",
+      "source": "en.wikipedia.org/wiki/Panic_of_1857",
+      "confidence": "medium"
+    },
+    {
+      "id": "f28",
+      "claim": "The book calls 1857 'the greatest market depression in history'; this is Holiday's overstatement and is not supported by the sources read.",
+      "source": "book full text vs Wikipedia Panic_of_1857",
+      "confidence": "medium"
+    },
+    {
+      "id": "f29",
+      "claim": "Holiday writes that Rockefeller could have pulled out, or quit finance for a less risky career, but had sangfroid: 'He could keep his head while he was losing his shirt.'",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f30",
+      "claim": "Kitaba göre: instead of bemoaning the upheaval, Rockefeller treated it as a chance to learn, 'a baptism in the market'; he quietly saved his money and watched what others did wrong.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f31",
+      "claim": "Kitaba göre: the lesson Rockefeller took was that the market was unpredictable and often vicious, that speculation led to disaster, and that he should ignore the 'mad crowd'.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f32",
+      "claim": "Kitaba göre: at twenty-five, investors offered about $500,000 for him to place in oil wells; he toured the nearby oil fields and a few days later returned to Cleveland empty-handed, having invested nothing, and refunded the money. Not checked against an independent source.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "medium"
+    },
+    {
+      "id": "f33",
+      "claim": "Kitaba göre: within twenty years of 1857 Rockefeller alone controlled 90 percent of the oil market. Wikipedia: by the end of the 1870s Standard Oil was refining over 90% of the oil in the U.S. (refining, not the whole market).",
+      "source": "book full text; en.wikipedia.org John_D._Rockefeller",
+      "confidence": "medium"
+    },
+    {
+      "id": "f34",
+      "claim": "Kitaba göre: Rockefeller was a notoriously difficult witness for federal prosecutors, never rising to the bait or getting upset.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f35",
+      "claim": "Holiday says this calm was learned, not inborn, and that it began in the 1857 crisis, in what Rockefeller called 'the school of adversity and stress' (Rockefeller quote not verified outside the book).",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "medium"
+    },
+    {
+      "id": "f36",
+      "claim": "Holiday quotes Rockefeller: 'Oh, how blessed young men are who have to struggle for a foundation and beginning in life' and his gratitude for 'three and half years of apprenticeship'. The line is not in Random Reminiscences; web search traces it only to Chernow's Titan via reader highlights. Unverified quote.",
+      "source": "book full text; web search",
+      "confidence": "low"
+    },
+    {
+      "id": "f37",
+      "claim": "Rockefeller's memoir: 'Since 1857 I can remember all the great panics', and he names the panic of 1907 as the most trying.",
+      "source": "Random Reminiscences, 'Panic Experiences'",
+      "confidence": "high"
+    },
+    {
+      "id": "f38",
+      "claim": "Holiday: many people lived through the same bad times, but few reacted as Rockefeller did; what matters is not what obstacles are but how we see them and whether we keep our composure.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "high"
+    },
+    {
+      "id": "f39",
+      "claim": "The book calls Rockefeller's father an alcoholic criminal who abandoned the family; not checked against an independent source.",
+      "source": "book full text (archive.org djvu), chapter 'The Discipline of Perception'",
+      "confidence": "low"
+    }
+  ]
+}

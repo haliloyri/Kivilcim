@@ -1,0 +1,52 @@
+{
+  "story_id": 2405,
+  "kind": "anecdote",
+  "book": { "title": "", "author": "", "year": "" },
+  "confidence": "medium",
+  "confidence_note": "Casualty figures vary by source; only 'tens of thousands dead on both sides' is used [F6]. The exact wording of Churchill's resignation letter varies between 1915 press reports, so it is paraphrased, not quoted [F9]. The commission's phrase is available only in translation ('half-hearted and hesitant'), so it is not set as a quotation [F10]. Not in the fact pack and therefore dropped from the old text: 'the job he loved most'; 'plenty of people in Westminster decided his career was over' / 'many thought his career was finished' (also the approved opening angle); Churchill 'pressed the War Council hard' / 'led the effort to convince' it (pack: he backed the plan); the ships reaching the mines 'in the afternoon'; 'heavy fire' from the batteries; Mustafa Kemal driving back 'the Anzacs' (pack: the advancing troops) and holding the front 'for months' (pack: three months); commanders' caution 'cost the Allies dearly'; 'Britain facing defeat' in 1940; 'trenches' in the summaries; the Turkish-reader framing paragraph of the old tr text.",
+  "facts": [
+    "Churchill was First Lord of the Admiralty, the political head of the Royal Navy, from 1911 to May 1915. After Russia asked for help he backed a plan to attack the Dardanelles, and the cabinet approved it. [F1][F2]",
+    "On 13 January 1915 the War Council approved the Carden plan: battleships would silence the forts step by step while minesweepers and support ships advanced slowly, with Constantinople as the goal. First Sea Lord Fisher had reservations about a purely naval operation. [F2]",
+    "On the night of 7 to 8 March 1915 the Ottoman minelayer Nusret laid the 11th mine line, 26 mines parallel to the shore, in Erenköy Bay; this line proved decisive on 18 March. [F3]",
+    "On 18 March 1915 an Anglo-French battleship fleet under de Robeck tried to force the strait; Bouvet, Irresistible and Ocean sank; Inflexible, Gaulois, Suffren and Agamemnon were badly damaged; the fleet withdrew at about 17:00. The Allies never tried the naval attack again. Turkey commemorates the day as the Çanakkale Naval Victory. [F4]",
+    "Corporal Seyit is remembered as the symbol of the gunners in the forts who fought the battleship fleet. [F4]",
+    "On 25 April 1915 the Allies landed on Gallipoli. Lieutenant Colonel Mustafa Kemal, commanding the 19th Division, took the initiative that morning, pushed the advancing troops back toward the shore, set up his headquarters at Kemalyeri (until 17 May) and, according to Liman von Sanders' memoirs, held the Arıburnu front for three months. [F5]",
+    "Tens of thousands died on both sides; figures vary by source. [F6]",
+    "Anzac and Suvla were evacuated in December 1915 and Helles on 8–9 January 1916; the last Allied troops left in January 1916. [F7]",
+    "Fisher resigned on 15 May 1915; Asquith formed a coalition; the Conservatives demanded Churchill's removal from the Admiralty. He was removed in May 1915 and given the symbolic post of Chancellor of the Duchy of Lancaster. [F8]",
+    "On 11 November 1915 he resigned from the government in a letter to Asquith saying, in substance, that time would vindicate his administration at the Admiralty (paraphrase only). [F9]",
+    "He went to the Western Front and from 1 January to May 1916 commanded the 6th Royal Scots Fusiliers as a lieutenant colonel, at Ploegsteert in Belgium. [F9]",
+    "The Dardanelles Commission's first report, March 1917, put the main responsibility on Asquith, Kitchener and Churchill, and criticised Churchill for insisting on a purely naval operation despite half-hearted and hesitant expert opinion; Churchill argued that he had less authority. [F10]",
+    "History.com: the incompetence and hesitation of military commanders also weakened the campaign, and Churchill became the scapegoat, rightly or wrongly. Churchill defended the plan for years. [F11]",
+    "In July 1917 he became Minister of Munitions in Lloyd George's government. He became Prime Minister on 10 May 1940 and served 1940–1945 and 1951–1955. [F12]"
+  ],
+  "scene_details": [
+    "A minelayer laying 26 mines in a line parallel to the shore at night. [F3]",
+    "Three battleships named in the order they sank: Bouvet, Irresistible, Ocean; the fleet turning back at about five. [F4]",
+    "A resignation letter to Asquith. [F9]",
+    "A battalion at Ploegsteert, Belgium. [F9]"
+  ],
+  "tension": "The minister who backed forcing the Dardanelles by ship loses the Admiralty after the Ottoman defence holds; an official inquiry later weighs how much of the failure was his.",
+  "opening_idea": "Churchill moved out of the Admiralty into a symbolic post because the Conservatives joining the coalition asked for it; the cause lies in the Dardanelles.",
+  "lessons": [
+    {
+      "idea": "When the people who know the work agree only half-heartedly, treat the hesitation as information and ask what worries them before going ahead.",
+      "anchor": "Fisher's reservations and the commission's criticism of pressing a purely naval operation despite half-hearted and hesitant expert opinion. [F2][F10]",
+      "example": "An electrician says the old wiring 'should probably cope' with a new oven."
+    }
+  ],
+  "reflect": [],
+  "reflect_final": "Which decision are you about to make where someone who knows more than you agreed only reluctantly?",
+  "use_cases": [
+    { "situation": "The specialist on your team says a launch plan 'could work'.", "move": "Mention that an inquiry faulted Churchill for pushing a naval attack despite hesitant expert advice, then ask what worries the specialist most.", "context": "meeting" },
+    { "situation": "A colleague hesitates before signing off on your proposal.", "move": "Name the hesitation and ask for the one change they would want before putting their name on it.", "context": "oneonone" },
+    { "situation": "You are about to override a mechanic's mild doubt.", "move": "Ask one more question before deciding: what would make them fully comfortable.", "context": "self" }
+  ],
+  "pocket_idea": "The Dardanelles inquiry faulted pushing past hesitant experts; ask what worries them before you push on.",
+  "conversation_variants": {
+    "punchline_idea": "Removed from the Admiralty over the Dardanelles, he commanded a battalion in Belgium and was back in government two years later.",
+    "thirty_sec_idea": "Churchill backs the naval plan; the Ottoman defence holds on 18 March and at Gallipoli; he loses the Admiralty, resigns, commands a battalion; the inquiry shares blame; Prime Minister in 1940.",
+    "question_idea": "When did you go ahead despite a lukewarm yes?",
+    "key_contrast_idea": "Admiralty to battalion"
+  }
+}

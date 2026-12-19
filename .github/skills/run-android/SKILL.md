@@ -39,4 +39,4 @@ npx expo run:android
 
 - If Metro bundler port is busy: `npx expo start --port 8082`
 - If native build fails: run `npx expo prebuild --platform android --clean` first
-- For build environment issues, see [ANDROID_APK_REHBERI.md](../../../ANDROID_APK_REHBERI.md)
+- For build environment issues, see [ANDROID_APK_REHBERI.md](../../../albor-proje-dokumanlari/ANDROID_APK_REHBERI.md)

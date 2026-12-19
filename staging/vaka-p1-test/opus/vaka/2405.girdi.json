@@ -1,0 +1,126 @@
+{
+  "story_id": 2405,
+  "version": "VAKA1",
+  "sensitive": 0,
+  "flag_note": null,
+  "format_now": "legacy",
+  "batch_file": "staging/batch-VAKA-005.json",
+  "queue_title": "Winston Churchill: Gelibolu'dan Basbakanliga",
+  "topic": {
+    "id": "K-009",
+    "hat": "tarih",
+    "baslik": "Winston Churchill: Gelibolu'dan Başbakanlığa",
+    "olay": "Bahriye Nazırı Churchill, 1915 Çanakkale (Gelibolu) harekâtının başlıca savunucularındandı. Harekât başarısız oldu, Churchill görevden ayrıldı ve bir süre cephede subay olarak görev yaptı. 1940'ta başbakan oldu.",
+    "acilis": "Görevden ayrıldığı gün; kariyerinin bittiği yorumları.",
+    "ders": "Büyük bir hatayı sahiplenmek, geri dönüşün ilk adımıdır.",
+    "risk": "Tarihî siyasetçi; Çanakkale Türk okur için hassas, anlatı dengeli olmalı.",
+    "durum": "staging/batch-VAKA-005.json"
+  },
+  "sources": [
+    "https://winstonchurchill.org/the-life-of-churchill/rising-politician/1910-1919/autumn-1915-age-41/",
+    "https://archives.chu.cam.ac.uk/?p=3063",
+    "https://canakkaletarihialan.gov.tr/en/canakkale-battles/naval-battles",
+    "https://www.history.com/articles/winston-churchills-world-war-disaster",
+    "https://www.gov.uk/government/history/past-prime-ministers/winston-churchill",
+    "https://paperspast.natlib.govt.nz/newspapers/DOM19170310.2.56",
+    "https://www.mentalfloss.com/article/61067/wwi-centennial-british-plan-naval-attack-dardanelles",
+    "https://canakkaletarihialan.gov.tr/en/visit/martyrs-and-monuments/kemalyeri-scrubby-knoll-monolith",
+    "https://paperspast.natlib.govt.nz/newspapers/DOM19151115.2.26.11"
+  ],
+  "fact_pack": [
+    {
+      "id": "F1",
+      "text": "Churchill 1911'den Mayıs 1915'e kadar First Lord of the Admiralty (Bahriye Nazırı; Kraliyet Donanması'nın siyasi başı). Rusya'nın yardım talebinin ardından Çanakkale Boğazı'na saldırı planını destekledi; kabine onayladı. [Churchill Archives Centre, History.com, gov.uk]"
+    },
+    {
+      "id": "F2",
+      "text": "Savaş Konseyi 13 Ocak 1915'te Carden planını (zırhlıların tabyaları adım adım susturması, mayın tarayıcılar ve destek gemileriyle yavaş ilerleyiş; hedef İstanbul) onayladı. Birinci Deniz Lordu Fisher salt deniz harekâtına çekinceliydi. [Mental Floss WWI centennial; Papers Past 1917 rapor özeti]. Rusya'nın yardım talebi: [Churchill Archives Centre]."
+    },
+    {
+      "id": "F3",
+      "text": "Nusret mayın gemisi 7/8 Mart 1915 gecesi Erenköy Koyu'na kıyıya paralel 26 mayınlık 11. mayın hattını döşedi; bu hat 18 Mart'ta belirleyici oldu. [canakkaletarihialan.gov.tr]"
+    },
+    {
+      "id": "F4",
+      "text": "18 Mart 1915: de Robeck komutasındaki İngiliz-Fransız zırhlı filosu Boğaz'ı zorladı; Bouvet, Irresistible ve Ocean battı; Inflexible, Gaulois, Suffren, Agamemnon ağır hasar aldı; filo yaklaşık 17:00'de geri çekildi. Müttefikler deniz saldırısını bir daha denemedi. Türkiye'de 18 Mart Çanakkale Deniz Zaferi olarak anılır. [canakkaletarihialan.gov.tr, Churchill Archives Centre] Seyit Onbaşı (Corporal Seyit) tabyalarda zırhlı filoya karşı savaşan topçuların simgesi olarak anılır. [canakkaletarihialan.gov.tr naval battles]"
+    },
+    {
+      "id": "F5",
+      "text": "25 Nisan 1915 Gelibolu çıkarmaları. 19. Tümen komutanı Yarbay Mustafa Kemal 25 Nisan sabahı inisiyatif alıp ilerleyen birlikleri kıyıya doğru geri itti, Kemalyeri'nde karargâh kurdu (17 Mayıs'a kadar) ve Arıburnu cephesini üç ay tuttu (Liman von Sanders anılarına atıfla). [canakkaletarihialan.gov.tr Kemalyeri; History.com]"
+    },
+    {
+      "id": "F6",
+      "text": "Kayıplar: History.com her iki tarafta yaklaşık 250.000 kayıp, müttefik ölü 46.000, Türk ölü 65.000 verir; diğer kaynaklarda rakamlar değişir. Metinde 'iki tarafta on binlerce ölü' denildi."
+    },
+    {
+      "id": "F7",
+      "text": "Tahliye: Anzak/Suvla Aralık 1915, Seddülbahir/Helles 8-9 Ocak 1916; son müttefik birlikler Ocak 1916'da ayrıldı. [History.com, Churchill Archives Centre]"
+    },
+    {
+      "id": "F8",
+      "text": "Fisher 15 Mayıs 1915'te istifa etti; Asquith koalisyon hükümeti kurdu; Muhafazakârlar Churchill'in Admiralty'den alınmasını istedi. Churchill Mayıs 1915'te görevden alındı ve sembolik Chancellor of the Duchy of Lancaster görevine getirildi. [Churchill Archives Centre, History.com, ICS]"
+    },
+    {
+      "id": "F9",
+      "text": "11 Kasım 1915'te Asquith'e yazdığı mektupla hükümetten istifa etti; 1915 basın aktarımlarında mektup 'Time will vindicate my administration at/of the Admiralty' cümlesini içerir (kesin ifade aktarımlar arasında küçük farklılık gösterir; metinde yalnızca paraphrase). Batı Cephesi'ne gitti; 1 Ocak 1916'dan itibaren (Mayıs 1916'ya kadar) yarbay rütbesiyle 6th Royal Scots Fusiliers taburuna komuta etti (tabur Belçika'da Ploegsteert'te). [International Churchill Society, Papers Past 15 Kasım 1915]"
+    },
+    {
+      "id": "F10",
+      "text": "Dardanelles Commission ilk raporu Mart 1917: asıl sorumluluk Asquith, Kitchener ve Churchill'de; Churchill'i, 'yarım ağızlı ve tereddütlü' uzman görüşüne rağmen salt deniz harekâtında ısrar etmekle eleştirdi; Churchill daha az yetkisi olduğunu savundu. [Papers Past, 10 Mart 1917 kablo özetleri]"
+    },
+    {
+      "id": "F11",
+      "text": "History.com: harekâtı askeri komutanların beceriksizliği ve tereddüdü de zayıflattı; Churchill 'haklı ya da haksız' günah keçisi oldu. Churchill planı yıllarca savundu."
+    },
+    {
+      "id": "F12",
+      "text": "Temmuz 1917'de Lloyd George hükümetinde Mühimmat Bakanı (Minister of Munitions). 1940'ta başbakan (10 Mayıs 1940); 1940-1945 ve 1951-1955. [History.com, gov.uk]"
+    }
+  ],
+  "old": {
+    "tr": {
+      "title": "Churchill ve Çanakkale: Yenilgiden Başbakanlığa",
+      "description": "Çanakkale'de Osmanlı savunması kazandı; harekâtın en ateşli savunucusu Churchill ise görevini kaybetti ve uzun yıllar sonra başbakanlığa yükseldi.",
+      "hook": "Çanakkale'yi geçmeyi en çok isteyen İngiliz bakan görevini kaybetti, ama hikâyesi orada bitmedi.",
+      "one_minute_summary": "18 Mart 1915'te Çanakkale Boğazı'nı zorlayan İngiliz-Fransız filosu, Nusret'in döşediği mayınlar ve kıyı tabyalarının ateşi karşısında geri çekildi. Ardından gelen Gelibolu çıkarmasında Mustafa Kemal'in de aralarında bulunduğu Osmanlı komutanları cepheyi aylarca tuttu ve İtilaf kuvvetleri sonunda yarımadadan ayrıldı. Bu harekâtı Londra'da en çok savunan isim Bahriye Nazırı Winston Churchill'di. Bahriye'den alındı, hükümetten istifa etti ve bir süre Batı Cephesi'nde tabur komuta etti. Savaş sırasında kurulan bir komisyon sorumluluğu onunla birlikte birkaç lidere yükledi. Churchill siyasete döndü ve 1940'ta başbakan oldu.",
+      "content": "Mart 1915'te bir gece, Osmanlı mayın gemisi Nusret, Çanakkale Boğazı'ndaki Erenköy Koyu'na kıyıya paralel bir hat halinde 26 mayın bıraktı. Bu hat on gün sonra belirleyici olacaktı. 18 Mart sabahı, İngiliz ve Fransız zırhlılarından oluşan büyük bir filo Boğaz'ı zorlamak için ilerledi. Tabyalardaki topçular saatlerce ateş etti; Seyit Onbaşı gibi isimler bugün hâlâ o günün simgesi olarak anılıyor. Öğleden sonra gemiler o sessiz mayın hattına girdi. Bouvet, Irresistible ve Ocean battı, başka zırhlılar ağır yara aldı. Akşamüstü filo geri çekildi ve Boğaz'ı denizden geçmek bir daha denenmedi. Bu tarih bugün Türkiye'de Çanakkale Deniz Zaferi olarak anılıyor.\n\nLondra'da bu planın en ateşli savunucusu, Bahriye Nazırı Winston Churchill'di. Rusya'nın yardım istemesinin ardından savaş konseyini, Boğaz'ın yalnızca savaş gemileriyle aşılabileceğine ikna etmede başı çekmişti. Plana göre zırhlılar tabyaları tek tek susturacak, mayın tarama gemileri yolu açacak ve filo İstanbul önlerine ulaşacaktı. Birinci Deniz Lordu Fisher, yani donanmanın meslekten başı, ciddi kuşkular taşıyordu, ama konsey deniz harekâtını onayladı.\n\nDeniz yolu kapanınca kara savaşı başladı. 25 Nisan'da İtilaf askerleri Gelibolu Yarımadası'na çıktı. Aynı gün Arıburnu'nda 19. Tümen'le tepelere yetişen Mustafa Kemal, ilerleyen birlikleri kıyıya doğru geri itti ve o cepheyi aylarca tuttu. İki tarafta da on binlerce asker hayatını kaybetti. Ocak 1916'da İtilaf kuvvetlerinin son birlikleri yarımadadan çekildi. ##Çanakkale'nin sonucunu Londra'daki planların zaafı kadar, yurdunu aylarca savunan Osmanlı askerlerinin kararlılığı belirledi.##\n\nLondra'da ise faturanın büyük kısmı Churchill'e kesildi. Mayıs 1915'te Fisher istifa etti ve hükümet koalisyona dönüştü. Hükümete katılan Muhafazakârlar onun Bahriye'den uzaklaştırılmasını istiyordu; Churchill sonunda neredeyse yetkisiz bir göreve kaydırıldı. Kasımda hükümetten de istifa etti. Başbakan Asquith'e yazdığı mektupta, zamanın Bahriye'deki icraatını haklı çıkaracağını yazdı. Ardından Batı Cephesi'ne gitti ve orada birkaç ay boyunca bir piyade taburuna yarbay olarak komuta etti. Pek çok kişi siyasi kariyerinin bittiğini düşünüyordu.\n\nSuçun ne kadarının ona ait olduğu hâlâ tartışılıyor. Savaş sırasında kurulan Çanakkale Komisyonu, 1917'deki ilk raporunda asıl sorumluluğu Başbakan Asquith, Savaş Bakanı Kitchener ve Churchill arasında paylaştırdı. Churchill'i, uzmanların çekingen görüşlerine rağmen deniz harekâtında ısrar etmekle eleştirdi. Sahadaki gecikmeler ve komutanların tereddütleri de sonucu etkiledi. Churchill ise planın doğru olduğunu yıllarca savundu.\n\nKomisyon raporunun yayımlandığı yıl Mühimmat Bakanı olarak hükümete döndü. 1940'ta, İkinci Dünya Savaşı'nın en zor günlerinde Birleşik Krallık'ın başbakanı oldu.\n\nTürk okuru için bu hikâyenin iki yüzü var. Londra'da bir kariyeri neredeyse bitiren harekât, burada bir milletin direnişinin simgesi. Churchill'in dönüşü ne kadar etkileyici olsa da, o harekâtın bedeli iki taraftan da yarımadada kalan askerlerle birlikte hatırlanıyor.\n\n$$Uzmanların çekincesini coşkuyla aşan bir lider yanılırsa, bedeli yalnızca kendisi ödemez; yenilgiden sonra dönüş mümkündür, ama o bedel hikâyeden silinmez.$$\n\n&&Bir liderin, bedelini başkalarının da ödediği bir hatanın ardından yeniden güven kazanması için neye ihtiyacı vardır?&&",
+      "punchline": "Çanakkale yüzünden Bahriye'den alınan Churchill, cephede tabur komuta ettikten sonra 1940'ta başbakan oldu.",
+      "thirty_sec": "Biliyor muydun? Çanakkale Boğazı'nı yalnızca savaş gemileriyle geçme planının Londra'daki en ateşli savunucusu Winston Churchill'di. 18 Mart 1915'te İtilaf filosu, Nusret'in döşediği mayınlara ve kıyı tabyalarına yenildi; ardından gelen kara savaşında da Osmanlı askerleri yarımadayı aylarca savundu. Churchill Bahriye Nazırlığından alındı, bir süre Batı Cephesi'nde tabur komuta etti. Yine de siyasete geri döndü ve 1940'ta başbakan oldu.",
+      "question": "Uzmanlar tereddüt ederken bir liderin kendi inancına güvenmesi ne zaman doğru olur?",
+      "key_contrast": "Londra'da hata, Çanakkale'de zafer"
+    },
+    "en": {
+      "title": "Churchill After Gallipoli",
+      "description": "The Dardanelles campaign cost Churchill his place at the Admiralty, and it took him a quarter of a century to reach Downing Street.",
+      "hook": "In 1915, many in London believed the Dardanelles had finished Winston Churchill for good.",
+      "one_minute_summary": "A few months after losing the Admiralty, Winston Churchill was leading an infantry battalion in the trenches of the Western Front. His fall had begun in the Dardanelles. As First Lord of the Admiralty, he had championed a naval breakthrough there, but on 18 March 1915 Ottoman mines and coastal guns stopped the Allied fleet, and Ottoman troops later held the Gallipoli peninsula until the Allies withdrew. A wartime inquiry blamed him alongside Asquith and Kitchener. Churchill rebuilt his career step by step and in 1940 became Prime Minister.",
+      "content": "In May 1915, Winston Churchill lost the job he loved most. Lord Fisher, the First Sea Lord, had just resigned. Prime Minister Asquith was forming a coalition, and the Conservatives joining it wanted Churchill out of the Admiralty. He was handed a post with almost nothing to do, and plenty of people in Westminster decided his career was over.\n\nThe cause was the Dardanelles. After Russia appealed to its allies for help, Churchill had pressed the War Council hard for a purely naval attack on the straits. On paper, the battleships would knock out the forts one by one, minesweepers would clear a path, and the fleet would sail on to Constantinople. Fisher, the navy's senior professional, had serious misgivings. The council approved the operation anyway.\n\nThe Ottoman defenders were ready for it. One night in March 1915, the minelayer Nusret slipped into Erenköy Bay and laid 26 mines in a line along the shore. On 18 March, the Allied battleships came in under heavy fire from the coastal batteries, manned by gunners such as Corporal Seyit, whose name Turkey still honours. In the afternoon the ships reached Nusret's mines. Bouvet, Irresistible and Ocean went down, and by evening the attempt to force the straits by sea had been abandoned for good. Turks commemorate the day as the naval victory of Çanakkale.\n\nTroops went ashore on the Gallipoli peninsula on 25 April. That day at Arıburnu, Mustafa Kemal, commanding the 19th Division, took the initiative and drove the advancing Anzacs back toward the beach, then held that front for months. Tens of thousands died on each side before the last Allied soldiers left in January 1916. ##For the Ottoman soldiers who held those ridges, Gallipoli was a hard-won defence of their homeland, and Turkey still honours it that way.##\n\nChurchill took the brunt of the anger in London. That November he resigned from the government, telling Asquith in his letter that time would vindicate his record at the Admiralty. He crossed to the Western Front and, for several months, commanded an infantry battalion as a lieutenant colonel. He never conceded that the plan itself had been wrong.\n\nThe record is more mixed than either his critics or his admirers tend to allow. The Dardanelles Commission, a wartime inquiry, reported in 1917 that the main responsibility lay jointly with Asquith, the war minister Lord Kitchener and Churchill. It faulted Churchill for driving the naval attack forward when the expert advice he had was hesitant. Slow decisions and caution among commanders on the spot also cost the Allies dearly.\n\nWithin months of that report, he was back in government as Minister of Munitions. In 1940, with Britain facing defeat in a second world war, he became Prime Minister.\n\n$$Pushing past expert doubts is a gamble whose losses fall on many people, and even a remarkable comeback leaves that debt on the record.$$\n\n&&What do you think a leader owes the people affected by a decision that went badly wrong?&&",
+      "punchline": "The Ottoman defence at Çanakkale cost Churchill his job, though not, in the end, his career.",
+      "thirty_sec": "Picture London, May 1915. Winston Churchill, the minister behind the plan to force the Dardanelles with warships, is pushed out of the Admiralty. Ottoman mines and shore guns had wrecked the fleet's attack on 18 March, and Ottoman troops were holding Gallipoli. Churchill soon quits the government and goes to command a battalion in the trenches. An official inquiry later shares the blame among several leaders. In 1940, he becomes Prime Minister.",
+      "question": "How should a leader weigh expert doubts against a strong conviction of their own?",
+      "key_contrast": "London's blunder, Ottoman victory"
+    },
+    "es": {
+      "title": "Churchill tras los Dardanelos",
+      "description": "La derrota en los Dardanelos frente a la defensa otomana hundió a Churchill en 1915; tardó un cuarto de siglo en llegar a primer ministro.",
+      "hook": "Antes de liderar a su país en la Segunda Guerra Mundial, Churchill fue el político más señalado por los Dardanelos.",
+      "one_minute_summary": "Una comisión británica concluyó durante la guerra que el fracaso de los Dardanelos tenía tres responsables principales, y uno de ellos era Winston Churchill. Como jefe político de la Marina, había impulsado el intento de cruzar el estrecho con buques de guerra, frustrado el 18 de marzo de 1915 por las minas otomanas y las baterías de costa. Las tropas otomanas resistieron después en Galípoli hasta la retirada aliada. Churchill perdió su cargo, dejó el gobierno y combatió como oficial en el frente occidental. Con los años volvió a la primera línea política, y en 1940 fue nombrado primer ministro.",
+      "content": "Cuando Winston Churchill llegó a primer ministro del Reino Unido en 1940, en plena Segunda Guerra Mundial, todavía arrastraba el recuerdo de un fracaso que, un cuarto de siglo antes, casi acabó con su carrera: los Dardanelos.\n\nUna comisión creada durante la Primera Guerra Mundial para investigar aquel desastre publicó su primer informe en 1917. Según sus conclusiones, la responsabilidad principal era compartida entre el primer ministro Asquith, el ministro de la Guerra, lord Kitchener, y el propio Churchill. A este le reprochó haber empujado el ataque naval aunque los expertos tenían dudas. También pesaron los retrasos y la prudencia excesiva de algunos mandos sobre el terreno.\n\nChurchill era entonces Primer Lord del Almirantazgo, el jefe político de la Marina británica. Tras una petición de ayuda de Rusia, defendió más que nadie un plan para abrir el estrecho solo con buques. Los acorazados silenciarían los fuertes uno a uno, los dragaminas despejarían el paso y la flota se plantaría ante Constantinopla. El almirante Fisher, máximo responsable profesional de la Armada, tenía serias dudas. El Consejo de Guerra lo aprobó de todos modos.\n\nLos defensores otomanos no esperaban de brazos cruzados. Una noche de marzo de 1915, el minador Nusret fondeó 26 minas en la bahía de Erenköy, paralelas a la costa. Cuando la flota británica y francesa entró en el estrecho el 18 de marzo, primero recibió el fuego incesante de las baterías costeras, donde servían artilleros como el cabo Seyit, cuyo nombre Turquía aún recuerda. Después llegó a aquellas minas. El Bouvet, el Irresistible y el Ocean se fueron a pique. Nunca más se intentó forzar el paso por mar, y en Turquía esa jornada se celebra como la victoria naval de Çanakkale.\n\nEl 25 de abril, los aliados desembarcaron en la península de Galípoli. En Arıburnu, Mustafa Kemal, al frente de la 19.ª División, tomó la iniciativa, hizo retroceder a las tropas que avanzaban y sostuvo aquel frente durante meses. Murieron decenas de miles de hombres en cada bando antes de que los últimos aliados se marcharan en enero de 1916. ##Los soldados otomanos que resistieron en Çanakkale pesaron en el resultado al menos tanto como los fallos de quienes planearon el ataque en Londres.##\n\nPara Churchill, la caída llegó pronto. En mayo de 1915 dimitió Fisher, Asquith formó un gobierno de coalición y los conservadores exigieron su salida del Almirantazgo. Lo enviaron a un cargo casi decorativo. En noviembre renunció al gobierno y escribió a Asquith que el tiempo le daría la razón sobre su gestión. Nunca admitió que la idea fuera errónea y la defendió durante años. Luego se marchó al frente occidental, donde mandó durante unos meses un batallón de infantería como teniente coronel. Pocos meses después del informe de la comisión ya estaba de vuelta en el gobierno, como ministro de Municiones.\n\n$$Un líder que se impone a las advertencias de los especialistas apuesta también con vidas ajenas; si pierde, puede regresar, pero esas pérdidas siguen formando parte de su historia.$$\n\n&&¿Qué crees que necesita un líder para recuperar la confianza después de un error grave?&&",
+      "punchline": "Los Dardanelos le costaron a Churchill el Almirantazgo, pero su carrera política sobrevivió.",
+      "thirty_sec": "En 1940, Churchill se convirtió en primer ministro británico. Lo curioso es que veinticinco años antes muchos lo daban por acabado. Había sido el gran defensor de forzar los Dardanelos con buques de guerra, y el 18 de marzo de 1915 las minas y los cañones otomanos hundieron ese plan. Después, en Galípoli, los otomanos resistieron durante meses. Churchill perdió el Almirantazgo y acabó en las trincheras del frente occidental.",
+      "question": "¿Cuándo debería un líder seguir su propia convicción aunque los expertos duden?",
+      "key_contrast": "Fracaso británico, victoria otomana"
+    },
+    "de": {
+      "title": "Churchill nach Gallipoli",
+      "description": "Die Niederlage gegen die osmanische Verteidigung an den Dardanellen kostete Churchill 1915 sein Amt, aber nicht seine Zukunft.",
+      "hook": "Hättest du 1915 gewettet, dass dieser gestürzte Marineminister Großbritannien einmal durch einen Weltkrieg führt?",
+      "one_minute_summary": "In einer Nacht im März legte das osmanische Minenschiff Nusret in den Dardanellen Minen, die am 18. März 1915 drei alliierte Schlachtschiffe auf den Grund schickten. Der Seeangriff war damit gescheitert, und auch die anschließenden Landungen auf Gallipoli hielten die osmanischen Verteidiger monatelang auf, bis die Alliierten abzogen. In London traf die Kritik vor allem Winston Churchill, der den Angriff als Marineminister vorangetrieben hatte. Er verlor sein Amt und diente danach als Offizier an der Westfront. Später kehrte er in die Politik zurück und wurde 1940 Premierminister.",
+      "content": "Die Dardanellen sind eine schmale Meerenge zwischen der Ägäis und dem Marmarameer, und jenseits des Marmarameers, am Bosporus, lag die osmanische Hauptstadt Konstantinopel. Russland hatte seine Verbündeten um Hilfe gebeten, und in London warb niemand so leidenschaftlich wie Winston Churchill dafür, die Meerenge allein mit Kriegsschiffen aufzubrechen. Als Erster Lord der Admiralität war er politisch für die Royal Navy verantwortlich. Schlachtschiffe sollten die Forts nacheinander ausschalten, Minensucher den Weg räumen, und am Ende sollte die Flotte vor Konstantinopel erscheinen. Admiral Fisher, der oberste Marineoffizier, hielt wenig davon. Der Kriegsrat gab trotzdem grünes Licht.\n\nDie osmanische Verteidigung hatte sich vorbereitet. Im März 1915 legte das Minenschiff Nusret nachts in der Bucht von Erenköy 26 Minen, parallel zur Küste. Als die britisch-französische Flotte am 18. März angriff, hielten die Küstenbatterien stundenlang dagegen; Kanoniere wie Korporal Seyit werden in der Türkei bis heute verehrt. Am Nachmittag fuhren die Schiffe in Nusrets Minen. Die Bouvet, die Irresistible und die Ocean sanken, und die Admirale gaben den Durchbruch auf dem Seeweg endgültig auf. Für die Türkei ist dieser Tag der Seesieg von Çanakkale.\n\nAm 25. April gingen alliierte Truppen auf der Halbinsel Gallipoli an Land. Bei Arıburnu ergriff Mustafa Kemal, Kommandeur der 19. Division, sofort die Initiative und drängte die Angreifer zurück. Die Front dort hielt er monatelang. Zehntausende starben auf beiden Seiten, bevor die letzten Alliierten im Januar 1916 abzogen. ##Für die osmanischen Verteidiger war Gallipoli ein teuer erkämpfter Sieg, für Churchill, der den Angriff vorangetrieben hatte, ein tiefer Sturz.##\n\nDer Sturz kam schnell. Im Mai 1915 trat Fisher zurück, Asquith bildete eine Koalition, und die Konservativen bestanden darauf, dass Churchill die Admiralität räumte. Er bekam einen Posten fast ohne Einfluss. Im November verließ er die Regierung ganz und schrieb Asquith, die Zeit werde seine Arbeit an der Admiralität rechtfertigen. Die Idee selbst verteidigte er noch jahrelang. An der Westfront führte er einige Monate lang als Oberstleutnant ein Infanteriebataillon.\n\nDie Schuldfrage ist bis heute umstritten. Die Dardanellen-Kommission sah 1917 in ihrem ersten Bericht die Hauptverantwortung bei Asquith, Kriegsminister Kitchener und Churchill gemeinsam. Ihm hielt sie vor, den Flottenangriff gegen zögerliche Fachleute durchgedrückt zu haben. Auch Verzögerungen und übervorsichtige Kommandeure vor Ort trugen zum Scheitern bei.\n\nLange blieb Churchill nicht draußen. Als Munitionsminister kam er in die Regierung zurück, und 1940, als Großbritannien im Zweiten Weltkrieg mit dem Rücken zur Wand stand, wurde er Premierminister.\n\n$$Wer als Führungsperson die Bedenken von Fachleuten beiseiteschiebt, setzt auch das Schicksal anderer aufs Spiel, und selbst eine spätere Rückkehr ändert an diesem Einsatz nichts.$$\n\n&&Woran erkennst du, ob jemand aus einem großen Fehler wirklich gelernt hat?&&",
+      "punchline": "Nach dem Debakel an den Dardanellen brauchte Churchill ein Vierteljahrhundert bis ins Amt des Premierministers.",
+      "thirty_sec": "Stell dir vor, du bist 1915 britischer Marineminister und hast einen kühnen Plan durchgesetzt: Kriegsschiffe sollen die Dardanellen aufbrechen. Am 18. März scheitert die Flotte an osmanischen Minen und Küstenbatterien, und auch an Land, auf Gallipoli, halten die Osmanen monatelang stand. Genau das erlebte Winston Churchill. Er verlor sein Amt und ging als Offizier an die Front. Ein Vierteljahrhundert später wurde er trotzdem Premierminister.",
+      "question": "Was sollte eine Führungsperson tun, wenn ihre Entscheidung andere teuer zu stehen kam?",
+      "key_contrast": "Britische Niederlage, osmanischer Sieg"
+    }
+  }
+}

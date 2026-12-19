@@ -1,6 +1,6 @@
 ---
 name: hikaye-pipeline
-description: Albor hikâye üretim hattını çalıştırır. Kullan when: yeni hikâye üret, bekleyen hikâye var mı, sohbet varyantı eksik, yeni kitap ekle, kitap bul, batch doğrula, envanteri senkronla, hikâye kuyruğu, 4 dilde hikâye, paylaş içeriği, sohbette kullan içeriği. albor.db ve KITAP_HIKAYE_ENVANTERI.md ile çalışır.
+description: Albor hikâye üretim hattını çalıştırır. Kullan when: yeni hikâye üret, bekleyen hikâye var mı, sohbet varyantı eksik, yeni kitap ekle, kitap bul, batch doğrula, envanteri senkronla, hikâye kuyruğu, 4 dilde hikâye, paylaş içeriği, sohbette kullan içeriği. albor.db ve KUYRUK.md ile çalışır.
 ---
 
 # Hikâye Üretim Hattı
@@ -18,11 +18,12 @@ DB'ye dokunulmaz. Dry-run ve doğrulama serbesttir.
 | Soru | Kaynak |
 |---|---|
 | Ne **var**? | `assets/albor.db` |
-| Ne **üretilecek**? | `KITAP_HIKAYE_ENVANTERI.md` (`[ ]` satırlar) |
+| Ne **üretilecek**? | `albor-proje-dokumanlari/KUYRUK.md` (`[ ]` satırlar) |
 | Kurallar ne? | `references/uretim-kurallari.md` |
 | Çıktı biçimi ne? | `references/batch-semasi.md` |
 
-Envanter md'nin `[x]` satırları DB'den otomatik üretilir — elle düzenlemeyin.
+`albor-proje-dokumanlari/KITAP_HIKAYE_ENVANTERI.md` yalnızca insan için üretilen görünümdür (~110K token). **Okuma,
+düzenleme.** Tek kitabın durumu: `node scripts/story-pipeline/gap-report.mjs --book <list_no>`.
 
 ## Akış
 
@@ -35,14 +36,14 @@ node scripts/story-pipeline/gap-report.mjs
 ```
 
 Rapor `staging/reports/gap-report.md`'ye de yazılır ve **sonraki adımı** söyler.
-Envanter yoksa veya sayılar tutarsızsa önce senkronla:
+`albor-proje-dokumanlari/KUYRUK.md` yoksa veya sayılar tutarsızsa önce senkronla:
 
 ```bash
 node scripts/story-pipeline/sync-inventory.mjs
 ```
 
-`sync-inventory` kuyruk satırlarını asla silmez; DB'de karşılığı oluşan başlıkları
-`[ ]`'den `[x]`'e taşır. İlk çalıştırmada `../MyStories/HIKAYE_BASLIKLARI.md`'den
+`sync-inventory` bekleyen kuyruk satırlarını asla silmez; DB'de karşılığı oluşan başlıkları
+`albor-proje-dokumanlari/KUYRUK.md`'den düşer, envanter görünümünde `[x]` olarak gösterir. İlk çalıştırmada `../MyStories/HIKAYE_BASLIKLARI.md`'den
 bekleyen başlıkları devralır.
 
 ### 2. İşi seç — öncelik sırası
@@ -99,19 +100,19 @@ Kullanıcı onaylarsa ingest'i çalıştır, ardından **mutlaka**:
 node scripts/story-pipeline/sync-inventory.mjs
 ```
 
-Bu adım atlanırsa envanter ile DB ayrışır.
+Bu adım atlanırsa kuyruk ile DB ayrışır.
 
 ## Script referansı
 
 | Script | Ne yapar | DB'ye yazar? |
 |---|---|---|
 | `gap-report.mjs` | Bekleyen işi listeler, sonraki adımı söyler | ✗ |
-| `sync-inventory.mjs` | Envanter md'yi DB ile senkronlar | ✗ (md yazar) |
+| `sync-inventory.mjs` | `albor-proje-dokumanlari/KUYRUK.md` ve envanter görünümünü DB ile senkronlar | ✗ (md yazar) |
 | `validate-batch.mjs` | Yeni batch'i kabul kriterlerine göre denetler | ✗ |
 | `audit-translations.mjs` | **Mevcut** çevirilerdeki kusurları tarar | ✗ |
 | `ingest-batch.mjs` | Staging → DB | ✓ yalnızca `--confirm` ile, yedek alarak |
 
-Bayraklar: `--json` (gap-report, validate, audit), `--dry-run` (sync), `--limit N`,
+Bayraklar: `--json` (gap-report, validate, audit), `--book N` (gap-report: tek kitap), `--dry-run` (sync), `--limit N`,
 `--confirm` (ingest), `--severity error|warn|info` / `--lang` / `--story` / `--check` /
 `--emit-sql` (audit).
 
@@ -144,7 +145,7 @@ hatalı işaretler. Denendi, 12 yanlış pozitif üretti. Kalıba `baglamKalibi`
 **"Bu kitabı ekle"** → `book-scout` ile araştır, sonra `story-producer` ile
 `kind: new_book` batch'i üret. Kitap `books` + `book_translations`'a 4 dilde girer.
 
-**"Sayılar tutmuyor"** → `queue-auditor`. Envanter md ile DB arasındaki farkı çözer.
+**"Sayılar tutmuyor"** → `queue-auditor`. `albor-proje-dokumanlari/KUYRUK.md` ile DB arasındaki farkı çözer.
 
 **"Paylaş kartı boş görünüyor"** → `content` içinde `##`/`$$`/`&&` blokları eksik ya da
 `story_translations.hook` boş. gap-report'un "Hook eksik" bölümüne bak.

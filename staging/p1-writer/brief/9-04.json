@@ -1,0 +1,82 @@
+{
+  "key": "9-04",
+  "story_id": null,
+  "queue_title": "Dropbox'ın Tek Bir Videoyla Sınanan Fikri",
+  "kind": "anecdote",
+  "category_profile": "is-finans",
+  "book": { "title": "The Lean Startup", "author": "Eric Ries", "year": "2011", "list_no": 9 },
+  "confidence": "high",
+  "confidence_note": "The Dropbox passage was read as Ries's own excerpt of the book on TechCrunch (19 Oct 2011) and matched against Open Library search-inside snippets of the book (MVP chapter, around p. 97-98). Cautions for the writer: (1) Houston's own slides show two videos: a 3-minute screencast on Hacker News in April 2007 and the Digg beta video of March 2008 that drove the waitlist jump; the book tells it as one video. Tell it as the book does, and do not give a year for 'the video' except 'March 2008' for the Digg/waitlist moment. (2) Ries writes the software could not be shown in prototype form; Houston's slide notes say a prototype worked and the video showed it at its best. Do not claim nothing had been built; say what Ries says and attribute it. (3) Video length: 'about three minutes' (book); some accounts say four. (4) 12,000 Diggs comes from Houston's slides, not the book. (5) Do not credit Dropbox's later success to the video. The 'expected 15,000' figure was only seen in a search summary and is left out. The specific content of each Easter egg beyond the three named references is not known; do not describe scenes from the video.",
+  "sources": [
+    "https://techcrunch.com/2011/10/19/dropbox-minimal-viable-product",
+    "https://openlibrary.org/search/inside.json?q=%22Dropbox%20did%20something%20different%22",
+    "https://www.slideshare.net/slideshow/dropbox-startup-lessons-learned-3836587/3836587",
+    "https://en.wikipedia.org/wiki/Timeline_of_Dropbox"
+  ],
+  "facts": [
+    "Ries describes Dropbox: install the application and a Dropbox folder appears on your desktop; anything dragged into it is uploaded automatically and replicated across all your computers and devices.",
+    "Per the book, the founders were engineers with no marketing experience; the standard path would have been 'build it and they will come', but 'Dropbox did something different.'",
+    "Ries frames the leap-of-faith question Dropbox had to test: 'if we can provide a superior customer experience, will people give our product a try?'",
+    "Per the book, the product needed integration with Windows, Mac, iPhone and Android, work that 'happens at a deep level of the system and requires specialized know-how', plus a highly reliable online service.",
+    "Per the book, investors told Houston the market was crowded with existing products, none had made much money and the problem was not very important; when he asked whether those products had worked seamlessly for them, the answer was usually no.",
+    "Ries writes that the working software could not be demonstrated in prototype form, so Houston made a video of about three minutes showing the technology as it is meant to work, narrated by Houston while the viewer watches his screen. Ries: 'In this case, the video was the minimum viable product.'",
+    "Per the book, the video targeted technology early adopters; the files Houston moves around on screen are full of in-jokes, about a dozen Easter eggs tailored for the Digg audience, including nods to 'Chocolate Rain', Office Space and XKCD.",
+    "Houston, quoted by Ries: 'Our beta waiting list went from 5,000 people to 75,000 people literally overnight. It totally blew us away.' Ries adds that the video drove hundreds of thousands of people to the website.",
+    "Houston's own slides date the waitlist jump (5,000 to 75,000 in one day) to March 2008 and give the beta video 12,000 Diggs.",
+    "Houston's slides name the biggest risk as 'making something no one wants'.",
+    "Ries: the goal of the MVP is to begin the process of learning, not end it; any additional work beyond what was required to start learning is waste.",
+    "Dropbox launched to the public on 11 September 2008 (Wikipedia timeline)."
+  ],
+  "scene_details": [
+    "a folder on the desktop; drag a file in and it appears on every other computer",
+    "Houston's voice over his own screen while his mouse moves files around",
+    "file names full of in-jokes: 'Chocolate Rain', Office Space, XKCD",
+    "a beta waiting list: 5,000 names one evening, 75,000 the next morning",
+    "investors repeating that the market is crowded, and Houston asking whether any of those products had worked for them"
+  ],
+  "tension": "Building the product properly meant deep, specialist work on four platforms before anyone could say whether they wanted it, and investors were already saying nobody cared about the problem.",
+  "opening_moves": {
+    "en": { "move": "number", "idea": "Open on a waiting list that reads 5,000 names one day, without saying yet what it is waiting for." },
+    "es": { "move": "object", "idea": "Open on a plain folder on a computer desktop that, in the founders' plan, would copy whatever you dropped in it to every device you own." },
+    "tr": { "move": "action", "idea": "Open on Houston recording his own voice over his screen, moving files around in software that is not yet in anyone's hands." },
+    "de": { "move": "oddfact", "idea": "Open on the odd detail that a file-sync demo was stuffed with about a dozen in-jokes, from 'Chocolate Rain' to Office Space, aimed at one website's crowd." }
+  },
+  "midpoint_turn": {
+    "open_point": "The video is out on Digg, the product behind it is still not in users' hands, and nobody yet knows whether a single extra person will ask for it.",
+    "answer_fact": "Houston, quoted by Ries: 'Our beta waiting list went from 5,000 people to 75,000 people literally overnight. It totally blew us away.'"
+  },
+  "mirror_moment": {
+    "scene": "Instead of finishing the hard software first, Houston shows a three-minute video of how it is meant to work and waits to see who signs up.",
+    "reader_parallel": "On a Saturday at the weekend market, before cooking forty jars of quince jam, someone sets one open jar and a sign-up sheet for pre-orders on the stall table and counts the names by closing time."
+  },
+  "lessons": [
+    {
+      "idea": "Test whether people want something with the cheapest thing that shows it, before paying for the full build.",
+      "anchor": "Dropbox's three-minute video took the waiting list from 5,000 to 75,000 overnight while the deep multi-platform work was still ahead; Ries calls work beyond what is needed to start learning waste."
+    }
+  ],
+  "reflect_final": "What are you about to make or buy in full that you could show half-done to a few people this week first?",
+  "use_cases": [
+    {
+      "situation": "A team wants to spend the next two months building a feature nobody outside the room has asked for, much as Dropbox faced months of deep work on four platforms.",
+      "move": "'Before we build it, can we show a rough version and count who asks for it?'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A friend is about to order a full print run of t-shirts for a side business with no buyers yet.",
+      "move": "'Post one photo first. See who wants one. Then print.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "At home, a plan to fit out the spare room as a paid guest room, with the furniture bill already drawn up.",
+      "move": "Put up a listing with one photo and a date before buying a single chair.",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "Dropbox sold a video of the product before the product: the waiting list, not the code, answered whether anyone wanted it.",
+  "conversation_variants": {
+    "punchline_idea": "Investors said nobody cared about file syncing; a three-minute screen recording put 70,000 new names on the waiting list overnight.",
+    "thirty_sec_idea": "Dropbox's software needed deep, slow work on four platforms, so Houston narrated a three-minute video of how it would work, filled it with in-jokes for Digg readers, and the beta list jumped from 5,000 to 75,000 in a night.",
+    "key_contrast_idea": "Build it and they will come, versus show it and count who comes before you build."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "book_no": 19,
+  "title": "The Power of Habit",
+  "authors": ["Charles Duhigg"],
+  "year": "2012",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=Febreze (archive.org items powerofhabitwhyw0000duhi, CharlesDuhiggThePowerOfHabit_201801; search snippets only)",
+    "https://gwern.net/doc/www/www.isegoria.net/b299e7449b8bab6cc3b36422158fc7f367585bfc.html",
+    "https://en.wikipedia.org/wiki/Febreze",
+    "https://www.litcharts.com/lit/the-power-of-habit/chapter-2-the-craving-brain-how-to-create-new-habits"
+  ],
+  "facts": [
+    { "id": "f1", "claim": "According to the book, P&G built Febreze on a chemist's lab work with hydroxypropyl beta cyclodextrin (HPBCD), a substance that could wipe out almost any foul odor; the result was a colorless, odorless liquid.", "source": "Book text (Open Library search-inside snippet); Isegoria excerpt", "confidence": "high" },
+    { "id": "f2", "claim": "P&G named the spray Febreze and put Drake Stimson, described in the book as a thirty-one-year-old wunderkind, in charge of its marketing campaign.", "source": "Book text snippet", "confidence": "high" },
+    { "id": "f3", "claim": "Stimson's team introduced Febreze in a few test markets, Phoenix among them.", "source": "Book text snippet; LitCharts", "confidence": "high" },
+    { "id": "f4", "claim": "An early tester was a Phoenix park ranger whose job was trapping animals, including skunks, that wandered into residential areas; her home smelled of skunk and Febreze removed it.", "source": "Book text snippet; LitCharts; search-result summaries", "confidence": "medium" },
+    { "id": "f5", "claim": "The first ads sold Febreze as a fix for bad smells such as cigarette smoke and pets; the product barely sold, and people given free samples did not use them. In the book's words, 'Febreze was a dud.'", "source": "Book text snippet; LitCharts", "confidence": "high" },
+    { "id": "f6", "claim": "Stimson later said: 'The park ranger with the skunk problem sent us in the wrong direction.'", "source": "Book text snippet; Isegoria excerpt", "confidence": "high" },
+    { "id": "f7", "claim": "In one Phoenix home the researchers met a woman who owned nine cats; the house smelled strongly of them, but she could not smell it. Stimson put his head in his hands and wondered: if he couldn't sell Febreze to a woman with nine cats, who could he sell it to?", "source": "Book text snippet; LitCharts", "confidence": "high" },
+    { "id": "f8", "claim": "The book's explanation: people become desensitized to the smells in their own homes; even the strongest scents fade with constant exposure, so the product had no cue that would trigger daily use.", "source": "Isegoria excerpt of the book; Wikipedia (Febreze); LitCharts", "confidence": "high" },
+    { "id": "f9", "claim": "In another home a woman used Febreze after cleaning a room, as a finishing step; she told researchers it was 'like a little mini-celebration when I'm done with a room.'", "source": "Book text snippet; LitCharts", "confidence": "high" },
+    { "id": "f10", "claim": "P&G repositioned Febreze as the pleasant finish to a cleaning routine rather than a cure for a smell problem; new ads showed women spraying freshly made beds and laundry.", "source": "Isegoria excerpt; LitCharts", "confidence": "medium" },
+    { "id": "f11", "claim": "A tester in the later test market said: 'If I don't smell something nice at the end, it doesn't really seem clean now.'", "source": "Book text snippet; Isegoria excerpt", "confidence": "high" },
+    { "id": "f12", "claim": "According to the book, the relaunch took place in the summer of 1998; within two months sales doubled, and customers went on to spend more than $230 million on the product.", "source": "Book text snippets", "confidence": "high" },
+    { "id": "f13", "claim": "Wikipedia reports Febreze was first introduced in test markets in March 1996 and that in 2010 the brand generated over one billion dollars in revenue worldwide.", "source": "Wikipedia (Febreze)", "confidence": "medium" }
+  ]
+}

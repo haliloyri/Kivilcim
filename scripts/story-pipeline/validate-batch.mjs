@@ -8,7 +8,7 @@
  *   node scripts/story-pipeline/validate-batch.mjs staging/batch-018.json
  *   node scripts/story-pipeline/validate-batch.mjs staging/batch-018.json --json
  */
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
   ROOT, LANGS, openDb, readJson, writeReport, wordRange, stripMarkers,
@@ -71,7 +71,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 if (!batch.batch_id) err('batch', '`batch_id` zorunlu');
 if (batch.version === undefined || batch.version === null) err('batch', '`version` zorunlu (HIKAYE_URETIM_TASK.md sorma kurali: kullaniciya sorulmali)');
-const KINDS = ['new_story', 'variants_only', 'new_book', 'marker_repair', 'content_fix', 'hook_only'];
+const KINDS = ['new_story', 'variants_only', 'new_book', 'marker_repair', 'content_fix', 'hook_only', 'summary_only'];
 if (!KINDS.includes(batch.kind)) {
   err('batch', `\`kind\` su degerlerden biri olmali: ${KINDS.join(' | ')}`);
 }
@@ -436,9 +436,57 @@ if (batch.kind === 'hook_only') {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* one_minute_summary: Premium okuyucudaki 1 dakikalik ozet.           */
+/* Yalnizca hikayeyi anlatir; ders, soru ve karsitlik bloklari yok.    */
+/* ------------------------------------------------------------------ */
+
+const checkSummary = (at, text, { content, thirtySec } = {}) => {
+  const t = String(text ?? '').trim();
+  if (!t) { err(at, '`one_minute_summary` bos olamaz'); return; }
+  const w = countWords(t);
+  if (w < 55 || w > 105) err(at, `one_minute_summary ${w} kelime (zorunlu: 55-105)`);
+  if (!/[.!?…"”»]\s*$/.test(t)) err(at, 'one_minute_summary yarim cumleyle bitiyor');
+  if (/##|\$\$|&&|~~/.test(t)) err(at, 'one_minute_summary isaret (##, $$, &&, ~~) tasiyamaz');
+  if (content && content.replace(/\s+/g, ' ').includes(t.replace(/\s+/g, ' ').slice(0, 120))) {
+    err(at, 'one_minute_summary ana metinden birebir kopyalanmis');
+  }
+  if (thirtySec && t.toLocaleLowerCase('tr') === String(thirtySec).trim().toLocaleLowerCase('tr')) {
+    warn(at, 'one_minute_summary thirty_sec ile ayni');
+  }
+};
+
+/* summary_only: mevcut hikayeye yalnizca 1 dakikalik ozet yazilir. */
+if (batch.kind === 'summary_only') {
+  for (const [idx, item] of (batch.items ?? []).entries()) {
+    const sid = item.story?.story_id;
+    const label = `item[${idx}] story_id:${sid ?? '?'}`;
+    if (sid == null) { err(label, '`story.story_id` zorunlu'); continue; }
+    if (!existingStoryIds.has(sid)) { err(label, `story_id ${sid} DB'de yok`); continue; }
+    for (const l of LANGS) if (!item.lang?.[l]) err(label, `\`lang.${l}\` eksik — 4 dil zorunlu`);
+
+    for (const [l, d] of Object.entries(item.lang ?? {})) {
+      const at = `${label} [${l}]`;
+      if (!LANGS.includes(l)) { err(at, 'bilinmeyen dil kodu'); continue; }
+      for (const f of Object.keys(d)) {
+        if (f !== 'one_minute_summary') err(at, `summary_only turunde \`${f}\` bulunamaz; mevcut veriyi bozar`);
+      }
+      checkSummary(at, d.one_minute_summary, { content: existingContent.get(`${sid}|${l}`) });
+    }
+  }
+}
+
 const punchlines = new Set();
 
-for (const [idx, item] of (['marker_repair', 'content_fix', 'hook_only'].includes(batch.kind) ? [] : batch.items ?? []).entries()) {
+/* Marka etiketi sozlugu: plan dosyasindaki "Etiket sözlüğü" tablosunun ilk kolonu. */
+const BRAND_TAGS = (() => {
+  const p = resolve(ROOT, 'albor-proje-dokumanlari/VAKA_HIKAYELERI_ENTEGRASYON_PLANI.md');
+  if (!existsSync(p)) return new Set();
+  const section = readFileSync(p, 'utf8').split('## Etiket sözlüğü')[1] ?? '';
+  return new Set([...section.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map((m) => m[1]));
+})();
+
+for (const [idx, item] of (['marker_repair', 'content_fix', 'hook_only', 'summary_only'].includes(batch.kind) ? [] : batch.items ?? []).entries()) {
   const label = `item[${idx}] ${item.story?.queue_title ?? item.lang?.tr?.title ?? '?'}`;
 
   /* --- kitap --- */
@@ -451,7 +499,8 @@ for (const [idx, item] of (['marker_repair', 'content_fix', 'hook_only'].include
       err(label, `list_no ${book.list_no} DB'de yok; yeni kitapsa book.new=true olmali`);
     }
     if (book.new) {
-      if (!book.author) err(label, 'yeni kitapta `book.author` zorunlu');
+      /* Vaka koleksiyonlarinin yazari yoktur. */
+      if (!book.author && item.story?.is_case !== 1) err(label, 'yeni kitapta `book.author` zorunlu');
       if (book.category_id == null) err(label, 'yeni kitapta `book.category_id` zorunlu');
       for (const l of LANGS) {
         if (!book.titles?.[l]) err(label, `yeni kitapta \`book.titles.${l}\` zorunlu`);
@@ -476,6 +525,20 @@ for (const [idx, item] of (['marker_repair', 'content_fix', 'hook_only'].include
     if (st.verification_status !== 'verified') {
       err(label, "`story.verification_status` 'verified' olmali");
     }
+    if (st.is_case != null && ![0, 1].includes(st.is_case)) {
+      err(label, `\`story.is_case\` 0 ya da 1 olmali (gelen: ${st.is_case})`);
+    }
+    if (st.is_case === 1 && !(Array.isArray(st.brand_tags) && st.brand_tags.length)) {
+      err(label, 'vaka hikayesinde en az bir `story.brand_tags` etiketi zorunlu');
+    }
+    if (st.brand_tags != null) {
+      if (!Array.isArray(st.brand_tags)) err(label, '`story.brand_tags` dizi olmali');
+      else for (const tag of st.brand_tags) {
+        if (!BRAND_TAGS.has(tag)) {
+          err(label, `etiket \`${tag}\` sozlukte yok (VAKA_HIKAYELERI_ENTEGRASYON_PLANI.md > Etiket sozlugu)`);
+        }
+      }
+    }
     if (st.story_id == null && book.list_no != null) {
       const key = `${book.list_no}|${(item.lang?.tr?.title ?? '').toLocaleLowerCase('tr').trim()}`;
       if (existingTrTitles.has(key)) warn(label, 'ayni kitapta ayni tr basligi DB\'de zaten var — mukerrer olabilir');
@@ -495,6 +558,11 @@ for (const [idx, item] of (['marker_repair', 'content_fix', 'hook_only'].include
     /* varyantlar — her modda zorunlu */
     for (const f of ['punchline', 'thirty_sec', 'question', 'key_contrast']) {
       if (!d[f] || !String(d[f]).trim()) err(at, `\`${f}\` bos olamaz`);
+    }
+
+    /* 1 dakikalik ozet — yeni hikayede zorunlu */
+    if (batch.kind !== 'variants_only') {
+      checkSummary(at, d.one_minute_summary, { content: d.content, thirtySec: d.thirty_sec });
     }
 
     /* --- hook: reel/paylas karti acilisi ---

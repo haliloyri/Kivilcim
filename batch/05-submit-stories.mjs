@@ -6,7 +6,7 @@
 // Usage:
 //   node batch/05-submit-stories.mjs en --all
 //   node batch/05-submit-stories.mjs en 1707 1731
-//   node batch/05-submit-stories.mjs tr --all --model claude-sonnet-5
+//   node batch/05-submit-stories.mjs tr --all --model claude-sonnet-5-5
 //   node batch/05-submit-stories.mjs en,tr,es,de 1059 1060     (all languages of a story in ONE batch)
 //
 // Prompt caching (on by default): the instructions and the brief are sent as

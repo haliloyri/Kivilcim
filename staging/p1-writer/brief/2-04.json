@@ -1,0 +1,101 @@
+{
+  "key": "2-04",
+  "story_id": null,
+  "queue_title": "Juice Software'da Bob'u Kahve Davetiyle Kovmak",
+  "kind": "anecdote",
+  "category_profile": "liderlik",
+  "book": {
+    "title": "Radical Candor",
+    "author": "Kim Scott",
+    "year": "2017",
+    "list_no": 2
+  },
+  "confidence": "medium",
+  "confidence_note": "Core scene comes from Kim Scott's own excerpt 'adapted from the book Radical Candor', republished on The Muse with permission (read via a Wayback snapshot); the full book text was not accessible (archive.org copy is lending-restricted, Google Books quota refused). The company name Juice Software comes from Lattice and Mind Tools summaries, not the excerpt; the excerpt says only 'a small company'. The off-site candy game and 'half my team' come from a podcast telling (Intercom), not the book: attribute them to Scott in an interview or leave them out. Left out: the 2016 Radical Candor blog version (by Andrea Sallstrom) calls his work a 'presentation' and adds a napkin plan and her line 'Bob, today is your last day'; it differs from the book excerpt (a document) and is not used. Also left out: a later podcast claim about Bob's private habits. No date, city, café name, Bob's real name or job title is known; 'Bob' is a pseudonym-like name used by Scott. No number of employees is given. How long after the firing Juice failed is only 'soon after'.",
+  "sources": [
+    "https://www.themuse.com/advice/heres-a-true-story-of-what-happens-when-bosses-dont-give-honest-feedback",
+    "https://lattice.com/articles/lattice-book-report-radical-candor-by-kim-scott",
+    "https://www.mindtools.com/ajp2mjj/radical-candor",
+    "https://www.intercom.com/blog/podcasts/kim-scott-on-radical-candor/",
+    "https://review.firstround.com/radical-candor-the-surprising-secret-to-being-a-good-boss",
+    "https://www.strategy-business.com/article/Why-Managers-Cant-Skimp-on-Radical-Candor",
+    "https://www.radicalcandor.com/blog/criticism-ruinous-empathy"
+  ],
+  "facts": [
+    "Scott (book excerpt): Bob was instantly likable, kind, funny and supportive, arrived with a stellar resume and great references, and she thought him an A-plus hire.",
+    "Scott (book excerpt): after weeks on a project, Bob handed her a document that was totally incoherent, 'a kind of word salad', with shame in his eye and an apology in his smile.",
+    "Scott (book excerpt): the company was small and struggling, with no bandwidth to redo his work, yet she told Bob the work was 'a good start' and that she would help him finish; he smiled uncertainly and left.",
+    "Scott (book excerpt): she held back because she liked him and feared he might cry, assumed his past record meant he would recover, and found it faster to fix the document herself than to teach him.",
+    "Scott (book excerpt): she repeated the same mistake for 10 months; following her lead, teammates fixed or redid his work, usually when they should have been sleeping; good performers got sloppy and key deadlines were missed.",
+    "Scott (book excerpt): facing the prospect of losing her team, she invited Bob to coffee; he expected a nice chat, and after a few false starts she fired him.",
+    "Scott (book excerpt): after an excruciating silence Bob pushed his chair back and asked, 'Why didn't you tell me?' and then, 'Why didn't anyone tell me? I thought you all cared about me!'",
+    "Scott (book excerpt): she calls it the low point of her career: she had never criticized him, never asked for his feedback, and never built a culture where peers would tell him he was going off the rails.",
+    "Scott (book excerpt): the missing praise and criticism hurt the team's results, and her company failed soon after.",
+    "Lattice and Mind Tools summaries: the company was Juice Software, the startup Scott ran, and the book opens with this story.",
+    "Scott's name for caring without challenging is 'ruinous empathy'; the Bob story is her own example of it."
+  ],
+  "scene_details": [
+    "a document handed over after weeks of work, 'a kind of word salad'",
+    "Bob's smile with an apology in it as he hands the document over",
+    "teammates redoing his work at hours when they should have been sleeping",
+    "a coffee invitation Bob takes for a nice chat; muffins and lattes on the table",
+    "a chair pushed back, metal screeching on marble"
+  ],
+  "tension": "Scott spared Bob one hard sentence for 10 months because she liked him, and the kindness ended in a café firing he never saw coming, with the team already worn down and the company soon gone.",
+  "opening_moves": {
+    "en": {
+      "move": "quote",
+      "idea": "'A good start,' she tells him, holding a document she has just found to be word salad, and promises to help him finish."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Bob hands over the document he has worked on for weeks, an apology already in his smile."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "A café table with muffins and lattes, where one of the two people sitting down thinks this is a nice chat."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A document weeks in the making that reads as word salad, put on the boss's desk by its author."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The team had been redoing Bob's work at night for months, and nobody had yet told Bob a single word about it.",
+    "answer_fact": "Scott (book excerpt): after an excruciating silence Bob pushed his chair back and asked, 'Why didn't you tell me?' and then, 'Why didn't anyone tell me? I thought you all cared about me!'"
+  },
+  "mirror_moment": {
+    "scene": "Scott looks at a document she knows is word salad and hears herself call it 'a good start', then fixes it herself.",
+    "reader_parallel": "In a choir's rehearsal room, a friend keeps singing just off the note; the person beside him sings louder to cover it and, at the coat rack, says 'sounding better', until the conductor moves him to the back row before the concert."
+  },
+  "lessons": [
+    {
+      "idea": "Withholding honest criticism from someone you like does not protect them; it takes away their chance to fix the problem while it is still small.",
+      "anchor": "Scott called Bob's incoherent document 'a good start', kept silent for 10 months while the team covered for him, and at the firing he asked, 'Why didn't you tell me?'"
+    }
+  ],
+  "reflect_final": "What small mistake of someone close to you are you quietly fixing yourself instead of naming it to them?",
+  "use_cases": [
+    {
+      "situation": "A colleague hands you work you know is not usable, the moment Scott chose to call Bob's word-salad document 'a good start'.",
+      "move": "'This isn't working yet. Let's look at the first page together now.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "In a group, two people have been quietly redoing one member's part every week and nobody has told him.",
+      "move": "'Before anyone fixes it again tonight, one of us tells him what's wrong.'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A sibling keeps asking you to look over job applications that keep failing, and you keep saying they look fine.",
+      "move": "'Honestly, the opening paragraph loses me. Here's where.'",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "Calling word salad 'a good start' spared Bob one bad afternoon and cost him his job ten months later over a latte.",
+  "conversation_variants": {
+    "punchline_idea": "Kim Scott was so kind to an employee she liked that the first honest thing he heard from her was 'you're fired', and his reply was 'Why didn't you tell me?'",
+    "thirty_sec_idea": "At her startup Scott praised a likable hire's incoherent document as 'a good start', stayed silent for 10 months while the team redid his work at night, then fired him over coffee; he asked why nobody had told him, and the company failed soon after.",
+    "key_contrast_idea": "being nice to someone in the moment versus being kind to them over months"
+  }
+}

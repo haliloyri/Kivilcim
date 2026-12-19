@@ -5,7 +5,7 @@
 // Usage:
 //   node batch/02-submit-briefs.mjs --all
 //   node batch/02-submit-briefs.mjs 1707 1731
-//   node batch/02-submit-briefs.mjs --all --model claude-sonnet-5
+//   node batch/02-submit-briefs.mjs --all --model claude-sonnet-5-5
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

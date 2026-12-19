@@ -75,6 +75,11 @@ ensure('current_read_minutes', 'current_read_minutes INTEGER DEFAULT 1');
 ensure('possible_read_minutes', 'possible_read_minutes INTEGER DEFAULT 1');
 ensure('target_word_count', 'target_word_count INTEGER DEFAULT 160');
 ensure('target_word_tolerance', 'target_word_tolerance INTEGER DEFAULT 40');
+/* Vaka hikayeleri (VAKA_HIKAYELERI_ENTEGRASYON_PLANI.md): kategoriden bagimsiz,
+   uygulamada gosterilmeyen bayrak ve marka etiketleri. */
+ensure('is_case', 'is_case INTEGER NOT NULL DEFAULT 0');
+ensure('brand_tags', 'brand_tags TEXT');
+ensure('sources', 'sources TEXT');
 db.run(`CREATE TABLE IF NOT EXISTS story_conversation_variants (
   story_id INTEGER NOT NULL, lang_code TEXT NOT NULL,
   punchline TEXT, thirty_sec TEXT, question TEXT, key_contrast TEXT,
@@ -96,7 +101,19 @@ const nextListNo = () => (one(db, 'SELECT MAX(list_no) AS m FROM books')?.m ?? 0
 
 /* --- marker_repair: yalnizca content, baska hicbir sey ------------- */
 
-if (batch.kind === 'hook_only') {
+if (batch.kind === 'summary_only') {
+  /* Yalnizca story_translations.one_minute_summary. */
+  for (const item of batch.items) {
+    const sid = item.story.story_id;
+    const done = [];
+    for (const [l, d] of Object.entries(item.lang)) {
+      db.run('UPDATE story_translations SET one_minute_summary = ? WHERE story_id = ? AND lang_code = ?',
+        [d.one_minute_summary, sid, l]);
+      done.push(l);
+    }
+    log.push({ story: sid, langs: done, action: ['1 dk ozet yazildi'] });
+  }
+} else if (batch.kind === 'hook_only') {
   /* Yalnizca story_translations.hook. story_conversation_variants'a DOKUNULMAZ. */
   for (const item of batch.items) {
     const sid = item.story.story_id;
@@ -192,6 +209,18 @@ for (const item of batch.items) {
       );
       entry.action.push(`hikaye guncellendi (story_id:${storyId}, v:${batch.version})`);
     }
+    /* Alanlar batch'te yoksa mevcut degerlere dokunma. Kaynaklar yalnizca vaka
+       hikayelerinde yazilir; uygulama dolu `sources` alanini kullaniciya gosterir. */
+    if (s.is_case != null || s.brand_tags != null) {
+      const isCase = s.is_case === 1 ? 1 : 0;
+      db.run('UPDATE stories SET is_case = ?, brand_tags = ?, sources = ? WHERE id = ?', [
+        isCase,
+        s.brand_tags?.length ? JSON.stringify(s.brand_tags) : null,
+        isCase ? JSON.stringify(s.sources) : null,
+        storyId,
+      ]);
+      entry.action.push(`vaka:${isCase} etiket:${(s.brand_tags ?? []).join(',') || '—'}`);
+    }
   }
   entry.story = storyId;
 
@@ -210,6 +239,10 @@ for (const item of batch.items) {
       } else {
         db.run('INSERT INTO story_translations (story_id, lang_code, title, description, content, hook) VALUES (?, ?, ?, ?, ?, ?)',
           [storyId, l, d.title, description, d.content, hook]);
+      }
+      if (d.one_minute_summary) {
+        db.run('UPDATE story_translations SET one_minute_summary = ? WHERE story_id = ? AND lang_code = ?',
+          [d.one_minute_summary, storyId, l]);
       }
     } else if (d.hook) {
       db.run('UPDATE story_translations SET hook = ? WHERE story_id = ? AND lang_code = ?', [d.hook, storyId, l]);

@@ -1,0 +1,100 @@
+{
+  "key": "314-06",
+  "story_id": null,
+  "queue_title": "Sam Walton'ın Cumartesi Sabahı Toplantıları",
+  "kind": "anecdote",
+  "category_profile": "liderlik",
+  "book": {
+    "title": "Sam Walton: Made in America",
+    "author": "Sam Walton with John Huey",
+    "year": "1992",
+    "list_no": 314
+  },
+  "confidence": "high",
+  "confidence_note": "Read in the book's full text on archive.org (early-days chapter, the Helen Walton passage, the 'numbers at 2-3 a.m.' passage, the culture chapter with Al Miles and Don Soderquist, 'Force Ideas to Bubble Up'). The 1962 start year and the later move to monthly meetings come only from Talk Business & Politics (2012), not from the book; keep them marked as such or leave them out. Walton's 'several hundred' and the 7:30 start describe the meeting as of 1992. The book does not give a year for the first meeting. Do not say the meeting alone caused Wal-Mart's results.",
+  "sources": [
+    "https://archive.org/details/made-in-america-sam-walton",
+    "https://archive.org/download/made-in-america-sam-walton/Sam%20Walton_%20Made%20in%20America%20(%20PDFDrive%20)%20(1)_djvu.txt",
+    "https://talkbusiness.net/2012/07/inside-wal-marts-saturday-morning-meeting/"
+  ],
+  "facts": [
+    "Walton writes that from the very start he gathered his store managers once a week, early Saturday morning, in Bentonville or in a motel room somewhere, to review what they had bought, how many dollars they had committed, and to plan promotions. He calls it the forerunner of the Saturday morning meeting.",
+    "In those early meetings, when anyone made a bad mistake, Walton included, they talked about it, admitted it, figured out how to correct it and moved on.",
+    "By 1992, according to the book, several hundred executives, managers and associates met every Saturday at 7:30 a.m. in Bentonville.",
+    "Walton insisted all Bentonville executives and managers attend: if store staff work Saturday, the general office should show up too. In his words: 'if you don't want to work weekends, you shouldn't be in retail.'",
+    "Helen Walton says in the book it is a shame that parents whose children play sports can't be there to support them because of the meeting, and that she doesn't blame people for complaining.",
+    "Walton admits there was a lot of opposition, including from his wife, and that at times his people would have voted the meeting out if given the chance.",
+    "Walton came in every Saturday at around two or three in the morning and spent about three hours going through each store's weekly numbers, so he walked in knowing each store's sales and wage cost.",
+    "Walton writes he did not want to hear only the good news; he wanted the weaknesses, where they weren't doing well and why, and suggestions to fix them. When a fix was obvious, changes were ordered on the spot and carried out over the weekend, while most of the retail business was off.",
+    "Executive Al Miles recalls Walton telling him, in front of everybody, that he ought to stop and think before he talked, after Miles had been attacking another division; Miles says he had it coming and that it stuck.",
+    "Don Soderquist says there was no real agenda: Walton came with a yellow legal pad of notes and sometimes called someone up at the start and said, 'Okay, you conduct the whole meeting today.'",
+    "Hourly associates with money-saving ideas were invited to the meeting under a program called 'Yes We Can, Sam!'; Walton figured those ideas saved about $8 million a year at the time of writing.",
+    "Walton opened with the Razorback cheer and says a meeting of nothing but comparative numbers and a lecture would have made people revolt; Al Miles calls it 'managed fun' with three purposes: share information, lighten the load, rally the troops."
+  ],
+  "scene_details": [
+    "a motel room where a handful of store managers met early on a Saturday",
+    "Walton at his desk around 2 or 3 a.m. going through each store's weekly numbers for about three hours",
+    "the yellow legal pad of scribbled notes",
+    "'Okay, you conduct the whole meeting today.'",
+    "the Razorback cheer at 7:30 a.m. in front of several hundred people",
+    "Al Miles told, in front of everyone, to stop and think before he talked"
+  ],
+  "tension": "Walton built a weekly meeting where mistakes and weak stores were aired in front of everyone, and it cost hundreds of people their Saturday mornings; his own wife said it kept parents from their children's games, and at times his staff would have voted it out.",
+  "opening_moves": {
+    "en": {
+      "move": "quote",
+      "idea": "Open on Walton's own line, 'if you don't want to work weekends, you shouldn't be in retail,' said about the meeting he made every Bentonville manager attend."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open with Walton calling someone up at the start and saying, 'Okay, you conduct the whole meeting today.'"
+    },
+    "tr": {
+      "move": "place",
+      "idea": "Open in a motel room early on a Saturday, a handful of store managers going over what they had bought and how many dollars they had committed."
+    },
+    "de": {
+      "move": "object",
+      "idea": "Open on the yellow legal pad Walton brought in, filled after hours of reading every store's weekly numbers before dawn."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Nobody has yet told the chairman what his Saturday meeting costs the parents who can't be there to support their children's sports.",
+    "answer_fact": "Helen Walton says in the book it is a shame that parents whose children play sports can't be there to support them because of the meeting, and that she doesn't blame people for complaining."
+  },
+  "mirror_moment": {
+    "scene": "Walton writes that he did not want to hear only the good news at the meeting; he wanted to hear where they weren't doing well and why, and when the fix was obvious it was ordered on the spot and done over the weekend.",
+    "reader_parallel": "In the changing room after a lost youth football match, the players talk only about the one good move they made, and the mistake everyone saw is left for next week."
+  },
+  "lessons": [
+    {
+      "idea": "A regular meeting earns its time when it is the place where weak spots are said out loud and fixed right away, not where only good news is reported.",
+      "anchor": "Walton asked for weaknesses and suggestions, and obvious fixes were ordered on the spot and carried out over the weekend.",
+      "limit": "The book records the cost: Helen Walton objected that it took parents from their children's games, staff at times would have voted it out, and Walton says a meeting of only numbers and lectures would have made people revolt."
+    }
+  ],
+  "reflect_final": "How does a group you belong to talk about what went wrong after a bad day?",
+  "use_cases": [
+    {
+      "situation": "Your team's weekly meeting has turned into a round of good news, the opposite of what Walton asked for on Saturday mornings.",
+      "move": "'Before we go, each of us names one thing that isn't working.'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A recurring meeting is eating into people's weekends and they resent it, as Helen Walton said parents did.",
+      "move": "'This meeting costs people their weekends. Is it still worth it?'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A colleague keeps running down another group in front of everyone, the way Al Miles did until Walton told him to stop.",
+      "move": "'Stop and think before you say that.'",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "Walton read every store's numbers before dawn so the Saturday meeting could start with what was going wrong and fix it before Monday.",
+  "conversation_variants": {
+    "punchline_idea": "Walton's Saturday meeting began in a motel room with a few managers admitting their buying mistakes, and he kept it even when his own wife said it cost parents their children's games.",
+    "thirty_sec_idea": "Every Saturday at 7:30 hundreds of Wal-Mart managers met in Bentonville; Walton had read every store's numbers since 2 or 3 a.m., asked to hear the weaknesses, and obvious fixes went out that weekend.",
+    "key_contrast_idea": "A meeting for good news versus a meeting for what isn't working."
+  }
+}

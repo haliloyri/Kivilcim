@@ -1,0 +1,126 @@
+{
+  "story_id": 2406,
+  "version": "VAKA1",
+  "sensitive": 0,
+  "flag_note": null,
+  "format_now": "legacy",
+  "batch_file": "staging/batch-VAKA-004.json",
+  "queue_title": "The Beatles ve Decca: Kaçırılan seçmeler",
+  "topic": {
+    "id": "K-005",
+    "hat": "kisi",
+    "baslik": "The Beatles ve Decca: Kaçırılan seçmeler",
+    "olay": "1 Ocak 1962'de The Beatles, Decca Records için Londra'da seçmelere çıktı. Decca aynı gün dinlediği Brian Poole and the Tremeloes'u seçti. Beatles kısa süre sonra EMI'nin Parlophone etiketiyle anlaştı.",
+    "acilis": "Yılbaşı sabahı, uykusuz ve gergin dört genç stüdyoya giriyor.",
+    "ders": "Bir kapının kapanması yeteneğin hakkında son sözü söylemez.",
+    "risk": "\"gitar grupları modası geçti\" alıntısının kaynağı tartışmalı; kullanılmayacak.",
+    "durum": "staging/batch-VAKA-004.json"
+  },
+  "sources": [
+    "https://blog.oup.com/2012/02/brian-epstein-beatles-contract/",
+    "https://www.rte.ie/entertainment/2021/0107/1188242-the-beatles-turned-down-after-london-audition-in-1962",
+    "https://www.irishexaminer.com/news/arid-20219691.html",
+    "https://beatlesbible.com/1961/12/13/live-cavern-club-liverpool-96",
+    "https://www.beatlesbible.com/1962/05/09/george-martin-offers-beatles-recording-contract/",
+    "https://americansongwriter.com/remember-when-decca-records-turned-down-the-beatles",
+    "https://www.the-paulmccartney-project.com/session/decca-audition/",
+    "https://en.wikipedia.org/wiki/The_Beatles%27_Decca_audition",
+    "https://en.wikipedia.org/wiki/Dick_Rowe"
+  ],
+  "fact_pack": [
+    {
+      "id": "F1",
+      "text": "Secme 1 Ocak 1962 (Pazartesi), Decca Studios, 165 Broadhurst Gardens, West Hampstead, kuzey Londra. Kadro: John Lennon, Paul McCartney, George Harrison, davulda Pete Best. [paulmccartney-project, Wikipedia]"
+    },
+    {
+      "id": "F2",
+      "text": "Neil Aspinall grubu yilbasi arifesinde Liverpool'dan Londra'ya surdu; yolu kaybetti, yolculuk yaklasik 10 saat surdu. Seansi Decca A&R'dan Mike Smith yonetti ve gec geldi. [Wikipedia, paulmccartney-project]"
+    },
+    {
+      "id": "F3",
+      "text": "Brian Epstein'in sectigi 15 sarki, bir saatten biraz az surede canli kaydedildi; uc Lennon-McCartney bestesi. Lewisohn: muhtemelen her sarkiya tek tekrar sansi verildi. [paulmccartney-project, Wikipedia/Lewisohn]"
+    },
+    {
+      "id": "F4",
+      "text": "Ayni gun Brian Poole and the Tremeloes da secmeye girdi. Decca birkac hafta sonra Tremeloes'u secti; yaygin gerekce: Londra'ya yakin olmalari, daha kolay ve ucuz calisma. Dick Rowe secimi Mike Smith'e biraktigini soyledi ('I told Mike he'd have to decide between them'). [RTE, paulmccartney-project]"
+    },
+    {
+      "id": "F5",
+      "text": "'Guitar groups are on their way out, Mr. Epstein' sozu Epstein'in 1964 anilari A Cellarful of Noise'da Dick Rowe'a atfedilir; Rowe omru boyunca soyledigini inkar etti. Bazi tarihciler bunun kibar bir ret kalibi olabilecegini dusunur. [Wikipedia Dick Rowe, Wikipedia Decca audition]"
+    },
+    {
+      "id": "F6",
+      "text": "Mike Smith (Decca A&R asistani) 13 Aralik 1961'de Cavern Club'da grubu izledi; Tony Barrow baglantisiyla geldi ve Beatles Bible'a gore 'the retail clout of NEMS meant that the label was receptive to them'. Ardindan Londra'da resmi secme ayarladi. Rowe kararin Smith'e birakildigini, Smith'in Londra'ya yakin Tremeloes'u sectigini soyledi. Ret karari secmeden yaklasik bir ay sonra (Subat basi) geldi. [Beatles Bible 13 Aralik 1961, American Songwriter, Irish Examiner, Wikipedia]"
+    },
+    {
+      "id": "F7",
+      "text": "Ret sonrasi Epstein Rowe ile ogle yemeginde (6 Subat 1962) yeniden degerlendirme istedi; Rowe ona Liverpool'da plak saticiligina donmesini onerdi. Decca'nin tavizi: Epstein yaklasik 100 sterlin masrafi karsilarsa yapimci Tony Meehan ile yeni kayit; Epstein kabul etmedi. [OUP blog]"
+    },
+    {
+      "id": "F8",
+      "text": "Epstein kayitlari Londra Oxford Street'teki HMV magazasinda plaga gecirtti; magazanin muhendisi bir muzik yayincisini (OUP'ye gore EMI yayincilik kolu Ardmore & Beechwood'dan Sid Colman) devreye soktu, Colman George Martin'i aradi. [Irish Examiner, OUP blog]"
+    },
+    {
+      "id": "F9",
+      "text": "Epstein 6 Subat 1962'de Rowe ile ogle yemeginde kararin degismesini istedi, sonuc alamadi. Epstein Decca kayitlarini kopyalatip dolastirdi; George Martin (EMI, Parlophone sefi) 13 Subat 1962'de kayitlari dinledi. [OUP blog, Gordon Thompson]"
+    },
+    {
+      "id": "F10",
+      "text": "Dick Rowe daha sonra George Harrison'in tavsiyesiyle The Rolling Stones'u Decca'ya aldi (1963). [Wikipedia Dick Rowe]"
+    },
+    {
+      "id": "F11",
+      "text": "Kullanilmayan: 'The Beatles have no future in show business' sozu atfi belirsiz; metne alinmadi. Kar, uykusuzluk gibi atmosfer detaylari dogrulanamadi."
+    },
+    {
+      "id": "F12",
+      "text": "Martin 13 Subat 1962'de Epstein'la gorustu ve kayitlari dinledi ama o asamada grubu imzalamayi reddetti. EMI genel muduru Len Wood, Sid Colman ile gorusmenin ardindan gruba sozlesme teklif edilmesini planladi; teklif 9 Mayis 1962'de Abbey Road'da Epstein'a yapildi. Martin grupla ilk kez 6 Haziran 1962'deki kayit seansinda tanisti; yani teklif grupla tanismadan once geldi. Metinlerde 'mayista' denildi. [Beatles Bible 9 Mayis 1962, OUP blog]"
+    }
+  ],
+  "old": {
+    "tr": {
+      "title": "The Beatles ve Decca: Yılbaşı Seçmesi",
+      "description": "1962'nin ilk günü Decca için seçmeye çıkan The Beatles reddedildi; sözleşme başka bir kapıdan geldi.",
+      "hook": "Müzik tarihinin en ünlü grubu ilk büyük seçmesinden neden elenmişti?",
+      "one_minute_summary": "The Beatles'a ilk plak sözleşmesi teklifi Mayıs 1962'de EMI'nin Parlophone etiketinden geldi. Bundan önce grup, yılın ilk gününde Londra'da Decca Records için 15 şarkılık bir seçmeye çıkmıştı. Decca aynı gün dinlediği, Londra'ya yakın Brian Poole and the Tremeloes'u seçti. Menajer Brian Epstein pes etmedi; kayıtları bir HMV mağazasında plağa geçirtirken kurduğu bağlantı onu George Martin'e ulaştırdı. Epstein'ın anılarında Decca'dan Dick Rowe'a atfettiği ünlü küçümseyici sözü ise Rowe hep reddetti.",
+      "content": "Londra'da, Oxford Street'teki HMV mağazasının tezgâhında Brian Epstein birkaç makara bant uzatıyordu. Bantlarda yönettiği grubun bir plak şirketi için çaldığı şarkılar vardı ve o şirket gruba çoktan hayır demişti. Yani elindeki şey, aslında bir reddin kaydıydı; aynı şarkılar bir şirketi ikna edememişti ve şimdi başka birinin kulağına ulaşmaları gerekiyordu. Epstein kayıtların plağa geçirilmesini istiyordu. Elden ele verilebilecek, bir masaya bırakılıp dinletilebilecek bir şeye ihtiyacı vardı. Kesimi yapan mağaza mühendisi işini bitirdiğinde ona bir isim verdi: müzik yayıncısı Sid Colman. Kapanmış gibi görünen bir dosya, bir plak dükkânının tezgâhında yeniden açılıyordu.\n\nBantların arkasındaki hikâye bir yılbaşı gecesi başlamıştı. The Beatles'ı Liverpool'dan Londra'ya götüren arabanın direksiyonunda Neil Aspinall oturuyordu. Yolu kaybettiler, saatler uzadıkça uzadı. Davulda o zamanlar Pete Best vardı. 1 Ocak 1962'de Decca'nın Londra'daki stüdyosuna vardıklarında seansı yönetecek kişi, Decca'dan Mike Smith, bile geç kaldı. Grup, Epstein'ın tek tek seçtiği 15 şarkıyı canlı çaldı. Bütün seçme bir saat bile sürmedi. Uzun bir yolculuk, geç başlayan bir seans ve banda alınan kısa bir performans: Decca'nın eline geçen buydu.\n\nDecca o gün yalnızca onları dinlemedi. Aynı gün Brian Poole and the Tremeloes da şirket için çaldı. İki grup aynı stüdyoda, aynı şirketin önünde sınava girdi; aralarındaki en belirgin fark, nereden geldikleriydi. Aşağı yukarı bir ay sonra Decca tercihini yaptı ve sözleşmeyi Tremeloes'a verdi. Şirketin hesabı karmaşık değildi: Tremeloes Londra'ya yakın bir yerdeydi, onlarla çalışmak hem daha kolay hem daha ucuzdu. ##Decca, Liverpool'dan gelen grubu değil Londra'nın yakınındaki grubu seçti; teraziyi yetenek değil, yol ve masraf tarttı.##\n\nDışarıdan bakan biri için bu ret bir hüküm gibi görünebilirdi. İçeriden bakınca bir lojistik kararıydı. Gerekçe bir deftere yazılsaydı, oraya grubun adı değil adresi düşülürdü. $$Bir reddin gerekçesi çoğu zaman reddedilenin yeteneğinde değil, karar verenin mesafe, maliyet ve kolaylık gibi gündelik hesaplarında saklıdır.$$ Bunu bilmek reddi tatlı yapmaz, ama onu doğru okumayı kolaylaştırır. &&Aldığın son reddin ne kadarı sana, ne kadarı karşı tarafın kendi takvimine ve bütçesine aitti?&&\n\nKararı asıl kimin verdiği de ayrı bir soru. Decca'dan Dick Rowe, iki grup arasındaki seçimi Mike Smith'e bıraktığını söyledi. Epstein ise sonradan yazdığı anı kitabında Rowe'un ağzından \"gitar gruplarının modası geçiyor\" diye bir cümle aktardı. Rowe o sözü söylediğini ömrü boyunca kabul etmedi.\n\nHMV'deki tanışma ise boşa çıkmadı. Sid Colman telefonu kaldırıp EMI'ye bağlı Parlophone etiketinin başındaki George Martin'i aradı. Martin kayıtları dinledi, ama ilk anda imza atmadı. Bantlar bir kez daha bir masada bekledi. Decca'nın stüdyosunda banda alınan o kısa saat ise işini görmeye devam ediyordu. Sonra mayısta EMI gruba sözleşme teklif etti. İşin en ilginç yanı da buydu: teklif masaya geldiğinde George Martin, The Beatles'la daha yüz yüze tanışmamıştı bile.",
+      "punchline": "Decca'nın The Beatles'ı geri çevirmesinde asıl belirleyici olan, Liverpool'un Londra'ya olan uzaklığıydı.",
+      "thirty_sec": "Brian Poole and the Tremeloes diye bir grup, The Beatles'ın kaybettiği sözleşmeyi aldı. İkisi de aynı gün Londra'da Decca için çaldı. Decca Tremeloes'u seçti, çünkü Londra'ya yakın oturuyorlardı, işleri daha ucuz ve kolaydı. Menajer Brian Epstein pes etmedi, bantları HMV mağazasında plağa geçirtti, oradan bir yayıncıya, oradan George Martin'e ulaştı. Mayısta EMI kapıyı açtı, hem de Martin grubu yüz yüze görmeden.",
+      "question": "Seni değerlendirecek kişinin kim olduğunu önceden bilmek, bir seçmeye hazırlanışını nasıl değiştirirdi?",
+      "key_contrast": "Yetenek mi, yol masrafı mı"
+    },
+    "en": {
+      "title": "The Day Decca Passed on the Beatles",
+      "description": "Decca auditioned the Beatles on New Year's Day 1962 and chose another band; the contract that mattered came through a record shop.",
+      "hook": "Decca had the Beatles in its studio and picked the band that lived closer to London.",
+      "one_minute_summary": "Brian Epstein picked 15 songs for the Beatles' audition at Decca's London studio on the first day of 1962, and the band recorded them live after a long drive from Liverpool. About a month later Decca chose Brian Poole and the Tremeloes, who were based nearer London. Epstein later claimed Decca's Dick Rowe had dismissed guitar groups, which Rowe denied. Epstein kept going: an engineer at a London record shop led him to George Martin, and in May EMI's Parlophone label offered the Beatles a contract.",
+      "content": "On New Year's Eve the Beatles were stuck in a van somewhere between Liverpool and London, and their driver, Neil Aspinall, had lost the way. A wrong road here, a long detour there, and the trip dragged on for hours. Squeezed in among the gear was the band's drummer of the time, Pete Best. In the morning they were expected at Decca's studio in London. The date was 1 January 1962.\n\nNothing about the day ran on time. Mike Smith, the Decca man in charge of the session, arrived late. Brian Epstein, their manager, had picked the set himself: 15 songs, played live straight to tape and finished in under an hour. The Beatles were not the only hopefuls booked in, either. Brian Poole and the Tremeloes auditioned for Decca that same day, so whoever listened to the tapes afterwards would be weighing one band against another.\n\nAbout a month later Decca signed the Tremeloes. They were based near London, which made them easier and cheaper to work with. For a record company deciding where to spend its time and money, the distance from Liverpool counted. Dick Rowe of Decca said he had left the choice between the two bands to Mike Smith.\n\nEpstein kept moving. He carried the audition tapes to the HMV shop on Oxford Street in London to have them cut to disc, and the engineer there put him in touch with a music publisher, Sid Colman. Colman phoned George Martin, head of EMI's Parlophone label. Martin heard the recordings and did not sign the band at first. ##Decca's rejection sent Brian Epstein into a record shop, and the record shop led him to EMI.## In May, EMI offered the contract, and Martin still had not met the Beatles in person.\n\nThe line everybody remembers from all this belongs to Rowe. In Epstein's later memoir, Rowe tells him that \"guitar groups are on their way out.\" It is the sentence that made Rowe the punchline of the story. It also comes from Epstein himself, the man Decca turned away, set down afterwards in his own book. $$When a failure becomes famous, the line everyone repeats was often written later by the side that won, so check who is telling it.$$ &&Which story about someone else's mistake do you repeat without knowing who first told it?&& Rowe denied ever saying those words, and he went on denying them for the rest of his life.",
+      "punchline": "EMI handed the Beatles a contract before George Martin had even met them in person.",
+      "thirty_sec": "A record shop engineer on Oxford Street helped turn the Beatles' luck. Decca had auditioned them in London on New Year's Day 1962, then signed Brian Poole and the Tremeloes, a band based closer to the studio. Brian Epstein took the rejected tapes to HMV to have them cut to disc. The engineer there connected him with a publisher, who called George Martin at Parlophone. By May, EMI had offered a contract.",
+      "question": "If you had been at Decca with the same two tapes in front of you, what would have changed your mind?",
+      "key_contrast": "The decision versus the retelling"
+    },
+    "es": {
+      "title": "El «no» de Decca a The Beatles",
+      "description": "En 1962 Decca escuchó a The Beatles y eligió a otro grupo; el contrato llegó por un camino inesperado.",
+      "hook": "La discográfica que dijo no a The Beatles tenía razones bastante prosaicas.",
+      "one_minute_summary": "Brian Poole and the Tremeloes se quedaron en 1962 con el contrato de Decca al que también aspiraban The Beatles. Los dos grupos hicieron la audición el mismo día, el primero del año, en el estudio de la discográfica en Londres; los de Liverpool grabaron 15 canciones escogidas por su mánager, Brian Epstein. Decca prefirió al grupo cercano a Londres. Epstein no se rindió: un técnico de la tienda HMV lo conectó con EMI, y en mayo el sello Parlophone ofreció un contrato a The Beatles.",
+      "content": "Pasó más o menos un mes desde la audición y Decca estampó su firma junto al nombre de Brian Poole and the Tremeloes. La elección tenía una lógica muy terrenal: aquel grupo tenía su base cerca de Londres, y trabajar con él resultaba más sencillo y más barato. Era una decisión práctica, de las que se toman con la agenda y el presupuesto delante. Los otros aspirantes habían llegado de Liverpool y se llamaban The Beatles.\n\nPara ellos, todo había empezado con un viaje interminable. Neil Aspinall los llevó en coche durante la Nochevieja, se perdió por el camino y el trayecto se hizo eterno. No era la mejor preparación para tocar ante una discográfica al día siguiente. Pete Best ocupaba entonces la batería. El 1 de enero de 1962 entraron en el estudio de Decca en Londres y esperaron a Mike Smith, el responsable de la sesión, que apareció tarde. Tocaron en directo 15 canciones elegidas por su mánager, Brian Epstein, y en menos de una hora estaba todo grabado. Esa misma jornada, la discográfica escuchó también a los Tremeloes.\n\nDick Rowe, otro hombre de Decca, explicó que había dejado en manos de Smith la decisión entre las dos bandas. Las memorias que Epstein publicó más tarde cuentan otra escena: un Rowe que le suelta que «los grupos de guitarras están de salida». ##Dick Rowe negó hasta el final de sus días haber pronunciado la frase que todos le atribuyen.##\n\nMientras tanto, Epstein tenía en las manos unas cintas que nadie en Decca quería. Lo siguiente que hizo apuntaba hacia otro lado. Fue a la tienda HMV de Oxford Street, en Londres, para que pasaran aquellas grabaciones a disco. El técnico que lo atendió lo puso en contacto con Sid Colman, editor musical, y Colman levantó el teléfono para llamar a George Martin, que dirigía Parlophone, un sello de EMI. ##Un mostrador de tienda de discos le abrió a Epstein el camino que una discográfica le había cerrado.##\n\nMartin escuchó el material y, en un primer momento, tampoco firmó. Otra negativa, en apariencia. Aun así, la cadena de contactos ya estaba en marcha: cada persona había pasado las cintas a la siguiente, y ninguna de ellas era la que había dicho que no. $$Insistir de verdad consiste en buscar otra entrada cuando una se cierra, en lugar de volver a llamar a la misma.$$\n\n&&¿Cuál es la puerta a la que sigues llamando cuando quizá convendría probar una distinta?&&\n\nEn mayo, EMI le ofreció a The Beatles un contrato discográfico. George Martin todavía no los había visto tocar en persona.",
+      "punchline": "Dick Rowe se pasó la vida negando la frase que lo hizo famoso.",
+      "thirty_sec": "«Los grupos de guitarras están de salida». Según las memorias de Brian Epstein, eso le dijo Dick Rowe, de Decca, después de oír a The Beatles, aunque Rowe lo negó siempre. Lo cierto es que Decca los escuchó en Londres el primer día de 1962 y se quedó con otro grupo, uno que vivía cerca y salía más barato. Epstein llevó las cintas a una tienda HMV, de ahí saltó a EMI, y en mayo ya tenía contrato.",
+      "question": "Después de un rechazo, ¿qué cambiarías en tu forma de intentarlo en lugar de pedir lo mismo otra vez?",
+      "key_contrast": "Misma puerta, otra puerta"
+    },
+    "de": {
+      "title": "Die Beatles, Decca und der Umweg zu EMI",
+      "description": "Decca lehnte die Beatles nach dem Vorspielen am Neujahrstag 1962 ab; den Vertrag brachte ein Umweg über einen Plattenladen.",
+      "hook": "Ein Techniker in einem Londoner Plattenladen half den Beatles mehr als ihr großes Vorspielen bei Decca.",
+      "one_minute_summary": "Dass Gitarrengruppen auf dem absteigenden Ast seien, soll Decca-Manager Dick Rowe gesagt haben. So schrieb es Brian Epstein in seinen Memoiren, Rowe bestritt es stets. Hintergrund war das Vorspielen der Beatles bei Decca in London am ersten Tag des Jahres 1962, bei dem die Band 15 Songs live einspielte. Decca nahm stattdessen Brian Poole and the Tremeloes aus der Nähe von London. Epstein suchte weiter, über einen Plattenladen kam er an George Martin, und im Mai bot das EMI-Label Parlophone den Beatles einen Vertrag an.",
+      "content": "„Gitarrengruppen sind auf dem absteigenden Ast.“ Diesen Satz legt Brian Epstein in seinen späteren Memoiren dem Decca-Manager Dick Rowe in den Mund. Rowe hat ihn sein Leben lang bestritten. In seiner eigenen Version hatte er die Wahl zwischen zwei Bands seinem Kollegen Mike Smith überlassen. Die eine Band hieß Brian Poole and the Tremeloes, die andere waren die Beatles, und beide hatten am selben Tag im Londoner Studio von Decca vorgespielt.\n\nFür die Beatles begann dieser Tag schon am Silvesterabend in Liverpool. Neil Aspinall fuhr die Gruppe nach London, am Schlagzeug saß damals noch Pete Best. Unterwegs verfuhr sich Aspinall, und die Reise zog sich endlos hin. Am 1. Januar 1962 standen die Musiker dann im Studio und mussten auch dort warten, denn Mike Smith, der die Aufnahme leiten sollte, erschien zu spät. Das Programm hatte Epstein als Manager zusammengestellt. ##In weniger als einer Stunde spielten die Beatles bei Decca 15 Songs live ein und gingen trotzdem ohne Vertrag nach Hause.##\n\nUngefähr einen Monat später lag die Antwort vor. Decca nahm die Tremeloes unter Vertrag. Die Gruppe war in der Nähe von London zu Hause, und mit ihr zu arbeiten war deshalb einfacher und billiger als mit einer Band aus Liverpool. ##Bei Decca gab am Ende die Nähe zu London den Ausschlag gegen die Beatles.##\n\nEpstein besaß nun Bänder, aber keinen Abnehmer. Er brachte die Aufnahmen in den HMV-Laden in der Oxford Street in London, um sie dort auf Schallplatte überspielen zu lassen. Der Techniker, der diese Arbeit erledigte, stellte eine Verbindung zu dem Musikverleger Sid Colman her. Colman wiederum telefonierte mit George Martin, dem Chef von Parlophone, einem Label von EMI. Martin hörte sich die Aufnahmen an und sagte zunächst nicht zu. Im Mai kam dann doch das Angebot von EMI, und zwar bevor Martin die vier Musiker überhaupt persönlich kennengelernt hatte.\n\nDas große Vorspielen im Londoner Studio hatte also nichts eingebracht. Weiter ging es erst über einen gewöhnlichen Auftrag an der Ladentheke, bei dem Epstein lediglich ein paar Platten bestellte. Keiner dieser Leute saß in einer Jury, und doch reichte jeder von ihnen die Band ein Stück weiter. $$Oft öffnet ein Umweg über unauffällige Leute genau die Tür, die das große Vorspielen verschlossen gelassen hat.$$ &&Wie ernst nimmst du die kleinen Nebenwege, wenn der direkte Weg gerade versperrt ist?&&\n\nWer die Geschichte vom Ende her liest, findet an der entscheidenden Stelle weder einen Plattenboss noch ein Aufnahmestudio. Er findet einen Mann am Schneidegerät im Plattenladen, der einen Verleger kannte, und diesen Verleger, der zum Telefonhörer griff und George Martin anrief.",
+      "punchline": "Ein Techniker in einem Plattenladen brachte die Beatles näher an EMI heran als ihr ganzes Vorspielen bei Decca.",
+      "thirty_sec": "Fünfzehn Songs, live eingespielt, in knapp einer Stunde: So spielten die Beatles am Neujahrstag 1962 bei Decca in London vor. Decca nahm trotzdem eine andere Band, die näher an London lebte. Ihr Manager Brian Epstein ließ die Bänder in einem Plattenladen auf Schallplatte überspielen. Der Techniker dort kannte einen Musikverleger, der George Martin anrief. Im Mai bot EMI den Vertrag an, noch bevor Martin die Band getroffen hatte.",
+      "question": "Wer hat dir schon einmal eine Tür geöffnet, ohne dass einer von euch das so geplant hatte?",
+      "key_contrast": "Großes Vorspielen, kleiner Umweg"
+    }
+  }
+}

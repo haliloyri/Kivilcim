@@ -1,0 +1,28 @@
+{
+  "book_no": 7,
+  "title": "Good to Great: Why Some Companies Make the Leap... and Others Don't",
+  "authors": ["Jim Collins"],
+  "year": "2001",
+  "sources": [
+    "https://archive.org/download/good-to-great-why-some-companies-make-the-leap-and-others-dont/Good%20to%20Great%20Why%20Some%20Companies%20Make%20the%20Leap%20and%20Others%20Dont_djvu.txt",
+    "https://jimcollins.com/concepts/Stockdale-Concept.html"
+  ],
+  "facts": [
+    { "id": "f1", "claim": "Kitaba göre (Ch. 4, pp. 83-84): every good-to-great company faced significant adversity; management teams stoically accepted the brutal facts of reality while keeping unwavering faith in the endgame. Collins named this duality the Stockdale Paradox.", "source": "archive.org full text, Ch. 4 'The Stockdale Paradox', pp. 83-84", "confidence": "high" },
+    { "id": "f2", "claim": "Kitaba göre (p. 83): Admiral Jim Stockdale was the highest-ranking US military officer in the 'Hanoi Hilton' POW camp; he was tortured over twenty times during his eight-year imprisonment, 1965 to 1973.", "source": "archive.org full text, p. 83", "confidence": "high" },
+    { "id": "f3", "claim": "Kitaba göre (pp. 83-84): he lived out the war without any prisoner's rights, no set release date and no certainty that he would survive to see his family again.", "source": "archive.org full text, pp. 83-84", "confidence": "high" },
+    { "id": "f4", "claim": "Kitaba göre (p. 84): he beat himself with a stool and cut himself with a razor so he could not be put on videotape as a 'well-treated prisoner'; he passed secret intelligence to his wife through their letters.", "source": "archive.org full text, p. 84", "confidence": "high" },
+    { "id": "f5", "claim": "Kitaba göre (p. 84): because no one can resist torture indefinitely, he created a stepwise system (after x minutes, you can say certain things) that gave the men milestones to survive toward.", "source": "archive.org full text, p. 84", "confidence": "high" },
+    { "id": "f6", "claim": "Kitaba göre (p. 84): he set up a tap-code communication system on a five-by-five letter matrix (c doubling for k); during an imposed silence, prisoners swept the yard in the code, spelling 'We love you' to Stockdale on the third anniversary of his being shot down.", "source": "archive.org full text, p. 84", "confidence": "high" },
+    { "id": "f7", "claim": "Kitaba göre (p. 84): after release he became the first three-star officer in navy history to wear both aviator wings and the Congressional Medal of Honor.", "source": "archive.org full text, p. 84", "confidence": "high" },
+    { "id": "f8", "claim": "Kitaba göre (p. 84): Stockdale, a senior research fellow studying the Stoics at the Hoover Institution across the street from Collins's office, invited Collins and a student who had written a paper on him to lunch.", "source": "archive.org full text, p. 84", "confidence": "high" },
+    { "id": "f9", "claim": "Kitaba göre (pp. 84-85): preparing, Collins read 'In Love and War' (written by Stockdale and his wife in alternating chapters) in his office on a Saturday afternoon and got depressed, though he knew the ending; he wondered how Stockdale coped without knowing it.", "source": "archive.org full text, pp. 84-85", "confidence": "high" },
+    { "id": "f10", "claim": "Kitaba göre (p. 85), Stockdale: 'I never lost faith in the end of the story... I would prevail in the end and turn the experience into the defining event of my life, which, in retrospect, I would not trade.'", "source": "archive.org full text, p. 85", "confidence": "high" },
+    { "id": "f11", "claim": "Kitaba göre (p. 85): walking toward the faculty club, Stockdale limping and arc-swinging a stiff leg never fully recovered from torture, Collins stayed silent for about a hundred meters, then asked 'Who didn't make it out?' Answer: 'Oh, that's easy. The optimists.'", "source": "archive.org full text, p. 85", "confidence": "high" },
+    { "id": "f12", "claim": "Kitaba göre (p. 85), Stockdale: the optimists said they'd be out by Christmas; Christmas came and went; then Easter, then Thanksgiving, then Christmas again, 'And they died of a broken heart.'", "source": "archive.org full text, p. 85", "confidence": "high" },
+    { "id": "f13", "claim": "Kitaba göre (p. 85), Stockdale: 'You must never confuse faith that you will prevail in the end—which you can never afford to lose—with the discipline to confront the most brutal facts of your current reality, whatever they might be.'", "source": "archive.org full text, p. 85", "confidence": "high" },
+    { "id": "f14", "claim": "Kitaba göre (p. 85): Collins's own mental image of Stockdale admonishing the optimists: 'We're not getting out by Christmas; deal with it!' (Collins's paraphrase, not Stockdale's words).", "source": "archive.org full text, p. 85", "confidence": "high" },
+    { "id": "f15", "claim": "Kitaba göre (p. 86): when Collins shared the story at a research-team meeting, Duane Duffy, who had done the A&P versus Kroger analysis, said Kroger was like Stockdale and A&P like the optimists who thought they'd be out by Christmas.", "source": "archive.org full text, p. 86", "confidence": "high" },
+    { "id": "f16", "claim": "The 'died of a broken heart' explanation is Stockdale's own account as reported by Collins; no independent mortality data on optimistic POWs was checked in this session.", "source": "assessment", "confidence": "medium" }
+  ]
+}

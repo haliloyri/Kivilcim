@@ -1,0 +1,92 @@
+{
+ "book_no": 2,
+ "title": "Radical Candor: Be a Kick-Ass Boss Without Losing Your Humanity",
+ "authors": [
+  "Kim Scott"
+ ],
+ "year": "2017",
+ "sources": [
+  "https://www.themuse.com/advice/heres-a-true-story-of-what-happens-when-bosses-dont-give-honest-feedback",
+  "https://lattice.com/articles/lattice-book-report-radical-candor-by-kim-scott",
+  "https://www.mindtools.com/ajp2mjj/radical-candor",
+  "https://www.intercom.com/blog/podcasts/kim-scott-on-radical-candor/",
+  "https://review.firstround.com/radical-candor-the-surprising-secret-to-being-a-good-boss",
+  "https://www.strategy-business.com/article/Why-Managers-Cant-Skimp-on-Radical-Candor",
+  "https://www.radicalcandor.com/blog/criticism-ruinous-empathy",
+  "https://nextbigideaclub.com/magazine/conversation-how-empathy-gets-in-the-way-at-work-and-what-to-do-instead/21933"
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "Kitaba göre (Muse'da yayınlanan, kitaptan uyarlanmış yazar alıntısı): Bob instantly likable, kind, funny, supportive; came with a stellar resume and great references; Scott thought him an A-plus hire.",
+   "source": "The Muse, 'Here's a True Story...', by Kim Scott, 'adapted from the book Radical Candor', republished with permission (read via Wayback snapshot 2026-02-17)",
+   "confidence": "high"
+  },
+  {
+   "id": "f2",
+   "claim": "Kitaba göre: after weeks on a project, Bob handed over a document that was totally incoherent, 'a kind of word salad'; Scott saw shame in his eye and an apology in his smile.",
+   "source": "The Muse excerpt",
+   "confidence": "high"
+  },
+  {
+   "id": "f3",
+   "claim": "Kitaba göre: the company was small, struggling, with zero bandwidth to redo his work, yet Scott told Bob the work was 'a good start' and that she would help him finish; he smiled uncertainly and left.",
+   "source": "The Muse excerpt; Lattice book report quotes 'good start'",
+   "confidence": "high"
+  },
+  {
+   "id": "f4",
+   "claim": "Kitaba göre: her reasons were that she liked him and feared he might cry, that his past record suggested he would recover, and that fixing the document herself was faster than teaching him.",
+   "source": "The Muse excerpt",
+   "confidence": "high"
+  },
+  {
+   "id": "f5",
+   "claim": "Kitaba göre: she repeated the same mistake for 10 months; teammates followed her lead, fixing or redoing his work, usually when they should have been sleeping; strong performers got sloppy and the team missed key deadlines.",
+   "source": "The Muse excerpt",
+   "confidence": "high"
+  },
+  {
+   "id": "f6",
+   "claim": "Kitaba göre: facing the prospect of losing her team, she invited Bob to have coffee; he expected a nice chat, and after a few false starts she fired him over muffins and lattes.",
+   "source": "The Muse excerpt",
+   "confidence": "high"
+  },
+  {
+   "id": "f7",
+   "claim": "Kitaba göre: after an excruciating silence Bob pushed his chair back, metal screeching on marble, and asked 'Why didn't you tell me?', then 'Why didn't anyone tell me? I thought you all cared about me!'",
+   "source": "The Muse excerpt; same two questions in strategy+business review and First Round Review",
+   "confidence": "high"
+  },
+  {
+   "id": "f8",
+   "claim": "Kitaba göre: Scott calls it the low point of her career; she had never criticized Bob, never asked him for feedback, and never built a culture in which peers would tell him he was going off the rails.",
+   "source": "The Muse excerpt",
+   "confidence": "high"
+  },
+  {
+   "id": "f9",
+   "claim": "Kitaba göre: the lack of praise and criticism hurt the team's results, and her company failed soon after.",
+   "source": "The Muse excerpt; Mind Tools and strategy+business say the startup failed",
+   "confidence": "high"
+  },
+  {
+   "id": "f10",
+   "claim": "The company was Juice Software, the startup Scott ran (book's opening story).",
+   "source": "Lattice book report; Mind Tools summary",
+   "confidence": "medium"
+  },
+  {
+   "id": "f11",
+   "claim": "Scott calls caring personally without challenging directly 'ruinous empathy'; the Bob story is her own example of it.",
+   "source": "radicalcandor.com blog 'criticism-ruinous-empathy'; Next Big Idea Club interview",
+   "confidence": "high"
+  },
+  {
+   "id": "f12",
+   "claim": "Podcast telling (Intercom, not the book): at a management off-site Bob proposed a get-to-know-you game about the candy parents used in potty training, and for 10 months used it to defuse tense meetings; Scott says she would have lost half her team had she not fired him.",
+   "source": "Intercom podcast with Kim Scott",
+   "confidence": "medium"
+  }
+ ]
+}

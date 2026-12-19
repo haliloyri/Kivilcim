@@ -54,8 +54,9 @@ export const STORY_HARD = {
 // The story must carry the entry; everything after it is short.
 export const STORY_SHARE = 0.55;
 
-// A lesson is 3–4 full sentences (principle, everyday example, what it enables).
-export const LESSON_SENTENCES = [3, 4];
+// A lesson is 3–5 full sentences (principle, everyday example in one or two
+// sentences, what it enables, and the limit when the brief has one).
+export const LESSON_SENTENCES = [3, 5];
 
 // Rhythm budget: every story paragraph needs one long and one short sentence.
 // score-models.mjs measures it; the prompt states it as {VOICE_LONG}/{VOICE_SHORT}.
@@ -87,10 +88,12 @@ export const BANNED = {
 // Announcer-style transitions and story-internal bookkeeping. Warning only for
 // legacy entries, error for p1v2 (the redesign moved examples into the lesson).
 export const SOFT_BANNED = {
-  en: ['here is the catch', "here's the catch", 'then something striking happened', 'what happened next surprised'],
-  tr: [],
-  es: [],
-  de: [],
+  en: ['here is the catch', "here's the catch", 'then something striking happened', 'what happened next surprised',
+    // defensive hedges, explained quotes, rhythm tails (2026-12-13)
+    'by one account', 'by his account', 'by her account', 'the figures are his', 'in a world where', "here's the thing", 'here is the thing', 'remember:', 'but the real question', 'the real question is', 'in other words', 'he means', 'she means', 'again and again', 'step by step'],
+  tr: ['başka bir deyişle', 'tekrar tekrar', 'adım adım'],
+  es: ['en otras palabras', 'una y otra vez', 'paso a paso'],
+  de: ['mit anderen worten', 'schritt für schritt'],
 };
 
 // Talking about the writing instead of telling the story ("let's look at an
@@ -129,3 +132,96 @@ export const LANG_CONFIG = Object.fromEntries(LANGS.map((lang) => {
     },
   }];
 }));
+
+// ── Skill writing line (2026-12-13): .claude/skills/hikaye-* ────────────────
+// Read by validate.mjs (strict mode), validate-brief.mjs, print-lang.mjs and
+// check-docs.mjs. The skills never repeat these values; writers get them from
+// `node scripts/p1/print-lang.mjs <lang>`.
+
+// A use card's line to say: at most this many words.
+export const USE_CARD_MAX_WORDS = 35;
+
+// Conversation variants: word ranges, same in every language.
+export const VARIANT_WORDS = { thirty_sec: [50, 90], key_contrast: [2, 4] };
+
+// Where the ##highlight## may sit, as a share of [[story]] words.
+export const HIGHLIGHT_POS = [0.35, 0.75];
+
+// Where the mid-story hook paragraph ends, as a share of [[story]] words.
+export const MID_HOOK_POS = [0.40, 0.60];
+
+// Opening moves. A brief assigns one per language; all four must differ.
+export const OPENING_MOVES = ['object', 'action', 'number', 'place', 'quote', 'oddfact'];
+
+export const KINDS = ['anecdote', 'concept'];
+
+// One profile file per entry: .claude/skills/hikaye-yaz/references/kat-<slug>.md
+export const CATEGORY_PROFILES = [
+  'psikoloji', 'is-finans', 'gelisim-verimlilik', 'liderlik',
+  'bilim-saglik', 'felsefe', 'toplum-tarih', 'iletisim',
+];
+
+// Brief gate: below these counts the story is not written and the title is
+// marked "ikinci kaynak gerek".
+export const BRIEF_MIN = {
+  anecdote: { facts: 6, scene_details: 2 },
+  concept: { facts: 4, scene_details: 1 },
+};
+
+// The lesson's first sentence states the principle. It must not open like an
+// example. Lowercase prefixes, matched at the start of the sentence.
+export const LESSON_EXAMPLE_OPENERS = {
+  en: ['for example', 'for instance', 'imagine', 'picture', 'think of', 'suppose', 'take a', 'say you'],
+  tr: ['örneğin', 'mesela', 'söz gelimi', 'diyelim ki', 'düşünün'],
+  es: ['por ejemplo', 'imagina', 'piensa en', 'supón', 'pongamos'],
+  de: ['zum beispiel', 'stell dir vor', 'angenommen', 'nehmen wir', 'denk an'],
+};
+
+// ── Template breakers for the lesson and the question (2026-12-13) ──────────
+// Five pilot stories came back with the same lesson skeleton ("A <role> does…",
+// "Once you notice…, you can…") and the same question stem. Strict mode
+// rejects these; check-group.mjs catches what repeats across one group.
+
+// A lesson sentence longer than this reads as a lecture.
+export const LESSON_SENTENCE_MAX_WORDS = { en: 28, es: 30, tr: 22, de: 26 };
+
+// The lesson's example sentence must not open with a bare "a <role>" subject.
+export const LESSON_EXAMPLE_SUBJECT_OPENERS = {
+  en: ['a ', 'an ', 'someone ', 'somebody '],
+  es: ['un ', 'una ', 'alguien '],
+  tr: ['bir ', 'birisi ', 'biri '],
+  de: ['ein ', 'eine ', 'jemand '],
+};
+
+// Coaching frames that turn every lesson into the same sentence. Lowercase.
+export const LESSON_TEMPLATE_PHRASES = {
+  en: ['once you notice', 'once you see', 'the way the ', 'so when a ', 'as information', 'allowed to feel', 'hold space', 'the mistake is', 'as he did', 'as she did', 'as they did'],
+  es: ['una vez que notas', 'una vez que lo notas', 'cuando lo notas', 'tal como hizo', 'como información', 'tienes permiso', 'el error está en', 'el error es'],
+  tr: ['bunu fark ettiğinizde', 'fark ettiğiniz anda', 'tıpkı onun yaptığı gibi', 'bir bilgi olarak', 'hissetmenize izin', 'asıl hata'],
+  de: ['sobald du das bemerkst', 'sobald du merkst', 'so wie der ', 'als information', 'du darfst fühlen', 'der fehler liegt', 'der fehler ist'],
+};
+
+// Question stems every model reaches for first. Matched at the start.
+export const REFLECT_STEMS = {
+  en: ['the last time', 'in the last', 'think of the last', 'when was the last time'],
+  es: ['la última vez', 'en la última', 'piensa en la última', 'cuándo fue la última vez'],
+  tr: ['en son ne zaman', 'son seferinde', 'geçen sefer'],
+  de: ['wann hast du zuletzt', 'beim letzten mal', 'als du das letzte mal'],
+};
+
+// The lesson's example is a tactile everyday moment, never a generic office
+// scene. Checked in the example's first sentence. Lowercase substrings.
+export const LESSON_OFFICE_WORDS = {
+  en: ['colleague', 'coworker', 'co-worker', 'manager', 'boss', 'team lead', 'project lead', 'meeting', 'report', 'launch', 'deadline', 'office', 'check-in', 'client', 'presentation', 'stakeholder', 'at work'],
+  es: ['colega', 'compañero de trabajo', 'jefe', 'jefa', 'gerente', 'reunión', 'informe', 'lanzamiento', 'fecha de entrega', 'oficina', 'cliente', 'presentación', 'en el trabajo'],
+  tr: ['iş arkadaşı', 'meslektaş', 'yönetici', 'müdür', 'patron', 'toplantı', 'rapor', 'lansman', 'teslim tarihi', 'ofis', 'müşteri', 'sunum', 'iş yerinde'],
+  de: ['kollege', 'kollegin', 'chef', 'vorgesetzte', 'teamleiter', 'meeting', 'besprechung', 'bericht', 'launch', 'deadline', 'büro', 'kunde', 'präsentation', 'bei der arbeit'],
+};
+
+// Phrases a reflection question must not contain, anywhere in it.
+export const REFLECT_BANNED = {
+  en: ['the one thing', 'what is the one', 'what was the one', "what's the one"],
+  es: ['la única cosa', 'cuál es la única'],
+  tr: ['tek şey ne', 'o tek şey'],
+  de: ['die eine sache', 'das eine ding'],
+};

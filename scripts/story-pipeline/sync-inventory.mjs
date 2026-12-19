@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * sync-inventory.mjs — KITAP_HIKAYE_ENVANTERI.md'yi DB ile senkronlar.
+ * sync-inventory.mjs — KUYRUK.md ve KITAP_HIKAYE_ENVANTERI.md'yi DB ile senkronlar.
  *
  * Kural: DB, "NE VAR" sorusunun tek dogruluk kaynagidir.
- *        Envanter md, "NE URETILECEK" kuyrugunun tek dogruluk kaynagidir.
- * Bu script ikisini birlestirir; kuyruk satirlarini asla silmez.
+ *        KUYRUK.md, "NE URETILECEK" kuyrugunun tek dogruluk kaynagidir (kucuk, elle duzenlenir).
+ *        Envanter md yalnizca insan icin uretilen gorunumdur; kimse oradan okumaz.
+ * Bu script kuyrugu okur, DB'ye gecen basliklari dusurur, iki dosyayi yeniden yazar.
  *
- * Ilk calistirmada envanter yoksa MyStories/HIKAYE_BASLIKLARI.md'den
- * bekleyen basliklari devralir (bootstrap).
+ * KUYRUK.md yoksa kuyrugu envanterden (tek seferlik gecis), o da yoksa
+ * MyStories/HIKAYE_BASLIKLARI.md'den devralir (bootstrap).
  *
  * Kullanim:
  *   node scripts/story-pipeline/sync-inventory.mjs            # yaz
@@ -55,6 +56,7 @@ function parseQueue(text) {
   const authorRe = /^\*\*Yazar:\*\*\s*(?<v>.+?)\s*$/u;
   const catRe = /^\*\*Kategori:\*\*\s*(?<v>.+?)\s*$/u;
   const yearRe = /^\*\*(?:Yil|Yıl):\*\*\s*(?<v>.+?)\s*$/u;
+  const deepstashRe = /^\*\*Deepstash:\*\*\s*(?<v>.+?)\s*$/u;
   const pendingRe =
     /^\s*\d+\.\s*\[ \]\s*\*\*(?<status>[^*]+)\*\*\s*—\s*(?<rest>.+)$/u;
   // Iki bicimi birden kabul et:
@@ -74,7 +76,7 @@ function parseQueue(text) {
     if (b && line.startsWith('## ')) {
       const title = b.groups.title.replace(/\s*—.*$/, '').trim();
       const key = norm(title);
-      if (!groups.has(key)) groups.set(key, { title, author: '', category: '', year: '', items: [] });
+      if (!groups.has(key)) groups.set(key, { title, author: '', category: '', year: '', deepstash: '', items: [] });
       cur = groups.get(key);
       continue;
     }
@@ -85,6 +87,8 @@ function parseQueue(text) {
       if (ca) { const v = ca.groups.v.trim(); if (v !== '—') cur.category = v; continue; }
       const y = line.match(yearRe);
       if (y) { const v = y.groups.v.trim(); if (v !== '—') cur.year = v; continue; }
+      const d = line.match(deepstashRe);
+      if (d) { cur.deepstash = d.groups.v.trim(); continue; }
     }
     const q = line.match(pendingRe);
     if (q && cur) {
@@ -142,11 +146,14 @@ for (const s of stories) {
   storiesByBook.get(s.book_no).push(s);
 }
 
-/* Kuyruk kaynagi: mevcut envanter, yoksa legacy */
+/* Kuyruk kaynagi: KUYRUK.md, yoksa envanter (gecis), yoksa legacy */
 let source = 'yok';
 let queueGroups = new Map();
-if (existsSync(PATHS.inventory)) {
-  source = 'KITAP_HIKAYE_ENVANTERI.md';
+if (existsSync(PATHS.queue)) {
+  source = 'KUYRUK.md';
+  queueGroups = parseQueue(readFileSync(PATHS.queue, 'utf8'));
+} else if (existsSync(PATHS.inventory)) {
+  source = 'KITAP_HIKAYE_ENVANTERI.md (gecis)';
   queueGroups = parseQueue(readFileSync(PATHS.inventory, 'utf8'));
 } else if (existsSync(LEGACY)) {
   source = '../MyStories/HIKAYE_BASLIKLARI.md (bootstrap)';
@@ -161,7 +168,8 @@ for (const [key, g] of queueGroups) {
   if (listNo != null) {
     if (!queueByListNo.has(listNo)) queueByListNo.set(listNo, []);
     queueByListNo.get(listNo).push(...g.items);
-  } else if (g.items.length) {
+  } else if (g.items.length || g.deepstash) {
+    // Deepstash kimligi olan kitap, henuz basligi olmasa da kuyrukta kalir.
     orphanGroups.push(g);
   }
 }
@@ -181,6 +189,9 @@ for (const [listNo, items] of queueByListNo) {
 
 const L = [];
 const p = (s = '') => L.push(s);
+/* KUYRUK.md: yalnizca kuyrugu olan kitaplar ve `[ ]` satirlari. */
+const K = [];
+const k = (s = '') => K.push(s);
 /** Ekranda gorunen kategori: book_translations once, sonra id cozumu. */
 const bookCat = (b) => b.category_tr || categories[b.category_id]?.tr || `kategori#${b.category_id}`;
 const langList = (csv) => (csv ? csv.split(',').join(',') : 'yok');
@@ -201,8 +212,8 @@ const orphanCount = orphanItems.length;
 
 p('# Kitap ve Hikâye Envanteri');
 p('');
-p('> **Bu dosya pipeline\'in tek kuyrugudur.** `[x]` satirlar DB\'den otomatik uretilir,');
-p('> elle degistirilmez. `[ ]` satirlar uretim kuyrugudur; elle eklenip cikarilabilir.');
+p('> **Bu dosya yalnizca gorunumdur; tamami otomatik uretilir, elle duzenlenmez.**');
+p('> Kuyruga baslik eklemek ya da cikarmak icin `KUYRUK.md`\'yi duzenle; buraya yazilan kaybolur.');
 p('> Yeniden uretmek icin: `node scripts/story-pipeline/sync-inventory.mjs`');
 p('');
 p(`- Senkron: **${new Date().toISOString().slice(0, 16).replace('T', ' ')}**`);
@@ -227,16 +238,36 @@ p('');
 p('# DB\'de Kayitli Kitaplar');
 p('');
 
+k('# Uretim Kuyrugu');
+k('');
+k('> **Pipeline\'in tek kuyrugu.** `[ ]` satirlari elle eklenip cikarilabilir.');
+k('> `sync-inventory.mjs` DB\'ye gecen basliklari buradan duser ve sayaclari yeniler.');
+k('> Yeni baslik: ilgili `## <list_no>. <Kitap>` blogunun altina; blok yoksa ac.');
+k('> DB\'de ne oldugunu buradan degil `gap-report.mjs --book <list_no>` ile ogren.');
+k('');
+k(`- Uretim kuyrugu: **${totalPending}** (${linkedPending} kayitli kitapta + ${orphanPending} sistemde olmayan kitapta)`);
+k(`- Incelemede: **${totalReview}**`);
+k(`- Sisteme eklenmemis kitap: **${orphanGroups.length}**`);
+k('');
+k('---');
+k('');
+k('# DB\'de Kayitli Kitaplar');
+k('');
+
 for (const b of books) {
   const own = (storiesByBook.get(b.list_no) ?? []).slice().sort((x, y) => x.id - y.id);
   const q = queueByListNo.get(b.list_no) ?? [];
-  p(`## ${b.list_no}. ${b.title_tr ?? '(baslik yok)'}`);
-  p('');
-  p(`**Yazar:** ${b.author ?? '—'}  `);
-  p(`**Kategori:** ${bookCat(b)}  `);
-  p(`**Yil:** ${b.publish_year ?? '—'}  `);
-  p(`**Durum:** DB'DE KAYITLI · \`list_no:${b.list_no}\` · ${own.length}/10 hikaye · ${b.lang_count}/4 dil`);
-  p('');
+  const head = [
+    `## ${b.list_no}. ${b.title_tr ?? '(baslik yok)'}`,
+    '',
+    `**Yazar:** ${b.author ?? '—'}  `,
+    `**Kategori:** ${bookCat(b)}  `,
+    `**Yil:** ${b.publish_year ?? '—'}  `,
+    `**Durum:** DB'DE KAYITLI · \`list_no:${b.list_no}\` · ${own.length}/10 hikaye · ${b.lang_count}/4 dil`,
+    '',
+  ];
+  for (const h of head) p(h);
+  if (q.length) for (const h of head) k(h);
   let n = 0;
   for (const s of own) {
     n += 1;
@@ -261,15 +292,43 @@ for (const b of books) {
   for (const i of q) {
     n += 1;
     const r = wordRange(i.minutes);
-    p(
+    const row =
       queueHead(n, i) +
         `**Sure:** ${i.minutes} dk · **Kelime:** ${r.target} ±${r.tolerance}` +
         queueTail(i) +
-        (i.storyId ? ` — \`story_id:${i.storyId}\`` : '')
-    );
+        (i.storyId ? ` — \`story_id:${i.storyId}\`` : '');
+    p(row);
+    k(row);
   }
   if (!own.length && !q.length) p('*Hikaye yok.*');
   p('');
+  if (q.length) k('');
+}
+
+/* Bolum basligi bos kuyrukta da yazilir: ajanlar yeni kitabi bunun altina ekler. */
+k('---');
+k('');
+k('# Sisteme Eklenmemis Kitaplar');
+k('');
+k('Bu kitaplar `books` tablosunda yok. Yeni kitap blogu buraya `## <Kitap>` olarak eklenir');
+k('(Yazar / Kategori / Yil satirlariyla).');
+k('');
+for (const g of orphanGroups) {
+  k(`## ${g.title}`);
+  k('');
+  k(`**Yazar:** ${g.author || '—'}  `);
+  k(`**Kategori:** ${g.category || '—'}  `);
+  k(`**Yil:** ${g.year || '—'}  `);
+  if (g.deepstash) k(`**Deepstash:** ${g.deepstash}  `);
+  k('**Durum:** SISTEMDE YOK · `list_no:` — · 0/10 hikaye · 0/4 dil');
+  k('');
+  let n = 0;
+  for (const i of g.items) {
+    n += 1;
+    const r = wordRange(i.minutes);
+    k(queueHead(n, i) + `**Sure:** ${i.minutes} dk · **Kelime:** ${r.target} ±${r.tolerance}` + queueTail(i));
+  }
+  k('');
 }
 
 if (orphanGroups.length) {
@@ -286,6 +345,7 @@ if (orphanGroups.length) {
     p(`**Yazar:** ${g.author || '—'}  `);
     p(`**Kategori:** ${g.category || '—'}  `);
     p(`**Yil:** ${g.year || '—'}  `);
+    if (g.deepstash) p(`**Deepstash:** ${g.deepstash}  `);
     p('**Durum:** SISTEMDE YOK · `list_no:` — · 0/10 hikaye · 0/4 dil');
     p('');
     let n = 0;
@@ -316,7 +376,9 @@ if (dryRun) {
   process.exit(0);
 }
 
+writeFileSync(PATHS.queue, K.join('\n'), 'utf8');
 writeFileSync(PATHS.inventory, out, 'utf8');
+console.log(`[sync-inventory] yazildi: ${PATHS.queue}`);
 console.log(`[sync-inventory] yazildi: ${PATHS.inventory}`);
 console.log(`  ${books.length} kitap · ${stories.length} hikaye · ${totalPending} kuyrukta · ${totalReview} incelemede`);
 if (orphanGroups.length) {

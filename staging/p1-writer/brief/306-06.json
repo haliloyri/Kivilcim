@@ -1,0 +1,101 @@
+{
+  "key": "306-06",
+  "story_id": null,
+  "queue_title": "Zor Bir Konuşmanın Aslında Üç Konuşma Olması",
+  "kind": "concept",
+  "category_profile": "iletisim",
+  "book": {
+    "title": "Difficult Conversations: How to Discuss What Matters Most",
+    "author": "Douglas Stone, Bruce Patton, Sheila Heen",
+    "year": "1999",
+    "list_no": 306
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text seen only as Internet Archive search-inside snippets (lending-only scans); the three-conversation definitions also come from a reader's Kindle highlights and a page-cited summary. The full Jack and Michael dialogue was not read: what exactly was wrong with the graph beyond 'the graph is off', what Michael said after the opening, and how the call ended are unknown and must not be invented. A snippet mentions an argument 'that morning over the choice of photograph in another brochure Michael had prepared', but who argued with whom was not visible, so it is left out. The revenue-figures line is cut off mid-sentence; use only 'Jack doesn't know that the revenue figures are a particularly hot topic.' Do not name Michael's client or say why the figures mattered. Confidence is medium because the book was seen only in search-inside snippets, not as full text.",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=%22this+thing+has+to+be+done+over%22",
+    "https://publish.obsidian.md/dk/Reading/Books/Difficult+Conversations",
+    "https://www.beyondintractability.org/bksum/stone-difficult",
+    "https://www.artofmanliness.com/social/social-skills/handle-difficult-conversations/",
+    "https://www.acsu.buffalo.edu/~degray/CDR18/Guide12.pdf"
+  ],
+  "facts": [
+    "The book's first chapter, 'Sort Out the Three Conversations', opens with Jack, who is 'about to have a difficult conversation' and tells the story himself.",
+    "Michael, Jack's good friend and occasional client, called late one afternoon: 'I'm in a tight spot. I need a financial brochure laid out and printed by tomorrow afternoon.'",
+    "Jack worked late into the night on the brochure; early the next morning Michael reviewed it.",
+    "The call: Jack: 'Hi, Michael, I got your message —' Michael: 'Yeah, look Jack, this thing has to be done over.' Jack: 'Well, wait a second. I agree it's not perfect...'",
+    "The book reprints the call with a second column, 'What Jack Thought and Felt But Didn't Say'. Beside Michael's line Jack thinks: 'A total overreaction. Not even a CPA would be able to tell that the graph is off. At the same time, I'm angry with myself for...'",
+    "The book notes that Jack doesn't know that the revenue figures are a particularly hot topic.",
+    "'Months later, Jack still feels lousy about this conversation' and about his relationship with Michael.",
+    "The authors: 'there's an awful lot going on between Jack and Michael that is not being spoken.'",
+    "The chapter's section heading: 'Each Difficult Conversation Is Really Three Conversations'.",
+    "The 'What Happened?' Conversation: disagreement about what has happened or what should happen, who is right, who meant what, who is to blame.",
+    "The Feelings Conversation asks whether my feelings are valid and appropriate; the book says leaving feelings out is like staging an opera without the music.",
+    "The Identity Conversation is the one 'we each have with ourselves about what this situation means to us': Am I competent? Am I a good person? Am I worthy of love?",
+    "The book: 'Difficult conversations are almost never about getting the facts right.' and 'intentions are invisible. We assume them from other people's behavior.'"
+  ],
+  "scene_details": [
+    "a financial brochure due to be printed by tomorrow afternoon",
+    "Jack working late into the night on it",
+    "'this thing has to be done over' on the phone the next morning",
+    "the graph that is off, which Jack thinks not even a CPA would notice",
+    "the book's two columns: what was said, and what Jack thought and felt but didn't say"
+  ],
+  "tension": "On the phone Jack and Michael argue about a graph, but the column of what Jack didn't say is full of anger at Michael, anger at himself and doubt about his own work; months later the friendship still hurts.",
+  "opening_moves": {
+    "en": {
+      "move": "quote",
+      "idea": "Open on Michael's line, 'Yeah, look Jack, this thing has to be done over,' said to a friend who worked late into the night."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open on Jack picking up the phone the morning after a late night of work and starting, 'Hi, Michael, I got your message —' before he is cut off."
+    },
+    "tr": {
+      "move": "object",
+      "idea": "Open on the financial brochure that has to be laid out and printed by tomorrow afternoon, and the one graph in it that is off."
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "Open on the book's odd layout: the same phone call printed twice, once as said and once with what Jack thought and never said."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Jack is arguing about a graph, and what he is really hearing in 'this thing has to be done over' has not been said out loud.",
+    "answer_fact": "Beside Michael's line Jack thinks: 'A total overreaction. Not even a CPA would be able to tell that the graph is off. At the same time, I'm angry with myself for...' The book: each difficult conversation is really three conversations, about what happened, about feelings, and about identity (Am I competent?)."
+  },
+  "mirror_moment": {
+    "scene": "Jack, after a night of work, hears 'this thing has to be done over' and argues about the graph while thinking 'a total overreaction' and being angry with himself.",
+    "reader_parallel": "At a family dinner, someone says the dish you spent the afternoon cooking is too salty, and you argue about the salt while the real sting is what the remark seems to say about you."
+  },
+  "lessons": [
+    {
+      "idea": "A hard conversation runs on three tracks at once, what happened, what each person feels and what it says about who we are, and arguing only the facts leaves the other two talking underneath.",
+      "anchor": "Jack and Michael argue about a graph while Jack's unspoken column holds anger and self-doubt; months later Jack still feels lousy."
+    }
+  ],
+  "reflect_final": "What does a small remark about something you made, a dish, a gift, a drawing, make you think about yourself?",
+  "use_cases": [
+    {
+      "situation": "Someone says the thing you worked late on has to be done over, the way Michael told Jack about the brochure the morning after.",
+      "move": "'I worked late on this, so that stings. Show me what has to change.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "An argument at home keeps going back to who did what.",
+      "move": "'I don't think this is about who did what. I'm hurt.'",
+      "context": "family"
+    },
+    {
+      "situation": "A friend's short message about something you did keeps replaying in your head.",
+      "move": "'Your message caught me off guard. What was going on for you?'",
+      "context": "social"
+    }
+  ],
+  "pocket_idea": "When an argument is about a graph, check the column nobody says aloud: how each person feels and what it says about them.",
+  "conversation_variants": {
+    "punchline_idea": "The book prints one phone call twice: once as said, once with everything Jack thought but kept to himself.",
+    "thirty_sec_idea": "Jack works through the night on a friend's brochure; next morning Michael says it has to be done over; they argue about a graph while Jack silently fumes and doubts himself; months later he still feels lousy, because the talk had three layers and they only spoke one.",
+    "key_contrast_idea": "what was said out loud versus what was thought and felt but not said"
+  }
+}

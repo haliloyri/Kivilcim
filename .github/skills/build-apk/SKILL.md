@@ -38,4 +38,4 @@ cd .\android\
 
 - Ensure `JAVA_HOME` points to JDK 17 before running the Gradle command.
 - The keystore and signing credentials are configured in `android/gradle.properties`.
-- If the build fails, consult [ANDROID_APK_REHBERI.md](../../../ANDROID_APK_REHBERI.md) for troubleshooting steps.
+- If the build fails, consult [ANDROID_APK_REHBERI.md](../../../albor-proje-dokumanlari/ANDROID_APK_REHBERI.md) for troubleshooting steps.

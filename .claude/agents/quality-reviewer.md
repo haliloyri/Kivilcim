@@ -87,6 +87,7 @@ Dört metin **aynı olgu setini** taşımak zorundadır.
 - Dört alan gerçekten dört farklı işlev görüyor mu, yoksa aynı mesajı dört kez mi söylüyor?
 - `punchline` ortamda söylenebilir mi, yoksa yazı özeti gibi mi duruyor?
 - `thirty_sec` ana metnin ilk paragrafının parafrazı mı?
+- `one_minute_summary` hikâyeyi baştan sona anlatıyor mu, yoksa ders veya yorum mu katıyor?
 - `question` gerçekten açık uçlu mu? Yargılayıcı, kişisel veri isteyen veya rahatsız
   edici bir yönü var mı?
 - `key_contrast` iki fikri gerçekten karşılaştırıyor mu?

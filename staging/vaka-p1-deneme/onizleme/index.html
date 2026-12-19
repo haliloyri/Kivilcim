@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaka Hikâyeleri Önce ve Sonra</title>
+<meta name="claude:search" content="Beş İngilizce vaka hikâyesinin eski ve yeniden yazılmış sürümlerini yan yana gösteren karşılaştırma sayfası. Üstteki sekmelerden hikâye seçilir; solda uygulamanın bugün gösterdiği metin, sağda bölümlü yeni sürüm okunur. Kâğıt zemin, petrol vurgu, serif başlıklar. Önce/sonra, before/after, editoryal karşılaştırma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* layout: masthead with four before→after figures, story tabs, then for the chosen
+   story: change notes, home-card pair, two reading columns (before | after), variants table */
+:root {
+  --paper: #F7F3EC;
+  --card: #FFFDF9;
+  --ink: #24211E;
+  --ink-2: #6B625A;
+  --line: #E6DED3;
+  --petrol: #1F5F5B;
+  --petrol-soft: #E2EDEA;
+  --dawn: #8A5A0E;
+  --hidden: #B3261E;
+  --hidden-soft: #FBEDEA;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141413;
+    --card: #201F1D;
+    --ink: #F2EEE8;
+    --ink-2: #A8A29A;
+    --line: #3A3936;
+    --petrol: #7CC0B6;
+    --petrol-soft: #1F3634;
+    --dawn: #F0C170;
+    --hidden: #F06A4A;
+    --hidden-soft: #2E1C18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141413;
+  --card: #201F1D;
+  --ink: #F2EEE8;
+  --ink-2: #A8A29A;
+  --line: #3A3936;
+  --petrol: #7CC0B6;
+  --petrol-soft: #1F3634;
+  --dawn: #F0C170;
+  --hidden: #F06A4A;
+  --hidden-soft: #2E1C18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+
+.masthead { display: flex; flex-direction: column; gap: 14px; }
+.lede { max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 10px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.figures > div { padding: 14px 16px 14px 0; display: flex; flex-direction: column; gap: 4px; }
+.figures > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.figures dt { font-size: 13px; color: var(--ink-2); }
+.figures dd { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.figures dd s { text-decoration: none; color: var(--ink-2); font-weight: 600; }
+.figures dd .arrow { color: var(--ink-2); padding: 0 6px; font-family: var(--font-body); font-size: 18px; }
+.figures dd b { color: var(--petrol); font-weight: 700; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button {
+  font: 500 15px/1.2 var(--font-body);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.tabs button:hover { border-color: var(--petrol); }
+.tabs button[aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); color: var(--paper); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--petrol); outline-offset: 3px; }
+
+#view { display: flex; flex-direction: column; gap: 36px; }
+.block { display: flex; flex-direction: column; gap: 14px; }
+.changes ul { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-direction: column; gap: 6px; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.tag.before { color: var(--ink-2); }
+.tag.after { color: var(--petrol); }
+.colhead { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.colhead .sub { font-size: 14px; color: var(--ink-2); }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.homecard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.homecard h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.homecard p { color: var(--ink-2); font-size: 15px; }
+
+.reader { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+.reader > * { max-width: 62ch; }
+.reader h3.title { font-size: 26px; line-height: 1.2; font-weight: 700; }
+.reader p { font-size: 17px; line-height: 1.7; }
+.reader p.open { font-style: italic; border-left: 3px solid var(--petrol); padding-left: 14px; color: var(--ink); }
+.sechead { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.sechead::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--petrol); flex: none; }
+.sechead h4 { font: 600 19px/1.3 var(--font-display); margin: 0; }
+.quotebox { border-left: 3px solid var(--petrol); background: var(--petrol-soft); border-radius: 0 10px 10px 0; padding: 14px 16px; font-size: 18px; line-height: 1.55; font-weight: 500; }
+.sayline { margin: 0; border-left: 2px solid var(--line); padding-left: 14px; font-style: italic; font-size: 17px; line-height: 1.6; }
+.lesson { border: 1px solid var(--line); border-left: 4px solid var(--petrol); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.lesson strong.lt { font-size: 18px; line-height: 1.35; }
+.reflect { border: 1px solid var(--petrol); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.minilabel { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--petrol); }
+.pocket { background: var(--petrol-soft); border: 1px solid var(--line); border-left: 5px solid var(--petrol); border-radius: 10px; padding: 18px 20px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; font-weight: 600; }
+.usecard { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--card); }
+.usecard .sit { font-weight: 600; font-size: 15px; }
+.usecard .say { font-size: 16px; line-height: 1.55; }
+.chip { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dawn); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; }
+.side { display: flex; flex-direction: column; gap: 10px; }
+.side > p.note { font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+.ghost { border: 1px dashed var(--hidden); background: var(--hidden-soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.ghost .minilabel { color: var(--hidden); }
+.ghost p { font-size: 16px; line-height: 1.55; color: var(--ink); }
+.hide-ghosts .ghost { display: none; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.toggle input { width: 16px; height: 16px; accent-color: var(--petrol); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+tr:last-child td { border-bottom: 0; }
+thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+tbody th { width: 150px; font-weight: 600; color: var(--ink-2); }
+td .flag { display: block; margin-top: 4px; font-size: 13px; color: var(--hidden); }
+td.same { color: var(--ink-2); }
+
+.foot { border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 14px; }
+.foot ul { margin: 0; padding-left: 18px; max-width: 76ch; display: flex; flex-direction: column; gap: 4px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+
+@media (max-width: 860px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .figures > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .reader { padding: 20px 16px 22px; }
+  .wrap { padding: 28px 16px 56px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Albor · vaka serisi · İngilizce metinler</p>
+    <h1>Vaka hikâyeleri, önce ve sonra</h1>
+    <p class="lede">Son beş vaka hikâyesi bölümlü P1 formatında yeniden yazıldı. Solda uygulamanın bugün gösterdiği metin, sağda yeni sürüm duruyor.</p>
+    <dl class="figures" id="figures"></dl>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Hikâye seç"></nav>
+
+  <main id="view"></main>
+
+  <footer class="foot">
+    <ul>
+      <li>Uygulama kodu ve veritabanı değişmedi. Yeni metinler <code>staging/vaka-p1-deneme/en</code> klasöründe duruyor.</li>
+      <li>Olgular yalnız staging olgu paketlerinden ve yayındaki metinden alındı. Kaynaklar yeniden taranmadı.</li>
+      <li>Sağ sütun, P1 okuma sayfasının yaklaşık bir canlandırmasıdır; ekran görüntüsü değildir.</li>
+      <li>1 dakikalık özet ve açıklama alanı olduğu gibi kaldı.</li>
+    </ul>
+  </footer>
+</div>
+
+<script type="application/json" id="data">{"figures":[{"label":"Dersi ve sorusu ekranda görünen hikâye","before":"0 / 5","after":"5 / 5"},{"label":"Kullanım kartı","before":"0","after":"15"},{"label":"Hikâye başına ortalama kelime","before":"417","after":"650"},{"label":"Cep cümlesi","before":"0","after":"5"}],"stories":[{"id":2406,"slug":"beatles","label":"Beatles ve Decca","notes":["Ders onaylanan fikre döndü: kapanan kapı son söz değildir. Yeni başlığı “Find out what a no was about.”","Olgu paketinden üç yeni an: Rowe’la 6 Şubat öğle yemeği, 100 sterlinlik yeniden kayıt teklifi, Rowe’un 1963’te Rolling Stones’u imzalaması.","Ders ve soru cümle ortasından çıktı, kendi bölümüne geçti. Sesli okumada artık hikâyeyi bölmüyor.","Başlık kalıptan çıktı. Kanca aynı kaldı."],"before":{"title":"The Day Decca Passed on the Beatles","hook":"Decca had the Beatles in its studio and picked the band that lived closer to London.","content":"On New Year's Eve the Beatles were stuck in a van somewhere between Liverpool and London, and their driver, Neil Aspinall, had lost the way. A wrong road here, a long detour there, and the trip dragged on for hours. Squeezed in among the gear was the band's drummer of the time, Pete Best. In the morning they were expected at Decca's studio in London. The date was 1 January 1962.\n\nNothing about the day ran on time. Mike Smith, the Decca man in charge of the session, arrived late. Brian Epstein, their manager, had picked the set himself: 15 songs, played live straight to tape and finished in under an hour. The Beatles were not the only hopefuls booked in, either. Brian Poole and the Tremeloes auditioned for Decca that same day, so whoever listened to the tapes afterwards would be weighing one band against another.\n\nAbout a month later Decca signed the Tremeloes. They were based near London, which made them easier and cheaper to work with. For a record company deciding where to spend its time and money, the distance from Liverpool counted. Dick Rowe of Decca said he had left the choice between the two bands to Mike Smith.\n\nEpstein kept moving. He carried the audition tapes to the HMV shop on Oxford Street in London to have them cut to disc, and the engineer there put him in touch with a music publisher, Sid Colman. Colman phoned George Martin, head of EMI's Parlophone label. Martin heard the recordings and did not sign the band at first. ##Decca's rejection sent Brian Epstein into a record shop, and the record shop led him to EMI.## In May, EMI offered the contract, and Martin still had not met the Beatles in person.\n\nThe line everybody remembers from all this belongs to Rowe. In Epstein's later memoir, Rowe tells him that \"guitar groups are on their way out.\" It is the sentence that made Rowe the punchline of the story. It also comes from Epstein himself, the man Decca turned away, set down afterwards in his own book. $$When a failure becomes famous, the line everyone repeats was often written later by the side that won, so check who is telling it.$$ &&Which story about someone else's mistake do you repeat without knowing who first told it?&& Rowe denied ever saying those words, and he went on denying them for the rest of his life.","wordsVisible":367,"punchline":"EMI handed the Beatles a contract before George Martin had even met them in person.","thirty_sec":"A record shop engineer on Oxford Street helped turn the Beatles' luck. Decca had auditioned them in London on New Year's Day 1962, then signed Brian Poole and the Tremeloes, a band based closer to the studio. Brian Epstein took the rejected tapes to HMV to have them cut to disc. The engineer there connected him with a publisher, who called George Martin at Parlophone. By May, EMI had offered a contract.","question":"If you had been at Decca with the same two tapes in front of you, what would have changed your mind?","key_contrast":"The decision versus the retelling"},"after":{"title":"The Beatles tape Decca turned down","hook":"Decca had the Beatles in its studio and picked the band that lived closer to London.","content":"[[open]]\nA van left Liverpool on New Year's Eve with four musicians squeezed in among the gear. The driver lost his way, and the trip to London stretched to about ten hours. In the morning they were due at a record company's studio, where a tape would be running.\n\n[[story]]\nThe date was 1 January 1962, a Monday, and the studio belonged to Decca, in West Hampstead in north London. The band was the Beatles: John Lennon, Paul McCartney, George Harrison and, on drums, Pete Best. Neil Aspinall had driven them down. Mike Smith, the Decca man running the session, arrived late.\n\nTheir manager, Brian Epstein, had chosen the set himself: fifteen songs, three of them written by Lennon and McCartney, played live and finished in a little under an hour. Smith knew the group already. He had watched them at the Cavern Club in Liverpool in December and arranged the audition afterwards. Another band had been booked in as well, because Brian Poole and the Tremeloes auditioned for Decca on the same day.\n\nThe answer took about a month. Decca signed the Tremeloes, and the reason usually given is distance: they were based near London, which made them easier and cheaper to work with. Dick Rowe of Decca said he had left the choice to Smith.\n\n> I told Mike he'd have to decide between them.\n\nEpstein asked for another hearing. Over lunch on 6 February he pressed Rowe to reconsider, and Rowe advised him to go back to selling records in Liverpool. Decca did offer one thing, a new recording with the producer Tony Meehan, if Epstein covered about £100 in costs. He turned it down.\n\nThen he took the audition tapes to the HMV shop on Oxford Street to have them cut to disc, so that copies could be passed around. The engineer there brought in a music publisher, Sid Colman, and Colman phoned George Martin, the head of EMI's Parlophone label. Martin listened on 13 February. He declined to sign the group at that stage.\n\n##The tapes Decca turned down went into a record shop, and the record shop led to EMI.##\n\nOn 9 May, at Abbey Road, EMI offered Epstein a contract. Martin first met the Beatles at a recording session on 6 June, four weeks after the offer.\n\nThe line everyone remembers belongs to Rowe, as Epstein set it down in his 1964 memoir, *A Cellarful of Noise*.\n\n> Guitar groups are on their way out, Mr. Epstein.\n\nRowe denied ever saying it, for the rest of his life. In 1963 he signed the Rolling Stones to Decca. George Harrison had recommended them.\n\n[[lessons]]\n$$**Find out what a no was about.** A rejection answers the question the other person was asking, and that question is often about cost or convenience as much as the quality of what you made. A baker whose bread is turned down by a café may hear weeks later that the café had just signed with a supplier around the corner. When you know what decided it, you can stop reworking the part that was never the problem. Your effort can then go into carrying the same work to the next person who might want it.$$\n\n[[reflect]]\n&&Which no are you still treating as a verdict on your work without ever having found out what decided it?&&\n\n[[use]]\n%%context:oneonone | A colleague has just had a proposal turned down :: \"Before you rewrite it, find out what decided it. Decca passed on the Beatles, and the usual explanation is that the other band lived nearer London.\"%%\n\n%%context:meeting | Your team's pitch lost to a competitor :: \"Can we ask them what tipped it? If it was price or timing, the pitch may be fine as it is and we should show it to someone else.\"%%\n\n%%context:self | A rejection email has sat in your inbox for days :: \"I'll send the same piece to one more person this week before I change a word of it.\"%%\n\n[[pocket]]\n@@Decca chose the band nearer London. Find out what your no was about before you rework anything.@@","words":683,"punchline":"The Decca executive remembered for turning away the Beatles signed the Rolling Stones in 1963, on George Harrison's recommendation.","thirty_sec":"The Beatles drove about ten hours to London for an audition at Decca on New Year's Day 1962 and played fifteen songs. Decca signed another band from that day, Brian Poole and the Tremeloes, who were based nearer London. Their manager, Brian Epstein, took the tapes to a record shop on Oxford Street to have them cut to disc. The engineer there knew a publisher, the publisher rang George Martin, and in May EMI offered a contract.","key_contrast":"Rejected, then rerouted"}},{"id":2407,"slug":"disney","label":"Disney ve Oswald","notes":["Dördüncü paragraftaki yorum silindi. Yerine Plane Crazy sahnesi geldi: gizlice, günde yaklaşık 700 çizim.","Pazarlığın rakamları eklendi: film başına 2.250 dolardan 2.500’e, 26 film garantisi.","“Ofis” ve “toplantı” kurgusu çıkarıldı; kaynaklar pazarlığı tek toplantı olarak anlatmıyor.","Spiker takası sona taşındı ve kancaya çıktı.","Ders onaylanan fikre döndü: yaptığın şeyin kime ait olduğunu baştan sor.","Eski tek cümledeki “the one animator” düzeltildi; kaynak “kalan birkaç kişiden biri” diyor."],"before":{"title":"Walt Disney, Oswald and the Mouse That Followed","hook":"Before Mickey Mouse, Walt Disney had a hit rabbit, until a trip to New York cost him the character.","content":"In an office in New York, Walt Disney found out that the rabbit was not his. The contract gave Universal the rights to Oswald the Lucky Rabbit, so the character he had built with Ub Iwerks belonged to someone else, and there was nothing to argue. The meeting he had planned as a negotiation became a lesson in who owned what.\n\nHe had come for the opposite reason. He and Iwerks had created Oswald for Universal in 1927, with Charles Mintz as distributor, and the cartoons were a success. So early the next year Walt travelled to New York to ask Mintz for a higher fee per film. Mintz offered him less money instead and wanted Walt working under him. Mintz also held a card Walt had been warned about: he had already signed most of Disney's animators. Iwerks had told Walt beforehand that this was coming, and Walt had gone to the meeting anyway, hoping the success of the cartoons would carry the day.\n\n##Walt Disney went to New York to ask for a raise and learned he did not own his own character.## He turned the deal down. Most of his animators went with Mintz; Iwerks was one of the few who stayed. Walt came out of it with a rule that he never broke: his studio would not give up control of what it created again.\n\nWhat remained was a studio without its star and a small group of people who had not left, among them the man who had drawn Oswald in the first place. It did not look like much. A rabbit can be signed away in a contract; the hands that drew it cannot, and neither can the loyalty of the person attached to them. That turned out to be enough to start over. $$When you lose what you built, what you still have is the skill that built it and the people who stayed to use it.$$ &&If the thing you made were taken from you tomorrow, what could you still make again, and with whom?&&\n\nThe Disney company's own account says Mickey Mouse was born on the long trip home. Back at the studio, Iwerks drew the first Mickey cartoons fast and in secret. Long afterwards, in 2006, Disney finally got Oswald back from NBC Universal, in a trade that let the sportscaster Al Michaels leave ABC and ESPN for NBC. The real answer to that New York meeting came much sooner, though. Steamboat Willie, with synchronised sound, opened in New York in November 1928, and audiences made it a hit.","wordsVisible":386,"punchline":"The one animator who stayed with Walt drew the mouse that replaced the rabbit they lost.","thirty_sec":"When most of Walt Disney's animators signed with distributor Charles Mintz, Ub Iwerks stayed. Walt had just learned, on a trip to New York, that Universal owned Oswald the Lucky Rabbit, the hit cartoon he and Iwerks had made. He refused Mintz's worse deal and went home with almost nobody. Working fast and in secret, Iwerks drew the first Mickey Mouse cartoons, and Steamboat Willie became a hit that November.","question":"Who in your work would still be beside you if someone else made them a better offer?","key_contrast":"Lost rabbit, kept people"},"after":{"title":"The rabbit Walt Disney didn't own","hook":"Disney once traded a sportscaster to get back a cartoon rabbit it lost in 1928.","content":"[[open]]\nA cartoon rabbit was popular enough to have his own chocolate bar. The studio owner who made the films went to New York to ask for more money for each one. Before he left, a colleague had warned him that the distributor had been talking to his animators.\n\n[[story]]\nThe rabbit was Oswald the Lucky Rabbit. Walt Disney and Ub Iwerks created him in 1927 for Universal, under a contract that guaranteed 26 films, with Charles Mintz as the distributor. The first cartoon to reach cinemas, *Trolley Troubles*, came out that September.\n\nEarly in 1928 Walt travelled to New York to ask Mintz for a raise, from $2,250 a film to $2,500. Mintz answered with a lower number. He offered $500 less per film plus a share of the profits, and he wanted Walt to work as an employee of his company.\n\nMintz had reason to be confident. He had already put most of Disney's animators under new contracts, which was what Iwerks had warned about. Walt also learned that his own contract held a clause giving Universal ownership of the character. Mintz was acting within the rights it gave him.\n\n##Walt Disney went to New York to ask for a raise and learned he did not own his own character.##\n\nHe refused the offer. Iwerks was one of the few who would not sign with Mintz, and Walt went home without the rabbit and without most of his staff. He took one decision with him: his studio would never again give up control of what it created.\n\nThe Disney company's own account says Mickey Mouse was born on the long trip back across the country. At the studio, Iwerks drew the first Mickey cartoon, *Plane Crazy*, in secret and almost alone, at about 700 drawings a day, while family members did the inking at home in the evenings. It got a silent test screening. No distributor took it.\n\nThe third Mickey cartoon had synchronised sound. *Steamboat Willie* opened at the Colony Theatre in New York on 18 November 1928, with a mouse whistling at the wheel of a steamboat, and it was a great success.\n\nOswald stayed with Universal for 78 years. In February 2006 Disney's chief executive, Bob Iger, announced a deal with NBC Universal that brought him back. In exchange, the sportscaster Al Michaels was released from his contract with ABC and ESPN so that he could move to NBC.\n\n[[lessons]]\n$$**Check who owns what you are building.** The time to ask who holds the rights to your work is while it is still small, because success is what makes the answer expensive. A hairdresser can spend years gathering loyal clients in the salon's booking system and discover, on the day she leaves, that the list stays with the salon. Asking early costs you one slightly awkward conversation, at a moment when nobody has anything to lose by answering plainly. It also tells you how much of yourself to put into something that another person can keep.$$\n\n[[reflect]]\n&&What are you building right now on an account, a contract or a platform that someone else could keep if you parted ways tomorrow?&&\n\n[[use]]\n%%context:oneonone | A friend is about to start freelance work for a client :: \"Before you begin, get it in writing who owns what you make. Walt Disney lost his first hit character because his contract gave it to Universal.\"%%\n\n%%context:meeting | Your team is building something on a partner's platform :: \"Who owns the customer data and the designs if this partnership ends? I'd rather ask now.\"%%\n\n%%context:self | You are skimming the rights clause of a contract :: \"Read the ownership clause twice, and ask about anything I can't explain back in my own words.\"%%\n\n[[pocket]]\n@@Ask who owns it while it is still small. Walt Disney found out after his rabbit was a hit.@@","words":646,"punchline":"One of the few animators who stayed with Walt Disney drew the first Mickey Mouse cartoon almost alone, in secret.","thirty_sec":"Walt Disney's first hit was a rabbit called Oswald, made for Universal. Early in 1928 he went to New York to ask the distributor for a raise. He was offered less, most of his animators had already signed with the distributor, and the contract said Universal owned Oswald. Walt refused the deal. Ub Iwerks, one of the few who stayed, drew a new character in secret. Steamboat Willie opened that November and was a hit.","key_contrast":"Creator, not owner"}},{"id":2408,"slug":"toy-story","label":"Toy Story 2","notes":["İkinci paragraftaki erken son kaldırıldı. Filmin baştan yapılması kapanışa taşındı.","Ders doruk noktasının önünden çıktı, kendi bölümüne geçti.","Yeni somut ayrıntılar: 40 dosyadan 4’e, sürüm 420 yerine 20, dörtlüler, otoparkta kontrplak.","Oren Jacob’dan iki kısa alıntı eklendi.","“Every night the system…” cümlesi çıkarıldı; olgu paketinde gece yedeği bilgisi yok."],"before":{"title":"Toy Story 2 and the Backup Nobody Planned","hook":"One stray command at Pixar began erasing Toy Story 2, folder by folder.","content":"Oren Jacob was looking at the folder for Woody when it began to empty. The files that made up the cowboy were disappearing while he watched, and then the folders for other characters started going the same way. Jacob, an associate technical director at Pixar, did the quickest thing available: he had the machine unplugged, and the deletion stopped where it was.\n\nIt was 1998, and Toy Story 2 was in production. Someone had run a delete command on the drive that held every file for the film, and Pixar has never said who. By the time the power was cut, about 90 percent of those files were gone. There is an odd twist further down the road, too. Later on, Pixar's creative leads judged the story not good enough, threw out nearly all of the animation and remade the sequel in about nine months, still releasing it on schedule in November 1999.\n\nIn the moment, though, the obvious fix was the tape backups. The first restore from tape looked fine. Days later the team found it was incomplete, and a week of work had been lost in the meantime. The tapes had been failing silently for some time, and nobody had noticed. Every night the system had gone through the motions, and every night it had looked like protection. The only way to find out otherwise was the one nobody had tried until it was needed: pulling the files back off the tapes. $$A backup counts only once you have restored from it and checked what came back.$$ &&What do you treat as a safety net that you have never actually tested?&&\n\nThe copy that saved the sequel was sitting in a house. Galyn Susman, the supervising technical director, had recently had a baby and was working from home, and her workstation there held an almost complete copy of the film. ##A nearly lost Pixar film was rescued by a computer sitting in a new mother's home.## They wrapped the machine in blankets, belted it into the back seat of a Volvo and drove it to the studio slowly.\n\nThen came the part nobody makes films about. Over a weekend a small team went through the files by hand, comparing and checking them one at a time, because after the first restore nobody was willing to trust a copy just because it looked fine. Most of the film was recovered. Some files never turned up, lost somewhere between the delete command and the drive home.","wordsVisible":387,"punchline":"Pixar's backups had been failing for some time, and not one of them raised a warning.","thirty_sec":"By the time the machine was unplugged, about 90 percent of the files for Toy Story 2 had been wiped by a single delete command at Pixar. The tape backups had been failing silently, and the first restore proved incomplete. The rescue came from Galyn Susman's home workstation, where she had been working after having a baby. They wrapped it in blankets, drove it to the studio in a Volvo and recovered most of the film.","question":"When did you last actually restore something from your own backup, and how did it go?","key_contrast":"Backed up versus restorable"},"after":{"title":"The day Toy Story 2 was deleted","hook":"Woody's folder went from about forty files to four while a Pixar technical director watched.","content":"[[open]]\nA list of files on a screen at Pixar kept getting shorter. The files belonged to Woody, the cowboy from Toy Story, and they were vanishing while a technical director watched. Then the folders of other characters began to empty. He picked up the phone and called the machine room.\n\n[[story]]\nIt was 1998, and *Toy Story 2* was in production. Oren Jacob, the film's associate technical director, was in a colleague's office when he saw Woody's directory fall from about 40 files to 4. Hamm, Mr. Potato Head and Rex went next. On the phone, Jacob asked for the machine's plug to be pulled.\n\nSomeone had run a recursive delete command from the top of the drive that held every file for the film, and Pixar has never said who. Almost everyone on the production needed permission to read and write to that machine. By Jacob's account, about 90 percent of the files were gone.\n\nThere were tape backups. The first restore looked fine, and then a few days later the version numbers ran backwards, with files that should have been at version 420 showing 20. The tapes had been failing quietly for some time: the backup had run into a 4-gigabyte file limit, the error log sat on a full disk and recorded nothing, and restores were not being tested regularly. Jacob put the cost in one sentence.\n\n> We lost a week of work.\n\nOne more copy existed. Galyn Susman, the supervising technical director, had recently given birth to her son and was working from home, where a Silicon Graphics workstation was kept up to date over an ISDN line. Its copy of the film was somewhere between a few days and two weeks old. She and Jacob wrapped the machine in blankets, strapped it into the back seat of a Volvo with a seat belt and drove slowly, hazard lights on. Eight people met them in the car park with a sheet of plywood.\n\n##The copy that saved the film was sitting in the home of a mother with a newborn.##\n\nOver one weekend, a team of ten to twelve people compared tens of thousands of files by hand against old backups and pieces that animators had kept. A few thousand files never turned up. Most of the film did.\n\nLate in 1998 Pixar's creative leads judged the story not good enough, and production stopped on 15 December. Jacob again:\n\n> Effectively all animation was tossed.\n\nThe film was remade in about nine months and opened on schedule in November 1999. It took about $500 million worldwide.\n\n[[lessons]]\n$$**Restore from your backup before you need it.** A safeguard you have never used is a guess, and the only way to turn it into knowledge is to run it once on an ordinary day. A driver can carry a spare tyre for years and learn on a dark roadside that it went flat long ago. Choose one thing you rely on to save you, such as a file copy or a spare key, and try it this week while nothing is wrong. Whatever fails then costs you an afternoon and leaves you time to fix it.$$\n\n[[reflect]]\n&&Which safety net at work or at home have you counted on for years without once checking that it holds?&&\n\n[[use]]\n%%context:meeting | The team says the data is backed up :: \"When did we last restore from it? Pixar had tape backups for Toy Story 2, and they came back incomplete when it mattered. Can we try one restore this month?\"%%\n\n%%context:family | Someone at home keeps years of photos on one phone :: \"Let's pick one old photo and try to get it back from the backup tonight, just to see that it works.\"%%\n\n%%context:self | You set up a backup long ago and never looked at it again :: \"This week I'll restore one file from it and open the file.\"%%\n\n[[pocket]]\n@@Pixar's backups looked fine until someone restored from them. Try yours on a quiet day.@@","words":670,"punchline":"Pixar rescued Toy Story 2 from a deleted drive, then threw out nearly all the animation and made it again.","thirty_sec":"In 1998 someone at Pixar ran a delete command on the drive that held Toy Story 2, and about 90 percent of the files vanished. The tape backups turned out to have been failing quietly. One good copy was left, on the home workstation of a technical director who had just had a baby. They wrapped it in blankets, belted it into a Volvo and drove it in. Most of the film came back.","key_contrast":"Backed up, never restored"}},{"id":2409,"slug":"leicester","label":"Leicester City","notes":["Desteksiz nedensellik dersi çıktı (“küçük hedef cesaret verir”). Onaylanan fikir geldi: tek güç, aynı kadro.","Yeni sayılar: 140 gün sonuncu, 46 puan fark, 27 kadro değişikliği (şampiyon ortalaması yaklaşık 95), 81 puan.","Art arda duran iki alıntı kutusu tek kutuya indi.","Soru biçimindeki kanca yerine somut olgu geldi."],"before":{"title":"Leicester City and the 5000-1 Title","hook":"Bookmakers gave Leicester City a 5000-1 chance, so how did they end up champions?","content":"Before the season began, bookmakers priced a Leicester City title at 5000-1. Nobody read that as a bargain. It was a polite way of saying the question was silly, and the club's own recent past backed them up. The season before, Leicester had spent most of the year bottom of the Premier League, right up until mid-April. Only a run of seven wins in their last nine games kept them up.\n\nThen came the summer. The club dismissed manager Nigel Pearson and appointed Claudio Ranieri, whose previous job had been with the Greece national team. He had lost that post after a home defeat to the Faroe Islands. Gary Lineker put the general mood into one tweet: \"Claudio Ranieri? Really?\" Doubt was easy to find.\n\nRanieri's own ambition for the year was modest. The stated target was forty points, which is roughly what it takes to stay up. A goal that small leaves no room for dread.\n\nThe team that played under that calm was built from unfashionable parts. Jamie Vardy had been signed from non-league Fleetwood, and earlier in his career he had played semi-professional football. Riyad Mahrez had arrived cheaply from Le Havre, in the French second division. Leicester gave the ball away and kept very little of it. What they did instead was wait, win it back and attack at speed. Ranieri had once been nicknamed \"the Tinkerman\" because he rotated his players so often, yet now he barely changed his starting eleven.\n\n##Jamie Vardy went from non-league football to scoring in eleven consecutive Premier League matches, a record.##\n\n$$When the target is small enough to feel safe, people stop playing not to lose and start playing to see what they can do.$$ Forty points sat in the corner like a safety net, while the results kept coming, one counter-attack after another.\n\n&&What modest target could you set for yourself that would let you take bigger risks along the way?&&\n\n##Leicester finished ten points clear of Arsenal, and the defending champions, Chelsea, ended up tenth.##\n\nThe story has a sour coda. About nine months after the title, Ranieri was sacked with the team just above the relegation zone. But that came later. The moment the league was decided belonged to the team that nobody had backed. In May 2016, Tottenham drew at Chelsea, and Leicester City were champions of England for the first time in more than a century of club history.","wordsVisible":369,"punchline":"The manager Gary Lineker scoffed at on his first day went on to win the league with Leicester.","thirty_sec":"Jamie Vardy was working his way up from non-league football a few years earlier. Now picture him scoring in eleven straight Premier League games for Leicester, a club the bookmakers had given no chance. Their manager Ranieri only wanted forty points to stay up. Instead his side, quick on the break and almost never changed, ended up ten points clear of Arsenal. Chelsea, the champions, finished tenth. Nobody backed it, and Leicester took the whole league.","question":"Which target in your own life is small enough to feel safe, yet leaves you free to play boldly?","key_contrast":"Small target, big result"},"after":{"title":"Leicester City at 5000-1","hook":"The season before they won the league, Leicester City spent 140 days in last place.","content":"[[open]]\nBookmakers offered 5000-1 against Leicester City winning the Premier League. The club had finished the previous season fourteenth after months in last place, and it had just changed its manager. Its target for the new season was to stay in the division.\n\n[[story]]\nThe odds matched the season before. Leicester had spent 140 days at the bottom of the table, were still there in the middle of April, and survived by winning seven of their last nine games. They finished fourteenth. Chelsea, the champions, finished 46 points ahead of them.\n\nOn 30 June 2015 the club dismissed its manager, Nigel Pearson, and about two weeks later it gave Claudio Ranieri a three-year contract. Ranieri had last coached Greece, who let him go after a 1–0 home defeat to the Faroe Islands. Gary Lineker greeted the appointment on Twitter in three words.\n\n> Claudio Ranieri? Really?\n\nThe target, which Ranieri has said came from the club's chairman, was forty points, about what it takes to stay up. The players were cheap. Jamie Vardy had arrived from non-league Fleetwood in 2012 for £1 million after years at semi-professional clubs, and Riyad Mahrez had cost about €500,000 from Le Havre, in the French second division.\n\nOn the pitch Leicester had the ball about 42 percent of the time, which ranked eighteenth in the league, and their passing accuracy ranked twentieth. They waited, won the ball back and attacked at speed. Ranieri had been nicknamed \"the Tinkerman\" for the way he rotated his players. Across this whole season he changed his starting eleven only 27 times, when the average for a champion was about 95.\n\nOn 28 November 2015 Vardy scored against Manchester United. It was his eleventh Premier League match in a row with a goal, and nobody had done that before.\n\nThe title was settled on 2 May 2016, in a match Leicester did not play. Tottenham drew 2–2 at Chelsea, and Leicester City were champions of England for the first time in the club's 132 years. They ended on 81 points, ten clear of Arsenal and about double the forty they had set out to reach. Chelsea came tenth.\n\n##Leicester won the league while ranking eighteenth for possession and twentieth for passing accuracy.##\n\nNine months later, on 23 February 2017, with the team one point above the relegation places, Leicester dismissed Ranieri.\n\n[[lessons]]\n$$**Choose one strength and keep the group together.** A team with fewer resources rarely closes every gap with a stronger rival, so the decision that matters is which single thing it will do well and who will do it together. A small café cannot match the menu of the chain across the road, but it can serve one breakfast that the same cooks have made side by side every morning. When your own group looks outmatched, you can stop comparing yourselves on every measure and ask what you would get better at if the line-up stopped changing.$$\n\n[[reflect]]\n&&What is the one thing your team could become very good at if you stopped changing who does what for a whole season?&&\n\n[[use]]\n%%context:meeting | Someone proposes reorganising the team again :: \"Can we give this line-up one more quarter? Leicester won a league the season their manager barely changed his starting eleven.\"%%\n\n%%context:oneonone | A colleague worries the team is weaker than a rival on paper :: \"We don't have to beat them at everything. What's the one thing we do better?\"%%\n\n%%context:social | Friends are talking about underdogs :: \"Leicester hardly ever had the ball the year they won the league. They did one thing well, with nearly the same players.\"%%\n\n[[pocket]]\n@@Leicester ranked last for passing accuracy and won the league. Pick one strength and keep the line-up.@@","words":629,"punchline":"Leicester set out to reach forty points and stay up, and finished with 81 and the title.","thirty_sec":"Leicester City nearly went down in 2015, then hired Claudio Ranieri, whose last job ended after a defeat to the Faroe Islands. The bookmakers offered 5000-1 on the title. The aim was forty points, enough to stay up. Ranieri, once called the Tinkerman, barely touched his line-up. His team hardly had the ball and hit opponents on the break. They finished with 81 points, ten clear of Arsenal, and he was sacked nine months later.","key_contrast":"Fewer changes, one plan"}},{"id":2410,"slug":"jordan","label":"Michael Jordan","notes":["Ders tek bir tavır aldı: oynayacağın yere git.","Son iki cümledeki tekrar gitti; hikâye tek cümleyle bitiyor.","Vurgu kutusundaki “in a game or two” belirsizliği kutudan çıktı, metinde duruyor.","Yeni anlar: 1991’deki Interstate 40 töreni, 11 Eylül 2009 Springfield, Finaller’in en değerli oyuncusu ödülleri.","Önce/sonra karşıtlık işareti kullanılmadı; uygulamadaki etiketi “Before / After”, efsane ile kayıt farkına uymuyor."],"before":{"title":"Michael Jordan and the Roster Without His Name","hook":"Michael Jordan says his high school coach cut him, but that's not quite what happened.","content":"In 2009, Michael Jordan stood at the Hall of Fame podium and talked about Leroy Smith. Smith was sitting in the audience. Jordan said he had wanted to prove something to him, and to the coach who had picked Smith over him. The story behind it went back to his teenage years.\n\nIt began in autumn 1978 at Emsley A. Laney High School in Wilmington, North Carolina. Jordan was a fifteen-year-old sophomore, and he tried out for the varsity team. When the list went up, his name was not on it. The one varsity place for a sophomore had gone to his friend Leroy Smith, who was much taller. The team needed height, and Smith had it.\n\nVarsity coach Clifton \"Pop\" Herring had a roster of mostly returning older players, and he rarely put sophomores on varsity. Jordan was not dropped from basketball altogether, though. He was sent to the junior varsity team, along with other promising sophomores. Later reporting by Sports Illustrated and ESPN suggests the decision was deliberate and no oversight: Herring's staff thought Jordan would mostly sit on the bench at varsity.\n\n##On the junior varsity team, Jordan was the star, and he scored more than forty points in a game or two.##\n\nThe next year he had grown several inches. He made varsity, and Herring worked with him personally.\n\nJordan, though, told the story differently. Laughing, he would say, \"It all started when Coach Herring cut me.\" He said that not making the team had been embarrassing, and that the list stayed up a long time without his name on it. His word was \"cut\", and it is harsher than the fuller record, which shows he was left off varsity but kept in basketball on the junior varsity team. The harsher version is the one he kept telling.\n\n$$The story you tell yourself about a setback can fuel you for years, even when it is harsher than what actually happened.$$ A fair account says he was placed on a lower team for one season. A private account says he was rejected, and Jordan kept the private one. He went on to win six NBA titles with the Chicago Bulls, and when he finally had a stage, he used part of it to answer a decision from long before.\n\n&&Which version of an old setback do you carry, and is it fuel or just a weight?&&\n\nHerring never explained the decision publicly. We are left with a list, a taller friend and a decision that was never explained in public.","wordsVisible":386,"punchline":"Jordan laughed that it all began when he was cut, though he only missed varsity and went to JV.","thirty_sec":"Imagine a sophomore dropping more than forty points on the junior varsity. That was Michael Jordan, the same kid whose name was missing from the varsity list. The coach had picked a taller friend, Leroy Smith, because the team needed height. Jordan has told it as being cut, though he was moved to the junior varsity, not out of basketball. He grew, made varsity the next year and later won six titles with the Bulls.","question":"Looking back on a time you were passed over, how did it shape what you did next?","key_contrast":"Cut versus sent down"},"after":{"title":"The list without his name","hook":"Michael Jordan says his high school coach cut him. A year later the same coach was training him every day.","content":"[[open]]\nA list of names went up at a high school in North Carolina. A fifteen-year-old who had tried out for the basketball team read it and found his own name missing. Years later he said the list stayed up for a long time.\n\n[[story]]\nIt was the autumn of 1978 at Emsley A. Laney High School in Wilmington, and the boy was Michael Jordan, a sophomore. The varsity roster was almost entirely returning older players, and the coach, Clifton \"Pop\" Herring, rarely put sophomores on it, a habit he had taken from his own mentor, Leon Brogden. One sophomore got in. He was Jordan's close friend Leroy Smith, who stood six foot seven on a team that needed height and rebounding.\n\nJordan stayed in basketball. With the other promising sophomores he was sent to the junior varsity, and reporting by *Sports Illustrated* and ESPN in 2012 found the choice was deliberate: Herring's staff thought he would spend the season on the varsity bench. On the junior varsity he played. He was the team's star, and in a game or two he scored more than forty points.\n\nBy the next year he had grown several inches. He made varsity. Herring, the coach who had left him off the list, worked with him in person every day.\n\nJordan told it in one word. In 1991, at a ceremony in Wilmington that named a stretch of Interstate 40 after him, he got a laugh from the crowd with it.\n\n> It all started when Coach Herring cut me.\n\nHe added that failing to make that team had been embarrassing.\n\n##Jordan called it being cut. The record shows a year on the junior varsity, where he was the star.##\n\nHe was still telling it in 2009. On 11 September, on stage in Springfield for his induction into the Basketball Hall of Fame, he mentioned Leroy Smith, who was in the hall. Jordan said that when Smith made the team and he did not, he wanted to prove something to himself, to Smith and to the coach who had picked Smith over him. By then he had won six NBA championships with the Chicago Bulls and been named the most valuable player of the Finals each time. The speech was criticised for its jabs at old rivals.\n\nHerring never spoke publicly about the decision.\n\n[[lessons]]\n$$**Go where you will get to play.** A place on the stronger team is worth little if you spend the season watching, because skill grows from doing the thing with something at stake. A trainee cook who takes a job in a small kitchen may be running her own station within months, while a friend at a famous restaurant is still peeling vegetables. When you are offered a step down, you can judge it by how much real work it will put in your hands. Seen that way, the smaller offer often looks like the better one.$$\n\n[[reflect]]\n&&What did the step down you still think of as a rejection give you the chance to practise?&&\n\n[[use]]\n%%context:family | A teenager is upset about being put in the second team :: \"You'll be on the pitch every week there. Michael Jordan was sent to the junior varsity at fifteen, and that was where he got to play.\"%%\n\n%%context:oneonone | A colleague hesitates over a smaller role :: \"Ask them what you would be doing in the first three months. If the answer is real work, the title matters less.\"%%\n\n%%context:self | You were passed over and feel like walking away :: \"Where could I do this every day? I'll go there for a year.\"%%\n\n[[pocket]]\n@@Jordan missed varsity and starred on the junior team. Choose the place where you will play.@@","words":623,"punchline":"The coach Michael Jordan says cut him worked with him in person every day the following year.","thirty_sec":"Michael Jordan has long said his high school coach cut him. At fifteen he tried out for varsity, and the one sophomore place went to a taller friend, Leroy Smith. Jordan was sent to the junior varsity, where he got to play and had a game or two of more than forty points. A year later he had grown, made varsity, and the same coach worked with him every day. He was still talking about that list at his Hall of Fame induction.","key_contrast":"Cut or sent down"}}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var CONTEXT_TR = { meeting: 'Toplantı', oneonone: 'Birebir', family: 'Aile', social: 'Arkadaş ortamı', self: 'Kendime' };
+  var SECTION_EN = { story: 'The story', lessons: 'What this story teaches', reflect: 'Now, over to you', pocket: 'Keep this in your pocket' };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function inline(parent, text) {
+    var re = /\*\*([^*]+)\*\*|\*([^*\n]+)\*/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.append(text.slice(last, m.index));
+      var s = el(m[1] ? 'strong' : 'em', '', m[1] || m[2]);
+      parent.append(s);
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.append(text.slice(last));
+    return parent;
+  }
+
+  // Legacy inline markers, as the reader treats a VAKA1 story today.
+  function parseLegacy(text) {
+    var M = [['##', 'highlight'], ['$$', 'lesson'], ['&&', 'reflection']];
+    var rest = String(text || '').replace(/\r\n?/g, '\n'), out = [];
+    function pushText(s) {
+      s.trim().split(/\n{2,}/).forEach(function (p) { if (p.trim()) out.push({ type: 'text', content: p.trim() }); });
+    }
+    while (rest.length) {
+      var near = null;
+      M.forEach(function (pair) {
+        var o = rest.indexOf(pair[0]);
+        if (o !== -1 && (!near || o < near.o)) {
+          var c = rest.indexOf(pair[0], o + 2);
+          if (c !== -1) near = { m: pair[0], type: pair[1], o: o, c: c };
+        }
+      });
+      if (!near) { pushText(rest); break; }
+      pushText(rest.slice(0, near.o));
+      out.push({ type: near.type, content: rest.slice(near.o + 2, near.c).trim() });
+      rest = rest.slice(near.c + 2);
+    }
+    return out;
+  }
+
+  // P1 section format.
+  function parseP1(text) {
+    var BM = { '##': 'highlight', '$$': 'lesson', '&&': 'reflection', '%%': 'usecase', '@@': 'pocket' };
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var out = [], section = null, para = [];
+    function flush() {
+      var j = para.join(' ').trim();
+      if (j) out.push({ type: 'text', section: section, content: j });
+      para = [];
+    }
+    for (var i = 0; i < lines.length; i += 1) {
+      var tr = lines[i].trim();
+      if (!tr) { flush(); continue; }
+      var tag = /^\[\[(open|story|lessons|reflect|use|pocket)\]\]$/.exec(tr);
+      if (tag) { flush(); section = tag[1]; out.push({ type: 'section', section: section }); continue; }
+      var mk = BM[tr.slice(0, 2)] ? tr.slice(0, 2) : null;
+      if (mk) {
+        var acc = tr.slice(2), close = acc.indexOf(mk), j2 = i;
+        while (close === -1 && j2 + 1 < lines.length) { j2 += 1; acc += '\n' + lines[j2]; close = acc.indexOf(mk); }
+        if (close !== -1) {
+          flush();
+          var seg = { type: BM[mk], section: section, content: acc.slice(0, close).trim() };
+          if (seg.type === 'lesson') {
+            var lm = /^\*\*([^*]+)\*\*\s*([\s\S]*)$/.exec(seg.content);
+            seg.title = lm ? lm[1].trim() : '';
+            seg.body = lm ? lm[2].trim() : seg.content;
+          }
+          if (seg.type === 'usecase') {
+            var cm = /^\s*context:([a-z0-9]+)\s*\|\s*/i.exec(seg.content), r = seg.content;
+            seg.context = cm ? cm[1].toLowerCase() : '';
+            if (cm) r = r.slice(cm[0].length);
+            var k = r.indexOf('::');
+            seg.label = k === -1 ? '' : r.slice(0, k).trim();
+            seg.line = (k === -1 ? r : r.slice(k + 2)).trim().replace(/^["“”]+|["“”]+$/g, '');
+          }
+          out.push(seg);
+          i = j2;
+          continue;
+        }
+      }
+      if (/^>\s?/.test(tr)) { flush(); out.push({ type: 'quote', section: section, content: tr.replace(/^>\s?/, '') }); continue; }
+      para.push(tr);
+    }
+    flush();
+    return out;
+  }
+
+  function sectionHead(text) {
+    var w = el('div', 'sechead');
+    w.append(el('h4', '', text));
+    return w;
+  }
+  function useCard(seg) {
+    var c = el('div', 'usecard');
+    c.append(el('span', 'chip', CONTEXT_TR[seg.context] || seg.context));
+    if (seg.label) c.append(el('span', 'sit', seg.label));
+    c.append(el('span', 'say', '“' + seg.line + '”'));
+    return c;
+  }
+
+  function renderBefore(story) {
+    var r = el('article', 'reader');
+    r.lang = 'en';
+    r.append(el('h3', 'title', story.before.title));
+    parseLegacy(story.before.content).forEach(function (seg) {
+      if (seg.type === 'text') { r.append(inline(el('p'), seg.content)); return; }
+      if (seg.type === 'highlight') { r.append(el('div', 'quotebox', '“' + seg.content + '”')); return; }
+      var g = el('div', 'ghost');
+      var lab = el('span', 'minilabel', seg.type === 'lesson' ? 'Ekranda gizli · ders' : 'Ekranda gizli · soru');
+      lab.lang = 'tr';
+      g.append(lab, el('p', '', seg.content));
+      r.append(g);
+    });
+    return r;
+  }
+
+  function renderAfter(story) {
+    var segs = parseP1(story.after.content);
+    var hasSelf = segs.some(function (s) { return s.type === 'usecase' && s.context === 'self'; });
+    var r = el('article', 'reader');
+    r.lang = 'en';
+    r.append(el('h3', 'title', story.after.title));
+    var talk = [];
+    segs.forEach(function (seg) {
+      if (seg.type === 'section') {
+        if (seg.section === 'use') { if (hasSelf) r.append(sectionHead('Your first step')); return; }
+        if (SECTION_EN[seg.section]) r.append(sectionHead(SECTION_EN[seg.section]));
+        return;
+      }
+      if (seg.type === 'text') { r.append(inline(el('p', seg.section === 'open' ? 'open' : ''), seg.content)); return; }
+      if (seg.type === 'quote') { r.append(inline(el('blockquote', 'sayline'), seg.content)); return; }
+      if (seg.type === 'highlight') { r.append(inline(el('div', 'quotebox'), seg.content)); return; }
+      if (seg.type === 'lesson') {
+        var l = el('div', 'lesson');
+        if (seg.title) l.append(el('strong', 'lt', seg.title));
+        l.append(inline(el('p'), seg.body));
+        r.append(l);
+        return;
+      }
+      if (seg.type === 'reflection') {
+        var q = el('div', 'reflect');
+        q.append(el('span', 'minilabel', 'Reflect'), inline(el('p'), seg.content));
+        r.append(q);
+        return;
+      }
+      if (seg.type === 'usecase') { if (seg.context === 'self') r.append(useCard(seg)); else talk.push(seg); return; }
+      if (seg.type === 'pocket') { r.append(inline(el('div', 'pocket'), seg.content)); }
+    });
+    return { reader: r, talk: talk };
+  }
+
+  function colHead(kind, label, sub) {
+    var h = el('div', 'colhead');
+    h.append(el('span', 'tag ' + kind, label), el('span', 'sub', sub));
+    return h;
+  }
+
+  function variantRow(name, before, after, beforeFlag) {
+    var tr = el('tr');
+    tr.append(el('th', '', name));
+    var b = el('td', '', before || '—');
+    b.lang = 'en';
+    if (beforeFlag) { var f = el('span', 'flag', beforeFlag); f.lang = 'tr'; b.append(f); }
+    var a = el('td', after ? '' : 'same', after || 'Üretilmiyor: uygulama bu alanı göstermiyor.');
+    if (after) a.lang = 'en';
+    tr.append(b, a);
+    return tr;
+  }
+
+  function renderStory(story) {
+    var view = document.getElementById('view');
+    view.textContent = '';
+
+    var changes = el('section', 'block changes');
+    changes.append(el('h2', '', 'Ne değişti'));
+    var ul = el('ul');
+    story.notes.forEach(function (n) { ul.append(el('li', '', n)); });
+    changes.append(ul);
+    view.append(changes);
+
+    var cards = el('section', 'block');
+    cards.append(el('h2', '', 'Ana sayfa kartı: başlık ve kanca'));
+    var cp = el('div', 'pair');
+    [['before', 'Önce'], ['after', 'Sonra']].forEach(function (k) {
+      var c = el('div', 'col');
+      c.append(el('span', 'tag ' + k[0], k[1]));
+      var hc = el('div', 'homecard');
+      hc.lang = 'en';
+      hc.append(el('h3', '', story[k[0]].title), el('p', '', story[k[0]].hook));
+      c.append(hc);
+      cp.append(c);
+    });
+    cards.append(cp);
+    view.append(cards);
+
+    var read = el('section', 'block');
+    read.append(el('h2', '', 'Okuma sayfası'));
+    var rp = el('div', 'pair');
+
+    var left = el('div', 'col');
+    left.id = 'col-before';
+    left.append(colHead('before', 'Önce', 'Uygulamada bugün · ekranda ' + story.before.wordsVisible + ' kelime, ders ve soru gizli'));
+    var tg = el('label', 'toggle');
+    var cb = el('input');
+    cb.type = 'checkbox';
+    cb.id = 'show-hidden';
+    cb.checked = !left.classList.contains('hide-ghosts');
+    cb.addEventListener('change', function () { left.classList.toggle('hide-ghosts', !cb.checked); });
+    tg.append(cb, document.createTextNode('Uygulamanın gizlediği ders ve soruyu göster'));
+    left.append(tg, renderBefore(story));
+
+    var right = el('div', 'col');
+    var after = renderAfter(story);
+    right.append(colHead('after', 'Sonra', 'P1 formatı · ' + story.after.words + ' kelime, 6 bölüm, doğrulayıcı temiz'));
+    right.append(after.reader);
+    if (after.talk.length) {
+      var side = el('div', 'side');
+      side.append(el('span', 'tag after', 'Sohbette kullan ekranına giden kartlar'));
+      side.append(el('p', 'note', 'Bu kartlar okuma sayfasında görünmez; “Sohbette kullan” ekranında hazır cümle olarak çıkar.'));
+      after.talk.forEach(function (s) { var c = useCard(s); c.lang = 'en'; side.append(c); });
+      right.append(side);
+    }
+    rp.append(left, right);
+    read.append(rp);
+    view.append(read);
+
+    var vs = el('section', 'block');
+    vs.append(el('h2', '', 'Sohbette kullan metinleri'));
+    var wrap = el('div', 'tablewrap');
+    var table = el('table');
+    var thead = el('thead');
+    var hr = el('tr');
+    hr.append(el('th', '', 'Alan'), el('th', '', 'Önce'), el('th', '', 'Sonra'));
+    thead.append(hr);
+    var tb = el('tbody');
+    tb.append(
+      variantRow('Tek cümle', story.before.punchline, story.after.punchline),
+      variantRow('30 saniye', story.before.thirty_sec, story.after.thirty_sec),
+      variantRow('Kısaca', story.before.key_contrast, story.after.key_contrast),
+      variantRow('Soru', story.before.question, '', 'Yazılmış ama hiçbir ekranda gösterilmiyor.')
+    );
+    table.append(thead, tb);
+    wrap.append(table);
+    vs.append(wrap);
+    view.append(vs);
+  }
+
+  var figures = document.getElementById('figures');
+  DATA.figures.forEach(function (f) {
+    var d = el('div');
+    var dd = el('dd');
+    dd.append(el('s', '', f.before), el('span', 'arrow', '→'), el('b', '', f.after));
+    d.append(el('dt', '', f.label), dd);
+    figures.append(d);
+  });
+
+  var tabs = document.getElementById('tabs');
+  var buttons = {};
+  DATA.stories.forEach(function (s) {
+    var b = el('button', '', s.label);
+    b.type = 'button';
+    b.id = 'tab-' + s.slug;
+    b.addEventListener('click', function () {
+      if (location.hash === '#' + s.slug) show(s.slug); else location.hash = s.slug;
+    });
+    buttons[s.slug] = b;
+    tabs.append(b);
+  });
+
+  function show(slug) {
+    var story = DATA.stories.find(function (s) { return s.slug === slug; }) || DATA.stories[0];
+    Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-pressed', String(k === story.slug)); });
+    renderStory(story);
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

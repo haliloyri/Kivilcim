@@ -1,0 +1,33 @@
+{
+  "book_no": 16,
+  "title": "Purple Cow: Transform Your Business by Being Remarkable",
+  "authors": ["Seth Godin"],
+  "year": "2003",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=%22Krispy%20Kreme%22%20otaku",
+    "https://www.theartof.com/books/purple-cow",
+    "https://en.wikipedia.org/wiki/Krispy_Kreme"
+  ],
+  "source_note": "Book text read as Open Library search-inside snippets of the 2003 Portfolio edition (archive.org items purplecow00seth and purplecowtransfo00godi; full text is lending-restricted). The 'Case Study: Krispy Kreme' section (contents: p. 83) was reconstructed from overlapping snippets; one gap remains on p. 84, between 'Once they've' and the sentence about people 'too lazy to cross the street'. Company figures come from Wikipedia, not from the book.",
+  "facts": [
+    {"id": "f1", "claim": "Purple Cow contains a section titled 'Case Study: Krispy Kreme' (table of contents: p. 83), placed after the Dutch Boy paint case.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f2", "claim": "Godin opens the case by saying there are two kinds of people: those who have heard the legend of Krispy Kreme donuts and assume everyone knows it, and those who live where the 'donut dynasty' has not yet shown up.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f3", "claim": "Per the book: since the day of its IPO, Krispy Kreme had 'totally demolished all expectations', drastically outperforming just about every other stock. Godin's answer to why: Krispy Kreme understands how to manage the Cow.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f4", "claim": "Godin writes that Krispy Kreme makes a good donut, no doubt, then asks whether it is a donut worth driving an hour for; donut maniacs apparently believe it is, and he calls this remarkable fact the core of Krispy Kreme's success.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f5", "claim": "Per the book: when Krispy Kreme opens in a new town, it begins by giving away thousands of donuts.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f6", "claim": "Godin notes that the people most likely to show up for a free hot donut are those who have heard the Krispy Kreme legend and are delighted the chain is finally in town.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f7", "claim": "These sneezers, in Godin's account, tell their friends, sell their friends, even drag their friends to a store; that is where the second phase starts.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f8", "claim": "Second phase, per Godin: Krispy Kreme is obsessed with dominating the donut conversation. The spread ends with people too lazy to cross the street (an earlier step mentions twenty miles; the sentence linking them was not read).", "source": "Open Library search inside, purplecow00seth", "confidence": "medium"},
+    {"id": "f9", "claim": "Godin: if the product stays remarkable (and Krispy Kreme is betting millions that it will), some of those lazy people become donut otaku, who start the next wave of Krispy Kreme mania in a new town before the chain arrives.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f10", "claim": "Godin adds that this probably would not work with bagels or brownies; something visceral in the obsession donut fans feel about Krispy Kreme, and discovering and leveraging that feeling, is at the heart of the phenomenon.", "source": "Open Library search inside, purplecow00seth", "confidence": "high"},
+    {"id": "f11", "claim": "Elsewhere in the book Godin introduces 'otaku' as a Japanese word he finds truly useful (section 'The Power of Otaku').", "source": "Open Library search inside, purplecow00seth", "confidence": "medium"},
+    {"id": "f12", "claim": "The book's description lists Krispy Kreme with Starbucks, JetBlue, Apple, Dutch Boy, Kensington, Zespri and Hard Candy as brands that confound critics and grow fast.", "source": "theartof.com", "confidence": "high"},
+    {"id": "f13", "claim": "Krispy Kreme was founded in 1937 by Vernon Rudolph in Winston-Salem, North Carolina; it went public on NASDAQ on 5 April 2000 at $21 a share and reached its all-time high of $50 in August 2003.", "source": "Wikipedia, Krispy Kreme", "confidence": "high"},
+    {"id": "f14", "claim": "Wikipedia says Krispy Kreme's growth was once based on informal advertising such as word of mouth; in 2006 it moved into TV and radio ads ('Share the Love').", "source": "Wikipedia, Krispy Kreme", "confidence": "high"},
+    {"id": "f15", "claim": "Later events contradict the book's picture of unbroken success: in May 2004 Krispy Kreme posted its first loss as a public company; by 2005 the stock had lost 75-80% of its value amid falling earnings and an SEC investigation into its accounting; analysts said it expanded too fast after the IPO and over-concentrated some markets.", "source": "Wikipedia, Krispy Kreme", "confidence": "high"}
+  ],
+  "rejected": [
+    "'Hot Now' sign / hot light: not found in the book snippets; left out.",
+    "Exact wording of p. 84 between 'Once they've' and 'too lazy to cross the street': not read; left out."
+  ]
+}

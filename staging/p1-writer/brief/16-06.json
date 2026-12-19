@@ -1,0 +1,99 @@
+{
+  "key": "16-06",
+  "story_id": null,
+  "queue_title": "Krispy Kreme'in Mor İneği",
+  "kind": "anecdote",
+  "category_profile": "is-finans",
+  "book": {
+    "title": "Purple Cow: Transform Your Business by Being Remarkable",
+    "author": "Seth Godin",
+    "year": "2003",
+    "list_no": 16
+  },
+  "confidence": "high",
+  "confidence_note": "Read as Open Library search-inside snippets of the 2003 Portfolio edition ('Case Study: Krispy Kreme', pp. 83-84); the full text is lending-restricted. One gap on p. 84 was not read: the sentence after 'Once they've' that leads from 'twenty miles' to people 'too lazy to cross the street'. Do not fill it in. The IPO date and price, founding and the 2004-2005 collapse come from Wikipedia, not the book. Godin wrote at the peak; the stock later lost 75-80% by 2005 amid an SEC accounting investigation and over-expansion. Do not present the giveaway as the cause of the stock's rise or fall, and do not imply the success lasted. No investment advice, no stock picks. The 'Hot Now' sign is not in the book snippets; leave it out. Book category Finans maps to is-finans.",
+  "sources": [
+    "https://openlibrary.org/search/inside.json?q=%22Krispy%20Kreme%22%20otaku",
+    "https://www.theartof.com/books/purple-cow",
+    "https://en.wikipedia.org/wiki/Krispy_Kreme"
+  ],
+  "facts": [
+    "Godin opens his Krispy Kreme case study by splitting people in two: those who have heard the legend of Krispy Kreme donuts and assume everyone knows it, and those who live where the 'donut dynasty' hasn't shown up yet.",
+    "Godin writes that since its IPO Krispy Kreme had beaten all expectations, outperforming just about every other stock, and his explanation is that Krispy Kreme 'understands how to manage the Cow.'",
+    "Godin grants that Krispy Kreme makes a good donut, then asks whether it is a donut worth driving an hour for; donut maniacs apparently think so, and he calls that fact the core of the company's success.",
+    "When Krispy Kreme opens in a new town, Godin writes, it begins by giving away thousands of donuts.",
+    "The people most likely to show up for a free hot donut, Godin notes, are those who already know the legend and are delighted the chain is finally in town.",
+    "Godin calls these early fans sneezers: they tell their friends, sell their friends, even drag their friends to a store.",
+    "Then a second phase starts, in Godin's account: Krispy Kreme is obsessed with dominating the donut conversation, and the spread ends with people too lazy to cross the street.",
+    "If the product stays remarkable, which Godin says Krispy Kreme is betting millions on, some of those lazy people become donut otaku and carry the mania to a new town before the chain arrives there.",
+    "Godin says this probably wouldn't work with bagels or brownies: what drives it is the visceral obsession donut fans feel about Krispy Kreme.",
+    "Krispy Kreme was founded in 1937 by Vernon Rudolph in Winston-Salem, North Carolina, and went public on NASDAQ on 5 April 2000 at $21 a share (Wikipedia).",
+    "Wikipedia says Krispy Kreme's growth was once built on informal advertising such as word of mouth; it moved into TV and radio ads only in 2006.",
+    "After the book: Krispy Kreme posted its first loss as a public company in May 2004, and by 2005 its stock had lost 75-80% of its value amid falling earnings and an SEC investigation into its accounting; analysts said it had expanded too fast after the IPO (Wikipedia)."
+  ],
+  "scene_details": [
+    "thousands of free hot donuts handed out when a store opens in a new town",
+    "the fan who drives an hour for a donut",
+    "sneezers dragging their friends to the store",
+    "people at the end of the chain 'too lazy to cross the street'",
+    "Godin's aside: this probably wouldn't work with bagels or brownies"
+  ],
+  "tension": "A chain opens in a new town by giving its product away by the thousands, yet the free donuts mostly go to people who already know the legend, not to strangers; the giveaway only pays if those fans do the selling.",
+  "opening_moves": {
+    "en": {
+      "move": "number",
+      "idea": "Open on Godin's question: Krispy Kreme makes a good donut, but is it worth driving an hour for?"
+    },
+    "es": {
+      "move": "object",
+      "idea": "Open on a free hot donut handed across the counter on the day a store opens in a new town."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "Open with the chain arriving in a new town and starting by giving away thousands of donuts."
+    },
+    "de": {
+      "move": "place",
+      "idea": "Open in a town where the 'donut dynasty' hasn't shown up yet, among people who have only heard the legend."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Thousands of donuts are going out for nothing, and it is not yet clear who walks in to take them.",
+    "answer_fact": "The people most likely to show up for a free hot donut, Godin notes, are those who already know the legend and are delighted the chain is finally in town."
+  },
+  "mirror_moment": {
+    "scene": "The sneezers who got the first free donuts tell their friends, sell their friends, even drag their friends to a store.",
+    "reader_parallel": "At a weekend market stall, the seller holds a tray of free samples and decides who gets the first ones: whoever walks past, or the regulars who will bring friends next week."
+  },
+  "lessons": [
+    {
+      "idea": "Spend the first free product on the people who already care and will talk, not on everyone, and let them bring the rest.",
+      "anchor": "Krispy Kreme's opening-day giveaway reached fans who knew the legend, and they dragged their friends to the store.",
+      "limit": "Godin himself says it probably wouldn't work with bagels or brownies; it depends on a product people feel a visceral obsession about, and on the product staying remarkable."
+    }
+  ],
+  "reflect_final": "Who already asks for what you make before you have offered it to anyone?",
+  "use_cases": [
+    {
+      "situation": "Your team plans a launch with a free-sample budget, the way Krispy Kreme gave away thousands of donuts in each new town to the fans who already knew the legend.",
+      "move": "'Let's give the first ones to the people already asking for it.'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A colleague wants to spend the sample budget on reaching as many strangers as possible.",
+      "move": "'Who would drive an hour for this? Start with them.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "You are about to give away free help or samples for a side project.",
+      "move": "Write down the three people most likely to tell a friend, and give it to them first.",
+      "context": "self"
+    }
+  ],
+  "pocket_idea": "Krispy Kreme's free opening-day donuts went to fans who already knew the legend; give the first taste to the people who will drag their friends in.",
+  "conversation_variants": {
+    "punchline_idea": "Krispy Kreme opened new towns by giving away thousands of donuts, and the people who came were the ones who'd drive an hour for one.",
+    "thirty_sec_idea": "Godin's case: free hot donuts on opening day draw fans who know the legend, they drag their friends in, and the mania reaches people too lazy to cross the street; he adds it wouldn't work with bagels.",
+    "key_contrast_idea": "Giving the product to everyone versus giving it to the few who will talk."
+  }
+}

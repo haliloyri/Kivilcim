@@ -1,0 +1,225 @@
+{
+  "batch_id": "VAKA-003",
+  "kind": "new_book",
+  "version": "VAKA1",
+  "created": "2026-11-19",
+  "notes": "\n\nRevizyon 1 (yeniden yazım): ilk taslağın fact_pack ve kaynakları korundu; tr/en/es/de content, one_minute_summary, thirty_sec, punchline, question, key_contrast ortak sırasız çekirdek olgu listesi ve dile özel açılarla dört ayrı yazar tarafından birbirini görmeden yazıldı.",
+  "items": [
+    {
+      "book": {
+        "list_no": 406,
+        "new": true,
+        "author": "",
+        "publish_year": "",
+        "category_id": 12,
+        "sub_category_id": null,
+        "titles": {
+          "tr": "Sahadan Dersler",
+          "en": "Lessons from the Field",
+          "es": "Lecciones del terreno de juego",
+          "de": "Lektionen vom Spielfeld"
+        },
+        "category_names": {
+          "tr": "Strateji",
+          "en": "Strategy",
+          "es": "Estrategia",
+          "de": "Strategie"
+        }
+      },
+      "story": {
+        "story_id": null,
+        "queue_title": "Leicester City: 5000e 1lik sampiyonluk",
+        "chat_score": 90,
+        "current_read_minutes": 3,
+        "possible_read_minutes": 3,
+        "target_word_count": 475,
+        "target_word_tolerance": 75,
+        "is_case": 1,
+        "brand_tags": [
+          "leicester-city"
+        ],
+        "sources": [
+          "https://www.espn.com/soccer/story/_/id/46148229/leicester-city-premier-league-triumph-10-years-later",
+          "https://www.skysports.com/football/news/10267972/leicester-win-premier-league-how-they-did-it-differently",
+          "https://www.fourfourtwo.com/news/on-this-day-in-2016-5000-1-outsiders-leicester-win-premier-league-title-1619871785000",
+          "https://www.skysports.com/football/news/11712/10258746/how-have-leicester-done-it",
+          "https://www.thenationalnews.com/sport/football/final-2015-16-premier-league-table-1.212836",
+          "https://www.irishexaminer.com/sport/soccer/arid-30686315.html",
+          "https://worldsoccertalk.com/news/gary-lineker-slams-leicesters-appointment-of-claudio-ranieri-20150713-CMS-144465.html",
+          "https://www.ibtimes.co.uk/leicester-city-confirm-claudio-ranieri-succeed-nigel-pearson-manager-1510662",
+          "https://www.uefa.com/uefachampionsleague/news/0236-0e96579ac381-9a18124c9a02-1000--premier-league-champions-leicester-sack-ranieri",
+          "https://www.eurosport.com/football/premier-league/2016-2017/leicester-city-sack-claudio-ranieri-nine-months-after-title-win_sto6069891/story.shtml"
+        ],
+        "verification_status": "verified",
+        "fact_pack": [
+          "Sezon oncesi bahis orani: Leicester'in 2015-16 Premier Lig sampiyonlugu icin 5000-1 (5,000/1). [ESPN 2025, Sky Sports 3 Mayis 2016, FourFourTwo]",
+          "2014-15: Leicester 140 gun ligin son sirasinda kaldi (Nisan ortasina kadar), son 9 macin 7'sini kazanip 14. bitirdi; sampiyon Chelsea'nin 46 puan gerisinde. [FourFourTwo, ESPN, Sky Sports]",
+          "Nigel Pearson yaz 2015'te (30 Haziran) gorevden alindi; Claudio Ranieri 13 Temmuz 2015'te uc yillik sozlesmeyle atandi. [IBTimes UK, FourFourTwo]",
+          "Ranieri'nin onceki gorevi Yunanistan milli takimi; Kasim 2014'te Faroe Adalari'na 1-0 ic saha yenilgisinin ardindan gonderildi. [Irish Examiner, IBTimes]",
+          "Gary Lineker 13 Temmuz 2015'te Twitter'da: 'Claudio Ranieri? Really?' [Irish Examiner, World Soccer Talk]",
+          "Sezon hedefi ligde kalma icin 40 puan (Ranieri'nin anlatimiyla baskanin koydugu hedef; kulup profili). [FourFourTwo arama ozeti, lcfc.com profil ozeti]",
+          "Jamie Vardy 2012'de Fleetwood'dan (lig disi) 1 milyon sterline alindi, daha once yari amator kulupler; ust uste 11 Premier Lig macinda gol rekoru (28 Kasim 2015, Man Utd). Riyad Mahrez 2014'te Le Havre'dan (Ligue 2) ~500 bin euroya. [FourFourTwo, ESPN, Sky Sports]",
+          "Oyun: topa sahip olma %42,34 (ligde 18.), pas isabeti 20.; kontra atak. Ranieri ('Tinkerman') sezon boyunca ilk 11'de yalnizca 27 degisiklik yapti (sampiyon ortalamasi 95,4). [Sky Sports, Peter Smith, 3 Mayis 2016] Metinde sayi kullanilmadi, 'neredeyse hep ayni on bir' denildi.",
+          "Sampiyonluk 2 Mayis 2016'da, Tottenham Chelsea deplasmaninda 2-2 berabere kalinca kesinlesti; kulubun 132 yillik tarihindeki ilk lig sampiyonlugu. [FourFourTwo, ESPN, Sky Sports]",
+          "Final tablosu: Leicester 81 puan (23G 12B 3M), 2. Arsenal 71, 3. Tottenham 70; son sampiyon Chelsea 10. (50 puan). [The National, ESPN]",
+          "Ranieri 23 Subat 2017'de, sampiyonluktan yaklasik 9 ay sonra, takim kume hattinin bir puan ustundeyken gorevden alindi. [UEFA, Eurosport]"
+        ]
+      },
+      "lang": {
+        "tr": {
+          "title": "Leicester City: 5000'e 1'lik Şampiyonluk",
+          "description": "Bir önceki sezon küme düşmenin eşiğinden dönen Leicester, bahis bürolarının neredeyse imkânsız saydığı Premier Lig şampiyonluğunu kazandı.",
+          "content": "O yaz Leicester City, Nigel Pearson'ı gönderip yerine Claudio Ranieri'yi getirdiğinde Gary Lineker Twitter'a kısa bir not düştü: \"Claudio Ranieri? Really?\" Yani \"Claudio Ranieri mi? Gerçekten mi?\" Bu üç kelimelik tweet, birçok futbolseverin içinden geçenleri özetliyordu. Şaşkınlığın sebebi de belliydi. Ranieri'nin bir önceki işi Yunanistan milli takımıydı ve Faroe Adaları'na evinde yenilince oradan kovulmuştu. Kimsenin gözünde, yeni gelen hoca bir umut gibi durmuyordu; olsa olsa işsiz kalmış tecrübeli bir isimdi.\n\nKulübün durumu da parlak değildi. Kâğıt üzerinde bakınca, bu işten büyük bir şey çıkmasını bekleyen yoktu. Bir önceki sezonun büyük kısmını, nisan ortasına kadar, Premier Lig'in en dibinde geçirmişti. Son dokuz maçın yedisini kazanıp ancak son anda kurtulmuştu. Yeni sezon öncesinde bahis büroları Leicester'ın şampiyonluğuna 5000'e 1 oran veriyordu. Kulübün kendi hedefi ise kırk puandı, yani ligde kalmaya yetecek rakam. Büyük hayal kurmak, o koşullarda biraz fazla iddialı görünürdü.\n\nKadroda da gösterişli isimler yoktu. Jamie Vardy lig dışı takım Fleetwood'dan gelmişti, daha önce yarı profesyonel futbol oynamıştı. Üst üste on bir Premier Lig maçında gol atarak rekor kırdı. Riyad Mahrez ise Fransa ikinci liginden, Le Havre'dan ucuza alınmıştı. ##Leicester'ın şampiyonluk yolundaki iki ismi, Jamie Vardy ile Riyad Mahrez, lig dışından ve Fransa ikinci liginden gelmişti.##\n\nOyun planı sadeydi ve herkesin anlayabileceği kadar açıktı. Takım topa az sahip oluyor, rakip alanına hızlı kontralarla çıkıyordu. Ranieri geçmişte sürekli kadro karıştırdığı için \"Tinkerman\" lakabını taşırdı. Bu kez ilk on bire neredeyse hiç dokunmadı; aynı isimleri hafta hafta sahaya sürmeyi seçti. Aynı oyuncular birbirini her hafta biraz daha iyi tanıdı, kontralar da her hafta biraz daha temiz çıktı.\n\nŞampiyonluk Mayıs 2016'da, Tottenham Chelsea deplasmanında berabere kalınca kesinleşti. Bu, kulübün yüzyılı aşkın tarihindeki ilk üst lig şampiyonluğuydu; kulübün koca bir yüzyıl boyunca bekleyip göremediği şey, bir sezonda gerçek olmuştu. Leicester Arsenal'in on puan önünde bitirdi, son şampiyon Chelsea ise onuncu oldu. ##Kırk puanla yetinmeye hazırlanan Leicester, sezonu Arsenal'in on puan önünde bitirip şampiyon oldu.##\n\nLineker'in sorusu ve bahis oranları dışarıdan bakan gözlerin tahminiydi; kırk puanlık hedef ise kulübün kendi temkinli hesabıydı. Sahada ise başka bir şey işliyordu ve bunu ancak içeridekiler görebiliyordu. Oranlar geçmişe bakarak hesaplanır; bir takımın o hafta ne yapacağını ise soyunma odasındakiler bilir. $$Dışarıdan gelen küçümseme, bir takımın içeride neler yapabileceğini ölçmez.$$ &&Sizi küçümseyenlerin bakışı yerine, kendi gücünüzü neye bakarak ölçüyorsunuz?&&\n\nMasalın sonu ise kısa sürdü. Şampiyonluktan yaklaşık dokuz ay sonra Ranieri görevden gönderildi. Takım o sırada küme düşme hattının hemen üstündeydi. Futbolda yükselmek de, düşmek de çoğu zaman düşünülenden hızlı olabiliyor ve ikisi de aynı kulübün başına gelebiliyor.",
+          "hook": "Bahisçilerin 5000'e 1 şans verdiği bir takım nasıl şampiyon olur?",
+          "punchline": "Bir önceki sezonun büyük kısmını son sırada geçiren Leicester, ertesi yıl Premier Lig şampiyonu oldu.",
+          "thirty_sec": "5000'e 1. Sezon başında bahis büroları Leicester'ın şampiyon olmasına bu oranı veriyordu. Takım bir önceki sezonu nisan ortasına kadar son sırada geçirmişti, yeni hocası Claudio Ranieri ise Faroe Adaları'na yenilince Yunanistan'dan kovulmuş biriydi. Hedefleri kırk puandı. Sonra Vardy gol üstüne gol attı, Mahrez ucuza gelmişti, kontralar işledi, ilk on bir neredeyse hiç değişmedi. Sonuç: Leicester, Arsenal'in on puan önünde, kulübün tarihindeki ilk üst lig şampiyonluğunu aldı.",
+          "question": "Bir takımın başarısında kadronun ne kadar sabit kaldığı, ne kadar yenilendiği nasıl bir rol oynar?",
+          "key_contrast": "Sabit kadro, sürekli rotasyon",
+          "one_minute_summary": "Leicester City bir önceki sezonu neredeyse baştan sona Premier Lig'in son sırasında geçirdi, nisan ortasından sonra son dokuz maçın yedisini kazanıp kümede kaldı. Sonra Nigel Pearson gitti, Claudio Ranieri geldi. Vardy ve Mahrez'in öne çıktığı takım az topla oynayıp hızlı kontralara dayandı, Ranieri ilk on biri neredeyse hiç değiştirmedi. Sezon sonunda Leicester, Arsenal'in on puan önünde kulübün ilk üst lig şampiyonluğunu kazandı. Yaklaşık dokuz ay sonra Ranieri görevden gönderildi."
+        },
+        "en": {
+          "title": "Leicester City and the 5000-1 Title",
+          "description": "A year after nearly going down, Leicester City won the Premier League as the outsiders nobody had backed.",
+          "content": "Before the season began, bookmakers priced a Leicester City title at 5000-1. Nobody read that as a bargain. It was a polite way of saying the question was silly, and the club's own recent past backed them up. The season before, Leicester had spent most of the year bottom of the Premier League, right up until mid-April. Only a run of seven wins in their last nine games kept them up.\n\nThen came the summer. The club dismissed manager Nigel Pearson and appointed Claudio Ranieri, whose previous job had been with the Greece national team. He had lost that post after a home defeat to the Faroe Islands. Gary Lineker put the general mood into one tweet: \"Claudio Ranieri? Really?\" Doubt was easy to find.\n\nRanieri's own ambition for the year was modest. The stated target was forty points, which is roughly what it takes to stay up. A goal that small leaves no room for dread.\n\nThe team that played under that calm was built from unfashionable parts. Jamie Vardy had been signed from non-league Fleetwood, and earlier in his career he had played semi-professional football. Riyad Mahrez had arrived cheaply from Le Havre, in the French second division. Leicester gave the ball away and kept very little of it. What they did instead was wait, win it back and attack at speed. Ranieri had once been nicknamed \"the Tinkerman\" because he rotated his players so often, yet now he barely changed his starting eleven.\n\n##Jamie Vardy went from non-league football to scoring in eleven consecutive Premier League matches, a record.##\n\n$$When the target is small enough to feel safe, people stop playing not to lose and start playing to see what they can do.$$ Forty points sat in the corner like a safety net, while the results kept coming, one counter-attack after another.\n\n&&What modest target could you set for yourself that would let you take bigger risks along the way?&&\n\n##Leicester finished ten points clear of Arsenal, and the defending champions, Chelsea, ended up tenth.##\n\nThe story has a sour coda. About nine months after the title, Ranieri was sacked with the team just above the relegation zone. But that came later. The moment the league was decided belonged to the team that nobody had backed. In May 2016, Tottenham drew at Chelsea, and Leicester City were champions of England for the first time in more than a century of club history.",
+          "hook": "Bookmakers gave Leicester City a 5000-1 chance, so how did they end up champions?",
+          "punchline": "The manager Gary Lineker scoffed at on his first day went on to win the league with Leicester.",
+          "thirty_sec": "Jamie Vardy was working his way up from non-league football a few years earlier. Now picture him scoring in eleven straight Premier League games for Leicester, a club the bookmakers had given no chance. Their manager Ranieri only wanted forty points to stay up. Instead his side, quick on the break and almost never changed, ended up ten points clear of Arsenal. Chelsea, the champions, finished tenth. Nobody backed it, and Leicester took the whole league.",
+          "question": "Which target in your own life is small enough to feel safe, yet leaves you free to play boldly?",
+          "key_contrast": "Small target, big result",
+          "one_minute_summary": "Leicester City had barely escaped relegation the previous year when the club dismissed their manager and hired Claudio Ranieri, a man recently sacked by Greece after losing to the Faroe Islands. Hardly anyone rated the move. The goal was forty points to stay up. Yet a counter-attacking side built around Jamie Vardy, a former non-league striker, and Riyad Mahrez, a cheap signing from Le Havre, kept winning. Ranieri hardly altered his team. Leicester finished ten points ahead of Arsenal, and Chelsea, the holders, ended up tenth. Months later, the manager was gone."
+        },
+        "es": {
+          "title": "Leicester City: el campeón que se pagaba 5000 a 1",
+          "description": "Un año después de rozar el descenso, el Leicester ganó la Premier League sin estrellas caras y contra todos los pronósticos.",
+          "content": "Un año antes de todo aquello, el Leicester City pasó casi toda la temporada en el último puesto de la Premier League. Hasta mediados de abril seguía allí abajo, con el descenso casi escrito. Entonces ganó siete de sus últimos nueve partidos y se salvó por los pelos. Nadie vio en eso el comienzo de nada: era un club que acababa de escapar de la caída.\n\nAquel verano la directiva despidió al entrenador, Nigel Pearson, y contrató a Claudio Ranieri. Su trabajo anterior había sido la selección de Grecia, que lo echó después de una derrota en casa contra las Islas Feroe. Gary Lineker reaccionó en Twitter al conocerse el fichaje con un \"Claudio Ranieri? Really?\", algo así como \"¿Claudio Ranieri? ¿En serio?\". Antes de que rodara el balón, las casas de apuestas pagaban 5000 a 1 por un título del Leicester. El objetivo declarado era todavía más modesto: cuarenta puntos, los justos para mantener la categoría.\n\nLa plantilla no tenía grandes nombres. Jamie Vardy había llegado del Fleetwood, un club fuera de las ligas profesionales, y antes había jugado como semiprofesional. Riyad Mahrez salió barato del Le Havre, de la segunda división francesa. El equipo se pasaba el partido con poco balón y salía en contraataques veloces. A Ranieri lo apodaban \"the Tinkerman\" por lo mucho que rotaba jugadores en otros tiempos, pero ahora apenas tocó su once inicial. ##Jamie Vardy, llegado de fuera de las ligas profesionales, marcó con el Leicester en once partidos consecutivos de Premier League, un récord.##\n\nCon un once que casi no variaba y un estilo siempre igual, el Leicester afrontaba cada semana el partido con la misma idea: ceder el balón, esperar su momento y salir corriendo. $$Un equipo que conoce bien su papel puede ganar a plantillas mucho más caras.$$ &&¿En qué equipo o trabajo tuyo rendiría más la gente si cada uno supiera con exactitud cuál es su papel?&&\n\nLa corona se confirmó en mayo de 2016, cuando el Tottenham empató en casa del Chelsea. ##El Leicester ganaba así su primer título de máxima categoría en más de un siglo de historia del club.## La fiesta duró poco más que el verano: unos nueve meses después, con el equipo apenas por encima de la zona de descenso, el club despidió a Ranieri.\n\nLa tabla final del campeonato guarda la medida de aquella temporada. El Leicester terminó diez puntos por delante del Arsenal, mientras el Chelsea, campeón defensor, acabó décimo.",
+          "hook": "¿Cómo gana la liga un equipo por el que las casas de apuestas pagaban 5000 a 1?",
+          "punchline": "Vardy y Mahrez costaron poco y venían de categorías inferiores, pero le ganaron la liga a los clubes más ricos.",
+          "thirty_sec": "Imagina contratar como entrenador a alguien que acaba de perder en casa con las Islas Feroe. Eso hizo el Leicester con Claudio Ranieri, y las casas de apuestas pagaban 5000 a 1 por que ganaran la liga. Con Vardy, que venía de fuera de las ligas profesionales, y Mahrez, fichado barato en Francia, jugaron con poco balón y mucho contraataque. Cuando el Tottenham empató en Chelsea, ya eran campeones, y acabaron diez puntos por delante del Arsenal.",
+          "question": "¿Qué ventaja puede darte jugar con poco balón frente a un rival que quiere todo el protagonismo?",
+          "key_contrast": "Plantilla modesta, título histórico",
+          "one_minute_summary": "Las casas de apuestas pagaban 5000 a 1 por un título del Leicester City cuando arrancó la temporada. El club acababa de salvarse del descenso y había cambiado a Nigel Pearson por Claudio Ranieri, un técnico que había dirigido a Grecia. Con Jamie Vardy y Riyad Mahrez como figuras, poco balón y contraataques rápidos, el equipo fue sumando victorias hasta que el Tottenham empató en Chelsea y el campeonato quedó sellado en mayo. Nueve meses más tarde, Ranieri fue despedido."
+        },
+        "de": {
+          "title": "Leicester City: Meister bei einer Quote von 5000 zu 1",
+          "description": "Ein Jahr nach dem knapp verhinderten Abstieg gewann Leicester City die Premier League, ohne teure Stars und gegen jede Prognose.",
+          "content": "Eine Heimniederlage gegen die Färöer-Inseln besiegelte Claudio Ranieris Zeit als Trainer der griechischen Nationalmannschaft: Der Verband entließ ihn. Ausgerechnet diesen Mann holte Leicester City, nachdem der Klub in jenem Sommer Nigel Pearson vor die Tür gesetzt hatte. Gary Lineker schrieb dazu bei Twitter: „Claudio Ranieri? Really?\" Sinngemäß also: Ranieri, im Ernst? Der Zweifel war öffentlich, und er kam von Gary Lineker. Wer an diesem Tag auf Leicester blickte, sah einen Verein, der den Trainer wechselte und dafür einen Mann bekam, dessen letzte Station gerade gescheitert war.\n\nDabei hatte die Mannschaft schon die Saison davor an den Rand des Abgrunds geführt. Leicester stand fast durchgehend am Tabellenende der Premier League, bis Mitte April. Dann gewann der Klub sieben seiner letzten neun Spiele und blieb drin. Entsprechend bescheiden fiel das Ziel für die neue Runde aus: vierzig Punkte, genug für den Klassenerhalt. Die Wettanbieter nannten vor dem Anpfiff eine Quote, die einen Meistertitel praktisch ausschloss.\n\nDer Kader war weit entfernt von Glanz. Jamie Vardy kam aus dem unterklassigen Fußball von Fleetwood und hatte zuvor als Halbprofi gespielt. Riyad Mahrez wurde günstig von Le Havre geholt, aus der zweiten französischen Liga. Vardy traf in elf Premier-League-Spielen nacheinander, ein Rekord. Leicester ließ den Gegnern meist den Ball, hatte selbst wenig Ballbesitz und spielte dafür schnell nach vorn, sobald sich ein Konter bot. Zwei der wichtigsten Spieler dafür, Vardy und Mahrez, kamen aus unteren Ligen. ##Ranieri, früher wegen seiner ständigen Wechsel „the Tinkerman\" genannt, schickte nun fast jede Woche dieselbe Startelf auf den Rasen.##\n\nEin Teil der Erklärung liegt in dieser Gleichförmigkeit. Wer immer wieder dieselben Spieler aufstellt, gewöhnt sie aneinander. Ein Trainer, der früher ständig rotierte, ließ die Mannschaft also in Ruhe und gab ihr Woche für Woche dieselben Mitspieler an die Seite. $$Beständigkeit in der Aufstellung kann mehr bringen als ständiges Umbauen.$$ &&Wo in deinem Alltag würdest du lieber etwas laufen lassen, statt es schon wieder umzustellen?&&\n\nSpieltag für Spieltag rückte der Klub weiter nach oben. ##Im Mai 2016 wurde Leicester City Meister, ohne selbst zu spielen: Tottenham kam bei Chelsea nicht über ein Unentschieden hinaus.## Für den Verein war es der erste Titel in der höchsten Liga in mehr als hundert Jahren Vereinsgeschichte. Am Ende lag Leicester zehn Punkte vor dem FC Arsenal, und der Titelverteidiger Chelsea belegte nur Rang zehn.\n\nDer Jubel hielt nicht ewig. Rund neun Monate nach dem Titel entließ der Klub Ranieri, die Mannschaft stand nur knapp über der Abstiegszone.\n\nIm Rückblick wirkt die Quote von 5000 zu 1 wie ein Zahlenspiel aus einer anderen Welt, und doch hatte sie vor dem ersten Spieltag genau so dagestanden. Dass sie am Ende nicht mehr galt, ist die Geschichte dieser Saison.",
+          "hook": "Eine Quote von 5000 zu 1, und am Ende stand Leicester City ganz oben.",
+          "punchline": "Rund neun Monate nach dem Titel entließ Leicester den Trainer, der gerade das Unmögliche geschafft hatte.",
+          "thirty_sec": "Mai 2016: Leicester City wird Meister, und die Spieler müssen dafür nicht mal auf den Platz. Tottenham holt bei Chelsea nur ein Unentschieden, und damit steht es fest. Der Klub hatte ein Jahr zuvor noch gegen den Abstieg gekämpft, mit Ranieri einen neuen Trainer geholt und vierzig Punkte als Ziel ausgegeben. Am Ende lagen sie zehn Punkte vor Arsenal. Rund neun Monate später war Ranieri seinen Job los.",
+          "question": "Wie lange trägt ein großer Erfolg, bevor ihn der Alltag wieder einholt?",
+          "key_contrast": "Konstanz statt Dauerumbau",
+          "one_minute_summary": "Leicester City hatte die Saison davor lange am Tabellenende der Premier League verbracht und sich erst mit sieben Siegen aus den letzten neun Spielen gerettet. Im Sommer entließ der Klub Nigel Pearson und verpflichtete Claudio Ranieri, den zuvor Griechenland nach einer Heimniederlage gegen die Färöer entlassen hatte. Mit Jamie Vardy, Riyad Mahrez, schnellen Kontern und kaum veränderter Startelf wurde Leicester zehn Punkte vor Arsenal Meister. Etwa neun Monate später wurde Ranieri entlassen, die Mannschaft stand knapp über der Abstiegszone."
+        }
+      }
+    },
+    {
+      "book": {
+        "list_no": 407,
+        "new": true,
+        "author": "",
+        "publish_year": "",
+        "category_id": 21,
+        "sub_category_id": null,
+        "titles": {
+          "tr": "Sahadan Dersler",
+          "en": "Lessons from the Field",
+          "es": "Lecciones del terreno de juego",
+          "de": "Lektionen vom Spielfeld"
+        },
+        "category_names": {
+          "tr": "Dayanıklılık",
+          "en": "Resilience",
+          "es": "Resiliencia",
+          "de": "Resilienz"
+        }
+      },
+      "story": {
+        "story_id": null,
+        "queue_title": "Michael Jordan: Kadroya giremeyen cocuk",
+        "chat_score": 90,
+        "current_read_minutes": 3,
+        "possible_read_minutes": 3,
+        "target_word_count": 475,
+        "target_word_tolerance": 75,
+        "is_case": 1,
+        "brand_tags": [
+          "michael-jordan"
+        ],
+        "sources": [
+          "https://archive.seattletimes.com/archive/19980111/2728054/the-unkindest-cut-of-all----dropping-of-michael-jordan-from-prep-varsity-remains-a-very-unpopular-topic",
+          "https://www.espn.com/blog/truehoop/post/_/id/35291/the-man-who-cut-michael-jordan",
+          "https://www.biography.com/news/michael-jordan-laney-high-dean-s",
+          "https://www.nba.com/history/legends/profiles/michael-jordan",
+          "https://vault.si.com/vault/2012/01/16/did-this-man-really-cut-michael-jordan",
+          "https://en.wikipedia.org/wiki/Leroy_Smith_(basketball)",
+          "https://baystatebanner.com/2009/09/16/air-jordan-reaches-new-heights-with-place-in-hall/",
+          "https://www.sportscasting.com/?p=1352322"
+        ],
+        "verification_status": "verified",
+        "fact_pack": [
+          "Sonbahar 1978, Emsley A. Laney High School, Wilmington, Kuzey Carolina. Jordan (d. 17 Subat 1963) ikinci sinif (sophomore), 15 yasinda; varsity secmelerine katildi, kadroya alinmadi. [Seattle Times/Dallas Morning News, Kevin Sherrington, 11 Ocak 1998; Biography.com; Wikipedia]",
+          "Varsity'deki tek ikinci sinif yeri, Jordan'in yakin arkadasi Leroy Smith'e (6 ft 7 in) verildi; gerekce boy/ribaund ihtiyaci. Jordan'in boyu kaynaklarda 5'9\" (Seattle Times, Biography) ile 5'11\" (Wikipedia) arasinda celisiyor; metinde sayi kullanilmadi.",
+          "Varsity koc Clifton 'Pop' Herring; kadro buyuk olcude geri donen oyuncularla dolu (Seattle Times: 11 son sinif + 3 ucuncu sinif; Biography: 15 oyuncudan 14'u). Herring, hocasi Leon Brogden'dan ogrendigi gibi ikinci siniflari varsity'de nadiren oynatirdi. [Seattle Times, Biography]",
+          "Jordan 'atilmadi': diger umut vadeden ikinci siniflarla birlikte JV'ye (junior varsity) yonlendirildi. SI (Thomas Lake, 16 Ocak 2012) ve ESPN TrueHoop (Henry Abbott, 10 Ocak 2012): Herring'in ekibi Jordan'in varsity'de yedek kalacagini dusunuyordu; JV karari bilincliydi, 'not an oversight'. [ESPN, Biography]",
+          "JV'de takimin yildizi oldu; bir-iki macta 40'tan fazla sayi atti. [Seattle Times] Ertesi yil belirgin sekilde uzadi (5'9\" -> 6'3\", Seattle Times), varsity'ye girdi; Herring onu her gun bizzat calistirdi. [Biography]",
+          "Jordan 1991'de Wilmington'da (I-40'in bir bolumunun adinin verildigi torende) guldurerek: 'It all started when Coach Herring cut me.' Ayrica 1991: 'It was embarrassing, not making that team' ve listenin 'a long, long time' adi olmadan asili kaldigi. [Seattle Times 1998]",
+          "11 Eylul 2009, Springfield (Symphony Hall), Naismith Basketbol Onur Listesi konusmasi: salondaki Leroy Smith'i andi; Smith takima girip kendisi giremeyince kendisine, Smith'e ve 'the coach who actually picked Leroy over me' bir sey kanitlamak istedigini soyledi. Konusma rakiplerine iğneler nedeniyle elestirildi. [Bay State Banner, Sportscasting, arama ozetleri; tam metin birincil kaynaktan acilamadi, metinde dolayli aktarildi]",
+          "Herring karar hakkinda kamuoyuna aciklama yapmadi. [Seattle Times 1998]",
+          "Chicago Bulls ile 6 NBA sampiyonlugu (1991, 1992, 1993, 1996, 1997, 1998) ve 6 Finaller MVP'si. [NBA.com]",
+          "Kullanilmayan: Yaygin 'kilitli dolapta adimin olmadigi listeyi gozumun onune getirirdim' alintisi icin birincil kaynak bulunamadi; metne alinmadi. Listenin nereye asildigi (koridor/soyunma odasi) dogrulanamadi; metinde yalnizca 'liste' denildi."
+        ]
+      },
+      "lang": {
+        "tr": {
+          "title": "Michael Jordan ve Adının Olmadığı Liste",
+          "description": "Jordan lise takımından “atıldığını” yıllarca anlattı. Kayıtlar başka bir şey söylüyor, ama o günün onu nasıl ateşlediği gerçek.",
+          "content": "1978 sonbaharında, Kuzey Karolina'nın Wilmington kentindeki Emsley A. Laney Lisesi'nde bir liste asıldı. Okulun basketbol takımına seçilenlerin listesiydi ve on beş yaşındaki ikinci sınıf öğrencisi Michael Jordan'ın adı yoktu.\n\nİkinci sınıflara ayrılan tek yer, Jordan'ın arkadaşı Leroy Smith'e gitmişti. Smith çok daha uzundu ve takımın boya ihtiyacı vardı. Basketbolda boy, özellikle potanın altında, tartışmasız bir avantajdı ve koçlar bunu göz ardı edemezdi. Koç Clifton \"Pop\" Herring'in kadrosu çoğunlukla geri dönen büyük sınıflardan oluşuyordu. Herring ikinci sınıfları ilk takıma nadiren alırdı. Yani seçim, o gün için bakıldığında hiç de şaşırtıcı sayılmazdı. Koç açısından makul bir tercihti; on beş yaşındaki biri için ise acıydı. Aynı kararın iki tarafı da kendi içinde tutarlıydı ve ikisi de aynı listeye bakıyordu.\n\nYine de Jordan basketboldan uzaklaştırılmış değildi. ##Jordan ilk takıma alınmadı ama basketboldan da atılmadı; yetenekli ikinci sınıflarla birlikte alt takıma gönderildi.## Sonradan Sports Illustrated ve ESPN'de çıkan haberlere göre Herring'in ekibi, onun ilk takımda çoğunlukla yedek kulübesinde oturacağını düşünüyordu. Yani karar bilinçliydi, gözden kaçan bir şey yoktu. Koçlar onu gerçekten görmüş, ama ona o an için başka bir yer biçmişlerdi. Alt takımda Jordan takımın yıldızıydı ve bir iki maçta kırktan fazla sayı attı. Listede adı olmayan çocuk, başka bir salonda herkesin gözü önünde gösteri yapıyordu.\n\nErtesi yıl boyu birkaç santim uzamıştı. İlk takıma girdi ve Herring onunla bizzat çalıştı. Herring o kararı kamuoyuna hiç açıklamadı. Susması, hikâyenin boşluklarını başkalarının doldurmasına izin verdi. Böylece olayın iç yüzü, sonraki yıllarda çoğunlukla Jordan'ın anlatımıyla ve sonradan çıkan haberlerle şekillendi.\n\nJordan ise bu hikâyeyi anlatırken \"kesildim\" demeyi tercih etti. Bu anlatım basitti, akılda kalıcıydı ve acısını da taşıyordu. Alt takıma yönlendirilmek, \"kesilmek\" kadar dramatik bir cümle değildi. Gülerek \"It all started when Coach Herring cut me\" dedi. Takıma giremeyişin utanç verici olduğunu ve listenin adı olmadan uzun süre asılı kaldığını söylüyordu. 2009'daki Onur Listesi konuşmasında salonda oturan Leroy Smith'ten söz etti. ##Jordan, Onur Listesi konuşmasında, kendisine tercih edilen arkadaşına ve onu seçen koça bir şey kanıtlamak istediğini söyledi.##\n\nKayıtlara birlikte bakınca tablo değişiyor. O liste Jordan'a \"yeterli değilsin\" demiyordu. Daha çok \"ilk takımda yerin yok, başka bir yerde var\" diyordu. $$Bir ret bazen seni ölçen bir yargı değil, seni bir yere yerleştiren bir karardır.$$ &&Hayatınızdaki hangi \"hayır\", aslında sizi başka bir yöne yerleştiren bir karardı?&&\n\nListede adı olmayan o çocuk için hikâye orada bitmedi, tam tersine yeni bir yerden başladı. Aradan yıllar geçti ve o listeye bakıp üzülen genç, sonunda herkesin tanıdığı bir ad oldu. Jordan sonrasında Chicago Bulls ile altı NBA şampiyonluğu kazandı.",
+          "hook": "Michael Jordan gerçekten lise takımından atıldı mı, yoksa hikâye başka mı?",
+          "punchline": "Jordan lisede ilk takıma alınmadı ama basketboldan da kesilmedi; alt takıma gönderildi.",
+          "thirty_sec": "2009'daki Onur Listesi konuşmasında Michael Jordan salondaki bir adamı andı: Leroy Smith. Lisede ilk takıma Smith alınmış, kendisi alınmamıştı. Jordan, Smith'e ve onu seçen koça bir şey kanıtlamak istediğini söyledi. Hikâyeyi anlatırken \"kesildim\" dedi. Kayıtlara göre ise ilk takıma alınmamış, alt takıma gönderilmişti. İlk takımdaki tek ikinci sınıf yeri, takımın boya ihtiyacı yüzünden daha uzun olan Smith'e gitmişti. Alt takımda yıldız oldu, ertesi yıl ilk takıma girdi, sonra Bulls ile altı şampiyonluk kazandı.",
+          "question": "Bir yenilgiyi kendine anlatırken onu olduğundan sert göstermek insana ne kazandırır, ne kaybettirir?",
+          "key_contrast": "Atılmak, yönlendirilmek",
+          "one_minute_summary": "Koç Clifton \"Pop\" Herring'in lise kadrosu çoğunlukla geri dönen büyük sınıflardan oluşuyordu ve ikinci sınıflara yalnızca tek yer vardı. Bu yer, boyu çok uzun olan Leroy Smith'e verildi, Michael Jordan ise alt takıma gönderildi. Orada yıldız oldu, bir iki maçta kırktan fazla sayı attı. Ertesi yıl boyu uzayınca ilk takıma girdi ve Herring onunla bizzat çalıştı. Jordan o günü anlatırken \"kesildim\" dedi. Sonra Chicago Bulls ile altı NBA şampiyonluğu kazandı."
+        },
+        "en": {
+          "title": "Michael Jordan and the Roster Without His Name",
+          "description": "Jordan has long said he was cut from his high school team. The record tells a more complicated story, though the motivation was real.",
+          "content": "In 2009, Michael Jordan stood at the Hall of Fame podium and talked about Leroy Smith. Smith was sitting in the audience. Jordan said he had wanted to prove something to him, and to the coach who had picked Smith over him. The story behind it went back to his teenage years.\n\nIt began in autumn 1978 at Emsley A. Laney High School in Wilmington, North Carolina. Jordan was a fifteen-year-old sophomore, and he tried out for the varsity team. When the list went up, his name was not on it. The one varsity place for a sophomore had gone to his friend Leroy Smith, who was much taller. The team needed height, and Smith had it.\n\nVarsity coach Clifton \"Pop\" Herring had a roster of mostly returning older players, and he rarely put sophomores on varsity. Jordan was not dropped from basketball altogether, though. He was sent to the junior varsity team, along with other promising sophomores. Later reporting by Sports Illustrated and ESPN suggests the decision was deliberate and no oversight: Herring's staff thought Jordan would mostly sit on the bench at varsity.\n\n##On the junior varsity team, Jordan was the star, and he scored more than forty points in a game or two.##\n\nThe next year he had grown several inches. He made varsity, and Herring worked with him personally.\n\nJordan, though, told the story differently. Laughing, he would say, \"It all started when Coach Herring cut me.\" He said that not making the team had been embarrassing, and that the list stayed up a long time without his name on it. His word was \"cut\", and it is harsher than the fuller record, which shows he was left off varsity but kept in basketball on the junior varsity team. The harsher version is the one he kept telling.\n\n$$The story you tell yourself about a setback can fuel you for years, even when it is harsher than what actually happened.$$ A fair account says he was placed on a lower team for one season. A private account says he was rejected, and Jordan kept the private one. He went on to win six NBA titles with the Chicago Bulls, and when he finally had a stage, he used part of it to answer a decision from long before.\n\n&&Which version of an old setback do you carry, and is it fuel or just a weight?&&\n\nHerring never explained the decision publicly. We are left with a list, a taller friend and a decision that was never explained in public.",
+          "hook": "Michael Jordan says his high school coach cut him, but that's not quite what happened.",
+          "punchline": "Jordan laughed that it all began when he was cut, though he only missed varsity and went to JV.",
+          "thirty_sec": "Imagine a sophomore dropping more than forty points on the junior varsity. That was Michael Jordan, the same kid whose name was missing from the varsity list. The coach had picked a taller friend, Leroy Smith, because the team needed height. Jordan has told it as being cut, though he was moved to the junior varsity, not out of basketball. He grew, made varsity the next year and later won six titles with the Bulls.",
+          "question": "Looking back on a time you were passed over, how did it shape what you did next?",
+          "key_contrast": "Cut versus sent down",
+          "one_minute_summary": "When Michael Jordan went into the Hall of Fame in 2009, he singled out Leroy Smith in the audience, the friend who had once taken the one sophomore place on the Laney High School varsity team ahead of him. Jordan, then a fifteen-year-old in Wilmington, had been sent to the junior varsity instead, and he starred there, scoring more than forty points in a game or two. A few inches taller the next year, he made varsity. He has described the episode as being cut, and he went on to win six NBA titles with the Chicago Bulls."
+        },
+        "es": {
+          "title": "Michael Jordan: el día que no entró en el equipo",
+          "description": "Jordan contó durante años que lo echaron del equipo de su instituto. Lo que pasó fue algo distinto, aunque la herida fue real.",
+          "content": "Leroy Smith ocupó la única plaza que el equipo principal reservaba a un alumno de segundo curso. Ocurrió en el otoño de 1978, en el instituto Emsley A. Laney, de Wilmington, en Carolina del Norte. Michael Jordan, un chico de quince años, también había probado para ese equipo y no fue elegido. Smith era su amigo y era bastante más alto, y aquel equipo necesitaba altura. Esa necesidad del equipo decidió quién ocupaba la única plaza disponible.\n\nEl entrenador del equipo principal, Clifton \"Pop\" Herring, contaba con una plantilla formada sobre todo por jugadores mayores que repetían de la temporada anterior. Rara vez subía a un alumno de segundo curso. Visto desde fuera, el resultado de la prueba parecía un rechazo, aunque la realidad tenía más matices. Jordan, además, no quedó fuera del baloncesto: lo enviaron al equipo júnior junto con otros alumnos de su curso que prometían.\n\nSegún reportajes posteriores de Sports Illustrated y ESPN, el cuerpo técnico de Herring pensaba que en el equipo principal Jordan pasaría casi todo el tiempo en el banquillo. La decisión de mandarlo al júnior fue deliberada y no un descuido. $$Un entrenador elige según lo que necesita el equipo, no solo según el talento.$$ &&¿Qué pesa más al armar un equipo: el mejor jugador o el que cubre lo que falta?&&\n\nEn el júnior, Jordan fue la figura. ##Michael Jordan anotó más de cuarenta puntos en uno o dos partidos del equipo júnior, adonde lo habían enviado.##\n\nAños después, él mismo contó el episodio como si lo hubieran echado. Dijo, riendo: \"It all started when Coach Herring cut me\", es decir, todo empezó cuando el entrenador lo cortó. Aseguró que no entrar en el equipo le dio vergüenza y que la lista estuvo colgada mucho tiempo sin su nombre. Herring nunca explicó públicamente su decisión.\n\nCon los años, Jordan ganó seis títulos de la NBA con los Chicago Bulls. En 2009, en su discurso del Salón de la Fama, nombró a Leroy Smith, que estaba entre el público. Contó que había querido demostrarle algo a Smith y también al entrenador que lo prefirió a él. ##El amigo que se quedó con su plaza estaba sentado entre el público cuando Jordan entró en el Salón de la Fama.##\n\nAl año siguiente de aquella lista, Jordan había crecido varios centímetros y entró en el equipo principal. Herring trabajó con él en persona, y aquel chico al que habían dejado fuera de la lista empezó a ocupar un sitio real en la cancha.",
+          "hook": "¿De verdad echaron a Michael Jordan del equipo de su instituto?",
+          "punchline": "A Jordan no lo echaron del baloncesto, y su amigo Leroy Smith lo vio entrar al Salón de la Fama.",
+          "thirty_sec": "Seis títulos de la NBA con los Bulls, y Michael Jordan recordaba una lista sin su nombre. En el instituto Laney, con quince años, no entró en el equipo principal porque la única plaza para un alumno de segundo curso fue para su amigo Leroy Smith, mucho más alto. Jordan jugó en el júnior, brilló y al año siguiente ya estaba arriba. En 2009, en el Salón de la Fama, Smith estaba entre el público.",
+          "question": "¿Qué puede enseñar una decisión ajena que, en su momento, dolió?",
+          "key_contrast": "Talento frente a necesidad",
+          "one_minute_summary": "Michael Jordan solía contar que su entrenador lo echó del equipo del instituto. En realidad, con quince años y en segundo curso, no entró en el equipo principal del instituto Laney, en Wilmington, porque la única plaza para alumnos de su curso fue para su amigo Leroy Smith, bastante más alto. Jordan jugó entonces en el equipo júnior, donde destacó y anotó más de cuarenta puntos en algún partido. Un año después, ya más alto, subió al equipo principal. Más tarde ganó seis títulos de la NBA con los Bulls."
+        },
+        "de": {
+          "title": "Michael Jordan und die Kaderliste von 1978",
+          "description": "Jordan erzählte jahrelang, er sei aus seinem Highschool-Team geflogen. Ganz so war es nicht, doch angetrieben hat es ihn trotzdem.",
+          "content": "In der Junior-Varsity-Mannschaft, der zweiten Auswahl seiner Schule, war Michael Jordan der Star. In einem oder zwei Spielen erzielte er mehr als vierzig Punkte. Dort spielte er vorne mit, Woche für Woche und Spiel für Spiel. Dass er dort spielte und nicht in der ersten Mannschaft, geht auf eine Kaderliste zurück.\n\nIm Herbst 1978 versuchte der fünfzehnjährige Jordan an der Emsley A. Laney High School in Wilmington, North Carolina, als Sophomore in die Varsity-Mannschaft zu kommen. Er wurde nicht ausgewählt. Der eine Platz, den es für einen Sophomore gab, ging an seinen Freund Leroy Smith, der deutlich größer war. Das Team brauchte Größe. Trainer der Varsity war Clifton „Pop\" Herring, und sein Kader bestand überwiegend aus älteren Spielern, die schon im Vorjahr dabei gewesen waren. Sophomores setzte Herring nur selten ein. Die Varsity setzte also auf bekannte ältere Gesichter und auf Körpergröße, und Jordan, damals fünfzehn, hatte beides noch nicht.\n\nJordan wurde dabei nicht aus dem Basketball gestrichen. Er kam in die Junior Varsity, zu anderen vielversprechenden Sophomores. Spätere Berichte, unter anderem von Sports Illustrated und ESPN, halten fest, dass Herrings Stab erwartete, er würde bei der Varsity meist auf der Bank sitzen. ##Die Versetzung in die zweite Mannschaft war Absicht und kein Versehen: Trainer Herring und sein Stab rechneten damit, dass Jordan in der Varsity meist auf der Bank säße.## $$Spielzeit weiter unten kann mehr bringen als ein Platz auf der Bank weiter oben.$$ &&Was hat dich bisher mehr vorangebracht: ein Platz nahe an den Besten oder früh übertragene Verantwortung?&&\n\nIm nächsten Jahr war Jordan mehrere Zentimeter gewachsen. Diesmal schaffte er es in die Varsity, und Herring kümmerte sich persönlich um ihn. Jordan selbst erzählte die Geschichte später als Rauswurf. „It all started when Coach Herring cut me\", sagte er und lachte dabei. Es sei peinlich gewesen, nicht in den Kader zu kommen, und die Liste habe lange ausgehangen, ohne dass sein Name darauf stand. ##Jordan über die Kaderliste: Sie hing lange aus, und sein Name stand nicht darauf.##\n\nHerring hat seine Entscheidung nie öffentlich erklärt, und so blieb Jordans Version die, die alle kannten. Jordan gewann mit den Chicago Bulls später sechs NBA-Titel.\n\nBei seiner Aufnahme in die Hall of Fame im Jahr 2009 sprach er auch über Leroy Smith, der im Publikum saß. In jener Zeit an der Laney High waren die beiden Freunde gewesen. Jordan sagte, er habe Smith und dem Trainer, der Smith ihm vorgezogen hatte, etwas beweisen wollen.",
+          "hook": "Wurde Michael Jordan wirklich aus seinem Highschool-Team geworfen?",
+          "punchline": "Herrings Stab rechnete mit einem Bankplatz in der Varsity und schickte Jordan lieber in die Junior Varsity.",
+          "thirty_sec": "Herbst 1978, Wilmington: Die Kaderliste hängt aus, und Michael Jordans Name fehlt. Er ist fünfzehn, Sophomore, und der Trainer braucht Größe. Den einen Platz bekommt sein größerer Freund Leroy Smith. Jordan wird nicht gestrichen, sondern in die Junior Varsity geschickt, wo er richtig spielen darf. Dort ragt er heraus. Später erzählt er es gern als Rauswurf, aber die Trainer hatten ihn bewusst dort eingeplant.",
+          "question": "Woran würdest du erkennen, ob dich ein Platz in der höheren Mannschaft oder mehr Spielzeit weiter unten besser voranbringt?",
+          "key_contrast": "Bank oben, Spiel unten",
+          "one_minute_summary": "Sechs NBA-Titel mit den Chicago Bulls später erzählte Michael Jordan gern, ein Trainer namens Herring habe ihn aus dem Highschool-Team geworfen. Herring selbst äußerte sich nie öffentlich dazu. Tatsächlich hatte er Jordan, damals Sophomore in Wilmington, nur nicht in die Varsity aufgenommen, sondern in die Junior Varsity gesteckt, wo der Junge zum Star wurde. Den einen Sophomore-Platz oben bekam ein größerer Freund. Ein Jahr darauf war Jordan gewachsen und spielte doch für die Varsity."
+        }
+      }
+    }
+  ],
+  "ingested_at": "2026-11-20T21:44:20.625Z",
+  "ingested_story_ids": [
+    2409,
+    2410
+  ]
+}

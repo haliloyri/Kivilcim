@@ -54,6 +54,7 @@
           "description": "Tek cümlelik kısa açıklama (paylaş kartında görünür)",
           "content": "Paragraflar. İçinde ##vurgu##, $$ders$$ ve &&soru&& blokları.",
           "hook": "Video/paylaşım için 1 cümlelik kanca",
+          "one_minute_summary": "55-105 kelime, yalnızca hikâyeyi anlatan 1 dakikalık özet.",
           "punchline": "Tek nefeste söylenebilen vurucu çıkarım.",
           "thirty_sec": "55-80 kelime konuşma dilinde anlatım.",
           "question": "Karşı tarafın fikrini açan açık uçlu soru?",
@@ -76,6 +77,7 @@
 | `variants_only` | Mevcut hikâyeye sohbet varyantı ekler; ana metne dokunmaz | `story.story_id`, `lang.*.punchline/thirty_sec/question/key_contrast` |
 | `new_book` | Yeni kitabı sisteme açar + ilk hikâyeleri | `book.new = true`, `book.titles` 4 dil, `book.author`, `book.category_id` |
 | `marker_repair` | Yalnızca `##`/`$$`/`&&` konumunu düzeltir | `story.story_id`, `lang.<l>.content` |
+| `summary_only` | Mevcut hikâyeye yalnızca 1 dakikalık özet yazar | `story.story_id`, `lang.*.one_minute_summary` (4 dil) |
 
 ### `marker_repair` güvenlik invaryantı
 
@@ -117,6 +119,7 @@ invaryant kontrolü yakaladı.
 | `book.category_names[lang]` | `book_translations.category_name` |
 | `story.*` | `stories.*` (`version` batch kökünden gelir) |
 | `lang[l].title/description/content/hook` | `story_translations.*` |
+| `lang[l].one_minute_summary` | `story_translations.one_minute_summary` |
 | `lang[l].punchline/thirty_sec/question/key_contrast` | `story_conversation_variants.*` |
 
 `description` verilmezse `punchline`'a, `hook` verilmezse `question`'a düşer.

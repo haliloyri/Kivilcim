@@ -2,13 +2,14 @@
 /**
  * gap-report.mjs — "Bekleyen is var mi?"
  *
- * DB'yi ve KITAP_HIKAYE_ENVANTERI.md kuyrugunu okur, uretilecek isleri
+ * DB'yi ve KUYRUK.md kuyrugunu okur, uretilecek isleri
  * oncelik sirasina koyar. Hicbir seye yazmaz (staging/reports haric).
  *
  * Kullanim:
  *   node scripts/story-pipeline/gap-report.mjs
  *   node scripts/story-pipeline/gap-report.mjs --json
  *   node scripts/story-pipeline/gap-report.mjs --limit 20
+ *   node scripts/story-pipeline/gap-report.mjs --book 12   # tek kitap: DB'deki + kuyruktaki basliklar
  */
 import { existsSync, readFileSync } from 'fs';
 import {
@@ -18,6 +19,7 @@ import {
 const argv = process.argv.slice(2);
 const asJson = argv.includes('--json');
 const limit = Number(argv[argv.indexOf('--limit') + 1]) || 15;
+const bookNo = argv.includes('--book') ? Number(argv[argv.indexOf('--book') + 1]) : null;
 
 const db = await openDb();
 const books = readBooks(db);
@@ -72,13 +74,19 @@ const SCORE_RE = /\*\*Puan:\*\*\s*(?<score>\d+)/u;
 const queue = [];
 let inventoryMissing = false;
 
-if (existsSync(PATHS.inventory)) {
-  const lines = readFileSync(PATHS.inventory, 'utf8').split('\n');
+if (existsSync(PATHS.queue)) {
+  const lines = readFileSync(PATHS.queue, 'utf8').split('\n');
   let currentBook = null;
   for (const line of lines) {
     const b = line.match(BOOK_RE);
     if (b) {
       currentBook = { list_no: Number(b.groups.no), title: b.groups.title.trim() };
+      continue;
+    }
+    /* Numarasiz `## Kitap` = sistemde olmayan kitap. Sifirlanmazsa satirlari
+       bir onceki numarali kitaba yazilir. */
+    if (line.startsWith('## ')) {
+      currentBook = { list_no: null, title: line.slice(3).trim() };
       continue;
     }
     const q = line.match(QUEUE_RE);
@@ -118,7 +126,7 @@ const totals = {
 
 let nextAction;
 if (inventoryMissing) {
-  nextAction = 'SYNC — KITAP_HIKAYE_ENVANTERI.md yok. Once `node scripts/story-pipeline/sync-inventory.mjs` calistir.';
+  nextAction = 'SYNC — KUYRUK.md yok. Once `node scripts/story-pipeline/sync-inventory.mjs` calistir.';
 } else if (brokenMarkers.length) {
   nextAction = `ONARIM — ${brokenMarkers.length} ceviri kaydinda isaret blogu kapanmamis; bu hikayelerin paylas karti bozuk cikiyor. ` +
     'Yeni uretimden once: `node scripts/story-pipeline/propose-marker-repair.mjs`';
@@ -134,7 +142,24 @@ if (inventoryMissing) {
 
 /* --- 4. Cikti ------------------------------------------------------ */
 
-if (asJson) {
+if (bookNo != null) {
+  /* Tek kitap gorunumu: baslik uretmeden once tekrar kontrolu icin.
+     Envanter md'yi okumaktan ~100 kat ucuz. */
+  const b = books.find((x) => x.list_no === bookNo);
+  const own = stories.filter((s) => s.book_no === bookNo);
+  const q = queue.filter((x) => x.list_no === bookNo);
+  const L = [];
+  if (!b) {
+    L.push(`list_no:${bookNo} DB'de yok.`);
+  } else {
+    L.push(`# ${b.list_no}. ${b.title_tr ?? '(baslik yok)'} — ${b.author ?? '—'}`);
+    L.push(`DB'de ${own.length}/10 hikaye · kuyrukta ${q.length} · ${b.lang_count}/4 dil`);
+    L.push('');
+    for (const s of own) L.push(`- [x] ${s.id} · ${s.current_read_minutes} dk · v:${s.version} · ${s.title_tr ?? '—'}`);
+    for (const x of q) L.push(`- [ ] ${x.status} · ${x.minutes} dk · ${x.title}`);
+  }
+  process.stdout.write(`${L.join('\n')}\n`);
+} else if (asJson) {
   // DIKKAT: process.exit() kullanma. Cikti buyuk oldugunda stdout bir pipe'a
   // yaziliyorsa Node exit'te bufferi bosaltmadan cikar ve JSON yarim kalir.
   process.stdout.write(

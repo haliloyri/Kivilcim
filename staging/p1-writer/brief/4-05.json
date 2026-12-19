@@ -1,0 +1,100 @@
+{
+  "key": "4-05",
+  "story_id": null,
+  "queue_title": "Bill Gates'in Think Week Inzivası",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "year": "2016",
+    "list_no": 4
+  },
+  "confidence": "high",
+  "confidence_note": "Newport's own text (archive.org full text) carries the core: twice-yearly Think Weeks, cabin with papers and books, 1995 Internet memo, and the 'grand gesture' reading. Scene details come from Newport's cited source, Robert Guth's 2005 WSJ piece (read via the Seattle Times reprint), describing the February 2005 Think Week; attribute them to that account, not to the book. Newport says the memo was 'written' during a 1995 Think Week, the WSJ says 'inspired'; say the memo came out of a 1995 Think Week. Asian Efficiency's 'once a year' is contradicted by both and left out. No pen brand, no cabin location, no inner thoughts of Gates are known.",
+  "sources": [
+    "https://archive.org/download/deep-work-by-carl-newport/Deep%20Work%20by%20Carl%20Newport_djvu.txt",
+    "https://archive.seattletimes.com/archive/20050329/gatesthink29/microsofts-thoreau-takes-to-woods-to-ponder-future",
+    "https://learn.microsoft.com/en-us/archive/blogs/alexbarn/about-bill-gates-think-week",
+    "https://www.asianefficiency.com/productivity/bill-gates-astonishing-power-deep-work/"
+  ],
+  "facts": [
+    "Newport: as Microsoft CEO, Bill Gates took 'Think Weeks' twice a year, isolating himself, often in a lakeside cottage, to do nothing but read and think big thoughts.",
+    "Newport: he left behind his normal work and family obligations and retreated to a cabin with a stack of papers and books, to think deeply about the big issues facing his company.",
+    "Newport: during a 1995 Think Week Gates produced his 'Internet Tidal Wave' memo, which turned Microsoft's attention to Netscape Communications (WSJ: the week 'inspired' that paper).",
+    "Newport: nothing physically stopped Gates from thinking deeply in his office at Microsoft's Seattle headquarters; the novelty of the weeklong retreat helped him reach the concentration he wanted.",
+    "Newport calls this a 'grand gesture': a radical change of environment, often with real effort or money, that raises how important the task feels, weakens the urge to procrastinate and adds energy.",
+    "WSJ 2005: the hideaway is a two-story clapboard cottage on a quiet waterfront in a cedar forest in the Pacific Northwest; he usually arrives by helicopter or seaplane, and its location is kept secret.",
+    "WSJ 2005: for the seven days no visitors are allowed, family and staff included, except a caretaker who brings two simple meals a day.",
+    "WSJ 2005: he starts in bed reading papers and writing notes on their covers, skips breakfast, then reads upstairs in his stocking feet.",
+    "WSJ 2005: the papers came mostly from Microsoft engineers, executives and product managers through an open call; that week's database held nearly 300 of them, on topics from Internet video to speech synthesis to software security.",
+    "WSJ 2005 (February 2005 Think Week): four days in, he had read 56 papers, some days working 18 hours straight; his record is 112 and he aimed for about 100 that week.",
+    "WSJ 2005: he e-mailed comments to executives and employees, sometimes dozens at once (one read 'I love the vision here'), and said afterwards 'things will be re-orged, engineers will move.'",
+    "WSJ 2005: Gates has held some form of Think Week since the 1980s, first as quiet time while visiting his grandmother; ideas tied to Think Weeks include the Tablet PC and more secure software."
+  ],
+  "scene_details": [
+    "orange-covered papers stamped 'Microsoft Confidential' spread across the floor",
+    "notes written in ink on the papers' covers, starting in bed; ink-stained hands",
+    "reading upstairs in his stocking feet at a desk facing the water, two monitors beside him",
+    "a small upstairs refrigerator of Diet Orange Crush and Diet Coke, and a bathroom added so he need not go downstairs",
+    "a caretaker bringing two simple meals a day; the kitchen table looks out on the Olympic Mountains",
+    "'56' papers by day four; the record '112'"
+  ],
+  "tension": "The most powerful man at Microsoft had an office in Seattle where nothing stopped him from thinking, yet he had to fly to a hidden cottage, shut out his own family and staff, before the thinking happened.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "Morning in a cottage bedroom: Gates, still in bed, writes a note in ink on the cover of a paper before he has eaten anything."
+    },
+    "es": {
+      "move": "object",
+      "idea": "An orange cover stamped 'Microsoft Confidential', one of hundreds spread across a floor, waiting to be read in a single week."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "A two-story clapboard cottage in a cedar forest by the water, whose location the visitor promised never to reveal."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Day four of a February 2005 week: 56 papers read; the record stands at 112."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Gates had an office in Seattle where nothing stopped him from thinking, and it is not yet clear why the thinking waited for the cottage.",
+    "answer_fact": "Newport: nothing physically stopped Gates from thinking deeply in his office at Microsoft's Seattle headquarters; the novelty of the weeklong retreat helped him reach the concentration he wanted."
+  },
+  "mirror_moment": {
+    "scene": "Gates closes the door to everyone, family and staff included, except a caretaker bringing two simple meals, and starts the day in bed with a paper and ink.",
+    "reader_parallel": "A tax form lies on the kitchen table for weeks, glanced at between messages and pushed to tomorrow; it gets filled in on the evening someone carries it to a quiet bedroom with only a pen."
+  },
+  "lessons": [
+    {
+      "idea": "A deliberate change of place, with some cost attached, can make a hard task feel important enough to start and to sustain.",
+      "anchor": "Nothing stopped Gates from thinking in his Seattle office, yet he flew to a secret cottage, and a 1995 week there produced the Internet Tidal Wave memo."
+    }
+  ],
+  "reflect_final": "Where in your home could you take the task that keeps waiting for you, so that it finally feels important?",
+  "use_cases": [
+    {
+      "situation": "A task has sat on your usual desk for weeks, the way Gates could have done his thinking in his Seattle office but didn't.",
+      "move": "Take only that task's papers to another room tomorrow morning and leave the phone behind.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend says they never get time to think about the bigger picture.",
+      "move": "'Pick one morning, go somewhere else, and tell people now not to call.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "Your team is buried in daily work and nobody has stepped back to choose a direction; Gates got his ideas through an open call that brought him a stack of employees' papers for Think Week.",
+      "move": "'Everyone send one page of ideas. One of us reads them all somewhere quiet and answers each.'",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "Gates could have thought in his Seattle office; it took a secret cottage and a closed door to make the thinking feel worth doing.",
+  "conversation_variants": {
+    "punchline_idea": "Twice a year Microsoft's CEO hid in a cottage with nearly 300 employee papers and a fridge of Diet Orange Crush, and out of one such week came the memo that turned Microsoft toward the Internet.",
+    "thirty_sec_idea": "Gates takes Think Weeks: secret waterfront cottage, no family or staff, a caretaker with two meals, papers from employees read in bed and annotated in ink; a 1995 week produced the Internet Tidal Wave memo; Newport notes nothing stopped him thinking at his office, the novelty of going away did the work.",
+    "key_contrast_idea": "an office where nothing stops you versus a place you went to on purpose"
+  }
+}

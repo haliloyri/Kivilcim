@@ -1,0 +1,86 @@
+{
+  "key": "5-05",
+  "story_id": null,
+  "queue_title": "R.U. Darby ve Altın Damarına Üç Metre Kala Bıraktığı Maden",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "year": "1937",
+    "list_no": 5
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text read in full (archive.org djvu text of a 1937-edition reprint); every fact below is in the book. Confidence is not high because the story rests on Hill alone: no independent record of R. U. Darby, the uncle, the mine or the junk man was found, and Hill's anecdotes are widely regarded as unverified. Attribute the story to Hill ('Hill tells...', 'according to Hill') at least once and do not present it as documented history. The book says 'three feet' (about 0.9 m); the Turkish queue title's 'üç metre' is wrong: in TR write 'bir metre bile değil' / 'üç ayak (yaklaşık bir metre)', never 'üç metre'. The book does not name the uncle, give a year, name the junk man or the engineer, or say how much ore money was raised; do not add any. 'Millions of dollars' is Hill's figure, unverified. Left out on purpose: the follow-up 'fifty-cent' mill episode with the sharecropper's child (separate scene, written in 1930s racial language; not this title's story). The KUYRUK.md source (sacred-texts.com) returned 403 and was not read. Hill's 'five hundred successful men' claim is his own and unverified; if used, attribute it.",
+  "sources": [
+    "https://archive.org/download/think-and-grow-rich_202107/Think-And-Grow-Rich_djvu.txt"
+  ],
+  "facts": [
+    "Hill tells that an uncle of R. U. Darby caught 'gold fever' in the gold-rush days, went west, staked a claim and worked it with pick and shovel.",
+    "After weeks of labour he found ore. Needing machinery to bring it up, he covered the mine, went home to Williamsburg, Maryland, and told relatives and a few neighbours of the strike; they raised the money and had the machinery shipped.",
+    "Most of that money was raised by R. U. Darby, then a very young man, from relatives and neighbours who had faith in him.",
+    "The first car of ore went to a smelter; the returns showed they had one of the richest mines in Colorado, and a few more cars would clear the debts.",
+    "Then the vein of gold ore disappeared. They drilled on, trying to pick it up again, without success, and finally decided to quit.",
+    "They sold the machinery to a junk man for a few hundred dollars and took the train back home.",
+    "The junk man called in a mining engineer, who said the owners had failed because they did not know about 'fault lines'; his calculations put the vein just three feet (under one metre) from where the Darbys had stopped drilling, and it was found there.",
+    "Hill writes that the junk man took millions of dollars in ore from the mine 'because he knew enough to seek expert counsel before giving up'.",
+    "Darby paid back every dollar to his relatives and neighbours, though it took him years.",
+    "Darby later went into selling life insurance and told himself: 'I stopped three feet from gold, but I will never stop because men say \"no\" when I ask them to buy insurance.'",
+    "Hill writes that Darby became one of fewer than fifty men who sold more than a million dollars of life insurance a year, and owed his 'stickability' to his 'quitability' in the mine.",
+    "Darby, quoted by Hill: the mistake 'was a blessing in disguise. It taught me to keep on keeping on, no matter how hard the going may be'."
+  ],
+  "scene_details": [
+    "the pick and shovel of the first claim",
+    "the mine covered up before the trip home to Williamsburg, Maryland",
+    "the first car of ore sent to the smelter",
+    "the drills going down after the vein has vanished",
+    "the machinery sold to a junk man for a few hundred dollars, and the train home",
+    "the engineer's calculation: three feet from where they stopped",
+    "'I stopped three feet from gold'"
+  ],
+  "tension": "The Darbys quit at the point where every sign said the gold was gone, and the gold was under a metre away; what they lacked was not effort but someone who understood fault lines.",
+  "opening_moves": {
+    "en": { "move": "action", "idea": "Open with the drills going down in a Colorado mine after the vein has disappeared, the Darbys trying again and again to pick it up." },
+    "es": { "move": "object", "idea": "Open on the mining machinery, bought with neighbours' money, being sold to a junk man for a few hundred dollars." },
+    "tr": { "move": "place", "idea": "Open at the mouth of a claim in Colorado that the uncle covers over before heading home to Maryland to raise money." },
+    "de": { "move": "quote", "idea": "Open with the sentence Darby later told himself as an insurance salesman: 'I stopped three feet from gold, but I will never stop because men say no.'" }
+  },
+  "midpoint_turn": {
+    "open_point": "The vein has vanished, the drills keep finding nothing, the debts to the neighbours are still open, and nobody has yet said where the gold went.",
+    "answer_fact": "The junk man called in a mining engineer, who said the owners had failed because they did not know about 'fault lines'; his calculations put the vein just three feet from where the Darbys had stopped drilling, and it was found there."
+  },
+  "mirror_moment": {
+    "scene": "The Darbys, after drilling on without finding the vein, sell the machinery to a junk man for a few hundred dollars and take the train home.",
+    "reader_parallel": "On a Sunday afternoon a half-assembled bookshelf leans against the bedroom wall because one panel will not line up, and the screwdriver and the instruction sheet go back into the box, which goes out with the recycling, though the hole was simply on the other side."
+  },
+  "lessons": [
+    {
+      "idea": "When the work stops paying off, ask someone who knows the ground before you decide it is empty.",
+      "anchor": "Hill: the junk man took millions in ore 'because he knew enough to seek expert counsel before giving up'; the engineer found the vein three feet past where the Darbys stopped."
+    }
+  ],
+  "reflect_final": "Think of something you put back in its box or cupboard this year because it stopped working for you: who could you have asked about it before you did?",
+  "use_cases": [
+    {
+      "situation": "You are about to give up on a sourdough starter or a plant that has not grown for weeks, like the Darbys deciding the vein was gone.",
+      "move": "Before binning it, send one photo to someone who has done it for years and ask what they see.",
+      "context": "self"
+    },
+    {
+      "situation": "A friend says they are dropping the evening course they are halfway through because the last two assignments went badly.",
+      "move": "'Before you quit, show the last one to the teacher and ask where it went wrong.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "A volunteer group wants to shut a project that started strong and then stalled.",
+      "move": "'Let's get one outside opinion on why it stalled before we vote to close it.'",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "Gold that vanishes may only have shifted along a fault line; before you sell the drill, ask someone who can read the rock.",
+  "conversation_variants": {
+    "punchline_idea": "According to Hill, the Darbys sold their mine for scrap three feet from the vein, and the junk man who bought it got rich.",
+    "thirty_sec_idea": "Hill's story: Darby and his uncle hit rich ore in Colorado, lost the vein, sold the machinery for a few hundred dollars; the buyer called an engineer, who found the vein three feet further on.",
+    "key_contrast_idea": "The Darbys had the drills and the effort; the junk man had only the sense to ask an engineer, and he got the gold."
+  }
+}

@@ -16,8 +16,10 @@ const PAIRS = ['##', '$$', '&&', '~~', '%%', '@@'];
 // the prompts, the validator and the docs can never disagree again.
 import {
   RANGES, LEGACY_RANGES, STORY_HARD, TOTAL, STORY_SHARE, LESSON_SENTENCES,
-  SEMICOLON_MAX, BANNED, SOFT_BANNED, META_IN_STORY,
+  SEMICOLON_MAX, BANNED, SOFT_BANNED, META_IN_STORY, HIGHLIGHT_POS, LESSON_EXAMPLE_OPENERS,
+  LESSON_SENTENCE_MAX_WORDS, LESSON_EXAMPLE_SUBJECT_OPENERS, LESSON_TEMPLATE_PHRASES, REFLECT_STEMS, LESSON_OFFICE_WORDS, REFLECT_BANNED,
 } from './lang-config.mjs';
+import { checkOpeningMoves } from './validate-brief.mjs';
 
 const words = (s) => s.replace(/[*#$&%@~>\-•]/g, ' ').split(/\s+/).filter(Boolean).length;
 
@@ -37,7 +39,7 @@ const sentences = (s) => s.replace(/\s+/g, ' ')
   .split(/(?<=[.!?…])\s+/).map((x) => x.trim())
   .filter((x) => x.split(/\s+/).length >= 2);
 
-export const validateP1 = (text, lang) => {
+export const validateP1 = (text, lang, opts = {}) => {
   const errors = [];
   const warnings = [];
   const lines = text.replace(/\r\n?/g, '\n').split('\n');
@@ -114,6 +116,60 @@ export const validateP1 = (text, lang) => {
     warnings.push(`reflect: 2–5 bullets recommended, got ${bullets}`);
   }
 
+  // Skill writing line (.claude/skills/hikaye-*): a brief with `opening_moves`
+  // came with the story. Three more checks, all errors. Stories written before
+  // that line carry no such brief and never reach this block.
+  const strict = Boolean(opts.brief?.opening_moves);
+  if (strict && format === 'p1v2') {
+    const st = sectionText.story || '';
+    const hl = /##([\s\S]*?)##/.exec(st);
+    if (hl) {
+      const pos = (words(st.slice(0, hl.index)) + words(hl[1]) / 2) / Math.max(1, words(st));
+      const [lo, hi] = HIGHLIGHT_POS;
+      if (pos < lo || pos > hi) errors.push(`##highlight## sits at ${Math.round(pos * 100)}% of the story (want ${Math.round(lo * 100)}–${Math.round(hi * 100)}%)`);
+    }
+    const lessonBody = (sectionText.lessons || '').replace(/\$\$/g, '').replace(/\*\*[^*]+\*\*/g, '');
+    const lessonRaw = (sectionText.lessons || '').trim();
+    if (!/^\$\$[\s\S]*\$\$$/.test(lessonRaw) || (lessonRaw.match(/\$\$/g) || []).length !== 2) errors.push('lesson: the whole [[lessons]] text must sit inside one $$…$$ card');
+    const first = sentences(lessonBody)[0] || '';
+    const why = [];
+    if (/\d/.test(first)) why.push('a number');
+    const opener = (LESSON_EXAMPLE_OPENERS[lang] || []).find((o) => first.toLocaleLowerCase(lang).startsWith(o));
+    if (opener) why.push(`the example opener "${opener}"`);
+    // German capitalises every noun, so the name check would be noise there.
+    if (lang !== 'de') {
+      const name = first.split(/\s+/).slice(1).map((w) => w.replace(/[^\p{L}'’-]/gu, '').replace(/['’]s$/, ''))
+        .find((w) => /^\p{Lu}\p{Ll}{2,}/u.test(w) && new RegExp(`(?<!\\p{L})${w}(?!\\p{L})`, 'u').test(st));
+      if (name) why.push(`the story name "${name}"`);
+    }
+    if (why.length) errors.push(`lesson: the first sentence must state the principle; it carries ${why.join(' and ')}`);
+    // Template breakers: the lesson and the question must not fall into the
+    // skeleton every model reaches for first.
+    const low = (x) => x.toLocaleLowerCase(lang);
+    const lessonSents = sentences(lessonBody);
+    const maxWords = LESSON_SENTENCE_MAX_WORDS[lang];
+    lessonSents.forEach((x, i) => {
+      const n = x.split(/\s+/).length;
+      if (maxWords && n > maxWords) errors.push(`lesson: sentence ${i + 1} has ${n} words (keep ≤ ${maxWords}); split it or cut the second idea`);
+    });
+    const second = low(lessonSents[1] || '');
+    const subj = (LESSON_EXAMPLE_SUBJECT_OPENERS[lang] || []).find((o) => second.startsWith(o));
+    if (subj) errors.push(`lesson: the example opens with "${subj.trim()} …" (a bare role as subject); enter it through the situation, the object or the moment`);
+    (LESSON_TEMPLATE_PHRASES[lang] || []).forEach((t) => { if (low(lessonBody).includes(t)) errors.push(`lesson: template phrase "${t.trim()}"`); });
+    const office = (LESSON_OFFICE_WORDS[lang] || []).find((w) => second.includes(w));
+    if (office) errors.push(`lesson: the example is an office scene ("${office}"); use a tactile everyday moment`);
+    if (lessonBody.includes(';')) errors.push('lesson: semicolon; one idea per sentence');
+    const narrative = st.split('\n').filter((l) => !/^\s*>/.test(l)).join('\n').replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»|„[^“\n]*“/g, '');
+    const asked = (narrative.match(/\?/g) || []).length;
+    if (asked) errors.push(`story: ${asked} question mark(s) outside a quote; state the open point as a fact`);
+    const q = low(reflectText.replace(/&/g, '').trim());
+    const rb = (REFLECT_BANNED[lang] || []).find((t) => q.includes(t));
+    if (rb) errors.push(`reflect: stock phrase "${rb}"`);
+    const stem = (REFLECT_STEMS[lang] || []).find((t) => q.startsWith(t));
+    if (stem) errors.push(`reflect: stock question stem "${stem}"`);
+    checkOpeningMoves(opts.brief.opening_moves).forEach((e) => errors.push(`brief: ${e}`));
+  }
+
   // Lengths: p1v2 targets, with the legacy lesson/reflect ranges for old entries.
   const range = { ...(RANGES[lang] || RANGES.en), ...(format === 'legacy' ? (LEGACY_RANGES[lang] || LEGACY_RANGES.en) : {}) };
   Object.entries(range).forEach(([sec, [min, max]]) => {
@@ -186,7 +242,7 @@ export const validateP1 = (text, lang) => {
   warnings.push(...ai.warnings);
 
   const counts = Object.fromEntries(SECTIONS.map((s) => [s, words(sectionText[s] || '')]));
-  return { errors, warnings: [...new Set(warnings)], words: words(text), counts, aiScore: ai.per100, format };
+  return { errors, warnings: [...new Set(warnings)], words: words(text), counts, aiScore: ai.per100, format, strict };
 };
 
 const main = () => {

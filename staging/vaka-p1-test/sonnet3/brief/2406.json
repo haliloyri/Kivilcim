@@ -1,0 +1,48 @@
+{
+  "story_id": 2406,
+  "kind": "anecdote",
+  "book": { "title": "", "author": "", "year": "" },
+  "confidence": "medium",
+  "confidence_note": "Dropped from the old text because no fact-pack line supports it: the band squeezed into a van among the gear; 'a wrong road here, a long detour there'; 'nothing about the day ran on time'; the 'guitar groups are on their way out' line and the claim that Rowe denied it to the end of his life (F5 is contested and topic.risk forbids using the line); the claim that the Decca tapes were the same ones Martin heard in the way the old text implies (F9 says copies were circulated, not which copy Martin heard). Also left out: Lewisohn's remark about retakes (F3 wording is ambiguous), atmosphere details such as sleeplessness, nerves, snow (F11), and the old opening 'four young men enter the studio on New Year's morning'. Dates for the HMV visit are not in the pack, so the story gives no date for it. The usual reason for Decca's choice (closeness to London, easier and cheaper) is a widely given explanation, so the text says 'usual explanation'.",
+  "facts": [
+    "The audition was on Monday 1 January 1962 at Decca Studios, 165 Broadhurst Gardens, West Hampstead, north London. The line-up was John Lennon, Paul McCartney, George Harrison and, on drums, Pete Best. [F1]",
+    "Neil Aspinall drove the group from Liverpool on New Year's Eve; he lost the way and the trip took about 10 hours. Mike Smith of Decca, who ran the session, arrived late. [F2]",
+    "Fifteen songs chosen by Brian Epstein were recorded live in a little under an hour; three were Lennon-McCartney compositions. [F3]",
+    "Brian Poole and the Tremeloes auditioned the same day. A few weeks later Decca chose the Tremeloes; the usual explanation is that they lived close to London, which made them easier and cheaper to work with. Dick Rowe said he left the choice to Mike Smith: 'I told Mike he'd have to decide between them'. [F4]",
+    "The rejection came about a month after the audition, in early February. [F6]",
+    "At a lunch on 6 February 1962 Epstein asked Rowe to reconsider; Rowe advised him to go back to selling records in Liverpool. Decca's concession: if Epstein paid about 100 pounds in costs, producer Tony Meehan would make a new recording. Epstein did not accept. [F7]",
+    "Epstein had the Decca recordings copied and passed around. [F9] He also had them put onto a disc at the HMV shop on Oxford Street, London. The shop's engineer brought in a music publisher (by one account Sid Colman of EMI's publishing arm), and Colman phoned George Martin. [F8]",
+    "Martin, head of EMI's Parlophone label, heard the recordings on 13 February 1962 and did not sign the band at that stage. [F9][F12]",
+    "EMI general manager Len Wood planned a contract offer after speaking with Colman; the offer was made to Epstein at Abbey Road on 9 May 1962. Martin first met the band at a recording session on 6 June 1962, so the offer came before they had met. [F12]",
+    "Dick Rowe later signed The Rolling Stones to Decca (1963) on George Harrison's recommendation. [F10]"
+  ],
+  "scene_details": [
+    "Fifteen songs played live in a little under an hour. [F3]",
+    "A lunch on 6 February 1962 where Rowe advised a return to selling records in Liverpool. [F7]",
+    "The HMV shop on Oxford Street, where the recordings were put onto a disc. [F8]"
+  ],
+  "tension": "A band played its audition in under an hour and was turned down, and the reason usually given is practical; the way into EMI ran through a record shop, a publisher and a phone call, and the offer came before the head of Parlophone had met them. [F3][F4][F8][F12]",
+  "opening_idea": "Aspinall's ten-hour drive from Liverpool on New Year's Eve, with the lost way and Mike Smith arriving late. [F2] (topic.acilis about a sleepless, tense morning is not in the pack: F11 says such atmosphere is unverified.)",
+  "lessons": [
+    {
+      "idea": "A refusal can rest on the other side's circumstances as much as on your work; ask what it was based on before treating it as a verdict. This is the approved lesson (a closed door does not have the last word on your ability), carried by the practical reason in F4 and the new route in F8-F12.",
+      "anchor": "Decca's usual explanation was closeness to London and cost, and Epstein found another route. [F4][F8][F12]",
+      "example": "A baker is told by a cafe owner that the menu is full for the season."
+    }
+  ],
+  "reflect": [],
+  "reflect_final": "Which refusal have you treated as a final verdict on your work without ever asking the other person what it was based on?",
+  "hook_type": "olgu",
+  "use_cases": [
+    { "situation": "A client turns your proposal down with 'it's not the right time for us'.", "move": "[voss] Give their last words back as a question, 'Not the right time?', then wait for what they add.", "context": "oneonone" },
+    { "situation": "A teammate wants to drop an idea after one refusal.", "move": "[hikaye] Decca's no was usually put down to closeness to London and cost; suggest asking what this no was based on before dropping the idea.", "context": "meeting" },
+    { "situation": "A polite rejection has sat in your inbox for days.", "move": "[duz] Write back and ask what the decision was based on.", "context": "self" }
+  ],
+  "pocket_idea": "Decca passed on the Beatles for practical reasons; ask what a no rests on before calling it a verdict. [F4]",
+  "conversation_variants": {
+    "punchline_idea": "EMI offered the Beatles a contract before George Martin had met them. [F12]",
+    "thirty_sec_idea": "The ten-hour drive, fifteen songs in under an hour, Decca choosing the Tremeloes, the HMV engineer, the publisher's call to Martin, the May offer. [F2][F3][F4][F8][F12]",
+    "question_idea": "",
+    "key_contrast_idea": "A no, then another route."
+  }
+}

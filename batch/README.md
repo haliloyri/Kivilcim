@@ -72,7 +72,7 @@ Kaldığı yerden devam etmek için: batch'in durumuna
 geçin, ya da `00-run-pipeline.mjs`'i tekrar çalıştırın — `--all` mantığı
 zaten üretilmiş kayıtları atladığı için kaldığı yerden devam eder.
 
-`--limit N` (test için az sayıda hikâye), `--model claude-sonnet-5`
+`--limit N` (test için az sayıda hikâye), `--model claude-sonnet-5-5`
 (varsayılan `claude-opus-5-5`), `--poll-seconds 60` ve `--max-wait-hours 24`
 seçenekleri de var.
 
@@ -103,20 +103,20 @@ batch yarıda kalsa veya bazı hikâyeler doğrulamadan geçmese bile güvenle
 tekrar çalıştırabilirsiniz — `00-run-pipeline.mjs` da dahil.
 
 Model seçmek isterseniz her `02-`, `05-` ve `00-` komutuna
-`--model claude-sonnet-5` ekleyin (varsayılan `claude-opus-5-5`).
+`--model claude-sonnet-5-5` ekleyin (varsayılan `claude-opus-5-5`).
 
 ## Maliyet (Batch fiyatı, standart fiyatın yarısı)
 
 | Model | Girdi $/MTok | Çıktı $/MTok |
 |---|---:|---:|
 | Opus 5.5 | 2 | 10 |
-| Sonnet 5 | 1 | 5 |
-| Fable 5.1 | 5 | 25 |
-| Haiku 4.5 | 0.5 | 2.5 |
+| Sonnet 5.5 | 1 | 5 |
+| Fable 5.2 | 5 | 25 |
+| Haiku 5.5 | 0.5 | 2.5 |
 
 `HIKAYE_DONUSUM_PLANI.md` §6'daki tahmine göre (İngilizce, 750 hikâye,
 Opus 5.5, brief + yazım + "Sohbette kullan" metni aynı pas'te): toplamda
-~35-40M token, kabaca **$90-120** aralığında. Sonnet 5 ile bu bedel yarıdan
+~35-40M token, kabaca **$90-120** aralığında. Sonnet 5.5 ile bu bedel yarıdan
 azına iner ama doğallık/sadakat kalitesi biraz düşebilir — önce 20 hikâyelik
 pilotu Opus'la, kalanı isterseniz Sonnet'le deneyip `validate.mjs` + kendi
 okumanızla karşılaştırmanızı öneririm.
@@ -169,8 +169,7 @@ so an over-embroidered allegory can no longer score 0.00.
 
 Before submitting a batch, run `npm run story:check-docs`: it compares the prompt, the
 plan docs and `scripts/p1/lang-config.mjs` (the single source for every word range) and
-fails when they drift apart. To compare two models or two prompt versions on the same
-ids, use `npm run story:score -- tr staging/p1-a/tr staging/p1-b/tr --ids 1783`.
+fails when they drift apart.
 
 Revision list for a language (worst first, with a per-pattern tally):
 

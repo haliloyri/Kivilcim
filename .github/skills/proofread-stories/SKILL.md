@@ -9,7 +9,7 @@ Audit stories conservatively in small, persistent units: finish one language in 
 
 ## Non-negotiable approval gate
 
-- During an audit, write or update only `STORY_YAZIM_KONTROLU.md` and temporary files under `/tmp`.
+- During an audit, write or update only `albor-proje-dokumanlari/STORY_YAZIM_KONTROLU.md` and temporary files under `/tmp`.
 - Do not modify `assets/albor.db`, batch data, generation scripts, or other app files before explicit user approval.
 - Do not apply approved fixes while unfinished chunks remain in the requested audit scope. Finish that scope first so database changes do not invalidate the remaining review.
 - Treat an unqualified approval such as `onaylıyorum` as approval of every item whose status is `Bekliyor`. Treat an approval naming IDs as approval of only those IDs.
@@ -49,7 +49,7 @@ Use 100 stories per chunk unless the user requests another size. Accept chunk si
 
 For a new full audit:
 
-1. Create `STORY_YAZIM_KONTROLU.md` from the report format below. Record the database SHA-256, language order, chunk size, and all language statuses as `Bekliyor`.
+1. Create `albor-proje-dokumanlari/STORY_YAZIM_KONTROLU.md` from the report format below. Record the database SHA-256, language order, chunk size, and all language statuses as `Bekliyor`.
 2. Export the first Turkish chunk:
 
    ```bash
@@ -70,7 +70,7 @@ For a new full audit:
 9. When `hasMore` is false, mark the language `Tamamlandı`, set the next language to `Devam ediyor`, and restart `--after-story-id` at `0`.
 10. After the last requested language, mark the audit `Tamamlandı`, report findings by language, and wait for approval.
 
-For a resumed audit, read `STORY_YAZIM_KONTROLU.md` first. Continue from its `Sıradaki` language and story ID. Confirm the current database SHA-256 equals the report before exporting. If it differs, stop and start a fresh report; never combine findings from different database versions.
+For a resumed audit, read `albor-proje-dokumanlari/STORY_YAZIM_KONTROLU.md` first. Continue from its `Sıradaki` language and story ID. Confirm the current database SHA-256 equals the report before exporting. If it differs, stop and start a fresh report; never combine findings from different database versions.
 
 If the request covers the full catalog, continue chunk by chunk until all four languages finish. If the user explicitly asks for “one chunk,” finish exactly one chunk, persist progress, and stop.
 
@@ -135,7 +135,7 @@ Keep all proposals from every completed chunk under the same `## Öneriler` head
 
 Proceed only after explicit approval:
 
-1. Re-read `STORY_YAZIM_KONTROLU.md` and resolve the approved IDs. Confirm every selected item is still `Bekliyor`.
+1. Re-read `albor-proje-dokumanlari/STORY_YAZIM_KONTROLU.md` and resolve the approved IDs. Confirm every selected item is still `Bekliyor`.
 2. Recompute the database SHA-256. If it differs from the report, stop and re-audit affected records before changing anything.
 3. Build `/tmp/approved-story-fixes.json` from only the approved report items. Use the schema below. Include every mirrored database target needed for consistency.
 4. Run a dry run and inspect its exact replacements:

@@ -1,0 +1,41 @@
+{
+ "story_id": 2402,
+ "collection_list_no": 405,
+ "title": "Netflix, Blockbuster and the $50 Million No (case story, no book)",
+ "sources": [
+  "https://www.newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557",
+  "https://www.nbcsandiego.com/news/business/money-report/netflix-didnt-kill-blockbuster-how-netflix-almost-lost-the-movie-rental-wars/2493680/",
+  "https://www.engadget.com/2010-09-23-blockbuster-files-for-chapter-11.html",
+  "https://www.sec.gov/Archives/edgar/data/0001085734/000093066101000794/0001.txt",
+  "https://www.yahoo.com/news/blockbuster-ceo-struggled-not-laugh-191553438.html",
+  "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/",
+  "https://www.businesswire.com/news/home/20110318006089/en/Happened-Blockbuster-Story-John-Antioco-Carl-Icahn",
+  "https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their",
+  "https://www.bloomberg.com/news/2010-09-23/blockbuster-video-rental-chain-files-for-bankruptcy-protection.html"
+ ],
+ "origin": "Facts copied from stories.sources and the verified fact_pack in staging/batch-VAKA-002.json (item for K-001); old DB text cross-read. No new web search was done.",
+ "facts": [
+  {"id": "f1", "claim": "2000: Netflix rented DVDs by mail, lost money and was short of cash as the dot-com bubble burst. Co-founders Reed Hastings and Marc Randolph went to Blockbuster's Dallas headquarters on a chartered plane they could barely afford.", "source": "Independent/Yahoo (Randolph memoir excerpt), Newsweek, CNBC/NBC", "confidence": "high"},
+  {"id": "f2", "claim": "At the meeting were Blockbuster CEO John Antioco and his adviser Ed Stead. Hastings proposed Netflix run Blockbuster's online business while Blockbuster focused on stores. Stead asked for a number; Hastings said fifty million dollars. Per Randolph, the ride back to the airport was quiet.", "source": "Independent/Yahoo; Randolph, That Will Never Work (2019)", "confidence": "high (Randolph's account)"},
+  {"id": "f3", "claim": "Per Randolph, Antioco said the dot-com hysteria was completely overblown, and Randolph thought he was struggling not to laugh (an impression, not a quote).", "source": "Independent/Yahoo, CNBC/NBC, Fortune", "confidence": "medium (one-sided)"},
+  {"id": "f4", "claim": "Antioco's version (Newsweek, Jan 2022; LinkedIn): he only stopped by to greet the visitors, there were no serious acquisition talks, and nobody including Netflix felt the company was worth $50 million then. Newsweek rated the claim 'True'.", "source": "Newsweek", "confidence": "high"},
+  {"id": "f5", "claim": "Blockbuster FY2000 (10-K405): revenue $4,960.1 million, net loss $75.9 million. About $800 million of 2000 revenue was late fees.", "source": "SEC; CNBC/NBC", "confidence": "high"},
+  {"id": "f6", "claim": "Clayton Christensen (HBR, 2015) wrote that ignoring Netflix may have been right for that moment. Netflix was not profitable then.", "source": "Fortune", "confidence": "high"},
+  {"id": "f7", "claim": "2004: Blockbuster, split from Viacom with about $1 billion of debt, launched Blockbuster Online. Hastings told analysts it had thrown everything but the kitchen sink at Netflix. 2006: Total Access (rent by mail, return and pick up a new film at a store).", "source": "CNBC/NBC, Businesswire/HBR", "confidence": "high"},
+  {"id": "f8", "claim": "End of 2006: Netflix about 6 million subscribers, Blockbuster Online about 2 million; Blockbuster's rate of new sign-ups was close to Netflix's.", "source": "CNBC/NBC", "confidence": "medium"},
+  {"id": "f9", "claim": "Hastings to journalist Gina Keating (2009): \"If it hadn't been for their debt, they could have killed us.\"", "source": "CNBC/NBC", "confidence": "high"},
+  {"id": "f10", "claim": "2005: Carl Icahn took about 10% of Blockbuster and 3 board seats. After a fight over strategy and Antioco's bonus, Antioco left in March 2007; Jim Keyes replaced him and online investment was pulled back.", "source": "CNBC/NBC, Businesswire/HBR", "confidence": "high"},
+  {"id": "f11", "claim": "New management's reasoning: each in-store Total Access swap lost about $2; about $200 million had gone into online that was not yet profitable; about $1 billion of debt; Keyes and Icahn shifted focus to stores to repay it.", "source": "CNBC/NBC", "confidence": "high"},
+  {"id": "f12", "claim": "16 January 2007: Netflix launched Watch Now, instant viewing over the internet.", "source": "Netflix press release", "confidence": "high"},
+  {"id": "f13", "claim": "23 September 2010: Blockbuster Inc. and 12 affiliates filed Chapter 11 in the Southern District of New York.", "source": "Engadget, Bloomberg", "confidence": "high"}
+ ],
+ "rejected": [
+  {"claim": "The laughing scene as established fact", "reason": "Only Randolph's impression; no board record or term sheet exists. Kept as attributed impression."},
+  {"claim": "Peak of about 9,000 Blockbuster stores", "reason": "Not in the pack; left out."},
+  {"claim": "Barry McCarthy: Blockbuster 'laughed us out of their office'", "reason": "One-sided later recollection; not used."},
+  {"claim": "Antioco 2011 HBR: online could have reached 10 million subscribers", "reason": "Counterfactual by an interested party; not used."},
+  {"claim": "Christensen: companies served different customers", "reason": "Not in the pack; dropped from the old text."},
+  {"claim": "Netflix grew into a 'global' streaming service", "reason": "Not in the pack; text says only that it began streaming in 2007."}
+ ],
+ "stories": {"2402": {"verdict": "keep", "fact_ids": ["f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12","f13"], "note": "Case story (is_case=1, no book)."}}
+}

@@ -1,0 +1,11 @@
+{
+  "story_id": 2406,
+  "verdict": "keep",
+  "verify_note": "Dropped from the old text because no fact-pack line supports it: the band squeezed into a van among the gear; 'a wrong road here, a long detour there'; 'nothing about the day ran on time'; the 'guitar groups are on their way out' line and 'Rowe denied it for the rest of his life' (F5 contested, topic.risk forbids the line); the old en one_minute_summary and punchline-style claims built on that quote. Also left out: Lewisohn's retake remark (F3 wording ambiguous) and atmosphere details (F11). Softened: Decca's reason is given as 'the usual explanation' (F4), Colman's EMI publishing link is not stated in the text (F8 'by one account').",
+  "title_changed": { "en": true },
+  "en": {
+    "title": "Fifteen songs in under an hour",
+    "hook": "A Decca man advised the Beatles' manager to go back to selling records in Liverpool.",
+    "one_minute_summary": "Brian Epstein picked 15 songs for the Beatles' audition at Decca's London studio on 1 January 1962, and the band played them live after a long drive from Liverpool. About a month later Decca chose Brian Poole and the Tremeloes, who lived nearer London. Epstein had the recordings put onto a disc at a London HMV shop, where an engineer brought in a music publisher who phoned George Martin. In May EMI offered the Beatles a contract, before Martin had met them."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "batch_id": "VAKA-001-summary",
+  "version": "VAKA1",
+  "kind": "summary_only",
+  "items": [
+    {
+      "story": {
+        "story_id": 2401,
+        "reason": "Kodak pilotunda 1 dakikalık özet eksikti"
+      },
+      "lang": {
+        "tr": {
+          "one_minute_summary": "1975'te Kodak mühendisi Steve Sasson, filmsiz çalışan ilk dijital fotoğraf makinesi prototiplerinden birini yaptı. Ekmek kızartma makinesi büyüklüğündeki cihaz, 0,01 megapiksellik siyah beyaz bir kareyi kasete 23 saniyede kaydediyordu. Yönetim cihazın şirket dışında gösterilmesine izin vermedi, çünkü Kodak'ın asıl kazancı film, kimyasal ve baskıdan geliyordu. Şirket dijitale yine de girdi: 1991'de profesyoneller için dijital makine çıkardı, 2005'te ABD'de en çok dijital makine satan şirket oldu. Ama dijital makineler film kadar kâr bırakmadı ve fotoğraflar ekranlara taşındıkça baskı işi eridi. Kodak Ocak 2012'de iflas koruması istedi, 2013'te çok daha küçük bir şirket olarak süreçten çıktı."
+        },
+        "en": {
+          "one_minute_summary": "In 1975, Kodak engineer Steve Sasson built one of the first digital camera prototypes, a toaster-sized device that needed no film. It took 23 seconds to record one 0.01-megapixel black-and-white image. Management kept it inside the company: Kodak made its money from film and prints. Kodak still went digital, launching a camera for professionals in 1991 and becoming the top digital camera seller in the US by 2005. But digital cameras earned far less than film, and as photos moved to screens, the print business melted away. Kodak filed for bankruptcy protection in January 2012 and emerged in 2013 as a much smaller company."
+        },
+        "es": {
+          "one_minute_summary": "En 1975, el ingeniero de Kodak Steve Sasson construyó uno de los primeros prototipos de cámara digital, del tamaño de una tostadora y sin película. Tardaba 23 segundos en grabar una imagen en blanco y negro de 0,01 megapíxeles. La dirección no lo sacó de la empresa: Kodak vivía de la película y las copias. Aun así, lanzó una cámara digital profesional en 1991 y en 2005 lideraba el mercado estadounidense. Pero lo digital dejaba poco margen y las copias se hundieron cuando las fotos pasaron a las pantallas. En enero de 2012 pidió protección por quiebra y en 2013 salió mucho más pequeña."
+        },
+        "de": {
+          "one_minute_summary": "1975 baute der Kodak-Ingenieur Steve Sasson einen der ersten Prototypen einer Digitalkamera, ein toastergroßes Gerät ohne Film. Es brauchte 23 Sekunden, um ein Schwarz-Weiß-Bild mit 0,01 Megapixeln zu speichern. Die Geschäftsführung ließ es nicht aus dem Haus, denn Kodak verdiente mit Film und Abzügen. Trotzdem brachte Kodak 1991 eine Digitalkamera für Profis heraus und war 2005 der größte Verkäufer von Digitalkameras in den USA. Doch Digitalkameras brachten viel weniger ein als Film, und als Fotos auf Bildschirme wanderten, brach das Geschäft mit Abzügen weg. Im Januar 2012 beantragte Kodak Gläubigerschutz und ging 2013 als deutlich kleineres Unternehmen daraus hervor."
+        }
+      }
+    }
+  ],
+  "ingested_at": "2026-11-19T15:44:34.768Z",
+  "ingested_story_ids": [
+    2401
+  ]
+}

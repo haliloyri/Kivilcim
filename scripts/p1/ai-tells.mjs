@@ -8,6 +8,7 @@
 // Used by validate.mjs. Also runnable on its own as a revision-list report:
 //   node scripts/p1/ai-tells.mjs <lang> [storyId ...]
 //   node scripts/p1/ai-tells.mjs en --min 3      (only stories with >= 3 hits)
+//   node scripts/p1/ai-tells.mjs en 218-02 --dir staging/p1-writer/en
 //
 // Severity: chatbot artifacts, knowledge-cutoff disclaimers and sycophancy are
 // errors (they never belong in a story). Everything else is a warning with a
@@ -21,7 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 // [label, weight, patterns]. Patterns are case-insensitive regex sources.
 // weight 3 = dead giveaway (humanizer tier 1), 2 = reliable tell, 1 = weak tell.
-const WARN_RULES = {
+export const WARN_RULES = {
   en: [
     ['AI vocabulary', 3, ['\\bdelv(e|es|ed|ing)\\b', '\\btapestry\\b', '\\btestament\\b', '\\bpivotal\\b', '\\bintricate\\b', '\\bintricacies\\b', '\\bunderscor(e|es|ed|ing)\\b', '\\bshowcas(e|es|ed|ing)\\b', '\\bgarner(s|ed|ing)?\\b', '\\binterplay\\b', '\\bvibrant\\b', '\\bendur(ing|es)\\b', '\\bcrucial\\b', '\\balign(s|ed)? with\\b']],
     ['significance inflation', 3, ['\\b(stands|serves|stood|served) as\\b', '\\bmarks? a (shift|turning point|pivotal)', '\\bevolving landscape\\b', '\\bindelible\\b', '\\bdeeply rooted\\b', '\\bsetting the stage\\b', '\\bbroader (movement|trend)\\b', '\\bvital role\\b', '\\bkey role\\b']],
@@ -224,9 +225,11 @@ const main = () => {
   const minIdx = args.indexOf('--min');
   const min = minIdx !== -1 ? Number(args[minIdx + 1]) : 1;
   const rest = args.filter((a, i) => minIdx === -1 || (i !== minIdx && i !== minIdx + 1));
-  const [lang, ...ids] = rest;
-  if (!lang) { console.error('usage: node scripts/p1/ai-tells.mjs <lang> [storyId ...] [--min N]'); process.exit(2); }
-  const dir = path.join(ROOT, 'staging/p1', lang);
+  const dirIdx = rest.indexOf('--dir');
+  const dirArg = dirIdx !== -1 ? rest[dirIdx + 1] : null;
+  const [lang, ...ids] = rest.filter((a, i) => dirIdx === -1 || (i !== dirIdx && i !== dirIdx + 1));
+  if (!lang) { console.error('usage: node scripts/p1/ai-tells.mjs <lang> [storyId ...] [--min N] [--dir <dir>]'); process.exit(2); }
+  const dir = dirArg ? path.resolve(dirArg) : path.join(ROOT, 'staging/p1', lang);
   const files = ids.length ? ids.map((i) => `${i}.md`) : fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
   const rows = [];
   files.forEach((f) => {

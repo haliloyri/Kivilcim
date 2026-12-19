@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Albor store header</title>
+<!--
+  App Store "Header" görseli: 5244×2950 (ASC → Product Page Information → Header and Search Results).
+  Veri: ../../docs/app-store/build/<dil>-data.js (npm run store:shots üretir) → tagline, shots.
+  Ortada yıldız, "Albor", altın italik slogan ve Albi; yanlarda ikişer telefon.
+  Önemli her şey ortadaki ~1900 px'te: mağaza görseli yandan kırparsa telefonlar gider, metin kalır.
+  Üretim: docs/app-store/README.md → "Header görseli".
+-->
+<style>
+  @font-face { font-family: 'Playfair'; font-weight: 700; src: url('../../node_modules/@expo-google-fonts/playfair-display/700Bold/PlayfairDisplay_700Bold.ttf'); }
+  @font-face { font-family: 'Playfair'; font-weight: 700; font-style: italic; src: url('../../node_modules/@expo-google-fonts/playfair-display/700Bold_Italic/PlayfairDisplay_700Bold_Italic.ttf'); }
+  :root { --paper: #F6F0E4; --green: #1E4D46; --gold: #B98A33; --ink: #22201D; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 5244px; height: 2950px; overflow: hidden; background: var(--paper); }
+  #stage { position: relative; width: 5244px; height: 2950px;
+    background: radial-gradient(45% 55% at 50% 36%, #FDFAF3 0%, var(--paper) 72%); }
+  #art { position: absolute; inset: 0; z-index: 1; }
+
+  .center { position: absolute; left: 1672px; top: 640px; width: 1900px; z-index: 3; text-align: center; }
+  .title { font-family: 'Playfair', Georgia, serif; font-weight: 700; color: var(--green);
+    font-size: 520px; line-height: 1; letter-spacing: -6px; }
+  .sub { margin-top: 56px; font-family: 'Playfair', Georgia, serif; font-style: italic; font-weight: 700;
+    color: var(--gold); font-size: 168px; line-height: 1.14; letter-spacing: -1px; text-wrap: balance; }
+
+  .device { position: absolute; z-index: 2; padding: 18px; border-radius: 150px; background: var(--ink);
+    box-shadow: 0 70px 140px rgba(30, 77, 70, 0.30), 0 0 0 5px #3A3632 inset; }
+  .device .screen { width: 1010px; height: 2194px; border-radius: 132px; overflow: hidden; }
+  .device img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .albi { position: absolute; z-index: 4; left: 2232px; top: 1870px; width: 780px; height: 780px;
+    filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.28)); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  const W = 5244, H = 2950;
+  // Telefonlar: [çekim (0 tabanlı), sol, üst, eğim°]. Dış telefonlar önce çizilir, içtekilerin arkasında kalır.
+  const DEVICES = [[4, -250, 1250, -9], [3, 4450, 1250, 9], [0, 520, 560, -5], [1, 3680, 560, 5]];
+  // Yeşil tepeler: [merkez x, tepenin üst y'si, yarı genişlik]
+  const HILLS = [[380, 1500, 900], [4864, 1500, 900], [2622, 2520, 760]];
+
+  const lang = new URLSearchParams(location.search).get('lang') || 'tr';
+  const s = document.createElement('script');
+  s.src = `../../docs/app-store/build/${lang}-data.js`;
+  s.onload = () => render(window.STRIP);
+  document.head.appendChild(s);
+
+  function el(tag, cls, parent) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    parent.appendChild(e);
+    return e;
+  }
+
+  const sparkle = (cx, cy, r) =>
+    `M${cx},${cy - r} C${cx + r * 0.14},${cy - r * 0.14} ${cx + r * 0.14},${cy - r * 0.14} ${cx + r},${cy}`
+    + ` C${cx + r * 0.14},${cy + r * 0.14} ${cx + r * 0.14},${cy + r * 0.14} ${cx},${cy + r}`
+    + ` C${cx - r * 0.14},${cy + r * 0.14} ${cx - r * 0.14},${cy + r * 0.14} ${cx - r},${cy}`
+    + ` C${cx - r * 0.14},${cy - r * 0.14} ${cx - r * 0.14},${cy - r * 0.14} ${cx},${cy - r}Z`;
+
+  function render({ tagline, shots }) {
+    const stage = document.getElementById('stage');
+
+    let svg = '';
+    for (const [x, top, half] of HILLS) {
+      svg += `<path d="M${x - half * 1.6},${H} C${x - half},${H - 200} ${x - half * 0.7},${top} ${x},${top}`
+        + ` C${x + half * 0.7},${top} ${x + half},${H - 200} ${x + half * 1.6},${H}Z" fill="url(#hill)"/>`;
+      if (x !== W / 2) continue; // koyu ön katman yalnız ortadaki tepede; yanlarda telefonların arkasından sarkıyor
+      svg += `<path d="M${x - half * 1.9},${H} C${x - half * 1.2},${H - 120} ${x - half * 0.9},${top + 380} ${x},${top + 380}`
+        + ` C${x + half * 0.9},${top + 380} ${x + half * 1.2},${H - 120} ${x + half * 1.9},${H}Z" fill="#163E38" opacity="0.55"/>`;
+    }
+    const cx = W / 2;
+    svg += `<path d="${sparkle(cx, 400, 150)}" fill="#C99A44"/>`;
+    svg += `<path d="${sparkle(cx + 220, 270, 38)}" fill="#C99A44" opacity="0.7"/>`;
+    svg += `<path d="${sparkle(cx - 206, 510, 28)}" fill="#C99A44" opacity="0.6"/>`;
+    stage.insertAdjacentHTML('beforeend', `
+      <svg id="art" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2A6158"/><stop offset="1" stop-color="#1A453F"/>
+        </linearGradient></defs>${svg}</svg>`);
+
+    const center = el('div', 'center', stage);
+    el('div', 'title', center).textContent = 'Albor';
+    el('span', '', el('div', 'sub', center)).textContent = tagline;
+
+    for (const [shot, left, top, tilt] of DEVICES) {
+      const dev = el('div', 'device', stage);
+      dev.style.cssText += `left:${left}px;top:${top}px;transform:rotate(${tilt}deg);`;
+      el('img', '', el('div', 'screen', dev)).src = shots[shot];
+    }
+
+    el('img', 'albi', stage).src = '../../assets/maskot_seffaf/selamlama.png';
+
+    document.fonts.ready.then(() => {
+      // Slogan en çok 2 satır; aşarsa işaretle.
+      const span = document.querySelector('.sub span');
+      const lines = new Set([...span.getClientRects()].map((r) => Math.round(r.top))).size;
+      document.body.dataset.overflow = lines > 2 ? '1' : '';
+      document.body.dataset.ready = '1';
+    });
+  }
+</script>
+</body>
+</html>

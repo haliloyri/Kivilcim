@@ -1,0 +1,100 @@
+{
+  "key": "44-06",
+  "story_id": null,
+  "queue_title": "John Glenn'in Yörüngede Yüzü Aşmayan Nabzı",
+  "kind": "anecdote",
+  "category_profile": "felsefe",
+  "book": {
+    "title": "The Obstacle Is the Way",
+    "author": "Ryan Holiday",
+    "year": "2014",
+    "list_no": 44
+  },
+  "confidence": "medium",
+  "confidence_note": "Book text read in full on archive.org (chapter 'Control Your Emotions'), but the book gives Glenn only one sentence and two parts of it need care. (1) The book says Glenn 'spent nearly a day in space'; NASA records 4 h 55 min. Never write 'nearly a day'; use NASA's duration. (2) 'Under a hundred beats per minute' is Holiday's claim, not checked against NASA telemetry; Wikipedia says his pulse climbed to 110 at liftoff. Attribute the 'under 100' figure to Holiday ('Holiday writes...'), and do not claim it held at every second of the flight. The NASA flight problems (yaw jet, heat-shield signal) are not in the book; they come from nasa.gov and are added only as verified scene. Do not say what Glenn felt or thought about the heat-shield signal: the sources read do not say how much he was told. The Publius Syrus epigraph attribution was not checked on Quote Investigator; do not use it as a quote. Left out: the 'fireball' radio line (only seen in a search snippet).",
+  "sources": [
+    "https://archive.org/download/the-obstacle-is-the-way-2014-ryan-holiday/The%20Obstacle%20Is%20the%20Way%20(2014)%20-%20Ryan%20Holiday_djvu.txt",
+    "https://www.nasa.gov/missions/project-mercury/mercury-atlas-6",
+    "https://en.wikipedia.org/wiki/Mercury-Atlas_6",
+    "https://app.heroic.us/note/the-obstacle-is-the-way-ryan-holiday"
+  ],
+  "facts": [
+    "Holiday writes that when America raced to put the first men in space, the astronauts were trained in one skill more than any other: the art of not panicking.",
+    "Holiday: panicked people override systems, disregard procedures, ignore rules, deviate from the plan and stop thinking clearly. At 150 miles above Earth, in a spaceship smaller than a VW, he writes, panic is suicide.",
+    "According to the book, before the first launch NASA re-created the day for the astronauts step by step, hundreds of times, from what they would eat for breakfast to the ride to the airfield, holding back only the liftoff itself. Holiday: 'Training is authority.'",
+    "NASA: Friendship 7 launched on February 20, 1962 from Cape Canaveral, made 3 orbits and lasted 4 hours, 55 minutes, 23 seconds. Glenn was the first American to orbit the Earth.",
+    "According to Wikipedia's account of the flight, Glenn's pulse climbed to 110 beats per minute at liftoff.",
+    "Holiday writes that Glenn kept his heart rate under a hundred beats per minute in space, a man 'not simply sitting at the controls but in control of his emotions'.",
+    "NASA: at the end of the first orbit a yaw attitude-control jet apparently clogged, and Glenn switched from the automatic system to manual fly-by-wire control; he flew that way for the rest of the flight.",
+    "NASA: a faulty switch signal suggested the heat shield had come loose. Mission Control asked Glenn to confirm the landing-bag deploy switch was off, and kept the retropack strapped on through reentry as a precaution. The signal turned out to be false.",
+    "Holiday writes that the question for astronauts was not how skilled a pilot you are but 'Can you keep an even strain?': can you fight the urge to panic and focus only on what you can change.",
+    "Holiday names the Greek idea apatheia: calm that comes from the absence of irrational or extreme emotions, not the loss of feeling altogether.",
+    "Holiday asks: 'Does getting upset provide you with more options?' He says no one forbids feeling or crying; the mistake is confusing emoting about a problem with dealing with it."
+  ],
+  "scene_details": [
+    "the rehearsed day, from breakfast to the ride to the airfield, repeated hundreds of times",
+    "a spaceship smaller than a VW, 150 miles above Earth (Holiday's figures)",
+    "pulse at 110 at liftoff; under 100 in space, by Holiday's account",
+    "the clogged yaw jet and the switch from automatic to manual fly-by-wire",
+    "the retropack left strapped on over the heat shield for reentry",
+    "the question Holiday puts to every astronaut: 'Can you keep an even strain?'"
+  ],
+  "tension": "Something was going wrong on the spacecraft (a jet that would not fire right, a warning about the heat shield) and none of it could be fixed by being afraid; the only thing still in Glenn's hands was the next task and his own pulse.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "Open inside a capsule smaller than a car, 150 miles up, on the first orbit, as the automatic controls start to drift."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open on Glenn's hand switching the craft from automatic to manual control after a thruster stopped behaving."
+    },
+    "tr": {
+      "move": "quote",
+      "idea": "Open with the question Holiday says mattered more than piloting skill: 'Can you keep an even strain?'"
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "Open on the odd thoroughness of the training: NASA rehearsed the launch day hundreds of times, down to breakfast and the ride to the airfield, everything except the liftoff."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "A signal says the heat shield may be loose, nobody can climb outside to check it, and nobody yet knows whether the signal is true.",
+    "answer_fact": "NASA: Mission Control asked Glenn to confirm the landing-bag switch was off and kept the retropack strapped on through reentry as a precaution; the signal turned out to be false."
+  },
+  "mirror_moment": {
+    "scene": "Glenn, with a thruster misbehaving, stops relying on the automatic system and flies the craft by hand for the rest of the flight.",
+    "reader_parallel": "On a January evening the boiler packs up with visitors due in an hour, and the first twenty minutes go on phoning the landlord to complain, although the pilot light can be relit by hand and only the proper repair has to wait for the engineer."
+  },
+  "lessons": [
+    {
+      "idea": "Panic does not add options; steadiness keeps your attention on the part of the problem you can still act on.",
+      "anchor": "Holiday's 'Does getting upset provide you with more options?' and Glenn switching to manual control when the jet clogged.",
+      "limit": "Holiday counts the upset, even crying, as part of it; what he keeps apart is talking about a fault and working on it."
+    }
+  ],
+  "reflect_final": "Think of the thing at home that last broke at a bad moment: what did your first ten minutes go on?",
+  "use_cases": [
+    {
+      "situation": "The washing machine dies mid-cycle with a full load of wet laundry, and you are already writing the angry review in your head.",
+      "move": "'Right. Drain hose first. Review later.'",
+      "context": "self"
+    },
+    {
+      "situation": "A first day in a new job is coming and the unknown is what scares you, the thing NASA rehearsed away for its astronauts by walking through launch day from breakfast.",
+      "move": "'Tonight I'll go through tomorrow once. Bus, door, desk.'",
+      "context": "self"
+    },
+    {
+      "situation": "A friend rings about a warning light in the car that may be a faulty sensor, as Glenn's heat-shield signal may have been.",
+      "move": "'Don't spiral yet. Is it flashing or steady? Start there.'",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "When the automatic system fails, you fly by hand: the alarm is not a task, the next switch is.",
+  "conversation_variants": {
+    "punchline_idea": "NASA trained its first astronauts less in flying than in not panicking.",
+    "thirty_sec_idea": "Glenn's capsule lost a working thruster and sent a false heat-shield warning; he took manual control and kept going, which is Holiday's point that panic gives you no extra options.",
+    "key_contrast_idea": "Feeling the fear is allowed; confusing the feeling with the work of fixing the problem is the mistake."
+  }
+}

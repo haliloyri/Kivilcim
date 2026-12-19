@@ -1,0 +1,14 @@
+{
+  "story_id": 2401,
+  "verdict": "keep",
+  "verify_note": "Dropped from the old text because no fact-pack line supports it: 'cameras earned thin margins next to film'; 'the whole company was organized around selling prints'; 'its most valuable business melted away'; 'executives were being asked to risk a sure thing for a blurry experiment nobody had asked for'; 'most leaders in that chair would hesitate'; 'film, chemicals and photo prints' as the profit sources; 'the market refused to follow their timetable'. Kept only as the pack states it: Sasson's remark is his own 2008 recollection (F5); the Ofoto point is Scott Anthony's view (F11); the 2001 'late to digital' claim is some analysts' view (F10). Left out as unverified (F14): the 1981 Barabba report and the 'why would anyone look at photos on TV' remark.",
+  "title_changed": {
+    "en": true
+  },
+  "en": {
+    "title": "The 23-second photograph",
+    "hook": "Steven Sasson's filmless camera weighed about 3.6 kilograms and ran on 16 AA batteries.",
+    "description": "Kodak engineer Steven Sasson built a filmless camera in 1975. Management saw no market for it, and Kodak filed for bankruptcy in 2012.",
+    "one_minute_summary": "In 1975 Kodak engineer Steven Sasson built a camera with no film. It was about the size of a toaster and took a 100 by 100 pixel black-and-white picture that needed about 23 seconds to write onto a cassette. By his own account, management called it cute and told him not to tell anyone. The National Inventors Hall of Fame says Kodak was reluctant because its film business was so profitable. Kodak did launch a digital camera for professionals in 1991 and led US digital camera sales in 2005. It filed for Chapter 11 in January 2012 and came out in 2013 as a much smaller company."
+  }
+}

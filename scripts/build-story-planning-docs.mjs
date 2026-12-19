@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const initSqlJs = require('sql.js');
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dbPath = resolve(rootDir, 'assets/albor.db');
-const catalogPath = resolve(rootDir, 'YENI_KITAP_ONERILERI.md');
+const catalogPath = resolve(rootDir, 'albor-proje-dokumanlari/YENI_KITAP_ONERILERI.md');
 const titlesPath = resolve(rootDir, 'HIKAYE_BASLIKLARI.md');
 const taskPath = resolve(rootDir, 'HIKAYE_URETIM_TASK.md');
 
@@ -464,7 +464,7 @@ const taskContent = `# Hikâye Üretim Görevi
 
 ## Kapsam
 
-- Girdi kataloğu: \`YENI_KITAP_ONERILERI.md\`
+- Girdi kataloğu: \`albor-proje-dokumanlari/YENI_KITAP_ONERILERI.md\`
 - İş kuyruğu: \`HIKAYE_BASLIKLARI.md\` içindeki \`[ ] ÜRETİLECEK / DOĞRULANACAK\` satırları
 - Mevcut biçim referansı: \`assets/albor.db\` içindeki Türkçe \`story_translations.content\` kayıtları
 - Toplam plan: **300 kitap için 3.000 hikâye başlığı**

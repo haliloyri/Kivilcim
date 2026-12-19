@@ -17,7 +17,8 @@ export const LANGS = ['tr', 'en', 'es', 'de'];
 
 export const PATHS = {
   db: resolve(ROOT, 'assets/albor.db'),
-  inventory: resolve(ROOT, 'KITAP_HIKAYE_ENVANTERI.md'),
+  inventory: resolve(ROOT, 'albor-proje-dokumanlari/KITAP_HIKAYE_ENVANTERI.md'),
+  queue: resolve(ROOT, 'albor-proje-dokumanlari/KUYRUK.md'),
   staging: resolve(ROOT, 'staging'),
   reports: resolve(ROOT, 'staging/reports'),
 };

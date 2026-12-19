@@ -1,0 +1,98 @@
+{
+  "key": "213-02",
+  "story_id": null,
+  "queue_title": "Finansal Özgürlüğün Tek Yolluk Formülü",
+  "kind": "concept",
+  "category_profile": "is-finans",
+  "book": {
+    "title": "The Simple Path to Wealth",
+    "author": "J. L. Collins",
+    "year": "2016",
+    "list_no": 213
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not reachable: Internet Archive copy is lending-restricted, its search-inside returned 403 and Open Library full-text search does not index it; Google Books API was over quota. Content comes from Collins's own 2012 blog post 'Stocks — Part XIII' (the post the book's withdrawal-rate chapter grew out of) plus a Shortform book overview; Wikipedia used only for the Trinity study background. The 1965/1966 failure years, the Pfau fee figures, the 'dog food' line and the '4% is only a guide' quote were read in the blog, not confirmed in the book; attribute them to Collins, not to a page of the book. Shortform dates the study to 1988; Wikipedia gives 1998; use no year in the story or use 1998 from Wikipedia only. Shortform's $25,000 / 11.5-year example is Shortform's own illustration and is left out. This brief deliberately avoids the existing DB story (id 1711: monk on rice and beans, F-You money, debt as leeches, the spend-less / no-debt / VTSAX plan); do not retell those. Limits: no personal investment advice, no buy/sell/hold, no fund names as picks, no promise of returns; the success rates are historical backtests, not a forecast. Title read as 'one formula': financial independence = when about 4% of the pot covers a year of spending. Book category Finans maps to is-finans.",
+  "sources": [
+    "https://jlcollinsnh.com/2012/12/07/stocks-part-xiii-withdrawal-rates-how-much-can-i-spend-anyway/",
+    "https://www.shortform.com/blog/the-simple-path-to-wealth-by-j-l-collins/",
+    "https://en.wikipedia.org/wiki/Trinity_study"
+  ],
+  "facts": [
+    "Collins wrote the book from letters to his daughter, and one chapter asks the question every saver reaches at the end: 'Withdrawal Rates: How Much Can I Spend Anyway?'",
+    "In the book's framing, financial independence is the point where you can live on 4% of your nest egg a year without working.",
+    "Collins builds the answer on a study by Trinity University finance professors that tested stock/bond mixes over 30-year periods, with and without yearly raises for inflation (the study is from 1998 and used 1925-1995 market data, per Wikipedia).",
+    "Collins reports that a 50/50 stock/bond portfolio drawing 4% a year, raised each year for inflation, was still intact after 30 years 96% of the time.",
+    "In Collins's blog post behind the chapter, the 4% plan failed in only two of the 55 starting years measured: 1965 and 1966.",
+    "Collins concludes that taking 3% or less a year is as close to a safe bet as you can get.",
+    "Collins says you can go as high as 7% if you watch the market and cut spending when it drops; past 7%, he jokes in the blog, your future might include 'dining on dog food'.",
+    "Collins's own practice: he takes around 5% (in the blog, 'somewhere north of 5%'), and drops to 4% when the market falls.",
+    "Collins writes that choosing a rate has less to do with the numbers than with personal flexibility: people who can cut expenses, earn side income or move are more secure. In the blog: '4% is only a guide. Sensible flexibility is what provides security.'",
+    "Collins cites Wade Pfau: the same plan succeeded 96% of the time with no fees, 84% with 1% fees and 65% with 2% fees; Collins says the projections do not hold for portfolios built from anything other than low-cost index funds.",
+    "The study's own authors called the withdrawal rate a planning tool that needs mid-course adjustments, not a fixed contract (Wikipedia).",
+    "Critics disagree with the rule: economist Laurence Kotlikoff said it 'has no connection to economics', and Pye (2010) found that adding emergency expenses could cut a sustainable rate from about 4% to about 3% (Wikipedia)."
+  ],
+  "scene_details": [
+    "the chapter's own question as its title: 'How much can I spend anyway?'",
+    "the two starting years in which the 4% plan ran out: 1965 and 1966",
+    "Collins's joke that going far past 7% may end in 'dining on dog food'",
+    "Collins taking a little over 5% and stepping back to 4% when the market falls"
+  ],
+  "tension": "A single number, 4%, is supposed to tell you when you can stop working, yet the man who explains it takes more than that himself and says the number matters less than your willingness to cut back.",
+  "opening_moves": {
+    "en": {
+      "move": "number",
+      "idea": "Open on the 4%: a year of spending set against a pot of savings, and the chapter's question of how much you can take out."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Open with Collins himself drawing a little over 5% a year from his savings, more than the rule he is about to explain."
+    },
+    "tr": {
+      "move": "object",
+      "idea": "Open on a pot split half stocks, half bonds, paying out 4% a year with inflation raises, and ask what is left of it 30 years later."
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "Open on the oddity that across 55 starting years the 4% plan broke in just two, back to back: 1965 and 1966."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Collins has shown that 4% held in almost every 30-year run, and it is still unclear what keeps a person safe in the runs where it did not.",
+    "answer_fact": "Collins writes that choosing a rate has less to do with the numbers than with personal flexibility: people who can cut expenses, earn side income or move are more secure. In the blog: '4% is only a guide. Sensible flexibility is what provides security.'"
+  },
+  "mirror_moment": {
+    "scene": "Collins takes around 5% from his savings and drops back to 4% when the market falls.",
+    "reader_parallel": "At the kitchen table, holding a repair quote for a broken boiler in a month when the savings account has shrunk, someone crosses out one regular expense so the account does not take the whole hit."
+  },
+  "lessons": [
+    {
+      "idea": "A rough rule of 4% of savings per year tells you when savings could carry a life, but what keeps it working is the room to spend less in a bad year.",
+      "anchor": "A 4% inflation-adjusted draw from a 50/50 portfolio lasted 30 years 96% of the time, and Collins himself takes about 5% but drops to 4% when markets fall, saying flexibility, not the number, provides security.",
+      "limit": "The rule failed for retirees who started in 1965 and 1966, success fell to 84% with 1% fees and 65% with 2% fees, and Collins says it does not hold for portfolios that are not low-cost index funds."
+    }
+  ],
+  "reflect_final": "What part of your monthly spending could you drop for a lean year without your life changing much?",
+  "use_cases": [
+    {
+      "situation": "Your team argues over a reserve fund and someone wants a single safe percentage to spend from it each year, like the 4% Collins explains.",
+      "move": "'Let's pick a number, and also agree now what we cut if a year goes badly.'",
+      "context": "meeting"
+    },
+    {
+      "situation": "A colleague says they will be free once they hit some big savings figure but cannot say what their year costs.",
+      "move": "'Start with what a year of your life costs. The target comes from that.'",
+      "context": "oneonone"
+    },
+    {
+      "situation": "You and your partner talk about how much savings would be enough to work less.",
+      "move": "Write down a year's spending together, then mark which lines you would drop in a bad year.",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "Collins's 4% says when savings can carry a year of life, but he takes 5% and drops to 4% when markets fall: the number gets you there, the ability to cut back keeps you there.",
+  "conversation_variants": {
+    "punchline_idea": "The 4% plan survived 30 years in all but two starting years, 1965 and 1966, and Collins still says the number is only a guide.",
+    "thirty_sec_idea": "Collins answers 'how much can I spend' with a study: 4% a year from a 50/50 portfolio lasted 30 years 96% of the time, 3% is close to safe, 7% only if you cut back in bad markets; he takes about 5% himself and leans on flexibility.",
+    "key_contrast_idea": "Treating 4% as a fixed promise versus treating it as a guide you adjust when the market falls."
+  }
+}
