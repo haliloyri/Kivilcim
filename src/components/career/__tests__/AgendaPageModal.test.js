@@ -110,6 +110,17 @@ test('sonradan beliren eski tamamlanma için ekran açılmaz', () => {
   expect(shownModal(tree)).toHaveLength(0);
 });
 
+test('başlangıçtaki yol bir an düşüp bugün tarihiyle geri gelirse ekran açılmaz', () => {
+  mockAgenda = { ...mockAgenda, pages: [page('p1')] };
+  const tree = render();
+  mockAgenda = { ...mockAgenda, pages: [] };
+  rerender(tree);
+  mockAgenda = { ...mockAgenda, pages: [page('p1', { completedDay: today })] };
+  rerender(tree);
+  expect(shownModal(tree)).toHaveLength(0);
+  expect(texts(tree)).not.toContain('Yol p1');
+});
+
 test('unvan ekranı bekliyorsa sayfa tutulur, liste boşalınca gösterilir', () => {
   const tree = render();
   mockCareer = { ...mockCareer, unseenPromotions: [{ nodeId: 'curious' }] };

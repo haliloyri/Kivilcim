@@ -8,6 +8,7 @@ import {
   splitLesson,
   splitUseCase,
   countWords,
+  getTakeawayText,
 } from '../storyMarkup';
 
 const P1_SAMPLE = [
@@ -180,5 +181,19 @@ describe('helpers', () => {
       label: 'In a meeting',
       line: 'Say this.',
     });
+  });
+});
+
+describe('getTakeawayText', () => {
+  it('prefers the pocket line of a rich story', () => {
+    expect(getTakeawayText({ body: P1_SAMPLE, lesson: 'Old lesson' })).toBe('The kids didn’t change. Covey’s lens did.');
+  });
+  it('falls back to the lesson field when the body has no pocket or lesson', () => {
+    expect(getTakeawayText({ body: 'Plain text only.', lesson: '  Old lesson  ' })).toBe('Old lesson');
+    expect(getTakeawayText({ lesson: 'Old lesson' })).toBe('Old lesson');
+  });
+  it('returns an empty string when nothing is there', () => {
+    expect(getTakeawayText(null)).toBe('');
+    expect(getTakeawayText({ body: '' })).toBe('');
   });
 });

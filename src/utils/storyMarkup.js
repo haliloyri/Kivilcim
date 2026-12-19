@@ -371,6 +371,18 @@ export const extractShareParts = (text) => {
   };
 };
 
+// Text of a saved takeaway ("Cebimdekiler" card, agenda page): the story's
+// pocket takeaway if the rich format has one, otherwise its lesson.
+export const getTakeawayText = (story) => {
+  let parts = null;
+  try {
+    parts = story?.body ? extractShareParts(story.body) : null;
+  } catch (e) {
+    parts = null;
+  }
+  return String(parts?.pocket || parts?.lesson || story?.lesson || '').trim();
+};
+
 /** Word count of the rendered plain text (used for read-time metadata). */
 export const countWords = (text) => {
   const plain = toPlainText(text);

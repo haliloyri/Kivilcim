@@ -11,7 +11,7 @@ import { t } from '../../locales/i18n';
 import { detectNewAgendaPages } from '../../utils/agendaPath';
 import { buildAgendaPageShare } from '../../utils/careerShare';
 import { toLocalDay } from '../../utils/localDate';
-import { extractShareParts } from '../../utils/storyMarkup';
+import { getTakeawayText } from '../../utils/storyMarkup';
 import BadgeShareSheet from '../BadgeShareSheet';
 import { CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../CelebrationCard';
 
@@ -37,22 +37,13 @@ export const useEarnedAgendaPage = () => {
       return;
     }
     const [earned] = detectNewAgendaPages(completedIds.current, pages, toLocalDay(new Date()));
-    completedIds.current = new Set(pages.map((item) => item.id));
+    // Grow only: a page that drops out for a moment (local events before the
+    // remote merge, a language switch) must not count as new when it returns.
+    completedIds.current = new Set([...completedIds.current, ...pages.map((item) => item.id)]);
     if (earned) setPage((previous) => previous || earned);
   }, [ready, pages]);
 
   return [page, () => setPage(null)];
-};
-
-// Same text as a "Cebimdekiler" card: the pocket takeaway, else the lesson.
-const takeawayText = (story) => {
-  let parts = null;
-  try {
-    parts = story?.body ? extractShareParts(story.body) : null;
-  } catch (e) {
-    parts = null;
-  }
-  return String(parts?.pocket || parts?.lesson || story?.lesson || '').trim();
 };
 
 /** The most recently saved takeaway among the path's stories, or null. */
@@ -62,7 +53,7 @@ const pickTakeaway = (path, careerTakeaways) => {
     .filter((entry) => entry.meta)
     .sort((a, b) => String(b.meta.savedAt || '').localeCompare(String(a.meta.savedAt || '')));
   for (const entry of saved) {
-    const text = takeawayText(entry.story);
+    const text = getTakeawayText(entry.story);
     if (text) return { text, storyTitle: entry.story.title };
   }
   return null;

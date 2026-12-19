@@ -37,6 +37,7 @@ describe('agenda page share', () => {
     expect(outside.pathLabel).toBeNull();
     expect(outside.stats).toBeNull();
     expect(outside.earnedDate).toBe('2026-12-19');
+    expect(outside.headingKey).toBe('agenda.page.share');
     expect(Object.keys(outside).sort()).toEqual(expect.arrayContaining(['kind', 'kicker', 'rankTitle', 'pathLabel', 'line', 'hook', 'stats', 'visualKey', 'earnedDate']));
     const inside = buildAgendaPageShare({ path: { ...path, inWindow: true }, lang: 'tr' });
     expect(inside.pathLabel).toBe('Gündemdeyken tamamlandı');

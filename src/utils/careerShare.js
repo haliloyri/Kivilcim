@@ -61,6 +61,7 @@ export const buildWeeklyShare = ({ learning, currentTitleKey = null, name, lang 
  */
 export const buildAgendaPageShare = ({ path, lang }) => ({
   kind: 'agenda_page',
+  headingKey: 'agenda.page.share',
   kicker: t('agenda.title', lang),
   rankTitle: path.title,
   pathLabel: path.inWindow ? t('agenda.inWindow', lang) : null,

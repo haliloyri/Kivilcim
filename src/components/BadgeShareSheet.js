@@ -243,7 +243,7 @@ const BadgeShareSheet = ({ visible, badge, achievement = null, name, quote, onCl
         <View style={[st.sheet, { backgroundColor: colors.modalSurface }]}>
           <View style={st.handle} />
           <View style={st.headerRow}>
-            <Text ref={titleRef} accessible accessibilityRole="header" style={[st.title, { color: colors.text }]}>{t(achievement?.kind === 'weekly' ? 'career.share.weekCta' : achievement ? 'career.share.title' : 'badgeShare.title', lang)}</Text>
+            <Text ref={titleRef} accessible accessibilityRole="header" style={[st.title, { color: colors.text }]}>{t(achievement?.headingKey || (achievement?.kind === 'weekly' ? 'career.share.weekCta' : achievement ? 'career.share.title' : 'badgeShare.title'), lang)}</Text>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.close', lang)} onPress={onClose} style={st.closeButton}>
               <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
