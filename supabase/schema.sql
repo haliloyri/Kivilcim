@@ -265,6 +265,38 @@ create policy "Anyone can read active story variants"
   on public.story_conversation_variants for select
   using (exists (select 1 from public.stories s where s.id = story_id and s.is_active));
 
+-- ─── Agenda paths (monthly themed reading paths) ─────────────────────────────
+-- Loaded from content/agenda-paths.json: node scripts/supabase/import-agenda-paths.mjs --apply
+
+create table if not exists public.agenda_paths (
+  id             text primary key,
+  publish_month  text not null check (publish_month ~ '^\d{4}-\d{2}$'),
+  created_at     timestamptz default now()
+);
+
+create table if not exists public.agenda_path_translations (
+  path_id    text references public.agenda_paths(id) on delete cascade,
+  lang_code  text not null,
+  title      text not null,
+  idea       text not null,
+  primary key (path_id, lang_code)
+);
+
+create table if not exists public.agenda_path_stories (
+  path_id   text references public.agenda_paths(id) on delete cascade,
+  story_id  bigint not null,
+  position  int not null,
+  primary key (path_id, story_id)
+);
+
+alter table public.agenda_paths             enable row level security;
+alter table public.agenda_path_translations enable row level security;
+alter table public.agenda_path_stories      enable row level security;
+
+create policy "Anyone can read agenda paths"             on public.agenda_paths             for select using (true);
+create policy "Anyone can read agenda path translations" on public.agenda_path_translations for select using (true);
+create policy "Anyone can read agenda path stories"      on public.agenda_path_stories      for select using (true);
+
 -- ─── Profile extensions (local → server migration) ────────────────────────────
 -- onboarded/preferences/streak_freeze_credits/share_count used to live only in
 -- AsyncStorage. See ToServerTasks.md §2.
