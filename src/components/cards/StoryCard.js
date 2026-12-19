@@ -2,10 +2,11 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme } from '../context/ThemeContext';
-import { t } from '../locales/i18n';
-import { getCategoryImage, getCategoryTheme } from '../utils/categoryImages';
-import { intlLocaleFor } from '../utils/locale';
+import { useTheme } from '../../context/ThemeContext';
+import { t } from '../../locales/i18n';
+import { getCategoryImage, getCategoryTheme } from '../../utils/categoryImages';
+import { getStoryImage } from '../../utils/storyImages';
+import { intlLocaleFor } from '../../utils/locale';
 
 const { width } = Dimensions.get('window');
 
@@ -53,7 +54,7 @@ const toPascalCase = (value = '') => {
     .join(' ');
 };
 
-const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCategory = false, supportText = null, stackIndex = 0, stackTotal = 1, onUseInConversation, usageDate, hasRecording = false }) => {
+const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCategory = false, supportText = null, stackIndex = 0, stackTotal = 1, onUseInConversation, usageDate, hasRecording = false, flat = false }) => {
   const { colors, typography, layout, lang, isDark } = useTheme();
   const isHero = type === 'hero';
   const isCompact = type === 'compact';
@@ -80,7 +81,10 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
 
   const stackRotate = isCompact ? `${Math.max(-6, Math.min(6, (stackIndex - 1) * 1.8))}deg` : '0deg';
   const stackTranslateY = isCompact ? Math.max(0, stackIndex) * 3 : 0;
-  const catImg = getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
+  const storyImage = getStoryImage(story.story_id, isHero ? 2 : 1);
+  const catImg = storyImage
+    ? { source: storyImage, rotate: '0deg', flip: false, tint: 'transparent' }
+    : getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
   const readMins = Number(story?.min || story?.possible_read_minutes) || null;
 
   const styles = StyleSheet.create({
@@ -340,7 +344,7 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
       <TouchableOpacity
         activeOpacity={0.7}
         onPress={onPress}
-        style={{
+        style={[{
           flexDirection: 'row',
           alignItems: 'center',
           gap: 14,
@@ -350,11 +354,11 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
           borderColor: locked ? colors.border : `${categoryTheme.borderColor}55`,
           padding: 12,
           opacity: isRead ? 0.6 : 1,
-        }}
+        }, flat && { backgroundColor: 'transparent', borderRadius: 0, borderWidth: 0, paddingHorizontal: 0 }]}
       >
         <View style={{ width: 56, height: 56, flexShrink: 0 }}>
           <View style={{
-            width: '100%', height: '100%', borderRadius: 14, overflow: 'hidden',
+            width: '100%', height: '100%', borderRadius: flat ? layout.radius.thumb : 14, overflow: 'hidden',
             alignItems: 'center', justifyContent: 'center',
             backgroundColor: categoryTheme.backgroundColor,
           }}>
@@ -374,7 +378,7 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
               position: 'absolute', bottom: -3, right: -3,
               width: 22, height: 22, borderRadius: 11,
               backgroundColor: categoryTheme.accent,
-              borderWidth: 2, borderColor: isDark ? colors.cardBackground : colors.surfaceContainerLowest,
+              borderWidth: 2, borderColor: flat ? colors.background : isDark ? colors.cardBackground : colors.surfaceContainerLowest,
               alignItems: 'center', justifyContent: 'center',
             }}>
               <Ionicons name="mic" size={11} color="#FFFFFF" />
@@ -384,7 +388,7 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
 
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text numberOfLines={2} style={{
-            fontFamily: 'PlayfairDisplay_700Bold',
+            fontFamily: flat ? 'PlayfairDisplay_600SemiBold' : 'PlayfairDisplay_700Bold',
             fontSize: isVerySmallPhone ? 15 : 16,
             lineHeight: isVerySmallPhone ? 20 : 21,
             color: colors.text,
@@ -418,9 +422,9 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             accessibilityRole="button"
             accessibilityLabel={t('story_detail_use_cta', lang)}
-            style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: `${categoryTheme.accent}1A`, marginLeft: 6, flexShrink: 0 }}
+            style={[{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: `${categoryTheme.accent}1A`, marginLeft: 6, flexShrink: 0 }, flat && { width: 44, height: 44, backgroundColor: 'transparent', marginLeft: 0 }]}
           >
-            <Ionicons name="chatbubble-ellipses-outline" size={20} color={categoryTheme.accent} />
+            <Ionicons name="chatbubble-ellipses-outline" size={20} color={flat ? colors.textSecondary : categoryTheme.accent} />
           </TouchableOpacity>
         ) : (
           <Ionicons name="arrow-forward" size={20} color={colors.textSecondary} style={{ marginLeft: 8 }} />

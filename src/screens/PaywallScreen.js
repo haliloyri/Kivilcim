@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, StyleSheet, Pressable, Animated, PanResponder,
-  StatusBar, Linking, Alert, Image, ActivityIndicator, useWindowDimensions
+  View, Text, ScrollView, TouchableOpacity, StyleSheet,
+  StatusBar, Linking, Alert, Image, ActivityIndicator, Platform
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -31,7 +31,7 @@ const HeroSun = ({ color }) => (
     height={130}
     viewBox="0 0 168 130"
     pointerEvents="none"
-    style={{ position: 'absolute', right: -34, top: -30, transform: [{ scaleY: -1 }] }}
+    style={{ position: 'absolute', right: -34, top: -44, transform: [{ scaleY: -1 }] }}
   >
     <Circle cx={96} cy={104} r={84} fill={color} opacity={0.08} />
     <Circle cx={96} cy={104} r={62} fill={color} opacity={0.14} />
@@ -50,7 +50,7 @@ const HeroSun = ({ color }) => (
 // and Apple/Google already return the correct localized amount and currency
 // for the user's storefront. When the store hasn't answered yet (or billing
 // isn't connected) we show a placeholder rather than inventing a number.
-const PLAN_ORDER = ['monthly', 'yearly'];
+const PLAN_ORDER = ['yearly', 'monthly'];
 const DEFAULT_PLAN_ID = 'yearly';
 
 const PLAN_SPECS = {
@@ -77,7 +77,6 @@ const FEATURES = [
 const PaywallScreen = ({ navigation, route }) => {
   const { colors, typography, layout, isDark, lang } = useTheme();
   const insets = useSafeAreaInsets();
-  const { height: windowHeight } = useWindowDimensions();
   const [planId, setPlanId] = useState(DEFAULT_PLAN_ID);
   const [purchaseConfirmed, setPurchaseConfirmed] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -101,11 +100,19 @@ const PaywallScreen = ({ navigation, route }) => {
   const isOneMinuteSummarySource = paywallReason === 'one_minute_summary' || paywallSource === 'story_detail_one_minute_summary';
   const isProfileSource = paywallSource === 'profile_upsell';
   const isStreakFreezeSource = paywallReason === 'streak_freeze' || paywallSource === 'progress_streak_freeze';
+  const isNarrationSource = paywallReason === 'narration_limit';
   const paywallVariant = React.useMemo(() => {
     if (isEarlyTrial) {
       return {
         titleKey: 'paywallEarlyTrialHeroTitle',
         subKey: 'paywallEarlyTrialHeroSub',
+      };
+    }
+
+    if (isNarrationSource) {
+      return {
+        titleKey: 'paywallNarrationHeroTitle',
+        subKey: 'paywallNarrationHeroSub',
       };
     }
 
@@ -155,7 +162,7 @@ const PaywallScreen = ({ navigation, route }) => {
       titleKey: 'paywallTitle',
       subKey: 'paywallSub',
     };
-  }, [isEarlyTrial, isImageCardSource, isLockedStorySource, isOneMinuteSummarySource, isProfileSource, isStorytellerSource, isStreakFreezeSource]);
+  }, [isEarlyTrial, isImageCardSource, isLockedStorySource, isNarrationSource, isOneMinuteSummarySource, isProfileSource, isStorytellerSource, isStreakFreezeSource]);
   const priceUnavailable = t('paywallPriceUnavailable', lang);
 
   // The store's own localized price string ("49,99 €", "$49.99", "₺349") —
@@ -186,7 +193,7 @@ const PaywallScreen = ({ navigation, route }) => {
   const plans = React.useMemo(() => {
     const available = livePackages
       ? PLAN_ORDER.filter((id) => livePackages[id])
-      : ['monthly', 'yearly'];
+      : ['yearly', 'monthly'];
 
     return available.map((id) => {
       const spec = PLAN_SPECS[id];
@@ -221,8 +228,9 @@ const PaywallScreen = ({ navigation, route }) => {
 
   // Store-payment and restore reassurance belong on every build — they describe
   // how the purchase works, not whether this build can take one.
+  const store = Platform.OS === 'ios' ? 'App Store' : 'Google Play';
   const trustPoints = [
-    { icon: 'lock-closed-outline', text: t('paywallTrust2', lang) },
+    { icon: 'lock-closed-outline', text: t('paywallTrust2', lang, { store }) },
     { icon: 'refresh-outline', text: t('paywallTrust3', lang) },
   ];
 
@@ -234,6 +242,7 @@ const PaywallScreen = ({ navigation, route }) => {
   // Promise a trial only when the store has a free intro offer on this plan, the
   // user is still eligible for it, and its length matches the copy (7 days).
   const showsTrial = billingLive && trialPlans[selectedPlan?.id]?.days === TRIAL_COPY_DAYS;
+  const ctaKey = selectedPlan?.id === 'yearly' ? 'paywallTrialCta' : 'subscribe';
   const trialBadge = showsTrial
     ? t('paywallTrialBadge', lang).replace('{{price}}', selectedPlan?.price || priceUnavailable)
     : null;
@@ -397,70 +406,27 @@ const PaywallScreen = ({ navigation, route }) => {
     }
   };
 
-  // Bottom sheet: slides up on mount, closes by backdrop tap, close button or
-  // a drag down on the grab zone. All paths go through closeSheet.
-  const slide = useRef(new Animated.Value(windowHeight)).current;
-  const closingRef = useRef(false);
-
-  useEffect(() => {
-    Animated.timing(slide, { toValue: 0, duration: 260, useNativeDriver: true }).start();
-  }, [slide]);
-
-  const closeSheet = React.useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    Animated.timing(slide, { toValue: windowHeight, duration: 200, useNativeDriver: true })
-      .start(() => navigation.goBack());
-  }, [slide, windowHeight, navigation]);
-
-  const panResponder = React.useMemo(() => PanResponder.create({
-    onMoveShouldSetPanResponder: (_, g) => g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
-    onPanResponderMove: (_, g) => { if (g.dy > 0) slide.setValue(g.dy); },
-    onPanResponderRelease: (_, g) => {
-      if (g.dy > 110 || g.vy > 0.9) {
-        closeSheet();
-      } else {
-        Animated.spring(slide, { toValue: 0, useNativeDriver: true, bounciness: 0 }).start();
-      }
-    },
-    onPanResponderTerminate: () => {
-      Animated.spring(slide, { toValue: 0, useNativeDriver: true, bounciness: 0 }).start();
-    },
-  }), [slide, closeSheet]);
+  // Full-screen route: every dismissal path goes through here.
+  const handleClose = React.useCallback(() => {
+    if (navigation.canGoBack()) navigation.goBack();
+  }, [navigation]);
 
   const gutter = 20;
 
   const styles = StyleSheet.create({
     root: {
       flex: 1,
-      justifyContent: 'flex-end',
-    },
-    backdrop: {
-      ...StyleSheet.absoluteFillObject,
-      backgroundColor: colors.modalOverlay,
-    },
-    sheet: {
-      maxHeight: '92%',
       backgroundColor: colors.background,
-      borderTopLeftRadius: 28,
-      borderTopRightRadius: 28,
-      overflow: 'hidden',
-    },
-    handle: {
-      alignSelf: 'center',
-      width: 40,
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: colors.border,
-      marginTop: 10,
     },
     topBar: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: gutter,
-      paddingTop: 6,
-      paddingBottom: 4,
+      paddingTop: insets.top + 8,
+      paddingBottom: 8,
+      borderBottomWidth: layout.borderWidth,
+      borderBottomColor: colors.border,
     },
     brandRow: {
       flexDirection: 'row',
@@ -473,8 +439,8 @@ const PaywallScreen = ({ navigation, route }) => {
     },
     brandName: {
       fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 18,
-      color: colors.text,
+      fontSize: 22,
+      color: colors.primaryText,
     },
     closeBtn: {
       width: 44,
@@ -486,201 +452,161 @@ const PaywallScreen = ({ navigation, route }) => {
       borderWidth: layout.borderWidth,
       borderColor: colors.border,
     },
+    scrollContent: {
+      paddingTop: 20,
+      paddingBottom: Math.max(insets.bottom, 12) + 12,
+    },
+    // Boxless editorial hero: text straight on the paper, amber rule on the left.
     hero: {
       marginHorizontal: gutter,
-      marginTop: 6,
-      paddingHorizontal: 18,
-      paddingTop: 20,
-      paddingBottom: 18,
-      borderRadius: layout.radius.card,
-      backgroundColor: colors.heroSurface,
-      borderWidth: layout.borderWidth,
-      borderColor: colors.heroBorder,
+      paddingLeft: 14,
+      paddingRight: 8,
+      borderLeftWidth: 3,
+      borderLeftColor: colors.dawn,
+      minHeight: 96,
+      justifyContent: 'center',
       overflow: 'hidden',
     },
     heroEyebrow: {
       fontFamily: 'Inter_600SemiBold',
-      fontSize: 11.5,
-      letterSpacing: 1.2,
+      fontSize: 11,
+      letterSpacing: 0.9,
       textTransform: 'uppercase',
-      color: colors.dawn,
+      color: colors.dawnText,
     },
     heroTitle: {
       fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 24,
-      lineHeight: 29,
-      color: HERO_TEXT,
-      marginTop: 8,
-      maxWidth: '78%',
+      fontSize: 27,
+      lineHeight: 33,
+      color: colors.primaryText,
+      marginTop: 6,
+      maxWidth: '80%',
     },
     heroSub: {
       fontFamily: 'Inter_400Regular',
-      fontSize: 14,
-      lineHeight: 20,
-      color: HERO_TEXT_SOFT,
+      fontSize: 14.5,
+      lineHeight: 21,
+      color: colors.text,
       marginTop: 8,
     },
     features: {
-      marginHorizontal: gutter + 2,
-      marginTop: 16,
-      gap: 10,
+      marginHorizontal: gutter,
+      marginTop: 20,
+      gap: 12,
     },
     featureRow: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,
-    },
-    featureIcon: {
-      width: 28,
-      height: 28,
-      borderRadius: 9,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.primaryContainer,
+      paddingLeft: 10,
+      borderLeftWidth: 2,
+      borderLeftColor: colors.dawn,
+      minHeight: 28,
     },
     featureText: {
       flex: 1,
       fontFamily: 'Inter_400Regular',
-      fontSize: 14.5,
-      lineHeight: 20,
+      fontSize: 15,
+      lineHeight: 21,
       color: colors.text,
     },
-    plansRow: {
-      flexDirection: 'row',
-      gap: 10,
+    plans: {
       marginHorizontal: gutter,
-      marginTop: 22,
+      marginTop: 28,
+      gap: 12,
     },
     planCard: {
-      flex: 1,
-      minWidth: 0,
+      flexDirection: 'row',
       alignItems: 'center',
-      paddingTop: 26,
-      paddingBottom: 14,
-      paddingHorizontal: 10,
-      borderRadius: 18,
+      minHeight: 76,
+      paddingVertical: 14,
+      paddingHorizontal: 16,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: colors.border,
       backgroundColor: colors.cardBackground,
+      gap: 12,
     },
     planCardSelected: {
       borderWidth: 2,
-      borderColor: colors.primary,
-      backgroundColor: colors.primaryContainer,
-      paddingTop: 25,
-      paddingBottom: 13,
-      paddingHorizontal: 9,
+      borderColor: colors.dawn,
+      paddingVertical: 13,
+      paddingHorizontal: 15,
     },
-    planRadio: {
-      position: 'absolute',
-      top: 10,
-      right: 10,
-      width: 18,
-      height: 18,
-      borderRadius: 9,
-      borderWidth: 1.5,
-      borderColor: colors.mutedText,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    planRadioSelected: {
-      borderColor: colors.primary,
-    },
-    planRadioDot: {
-      width: 8,
-      height: 8,
-      borderRadius: 4,
-      backgroundColor: colors.primary,
-    },
-    popularBadge: {
-      position: 'absolute',
-      top: -11,
-      alignSelf: 'center',
-      backgroundColor: colors.primary,
-      borderRadius: 12,
-      paddingHorizontal: 10,
-      paddingVertical: 4,
-    },
-    popularText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 11.5,
-      color: colors.onPrimary,
+    planInfo: {
+      flex: 1,
+      minWidth: 0,
     },
     planName: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 13.5,
-      color: colors.textSecondary,
-    },
-    planPrice: {
-      fontFamily: 'PlayfairDisplay_600SemiBold',
-      fontSize: 24,
-      color: colors.text,
-      marginTop: 4,
-    },
-    planPer: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12,
-      color: colors.textSecondary,
-      marginTop: 2,
+      fontFamily: 'PlayfairDisplay_700Bold',
+      fontSize: 17,
+      color: colors.primaryText,
     },
     planEffectivePrice: {
       fontFamily: 'Inter_600SemiBold',
       fontSize: 12.5,
       lineHeight: 17,
-      color: colors.primaryText,
-      marginTop: 6,
-      textAlign: 'center',
+      color: colors.dawnText,
+      marginTop: 3,
     },
     planSave: {
       fontFamily: 'Inter_600SemiBold',
       fontSize: 12.5,
-      color: colors.success,
-      marginTop: 4,
+      color: colors.dawnText,
+      marginTop: 2,
     },
-    buy: {
-      marginTop: 18,
-      paddingHorizontal: gutter,
+    planTrial: {
+      fontFamily: 'Inter_400Regular',
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: colors.primaryText,
+      marginTop: 2,
     },
-    ctaBtn: {
-      height: 56,
-      borderRadius: 16,
+    planPriceBlock: {
+      alignItems: 'flex-end',
+    },
+    planPrice: {
+      fontFamily: 'Inter_700Bold',
+      fontSize: 19,
+      color: colors.primaryText,
+    },
+    planPer: {
+      fontFamily: 'Inter_400Regular',
+      fontSize: 12.5,
+      color: colors.textSecondary,
+      marginTop: 1,
+    },
+    planRadio: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      borderWidth: 1.5,
+      borderColor: colors.border,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    planRadioSelected: {
+      borderColor: colors.dawn,
+    },
+    planRadioDot: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
       backgroundColor: colors.dawn,
-      shadowColor: colors.dawn,
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.4,
-      shadowRadius: 10,
-      elevation: 4,
     },
-    ctaText: {
+    popularBadge: {
+      position: 'absolute',
+      top: -11,
+      left: 14,
+      backgroundColor: colors.dawn,
+      borderRadius: 12,
+      paddingHorizontal: 10,
+      paddingVertical: 3,
+    },
+    popularText: {
       fontFamily: 'Inter_600SemiBold',
-      fontSize: 17,
+      fontSize: 11.5,
       color: DAWN_CTA_INK,
-    },
-    trialBadgeText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 13.5,
-      color: colors.primaryText,
-      textAlign: 'center',
-      marginTop: 8,
-    },
-    trialInfoText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 12.5,
-      lineHeight: 18,
-      color: colors.primaryText,
-      textAlign: 'center',
-      marginTop: 8,
-    },
-    disclosureText: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 11,
-      lineHeight: 16,
-      color: colors.textSecondary,
-      textAlign: 'center',
-      marginHorizontal: gutter + 4,
-      marginTop: 10,
     },
     trustWrap: {
       marginHorizontal: gutter + 2,
@@ -708,16 +634,57 @@ const PaywallScreen = ({ navigation, route }) => {
       marginHorizontal: gutter,
       marginTop: 12,
     },
+    // Pinned under the scroll: CTA, trial note, renewal terms, links.
+    buy: {
+      paddingHorizontal: gutter,
+      marginTop: 20,
+    },
+    ctaBtn: {
+      height: 56,
+      borderRadius: 14,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.dawn,
+    },
+    ctaText: {
+      fontFamily: 'Inter_700Bold',
+      fontSize: 16,
+      color: DAWN_CTA_INK,
+    },
+    trialBadgeText: {
+      fontFamily: 'Inter_600SemiBold',
+      fontSize: 13,
+      color: colors.primaryText,
+      textAlign: 'center',
+      marginTop: 8,
+    },
+    trialInfoText: {
+      fontFamily: 'Inter_500Medium',
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.primaryText,
+      textAlign: 'center',
+      marginTop: 8,
+    },
+    disclosureText: {
+      fontFamily: 'Inter_400Regular',
+      fontSize: 10.5,
+      lineHeight: 15,
+      color: colors.textSecondary,
+      textAlign: 'center',
+      marginHorizontal: gutter + 4,
+      marginTop: 8,
+    },
     footerRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'center',
       alignItems: 'center',
       paddingHorizontal: gutter,
-      marginTop: 4,
+      marginTop: 2,
     },
     footerLink: {
-      minHeight: 44,
+      minHeight: 40,
       justifyContent: 'center',
       paddingHorizontal: 10,
     },
@@ -729,17 +696,17 @@ const PaywallScreen = ({ navigation, route }) => {
     },
     restoreText: {
       fontFamily: 'Inter_600SemiBold',
-      fontSize: 13,
+      fontSize: 12.5,
       color: colors.primaryText,
       textDecorationLine: 'underline',
     },
     successCard: {
       borderWidth: 1,
       borderColor: `${colors.primary}66`,
-      borderRadius: 18,
+      borderRadius: 16,
       backgroundColor: colors.primaryContainer,
-      padding: 16,
-      marginBottom: 12,
+      padding: 14,
+      marginBottom: 10,
       alignItems: 'center',
       gap: 4,
     },
@@ -760,171 +727,167 @@ const PaywallScreen = ({ navigation, route }) => {
   return (
     <View style={styles.root}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
-      {/* Dimmed backdrop — tap to dismiss */}
-      <Pressable
-        style={styles.backdrop}
-        onPress={closeSheet}
-        accessibilityRole="button"
-        accessibilityLabel={t('close', lang)}
-      />
 
-      <Animated.View style={[styles.sheet, { transform: [{ translateY: slide }] }]}>
-        {/* Grab zone: handle + top bar. Drag down to dismiss. */}
-        <View {...panResponder.panHandlers}>
-          <View style={styles.handle} />
-          <View style={styles.topBar}>
-            <View style={styles.brandRow} accessibilityRole="image" accessibilityLabel="Albor">
-              <Image source={getLogo(isDark)} style={styles.brandLogo} resizeMode="contain" />
-              <Text style={styles.brandName}>Albor</Text>
-            </View>
-            <TouchableOpacity
-              onPress={closeSheet}
-              style={styles.closeBtn}
-              hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}
-              accessibilityRole="button"
-              accessibilityLabel={t('close', lang)}
-            >
-              <Ionicons name="close" size={20} color={colors.textSecondary} />
-            </TouchableOpacity>
-          </View>
+      <View style={styles.topBar}>
+        <View style={styles.brandRow} accessibilityRole="image" accessibilityLabel="Albor">
+          <Image source={getLogo(isDark)} style={styles.brandLogo} resizeMode="contain" />
+          <Text style={styles.brandName}>Albor</Text>
+        </View>
+        <TouchableOpacity
+          onPress={handleClose}
+          style={styles.closeBtn}
+          hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}
+          accessibilityRole="button"
+          accessibilityLabel={t('close', lang)}
+        >
+          <Ionicons name="close" size={20} color={colors.primaryText} />
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <View style={styles.hero}>
+          {/* Albi replaces the sun at the two moments that are about the reader,
+              not the offer: first story finished, daily quota used up. */}
+          {isEarlyTrial || isFreeLimitReached ? (
+            <Albi
+              pose={isEarlyTrial ? 'hedef_tamam' : 'kota_doldu'}
+              size={64}
+              disc
+              style={{ position: 'absolute', right: 0, top: 0 }}
+            />
+          ) : (
+            <HeroSun color={colors.dawn} />
+          )}
+          <Text style={styles.heroEyebrow}>{t('paywallEyebrow', lang)}</Text>
+          <Text style={styles.heroTitle} accessibilityRole="header">{t(heroTitleKey, lang)}</Text>
+          <Text style={styles.heroSub}>{t(heroSubKey, lang)}</Text>
         </View>
 
-        <ScrollView
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 12) + 12 }}
-        >
-          <View style={styles.hero}>
-            {/* Albi replaces the sun at the two moments that are about the reader,
-                not the offer: first story finished, daily quota used up. */}
-            {isEarlyTrial || isFreeLimitReached ? (
-              <Albi
-                pose={isEarlyTrial ? 'hedef_tamam' : 'kota_doldu'}
-                size={64}
-                disc
-                style={{ position: 'absolute', right: 12, top: 12 }}
-              />
-            ) : (
-              <HeroSun color={colors.dawn} />
-            )}
-            <Text style={styles.heroEyebrow}>{t('paywallEyebrow', lang)}</Text>
-            <Text style={styles.heroTitle} accessibilityRole="header">{t(heroTitleKey, lang)}</Text>
-            <Text style={styles.heroSub}>{t(heroSubKey, lang)}</Text>
-          </View>
+        <View style={styles.features}>
+          {FEATURES.map((f) => (
+            <View key={f.key} style={styles.featureRow}>
+              <Ionicons name={f.icon} size={20} color={colors.primaryText} />
+              <Text style={styles.featureText}>{t(f.key, lang)}</Text>
+            </View>
+          ))}
+        </View>
 
-          <View style={styles.features}>
-            {FEATURES.map((f) => (
-              <View key={f.key} style={styles.featureRow}>
-                <View style={styles.featureIcon}>
-                  <Ionicons name={f.icon} size={16} color={colors.primaryText} />
-                </View>
-                <Text style={styles.featureText}>{t(f.key, lang)}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.plansRow}>
-            {plans.map((p) => {
-              const selected = planId === p.id;
-              return (
-                <TouchableOpacity
-                  key={p.id}
-                  style={[styles.planCard, selected && styles.planCardSelected]}
-                  onPress={() => handleSelectPlan(p.id)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${p.name} ${p.price}${p.per}`}
-                  accessibilityState={{ selected }}
-                >
-                  {p.popular && (
-                    <View style={styles.popularBadge}>
-                      <Text style={styles.popularText}>{p.badge || t('popular', lang)}</Text>
-                    </View>
-                  )}
-                  <View style={[styles.planRadio, selected && styles.planRadioSelected]}>
-                    {selected && <View style={styles.planRadioDot} />}
+        <View style={styles.plans} accessibilityRole="radiogroup">
+          {plans.map((p) => {
+            const selected = planId === p.id;
+            return (
+              <TouchableOpacity
+                key={p.id}
+                style={[styles.planCard, selected && styles.planCardSelected]}
+                onPress={() => handleSelectPlan(p.id)}
+                activeOpacity={0.8}
+                accessibilityRole="radio"
+                accessibilityLabel={`${p.name} ${p.price}${p.per}`}
+                accessibilityState={{ selected, checked: selected }}
+              >
+                {p.popular && (
+                  <View style={styles.popularBadge}>
+                    <Text style={styles.popularText}>{p.badge || t('popular', lang)}</Text>
                   </View>
+                )}
+                <View style={styles.planInfo}>
                   <Text style={styles.planName}>{p.name}</Text>
-                  <Text style={styles.planPrice}>{p.price}</Text>
-                  <Text style={styles.planPer}>{p.per}</Text>
                   {p.effectivePrice && <Text style={styles.planEffectivePrice}>{p.effectivePrice}</Text>}
                   {p.save && <Text style={styles.planSave}>{p.save}</Text>}
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+                  {billingLive && trialPlans[p.id]?.days === TRIAL_COPY_DAYS && (
+                    <Text style={styles.planTrial}>{t('paywallTrialPlanNote', lang)}</Text>
+                  )}
+                </View>
+                <View style={styles.planPriceBlock}>
+                  <Text style={styles.planPrice}>{p.price}</Text>
+                  <Text style={styles.planPer}>{p.per}</Text>
+                </View>
+                <View style={[styles.planRadio, selected && styles.planRadioSelected]}>
+                  {selected && <View style={styles.planRadioDot} />}
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
 
-          <View style={styles.buy}>
-            {purchaseConfirmed && (
-              <View style={styles.successCard} accessibilityRole="summary">
-                <Text style={styles.successTitle}>{t('paywallPurchaseSuccessTitle', lang)}</Text>
-                <Text style={styles.successSub}>{t('paywallPurchaseSuccessSub', lang)}</Text>
-              </View>
-            )}
 
-            <TouchableOpacity
-              style={[styles.ctaBtn, isProcessing && { opacity: 0.6 }]}
-              onPress={purchaseConfirmed ? closeSheet : handlePurchase}
-              disabled={isProcessing}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: isProcessing, busy: isProcessing }}
-              accessibilityLabel={purchaseConfirmed ? t('paywallContinueCta', lang) : t('subscribe', lang)}
-            >
-              {isProcessing ? (
-                <ActivityIndicator color={DAWN_CTA_INK} />
-              ) : (
-                <Text style={styles.ctaText}>{t(purchaseConfirmed ? 'paywallContinueCta' : 'subscribe', lang)}</Text>
-              )}
-            </TouchableOpacity>
-
-            {trialBadge && !purchaseConfirmed && (
-              <Text style={styles.trialBadgeText}>{trialBadge}</Text>
-            )}
-            {!trialBadge && billingLive && !purchaseConfirmed && (
-              <Text style={styles.trialInfoText}>{t('paywallTrialAvailability', lang)}</Text>
-            )}
-          </View>
-
-          {billingLive && !purchaseConfirmed && (
-            <Text style={styles.disclosureText}>{autoRenewDisclosure}</Text>
+        <View style={styles.buy}>
+          {purchaseConfirmed && (
+            <View style={styles.successCard} accessibilityRole="summary">
+              <Text style={styles.successTitle}>{t('paywallPurchaseSuccessTitle', lang)}</Text>
+              <Text style={styles.successSub}>{t('paywallPurchaseSuccessSub', lang)}</Text>
+            </View>
           )}
 
-          <View style={styles.trustWrap}>
-            {trustPoints.map((item) => (
-              <View key={item.icon} style={styles.trustRow}>
-                <Ionicons name={item.icon} size={15} color={colors.primaryText} style={{ marginTop: 1 }} />
-                <Text style={styles.trustText}>{item.text}</Text>
-              </View>
-            ))}
-          </View>
+          <TouchableOpacity
+            style={[styles.ctaBtn, isProcessing && { opacity: 0.6 }]}
+            onPress={purchaseConfirmed ? handleClose : handlePurchase}
+            disabled={isProcessing}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: isProcessing, busy: isProcessing }}
+            accessibilityLabel={purchaseConfirmed ? t('paywallContinueCta', lang) : t(ctaKey, lang)}
+          >
+            {isProcessing ? (
+              <ActivityIndicator color={DAWN_CTA_INK} />
+            ) : (
+              <Text style={styles.ctaText}>{t(purchaseConfirmed ? 'paywallContinueCta' : ctaKey, lang)}</Text>
+            )}
+          </TouchableOpacity>
 
-          <Text style={styles.refundText}>{t('paywallRefundText', lang)}</Text>
+          {trialBadge && !purchaseConfirmed && (
+            <Text style={styles.trialBadgeText}>{trialBadge}</Text>
+          )}
+          {!trialBadge && billingLive && !purchaseConfirmed && (
+            <Text style={styles.trialInfoText}>{t('paywallTrialAvailability', lang)}</Text>
+          )}
+        </View>
 
-          <View style={styles.footerRow}>
+        {billingLive && !purchaseConfirmed && (
+          <Text style={styles.disclosureText}>{autoRenewDisclosure}</Text>
+        )}
+
+        <View style={styles.footerRow}>
+          <TouchableOpacity
+            style={styles.footerLink}
+            onPress={handleRestorePress}
+            disabled={isProcessing}
+            accessibilityRole="button"
+            accessibilityLabel={billingLive ? t('paywallRestoreCta', lang) : t('restore', lang)}
+          >
+            <Text style={styles.restoreText}>
+              {billingLive ? t('paywallRestoreCta', lang) : t('restore', lang)}
+            </Text>
+          </TouchableOpacity>
+          {legalLinks.map((item) => (
             <TouchableOpacity
+              key={item.label}
               style={styles.footerLink}
-              onPress={handleRestorePress}
-              disabled={isProcessing}
-              accessibilityRole="button"
-              accessibilityLabel={billingLive ? t('paywallRestoreCta', lang) : t('restore', lang)}
+              onPress={() => openLegalLink(item.url)}
+              accessibilityRole="link"
+              accessibilityLabel={item.label}
             >
-              <Text style={styles.restoreText}>
-                {billingLive ? t('paywallRestoreCta', lang) : t('restore', lang)}
-              </Text>
+              <Text style={styles.footerLinkText}>{item.label}</Text>
             </TouchableOpacity>
-            {legalLinks.map((item) => (
-              <TouchableOpacity
-                key={item.label}
-                style={styles.footerLink}
-                onPress={() => openLegalLink(item.url)}
-                accessibilityRole="link"
-                accessibilityLabel={item.label}
-              >
-                <Text style={styles.footerLinkText}>{item.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView>
-      </Animated.View>
+          ))}
+        </View>
+
+        <View style={styles.trustWrap}>
+          {trustPoints.map((item) => (
+            <View key={item.icon} style={styles.trustRow}>
+              <Ionicons name={item.icon} size={15} color={colors.primaryText} style={{ marginTop: 1 }} />
+              <Text style={styles.trustText}>{item.text}</Text>
+            </View>
+          ))}
+        </View>
+
+        <Text style={styles.refundText}>{t('paywallRefundText', lang, { store })}</Text>
+      </ScrollView>
+
     </View>
   );
 };

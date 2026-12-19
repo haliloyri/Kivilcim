@@ -28,7 +28,15 @@ const SUPABASE_ANON = SB_CONFIG.anonKey ?? '';
 
 const isPlaceholder = (v) => !v || v.startsWith('REPLACE_') || v === '';
 
-export const SUPABASE_LIVE = !isPlaceholder(SUPABASE_URL) && !isPlaceholder(SUPABASE_ANON);
+// `extra.supabase.enabled: false` keeps the app fully offline (no auth, sync or
+// narration lookups) while the real url/key stay in config for a later release.
+const HAS_CREDENTIALS = !isPlaceholder(SUPABASE_URL) && !isPlaceholder(SUPABASE_ANON);
+
+export const SUPABASE_LIVE = SB_CONFIG.enabled !== false && HAS_CREDENTIALS;
+
+// Narration is the one exception to offline mode: the `audio-url` Edge Function
+// only presigns story audio, needs no session and receives no user data.
+export const AUDIO_LOOKUP_LIVE = HAS_CREDENTIALS;
 
 // ─── Client ──────────────────────────────────────────────────────────────────
 
@@ -38,12 +46,38 @@ export const supabase = createClient(
   {
     auth: {
       storage: AsyncStorage,
-      autoRefreshToken: true,
+      // A session left over from an earlier online build must not refresh against the placeholder.
+      autoRefreshToken: SUPABASE_LIVE,
       persistSession: true,
       detectSessionInUrl: false,
     },
   }
 );
+
+/**
+ * Call the `audio-url` Edge Function. Online it goes through the client (with
+ * the user's session); offline it is a plain request authorised by the anon key,
+ * so no auth session is created.
+ * @returns {Promise<{data: object|null, error: Error|null}>}
+ */
+export const invokeAudioUrl = async (body) => {
+  if (SUPABASE_LIVE) return supabase.functions.invoke('audio-url', { body });
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/audio-url`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON,
+        Authorization: `Bearer ${SUPABASE_ANON}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return { data: null, error: new Error(`audio-url ${res.status}`) };
+    return { data: await res.json(), error: null };
+  } catch (error) {
+    return { data: null, error };
+  }
+};
 
 // ─── Auth helpers ─────────────────────────────────────────────────────────────
 

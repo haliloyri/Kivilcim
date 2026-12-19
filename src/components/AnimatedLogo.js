@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View, AccessibilityInfo } from 'react-native';
-import Svg, { Circle, Defs, G, Line, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Stop } from 'react-native-svg';
 
 // Vector version of the Albor mark (book + rising sun), split into layers
 // so each part can be animated independently. The viewBox is centred on the sun
@@ -13,21 +13,9 @@ export const LOGO_BACKGROUND = '#1D4A47';
 // Deprecated alias kept for older imports.
 export const LOGO_NAVY = LOGO_BACKGROUND;
 
-const Glow = () => (
-  <Svg width="100%" height="100%" viewBox={VIEW_BOX}>
-    <Defs>
-      <RadialGradient id="alGlow" cx="512" cy="530" r="320" gradientUnits="userSpaceOnUse">
-        <Stop offset="0" stopColor="#F7B24F" stopOpacity="0.7" />
-        <Stop offset="0.45" stopColor="#E39A45" stopOpacity="0.28" />
-        <Stop offset="1" stopColor="#E39A45" stopOpacity="0" />
-      </RadialGradient>
-    </Defs>
-    <Circle cx="512" cy="530" r="320" fill="url(#alGlow)" />
-  </Svg>
-);
-
-const RAY = '#F0BE72';
-const Rays = () => (
+// Flat dawn gold shared by the sun and its rays.
+const RAY = '#F0C170';
+export const Rays = () => (
   <Svg width="100%" height="100%" viewBox={VIEW_BOX}>
     <G stroke={RAY} strokeLinecap="round">
       <Line x1="512" y1="175" x2="512" y2="400" strokeWidth="8" />
@@ -38,27 +26,12 @@ const Rays = () => (
       <Line x1="216" y1="498" x2="356" y2="528" strokeWidth="7" />
       <Line x1="808" y1="498" x2="668" y2="528" strokeWidth="7" />
     </G>
-    <G fill={RAY}>
-      <Circle cx="330" cy="262" r="5" />
-      <Circle cx="694" cy="262" r="5" />
-      <Circle cx="459" cy="358" r="5" />
-      <Circle cx="565" cy="358" r="5" />
-      <Circle cx="384" cy="442" r="4.5" />
-      <Circle cx="640" cy="442" r="4.5" />
-    </G>
   </Svg>
 );
 
-const Sun = () => (
+export const Sun = () => (
   <Svg width="100%" height="100%" viewBox={VIEW_BOX}>
-    <Defs>
-      <RadialGradient id="alSun" cx="500" cy="495" r="135" gradientUnits="userSpaceOnUse">
-        <Stop offset="0" stopColor="#FFF1CC" />
-        <Stop offset="0.6" stopColor="#FEDC94" />
-        <Stop offset="1" stopColor="#F7B85C" />
-      </RadialGradient>
-    </Defs>
-    <Circle cx="512" cy="540" r="103" fill="url(#alSun)" />
+    <Circle cx="512" cy="540" r="103" fill={RAY} />
   </Svg>
 );
 
@@ -91,13 +64,12 @@ export const Book = () => (
 /**
  * Animated brand mark for the loading screen.
  * Intro: the book is already there (matches the native splash image), the sun
- * rises from behind the pages, the glow blooms and the rays fan out.
- * Then it idles with a slow "breathing" glow/ray shimmer while loading.
+ * rises from behind the pages and the rays fan out.
+ * Then it idles with a slow "breathing" ray shimmer while loading.
  */
 const AnimatedLogo = ({ size = 200 }) => {
   const sunRise = useRef(new Animated.Value(0)).current;
   const raysIn = useRef(new Animated.Value(0)).current;
-  const glowIn = useRef(new Animated.Value(0)).current;
   const breath = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -109,7 +81,6 @@ const AnimatedLogo = ({ size = 200 }) => {
       if (reduceMotion) {
         sunRise.setValue(1);
         raysIn.setValue(1);
-        glowIn.setValue(1);
         return;
       }
       Animated.parallel([
@@ -118,13 +89,6 @@ const AnimatedLogo = ({ size = 200 }) => {
           duration: 1100,
           delay: 150,
           easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-        Animated.timing(glowIn, {
-          toValue: 1,
-          duration: 900,
-          delay: 650,
-          easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         }),
         Animated.timing(raysIn, {
@@ -165,10 +129,9 @@ const AnimatedLogo = ({ size = 200 }) => {
       loop?.stop();
       sunRise.stopAnimation();
       raysIn.stopAnimation();
-      glowIn.stopAnimation();
       breath.stopAnimation();
     };
-  }, [sunRise, raysIn, glowIn, breath]);
+  }, [sunRise, raysIn, breath]);
 
   const unit = size / VB_SIZE;
 
@@ -177,21 +140,6 @@ const AnimatedLogo = ({ size = 200 }) => {
     transform: [
       { translateY: sunRise.interpolate({ inputRange: [0, 1], outputRange: [150 * unit, 0] }) },
       { scale: breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] }) },
-    ],
-  };
-
-  const glowStyle = {
-    opacity: Animated.multiply(
-      glowIn,
-      breath.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }),
-    ),
-    transform: [
-      {
-        scale: Animated.add(
-          glowIn.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }),
-          breath.interpolate({ inputRange: [0, 1], outputRange: [0, 0.1] }),
-        ),
-      },
     ],
   };
 
@@ -212,9 +160,6 @@ const AnimatedLogo = ({ size = 200 }) => {
 
   return (
     <View style={{ width: size, height: size }} accessible={false} pointerEvents="none">
-      <Animated.View style={[StyleSheet.absoluteFill, glowStyle]}>
-        <Glow />
-      </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, raysStyle]}>
         <Rays />
       </Animated.View>

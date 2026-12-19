@@ -1,6 +1,7 @@
 import React from 'react';
 import { AccessibilityInfo, Animated } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
+import { Circle, RadialGradient } from 'react-native-svg';
 import AnimatedLogo from '../AnimatedLogo';
 
 let tree;
@@ -30,6 +31,12 @@ test('starts animations when reduce motion is off', async () => {
   const timing = jest.spyOn(Animated, 'timing');
   await mount({ reduceMotion: false });
   expect(timing).toHaveBeenCalled();
+});
+
+test('draws a flat sun: one circle, no halo, no dots', async () => {
+  await mount();
+  expect(tree.root.findAllByType(Circle)).toHaveLength(1);
+  expect(tree.root.findAllByType(RadialGradient)).toHaveLength(0);
 });
 
 test('unmounting mid-animation does not throw', async () => {

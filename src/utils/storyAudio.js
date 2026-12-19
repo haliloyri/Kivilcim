@@ -1,4 +1,4 @@
-import { supabase, SUPABASE_LIVE } from '../services/supabase';
+import { invokeAudioUrl, AUDIO_LOOKUP_LIVE } from '../services/supabase';
 
 // Narrations live in a private Cloudflare R2 bucket as `<story_id>-<lang>-seslendirme.mp3`.
 // The `audio-url` Edge Function checks the object and returns a short-lived presigned URL.
@@ -22,7 +22,7 @@ const isFresh = (entry) =>
 export const getStoryAudioUrl = async (storyId, lang) => {
   const normalizedId = Number(storyId);
   const normalizedLang = String(lang || '').toLowerCase();
-  if (!SUPABASE_LIVE || !Number.isSafeInteger(normalizedId) || !SUPPORTED_LANGS.has(normalizedLang)) {
+  if (!AUDIO_LOOKUP_LIVE || !Number.isSafeInteger(normalizedId) || !SUPPORTED_LANGS.has(normalizedLang)) {
     return null;
   }
 
@@ -33,9 +33,7 @@ export const getStoryAudioUrl = async (storyId, lang) => {
 
   const request = (async () => {
     try {
-      const { data, error } = await supabase.functions.invoke('audio-url', {
-        body: { storyId: normalizedId, lang: normalizedLang },
-      });
+      const { data, error } = await invokeAudioUrl({ storyId: normalizedId, lang: normalizedLang });
       if (error || !data) throw error || new Error('empty response');
 
       if (data.available && data.url) {

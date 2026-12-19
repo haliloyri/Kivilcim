@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
+import { HOME_PALETTE } from '../../theme/theme';
 import { toUpperFor } from '../../utils/locale';
 import { parseInline } from '../../utils/storyMarkup';
 
@@ -66,8 +67,7 @@ const UseCaseCard = ({ seg, styles, actionColor, fontSize, lineSpacing, lang, on
  * @param {string}   props.lang
  * @param {(seg:object) => React.ReactNode} [props.renderLessonFooter]
  * @param {(seg:object) => void} [props.onTryUseCase]
- * @param {number}   [props.adSlotIndex]   segment the ad is drawn right before (-1: none)
- * @param {() => React.ReactNode} [props.renderAdSlot]
+ * @param {boolean}  [props.carded]        drawn inside a reader card: no frames of its own
  */
 const StoryBody = ({
   segments,
@@ -77,8 +77,7 @@ const StoryBody = ({
   lang,
   renderLessonFooter,
   onTryUseCase,
-  adSlotIndex = -1,
-  renderAdSlot,
+  carded = false,
 }) => {
   const { colors, isDark } = useTheme();
   const accent = categoryTheme?.accent || colors.primary;
@@ -86,6 +85,7 @@ const StoryBody = ({
   const border = categoryTheme?.borderColor || colors.border;
   const tint = categoryTheme?.backgroundColor || (isDark ? colors.backgroundDark : colors.background);
   const styles = makeStyles(colors, isDark);
+  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const lh = (size, k = lineSpacing) => Math.round(size * k);
   // Cards to say to someone live on the conversation screen; only personal
   // ('self') cards stay on the reading page.
@@ -126,7 +126,7 @@ const StoryBody = ({
                 style={[
                   styles.body,
                   { fontSize, lineHeight: lh(fontSize) },
-                  seg.section === 'open' && [styles.openText, { borderLeftColor: accent }],
+                  seg.section === 'open' && !carded && [styles.openText, { borderLeftColor: accent }],
                 ]}
                 boldStyle={styles.bold}
               />
@@ -144,6 +144,18 @@ const StoryBody = ({
             );
 
           case 'highlight':
+            if (carded) {
+              return (
+                <View key={key} style={[styles.insight, { backgroundColor: palette.background, borderColor: palette.border }]}>
+                  <Ionicons name="search" size={18} color={palette.petrol} style={styles.insightIcon} />
+                  <RichText
+                    text={seg.content}
+                    style={[styles.insightText, { fontSize, lineHeight: lh(fontSize) }]}
+                    boldStyle={styles.bold}
+                  />
+                </View>
+              );
+            }
             return (
               <View key={key} style={[styles.highlight, { borderLeftColor: accent }]}>
                 <RichText
@@ -168,11 +180,13 @@ const StoryBody = ({
 
           case 'lesson':
             return (
-              <View key={key} style={styles.lessonCard}>
+              <View key={key} style={carded ? styles.lessonPlain : styles.lessonCard}>
                 <View style={styles.lessonHead}>
-                  <View style={[styles.lessonBadge, { backgroundColor: tint }]}>
-                    <Text style={[styles.lessonBadgeText, { color: textAccent }]}>{seg.index}</Text>
-                  </View>
+                  {carded ? null : (
+                    <View style={[styles.lessonBadge, { backgroundColor: tint }]}>
+                      <Text style={[styles.lessonBadgeText, { color: textAccent }]}>{seg.index}</Text>
+                    </View>
+                  )}
                   {seg.title ? (
                     <Text style={[styles.lessonTitle, { fontSize: fontSize + 1, lineHeight: lh(fontSize + 1, 1.4) }]}>
                       {seg.title}
@@ -251,11 +265,7 @@ const StoryBody = ({
 
   return (
     <View>
-      {segments.map((seg, idx) => {
-        const node = renderSegment(seg, idx);
-        if (idx !== adSlotIndex || !renderAdSlot) return node;
-        return <React.Fragment key={`ad-${idx}`}>{renderAdSlot()}{node}</React.Fragment>;
-      })}
+      {segments.map(renderSegment)}
     </View>
   );
 };
@@ -310,6 +320,22 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     fontFamily: 'Inter_500Medium',
     color: colors.text,
   },
+  insight: {
+    flexDirection: 'row',
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 16,
+  },
+  insightIcon: {
+    marginTop: 4,
+  },
+  insightText: {
+    flex: 1,
+    fontFamily: 'Inter_500Medium',
+    color: colors.text,
+  },
   bulletRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -332,6 +358,9 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     backgroundColor: colors.cardBackground,
     padding: 16,
     marginBottom: 12,
+  },
+  lessonPlain: {
+    marginBottom: 16,
   },
   lessonHead: {
     flexDirection: 'row',

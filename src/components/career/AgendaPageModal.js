@@ -13,7 +13,7 @@ import { buildAgendaPageShare } from '../../utils/careerShare';
 import { toLocalDay } from '../../utils/localDate';
 import { getTakeawayText } from '../../utils/storyMarkup';
 import BadgeShareSheet from '../BadgeShareSheet';
-import { CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../CelebrationCard';
+import { CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../cards/CelebrationCard';
 
 const BLOCKER_KEY = 'agenda_page';
 

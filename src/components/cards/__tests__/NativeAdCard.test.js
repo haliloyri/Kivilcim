@@ -1,8 +1,8 @@
-jest.mock('../../context/ThemeContext', () => ({
-  useTheme: () => ({ colors: require('../../theme/theme').colors.light, isDark: false }),
+jest.mock('../../../context/ThemeContext', () => ({
+  useTheme: () => ({ colors: require('../../../theme/theme').colors.light, isDark: false }),
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Icon' }));
-jest.mock('../../utils/ads', () => {
+jest.mock('../../../utils/ads', () => {
   const React = require('react');
   const passthrough = ({ children }) => React.createElement(React.Fragment, null, children);
   return {
@@ -20,7 +20,7 @@ import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import NativeAdCard from '../NativeAdCard';
-import { loadNativeAd, NativeAdView, NativeMediaView } from '../../utils/ads';
+import { loadNativeAd, NativeAdView, NativeMediaView } from '../../../utils/ads';
 
 const makeAd = () => ({
   headline: 'Örnek reklam',

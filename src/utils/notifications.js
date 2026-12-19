@@ -4,7 +4,7 @@ import Constants from 'expo-constants';
 import { getReadHistory } from '../db/db';
 import { t } from '../locales/i18n';
 import { ANALYTICS_EVENTS, trackEvent } from './analytics';
-import { upsertPushToken, removePushToken } from '../services/supabase';
+import { SUPABASE_LIVE, upsertPushToken, removePushToken } from '../services/supabase';
 import { getNotificationAttachments, clearNotificationImageCache } from './notificationImages';
 
 export const WEEKLY_RECAP_NOTIFICATION_TYPE = 'weekly_recap';
@@ -518,6 +518,8 @@ export async function getScheduledNotifications() {
  * @returns {string|null} The Expo push token, or null if unavailable
  */
 export async function registerAndSavePushToken(userId = null) {
+  // Offline build: no server stores the token, so do not hand it to Expo either.
+  if (!SUPABASE_LIVE) return null;
   try {
     // Push notifications only work on physical devices
     const isDevice = Constants.isDevice ?? !Constants.expoGoConfig;

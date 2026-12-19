@@ -13,7 +13,7 @@ import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import HomeAgendaCard from '../HomeAgendaCard';
-import StoryCover from '../StoryCover';
+import StoryCover from '../../home/StoryCover';
 import { t } from '../../../locales/i18n';
 import { toUpperFor } from '../../../utils/locale';
 

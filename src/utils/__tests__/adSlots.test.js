@@ -1,4 +1,4 @@
-import { insertAdSlots, isAdSlot, pickReaderAdIndex } from '../adSlots';
+import { insertAdSlots, isAdSlot } from '../adSlots';
 
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const slot = (n) => ({ adSlot: true, key: `ad-${n}` });
@@ -37,38 +37,5 @@ describe('isAdSlot', () => {
     expect(isAdSlot(7)).toBe(false);
     expect(isAdSlot({ story_id: 'a' })).toBe(false);
     expect(isAdSlot(undefined)).toBe(false);
-  });
-});
-
-describe('pickReaderAdIndex', () => {
-  const text = { type: 'text' };
-  const section = (name) => ({ type: 'section', section: name });
-
-  it('picks the heading closest to the middle', () => {
-    const segments = [
-      section('story'), text, text, text,
-      section('lessons'), { type: 'lesson' }, { type: 'lesson' },
-      section('reflect'), text, text,
-    ];
-    expect(pickReaderAdIndex(segments)).toBe(4);
-  });
-
-  it('ignores open and use sections', () => {
-    const segments = [section('open'), text, section('use'), text, text, section('story'), text, text];
-    expect(pickReaderAdIndex(segments)).toBe(5);
-  });
-
-  it('ignores headings before index 2', () => {
-    expect(pickReaderAdIndex([text, section('story'), text, text, text, text])).toBe(-1);
-  });
-
-  it('returns -1 with no eligible heading', () => {
-    expect(pickReaderAdIndex([])).toBe(-1);
-    expect(pickReaderAdIndex([text, text, text])).toBe(-1);
-  });
-
-  it('prefers the earlier heading on a tie', () => {
-    const segments = [text, text, text, section('story'), text, section('lessons'), text, text];
-    expect(pickReaderAdIndex(segments)).toBe(3);
   });
 });

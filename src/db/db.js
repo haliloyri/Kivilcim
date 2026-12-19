@@ -1,6 +1,7 @@
 import * as SQLite from 'expo-sqlite'
 import * as FileSystem from 'expo-file-system/legacy';
 import { Asset } from 'expo-asset';
+import { storyCaseFields } from '../utils/storyCaseFields';
 
 const ONE_MINUTE_SUMMARY_SEED = require('../../assets/one-minute-summaries.json');
 
@@ -45,7 +46,11 @@ export const waitForData = () => _dataReadyPromise;
 //  on the next app launch. This deletes the old DB
 //  and copies the fresh one from assets/albor.db.
 // ──────────────────────────────────────────────────────
-const DB_VERSION = 624; // 624: viral_score (İngilizce metinden puanlandı, tüm diller) - ana ekran sıralaması
+const DB_VERSION = 628; // 628: Leicester City (2409), Michael Jordan (2410) vaka hikâyeleri
+// 627: 7 vaka hikâyesi (2402-2408): Netflix, Nokia, Apollo 13, Churchill, Beatles, Disney, Toy Story 2
+// 626: Kodak (2401) 1 dakikalık özet, 4 dil
+// 625: vaka hikâyeleri - stories.is_case, brand_tags, sources (Kodak pilotu)
+// 624: viral_score (İngilizce metinden puanlandı, tüm diller) - ana ekran sıralaması
 const DB_VERSION_KEY = 'db_version';
 
 const getVersionFilePath = () =>
@@ -220,6 +225,23 @@ const migrateStoryVersion = async (db) => {
   }
 
   await db.execAsync(`UPDATE stories SET version = 1 WHERE version IS NULL;`);
+};
+
+// Case stories: background-only flag and brand tags, plus the sources shown on
+// the detail screen. Queries select these columns, so they must exist even on
+// a bundled DB built before the case pipeline.
+const migrateStoryCaseFields = async (db) => {
+  const columns = await db.getAllAsync(`PRAGMA table_info(stories)`);
+  const names = new Set(columns.map((column) => column.name));
+  if (!names.has('is_case')) {
+    await db.execAsync(`ALTER TABLE stories ADD COLUMN is_case INTEGER NOT NULL DEFAULT 0;`);
+  }
+  if (!names.has('brand_tags')) {
+    await db.execAsync(`ALTER TABLE stories ADD COLUMN brand_tags TEXT;`);
+  }
+  if (!names.has('sources')) {
+    await db.execAsync(`ALTER TABLE stories ADD COLUMN sources TEXT;`);
+  }
 };
 
 // is_active: all stories are active; the profile collection selection filters.
@@ -442,6 +464,8 @@ export const initDb = async () => {
 
     await migrateStoryActive(db);
 
+    await migrateStoryCaseFields(db);
+
     await ensureStoryConversationVariants(db);
 
     await populateCategoryMappings(db);
@@ -488,6 +512,9 @@ export const getStoriesForLang = async (lang = 'tr') => {
       COALESCE(s.version, 1) AS version,
       b.id AS source_book_id,
       b.author,
+      COALESCE(s.is_case, 0) AS is_case,
+      s.brand_tags,
+      s.sources,
       b.publish_year AS publishDate,
       COALESCE(s.current_read_minutes, 1) AS min,
       s.viral_score,
@@ -511,6 +538,7 @@ export const getStoriesForLang = async (lang = 'tr') => {
       CASE WHEN NULLIF(scv.punchline, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_punchline_localized,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
+      CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
       COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw
@@ -535,6 +563,7 @@ export const getStoriesForLang = async (lang = 'tr') => {
 
   return rows.map(r => ({
     ...cleanStoryCategoryFields(r),
+    ...storyCaseFields(r),
     story_id: String(r.id),
     title: r.title || '',
     body: r.body || '',
@@ -554,6 +583,9 @@ export const getStoryByLang = async (storyId, lang = 'tr') => {
       COALESCE(s.version, 1) AS version,
       b.id AS source_book_id,
       b.author,
+      COALESCE(s.is_case, 0) AS is_case,
+      s.brand_tags,
+      s.sources,
       b.publish_year AS publishDate,
       COALESCE(s.current_read_minutes, 1) AS min,
       COALESCE(s.possible_read_minutes, 1) AS possible_read_minutes,
@@ -577,6 +609,7 @@ export const getStoryByLang = async (storyId, lang = 'tr') => {
       CASE WHEN NULLIF(scv.punchline, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_punchline_localized,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
+      CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
       COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw
@@ -601,6 +634,7 @@ export const getStoryByLang = async (storyId, lang = 'tr') => {
   if (!r) return null;
   return {
     ...cleanStoryCategoryFields(r),
+    ...storyCaseFields(r),
     story_id: String(r.id),
     title_localized: r.title_localized === 1,
     description_localized: r.description_localized === 1,
@@ -630,6 +664,9 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
       COALESCE(s.version, 1) AS version,
       b.id AS source_book_id,
       b.author,
+      COALESCE(s.is_case, 0) AS is_case,
+      s.brand_tags,
+      s.sources,
       b.publish_year AS publishDate,
       COALESCE(s.current_read_minutes, 1) AS min,
       COALESCE(s.possible_read_minutes, 1) AS possible_read_minutes,
@@ -648,6 +685,7 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
       COALESCE(NULLIF(scv.punchline, ''),    scv_tr.punchline,    '') AS conversation_punchline,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
+      CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
       COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw,
@@ -698,6 +736,7 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
 
   return rows.map((r) => ({
     ...cleanStoryCategoryFields(r),
+    ...storyCaseFields(r),
     story_id: String(r.id),
     title: r.title || '',
     body: r.body || '',

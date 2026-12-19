@@ -1,21 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getReadHistory } from '../../db/db';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
+import { HOME_PALETTE } from '../../theme/theme';
+import CareerSectionHeading from './CareerSectionHeading';
 
 const HEATMAP_WEEKS = 8;
 
 const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads, streak, longestStreak, todayReadsCount, isPremium, streakFreezeCredits, streakFreezeDates, onUseFreeze, onOpenPaywall }) => {
-  const { colors, isDark, lang } = useTheme();
-  const { width } = useWindowDimensions();
+  const { isDark, lang } = useTheme();
+  const p = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const [days, setDays] = useState([]);
   const todayKey = new Date().toISOString().slice(0, 10);
   const protectedToday = (streakFreezeDates || []).includes(todayKey);
   const atRisk = Number(streak) > 0 && Number(todayReadsCount) === 0 && !protectedToday;
   const activeDays = useMemo(() => days.filter((day) => day.level > 0).length, [days]);
-  const cellSize = Math.max(10, Math.min(17, Math.floor((width - 118) / HEATMAP_WEEKS)));
 
   useEffect(() => {
     let active = true;
@@ -47,11 +48,12 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
   const columns = useMemo(() => Array.from({ length: HEATMAP_WEEKS }, (_, week) => days.slice(week * 7, week * 7 + 7)), [days]);
   const colorFor = (day) => {
     if (day?.future) return 'transparent';
-    if (!day?.level) return isDark ? 'rgba(255,255,255,0.07)' : '#E9E3DA';
-    if (day.level === 1) return `${colors.primary}70`;
-    if (day.level === 2) return colors.primary;
-    return isDark ? '#E8C26D' : '#966E25';
+    if (!day?.level) return p.amberTrack;
+    if (day.level === 1) return `${p.petrol}80`;
+    if (day.level === 2) return p.petrol;
+    return p.amber;
   };
+  const heatmapLabel = t('career.rhythm.heatmapLabel', lang, { weeks: HEATMAP_WEEKS, days: activeDays });
   const showFreeze = atRisk || protectedToday;
   const freezeAction = () => {
     if (protectedToday) return;
@@ -61,57 +63,64 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
 
   return (
     <View style={styles.section}>
-      <Text selectable style={[styles.title, { color: colors.text }]}>{t('career.rhythm.title', lang)}</Text>
-      {weekLine ? (
-        <View style={[styles.weekPill, { backgroundColor: `${colors.primary}14` }]}>
-          <Ionicons name="calendar-outline" size={14} color={colors.primaryText} />
-          <Text selectable style={[styles.weekText, { color: colors.text }]}>{weekLine}</Text>
-        </View>
-      ) : null}
+      <CareerSectionHeading
+        p={p}
+        subtitle={weekLine ? (
+          <View style={[styles.weekPill, { backgroundColor: p.amberTrack }]}>
+            <Ionicons name="calendar-outline" size={14} color={p.text} />
+            <Text selectable style={[styles.weekText, { color: p.text }]}>{weekLine}</Text>
+          </View>
+        ) : t('career.rhythm.copy', lang)}
+      >
+        {t('career.rhythm.title', lang)}
+      </CareerSectionHeading>
       {weekLine && onShareWeek ? (
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel={shareWeekLabel} onPress={onShareWeek} style={[styles.weekShare, { borderColor: colors.border }]}>
-          <Ionicons name="share-social-outline" size={15} color={colors.primaryText} />
-          <Text style={[styles.weekShareText, { color: colors.text }]}>{shareWeekLabel}</Text>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={shareWeekLabel} onPress={onShareWeek} style={[styles.weekShare, { borderColor: p.hairline }]}>
+          <Ionicons name="share-social-outline" size={15} color={p.petrol} />
+          <Text style={[styles.weekShareText, { color: p.text }]}>{shareWeekLabel}</Text>
         </TouchableOpacity>
       ) : null}
-      {weekLine ? null : (
-        <Text selectable style={[styles.copy, { color: colors.textSecondary }]}>{t('career.rhythm.copy', lang)}</Text>
-      )}
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.background }]}> 
-        <View style={styles.stats}>
-          <View style={styles.stat}><Text selectable style={[styles.value, { color: colors.primaryText }]}>{String(streak || 0)}</Text><Text selectable style={[styles.label, { color: colors.textSecondary }]}>{t('streakDays', lang)}</Text></View>
-          <View style={styles.stat}><Text selectable style={[styles.value, { color: colors.text }]}>{String(longestStreak || 0)}</Text><Text selectable style={[styles.label, { color: colors.textSecondary }]}>{t('longestStreak', lang)}</Text></View>
-          <View style={styles.stat}><Text selectable style={[styles.value, { color: colors.text }]}>{String(activeDays)}</Text><Text selectable style={[styles.label, { color: colors.textSecondary }]}>{t('career.summary.activeDays', lang)}</Text></View>
-        </View>
-        <Text selectable style={[styles.period, { color: colors.textSecondary }]}>{t('career.rhythm.heatmapLabel', lang, { weeks: HEATMAP_WEEKS, days: activeDays })}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid} accessibilityLabel={t('career.rhythm.heatmapLabel', lang, { weeks: HEATMAP_WEEKS, days: activeDays })}>
-          {columns.map((week, weekIndex) => <View key={weekIndex} style={styles.column}>{week.map((day) => <View key={day.key} style={{ width: cellSize, height: cellSize, borderRadius: cellSize / 2, backgroundColor: colorFor(day) }} />)}</View>)}
-        </ScrollView>
-        <View style={styles.legend}><Text selectable style={[styles.legendText, { color: colors.textSecondary }]}>{t('career.rhythm.less', lang)}</Text>{[0, 1, 2, 3].map((level) => <View key={level} style={[styles.legendDot, { backgroundColor: colorFor({ level }) }]} />)}<Text selectable style={[styles.legendText, { color: colors.textSecondary }]}>{t('career.rhythm.more', lang)}</Text></View>
+      <View style={styles.stats}>
+        {[[streak, 'streakDays'], [longestStreak, 'longestStreak'], [activeDays, 'career.summary.activeDays']].map(([value, labelKey], index) => (
+          <View key={labelKey} style={[styles.stat, index > 0 && { borderLeftWidth: 1, borderColor: p.hairline }]}>
+            <Text selectable style={[styles.value, { color: p.text }]}>{String(value || 0)}</Text>
+            <Text selectable style={[styles.label, { color: p.textSecondary }]}>{t(labelKey, lang)}</Text>
+          </View>
+        ))}
       </View>
-      {showFreeze ? <View style={[styles.freeze, { borderColor: colors.border, backgroundColor: colors.backgroundDark }]}><Ionicons name={protectedToday ? 'shield-checkmark-outline' : 'shield-outline'} size={20} color={colors.primaryText} /><View style={{ flex: 1 }}><Text selectable style={[styles.freezeTitle, { color: colors.text }]}>{t(protectedToday ? 'streakFreezeProtectedTitle' : 'streakFreezeTitle', lang)}</Text><Text selectable style={[styles.freezeCopy, { color: colors.textSecondary }]}>{t(protectedToday ? 'streakFreezeProtectedSub' : isPremium ? 'streakFreezePremiumSub' : 'streakFreezeLockedSub', lang).replace('{{credits}}', String(streakFreezeCredits || 0))}</Text></View>{!protectedToday ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)} onPress={freezeAction} style={[styles.freezeButton, { borderColor: colors.border }]}><Text selectable style={[styles.freezeButtonText, { color: colors.primaryText }]}>{t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)}</Text></TouchableOpacity> : null}</View> : null}
+      <View style={[styles.card, { borderColor: p.hairline, backgroundColor: p.surfaceSoft }]}>
+        <View>
+          <Text selectable style={[styles.matrixTitle, { color: p.text }]}>{t('career.rhythm.matrixTitle', lang)}</Text>
+          <Text selectable style={[styles.period, { color: p.textSecondary }]}>{heatmapLabel}</Text>
+        </View>
+        <View accessible accessibilityLabel={heatmapLabel} style={styles.grid}>
+          {columns.map((week, weekIndex) => <View key={weekIndex} style={styles.column}>{week.map((day) => <View key={day.key} style={[styles.cell, { backgroundColor: colorFor(day) }]} />)}</View>)}
+        </View>
+        <View style={styles.legend}><Text selectable style={[styles.legendText, { color: p.textSecondary }]}>{t('career.rhythm.less', lang)}</Text>{[0, 1, 2, 3].map((level) => <View key={level} style={[styles.legendDot, { backgroundColor: colorFor({ level }) }]} />)}<Text selectable style={[styles.legendText, { color: p.textSecondary }]}>{t('career.rhythm.more', lang)}</Text></View>
+      </View>
+      {showFreeze ? <View style={[styles.freeze, { borderColor: p.hairline, backgroundColor: p.surfaceSoft }]}><Ionicons name={protectedToday ? 'shield-checkmark-outline' : 'shield-outline'} size={20} color={p.petrol} /><View style={{ flex: 1 }}><Text selectable style={[styles.freezeTitle, { color: p.text }]}>{t(protectedToday ? 'streakFreezeProtectedTitle' : 'streakFreezeTitle', lang)}</Text><Text selectable style={[styles.freezeCopy, { color: p.textSecondary }]}>{t(protectedToday ? 'streakFreezeProtectedSub' : isPremium ? 'streakFreezePremiumSub' : 'streakFreezeLockedSub', lang).replace('{{credits}}', String(streakFreezeCredits || 0))}</Text></View>{!protectedToday ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)} onPress={freezeAction} style={[styles.freezeButton, { borderColor: p.hairline }]}><Text selectable style={[styles.freezeButtonText, { color: p.petrol }]}>{t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)}</Text></TouchableOpacity> : null}</View> : null}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  section: { gap: 10 },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 17 },
-  copy: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
+  section: { gap: 16, marginTop: 8 },
   weekShare: { alignSelf: 'flex-start', minHeight: 40, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },
   weekShareText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   weekPill: { alignSelf: 'flex-start', minHeight: 32, borderRadius: 999, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
   weekText: { fontFamily: 'Inter_500Medium', fontSize: 13, fontVariant: ['tabular-nums'] },
-  card: { borderWidth: 1, borderRadius: 18, padding: 15, gap: 12 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 16 },
   stats: { flexDirection: 'row' },
-  stat: { width: '33.333%', gap: 2 },
-  value: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, fontVariant: ['tabular-nums'] },
-  label: { fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 15 },
-  period: { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  grid: { gap: 5, paddingVertical: 2 },
-  column: { gap: 5 },
-  legend: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 5 },
-  legendText: { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  stat: { flex: 1, gap: 2, alignItems: 'center', paddingHorizontal: 4 },
+  value: { fontFamily: 'Inter_700Bold', fontSize: 26, fontVariant: ['tabular-nums'] },
+  label: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 16, textAlign: 'center' },
+  matrixTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
+  period: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
+  grid: { flexDirection: 'row', justifyContent: 'space-between' },
+  column: { gap: 10 },
+  cell: { width: 22, height: 22, borderRadius: 11 },
+  legend: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 },
+  legendText: { fontFamily: 'Inter_400Regular', fontSize: 12 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   freeze: { minHeight: 72, borderWidth: 1, borderRadius: 17, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
   freezeTitle: { fontFamily: 'Inter_700Bold', fontSize: 13 },

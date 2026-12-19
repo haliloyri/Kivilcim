@@ -22,7 +22,7 @@
         "NSPhotoLibraryAddUsageDescription": "Albor, oluşturduğun paylaşım kartlarını galerine kaydetmek için izin ister."
       },
       "privacyManifests": {
-        "NSPrivacyTracking": true,
+        "NSPrivacyTracking": false,
         "NSPrivacyCollectedDataTypes": [
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeName",
@@ -43,7 +43,7 @@
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
             "NSPrivacyCollectedDataTypeLinked": true,
-            "NSPrivacyCollectedDataTypeTracking": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
             "NSPrivacyCollectedDataTypePurposes": [
               "NSPrivacyCollectedDataTypePurposeAppFunctionality",
               "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising"
@@ -208,6 +208,7 @@
         }
       },
       "supabase": {
+        "enabled": false,
         "url": "https://lyhrmjmaffazoayrurls.supabase.co",
         "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5aHJtam1hZmZhem9heXJ1cmxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NjgwNjYsImV4cCI6MjA5ODE0NDA2Nn0.9DaH852ymGEBUYmtfk-JAnNTxCuWxlMlTl7eMG3NbZ0"
       },

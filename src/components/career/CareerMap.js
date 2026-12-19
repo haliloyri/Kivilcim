@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { PATH_DEFINITIONS } from '../../constants/careerPath';
 import { t } from '../../locales/i18n';
 import CareerNodeMark from './CareerNodeMark';
+import CareerSectionHeading from './CareerSectionHeading';
 
-const MARK = 50;
+const MARK = 40;
 
 const nodeProgress = (node) => {
   const rows = node?.requirementRows || [];
@@ -14,108 +14,98 @@ const nodeProgress = (node) => {
 };
 
 /**
- * "Haritam": one vertical line that shows where I came from (shared path,
+ * "Fikir Haritası": hairline rows that show where I came from (shared path,
  * finished ranks), where I am (current rank) and what is ahead (locked ranks
- * and the summit). Replaces the old text-only summit card.
+ * and the summit). `p` is a HOME_PALETTE entry.
  */
-const CareerMap = ({ career, activePathDefinition, colors, isDark, lang, summitLabel, onOpenNode, onSwitchPath, disabled }) => {
+const CareerMap = ({ career, activePathDefinition, p, isDark, lang, summitLabel, onOpenNode, onSwitchPath }) => {
   const [showCommon, setShowCommon] = useState(false);
   const pathNodes = activePathDefinition ? career.paths[activePathDefinition.id] || [] : [];
   const nodes = activePathDefinition ? pathNodes : career.commonNodes;
   const commonNodes = career.commonNodes || [];
   const doneCount = nodes.filter((node) => node.status === 'completed').length;
-  const accent = colors.primaryText || colors.primary;
-  const line = colors.primary;
-  const muted = colors.border;
-  const otherPaths = PATH_DEFINITIONS.filter((path) => path.id !== activePathDefinition?.id);
+  const border = { borderColor: p.hairline };
 
-  const row = (node, index, list) => {
+  const row = (node) => {
     const done = node.status === 'completed';
     const current = !done && career.nextNode?.id === node.id;
     const progress = Math.round(nodeProgress(node) * 100);
-    const last = index === list.length - 1;
+    const stateLabel = t(done ? 'career.map.done' : current ? 'career.map.current' : 'career.map.ahead', lang);
     return (
       <TouchableOpacity
         key={node.id}
         accessibilityRole="button"
-        accessibilityLabel={`${t(node.titleKey, lang)}. ${t(done ? 'career.map.done' : current ? 'career.map.current' : 'career.map.ahead', lang)}.`}
+        accessibilityLabel={`${t(node.titleKey, lang)}. ${stateLabel}.`}
         onPress={() => onOpenNode(node)}
         activeOpacity={0.8}
-        style={styles.row}
+        style={[styles.row, border]}
       >
-        {!last ? <View style={[styles.link, done ? { backgroundColor: line } : { backgroundColor: muted }]} /> : null}
-        <View style={[styles.markRing, current && { borderColor: colors.dawn || '#E9A94B' }]}>
-          <CareerNodeMark node={node} status={done ? 'completed' : current ? 'current' : 'future'} isDark={isDark} size={MARK} showCheck={false} />
-        </View>
+        <CareerNodeMark node={node} status={done ? 'completed' : current ? 'current' : 'future'} isDark={isDark} size={MARK} />
         <View style={styles.rowText}>
-          <Text selectable style={[styles.rowTitle, { color: done || current ? colors.text : colors.textSecondary }]}>{t(node.titleKey, lang)}</Text>
-          <Text selectable style={[styles.rowSub, { color: colors.textSecondary }]}>{t(done ? 'career.map.done' : current ? 'career.map.current' : 'career.map.ahead', lang)}</Text>
-          {current ? <View style={[styles.track, { backgroundColor: colors.surfaceContainerHigh || colors.border }]}><View style={[styles.fill, { width: `${Math.max(4, progress)}%`, backgroundColor: colors.primary }]} /></View> : null}
+          <View style={styles.titleLine}>
+            <Text selectable style={[styles.rowTitle, { color: done || current ? p.text : p.textSecondary }]}>{t(node.titleKey, lang)}</Text>
+            {current ? <Text selectable style={[styles.here, { color: p.amberText }]}>{t('career.map.here', lang)}</Text> : null}
+          </View>
+          <Text selectable style={[styles.rowSub, { color: p.textSecondary }]}>{stateLabel}</Text>
+          {current ? <View style={[styles.track, { backgroundColor: p.amberTrack }]}><View style={[styles.fill, { width: `${Math.max(4, progress)}%`, backgroundColor: p.petrol }]} /></View> : null}
         </View>
-        {current ? <View style={[styles.here, { backgroundColor: colors.dawn || '#E9A94B' }]}><Text style={styles.hereText}>{t('career.map.here', lang)}</Text></View> : null}
+        <Ionicons name="chevron-forward" size={17} color={p.textSecondary} />
       </TouchableOpacity>
     );
   };
 
   return (
-    <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.cardBackground || colors.background }]}>
-      <Text accessibilityRole="header" selectable style={[styles.title, { color: colors.text }]}>{t('career.map.title', lang)}</Text>
-      <Text selectable style={[styles.subtitle, { color: colors.textSecondary }]}>
-        {activePathDefinition
+    <View style={styles.section}>
+      <CareerSectionHeading
+        p={p}
+        subtitle={activePathDefinition
           ? t('career.map.progress', lang, { path: t(activePathDefinition.titleKey, lang), done: doneCount, total: nodes.length })
           : t('career.map.progressCommon', lang, { done: doneCount, total: nodes.length })}
-      </Text>
+      >
+        {t('career.map.title', lang)}
+      </CareerSectionHeading>
 
-      {activePathDefinition && commonNodes.length ? (
-        <>
-          <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: showCommon }} onPress={() => setShowCommon((open) => !open)} style={[styles.fold, { borderColor: colors.border }]}>
-            <Ionicons name={showCommon ? 'chevron-down' : 'chevron-forward'} size={16} color={colors.textSecondary} />
-            <Text selectable style={[styles.foldText, { color: colors.textSecondary }]}>{t('career.map.common', lang, { count: commonNodes.filter((node) => node.status === 'completed').length })}</Text>
-          </TouchableOpacity>
-          {showCommon ? commonNodes.map(row) : null}
-          <View style={[styles.fork, { borderColor: `${colors.primary}55`, backgroundColor: `${colors.primary}12` }]}>
-            <Text selectable style={[styles.forkTitle, { color: accent }]}>{t('career.map.fork', lang, { path: t(activePathDefinition.titleKey, lang) })}</Text>
-            <Text selectable style={[styles.forkCopy, { color: colors.textSecondary }]}>{t('career.map.forkOthers', lang, { paths: otherPaths.map((path) => t(path.titleKey, lang)).join(' · ') })}</Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.switchPath', lang)} onPress={onSwitchPath} style={styles.forkAction}>
-              <Text selectable style={[styles.forkActionText, { color: accent }]}>{t('career.switchPath', lang)}</Text>
-              <Ionicons name="chevron-forward" size={15} color={accent} />
+      <View>
+        {activePathDefinition && commonNodes.length ? (
+          <>
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: showCommon }} onPress={() => setShowCommon((open) => !open)} style={[styles.row, border]}>
+              <Text selectable style={[styles.rowTitle, { flex: 1, color: p.text }]}>{t('career.map.common', lang, { count: commonNodes.filter((node) => node.status === 'completed').length })}</Text>
+              <Ionicons name={showCommon ? 'chevron-down' : 'chevron-forward'} size={17} color={p.textSecondary} />
             </TouchableOpacity>
-          </View>
-        </>
-      ) : null}
+            {showCommon ? commonNodes.map(row) : null}
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={`${t('career.map.fork', lang, { path: t(activePathDefinition.titleKey, lang) })}. ${t('career.switchPath', lang)}`} onPress={onSwitchPath} style={[styles.row, border]}>
+              <View style={[styles.forkIcon, { backgroundColor: p.amberTrack }]}><Ionicons name="git-branch-outline" size={20} color={p.amberText} /></View>
+              <View style={styles.rowText}>
+                <Text selectable style={[styles.rowTitle, { color: p.text }]}>{t('career.map.fork', lang, { path: t(activePathDefinition.titleKey, lang) })}</Text>
+                <Text selectable style={[styles.rowSub, { color: p.textSecondary }]}>{t('career.switchPath', lang)}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={17} color={p.textSecondary} />
+            </TouchableOpacity>
+          </>
+        ) : null}
+        {nodes.map(row)}
+      </View>
 
-      <View style={{ marginTop: 6 }}>{nodes.map(row)}</View>
-
-      <View style={[styles.summit, { borderColor: colors.textSecondary }]}>
-        <Ionicons name="trophy-outline" size={22} color={colors.rewardText || colors.textSecondary} />
-        <Text selectable style={[styles.summitText, { color: colors.textSecondary }]}>{summitLabel}</Text>
+      <View style={[styles.summit, border]}>
+        <Ionicons name="trophy-outline" size={20} color={p.amberText} />
+        <Text selectable style={[styles.summitText, { color: p.textSecondary }]}>{summitLabel}</Text>
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 16 },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 17 },
-  subtitle: { fontFamily: 'Inter_400Regular', fontSize: 13, marginTop: 2, marginBottom: 12 },
-  fold: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 4 },
-  foldText: { fontFamily: 'Inter_500Medium', fontSize: 13 },
-  fork: { borderWidth: 1, borderRadius: 14, padding: 12, marginTop: 10, gap: 3 },
-  forkTitle: { fontFamily: 'Inter_700Bold', fontSize: 13 },
-  forkCopy: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
-  forkAction: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 2, alignSelf: 'flex-start' },
-  forkActionText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  row: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 9, paddingHorizontal: 4 },
-  link: { position: 'absolute', left: 4 + MARK / 2 + 1, top: 9 + MARK + 3, bottom: -9, width: 3, borderRadius: 2 },
-  markRing: { width: MARK + 6, height: MARK + 6, borderRadius: (MARK + 6) / 2, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  section: { gap: 10, marginTop: 14 },
+  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1 },
   rowText: { flex: 1, gap: 2 },
+  titleLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
   rowTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
-  rowSub: { fontFamily: 'Inter_400Regular', fontSize: 12 },
+  rowSub: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
+  forkIcon: { width: MARK, height: MARK, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   track: { height: 5, borderRadius: 3, overflow: 'hidden', marginTop: 5 },
   fill: { height: '100%', borderRadius: 3 },
-  here: { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
-  hereText: { color: '#2A1E08', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
-  summit: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 16, padding: 12, marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  here: { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
+  summit: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
   summitText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
 });
 

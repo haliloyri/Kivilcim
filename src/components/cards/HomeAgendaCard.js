@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
 import { toUpperFor } from '../../utils/locale';
 import { HOME_PALETTE } from '../../theme/theme';
-import StoryCover from './StoryCover';
+import StoryCover from '../home/StoryCover';
 
 /** One-row link to the next story of this month's agenda path; draws nothing when there is no next story. */
 const HomeAgendaCard = ({ path, onPress }) => {

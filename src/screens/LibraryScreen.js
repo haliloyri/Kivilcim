@@ -1,9 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   View, Text, ScrollView, FlatList, TouchableOpacity, StyleSheet,
-  StatusBar, Modal, TextInput, Image, useWindowDimensions,
+  StatusBar, Modal, TextInput, useWindowDimensions,
 } from 'react-native';
-import Svg, { Circle, Line } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
@@ -11,14 +10,15 @@ import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
 import { t } from '../locales/i18n';
 import CategoryPill from '../components/CategoryPill';
-import ScreenHeader from '../components/ScreenHeader';
 import Albi from '../components/Albi';
-import { getCategoryTheme, getCategoryImage } from '../utils/categoryImages';
-import { intlLocaleFor, toUpperFor } from '../utils/locale';
-import { extractShareParts } from '../utils/storyMarkup';
+import StoryCover from '../components/home/StoryCover';
+import { HOME_PALETTE } from '../theme/theme';
+import { intlLocaleFor } from '../utils/locale';
+import { getTakeawayText } from '../utils/storyMarkup';
 import useRecordedStoryIds from '../hooks/useRecordedStoryIds';
 import useNativeAdsEnabled from '../hooks/useNativeAdsEnabled';
-import NativeAdCard from '../components/NativeAdCard';
+import NativeAdCard from '../components/cards/NativeAdCard';
+import ResumeCard from '../components/cards/ResumeCard';
 import { insertAdSlots, isAdSlot } from '../utils/adSlots';
 
 // Library = "action on top, archive below":
@@ -46,143 +46,46 @@ const storyMatchesSearch = (story, query) => {
 
 const categoryKeyOf = (story) => story?.parent_cat_raw || story?.parent_cat || story?.cat || '';
 
-// Text shown on a "Cebimdekiler" card: the story's pocket takeaway if the
-// rich format has one, otherwise its lesson.
-const getTakeawayText = (story) => {
-  let parts = null;
-  try {
-    parts = story?.body ? extractShareParts(story.body) : null;
-  } catch (e) {
-    parts = null;
-  }
-  return String(parts?.pocket || parts?.lesson || story?.lesson || '').trim();
-};
-
-// Brand motif: sun rising over a petrol card (same drawing as Home/Profile). Decorative only.
-const HeroSun = ({ color }) => (
-  <Svg
-    width={150}
-    height={116}
-    viewBox="0 0 168 130"
-    pointerEvents="none"
-    style={{ position: 'absolute', right: -30, top: -26, transform: [{ scaleY: -1 }] }}
-  >
-    <Circle cx={96} cy={104} r={84} fill={color} opacity={0.08} />
-    <Circle cx={96} cy={104} r={62} fill={color} opacity={0.14} />
-    <Circle cx={96} cy={104} r={40} fill={color} opacity={0.95} />
-    <Line x1={96} y1={40} x2={96} y2={22} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={60} y1={52} x2={50} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={132} y1={52} x2={142} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={40} y1={78} x2={24} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={152} y1={78} x2={168} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-  </Svg>
-);
-
-const HERO_TEXT = '#F5F1E8';
-const HERO_SUB = '#D5E4E0';
-
-// "Kaldığın yerden" card. All cards are equal peers (same surface, same CTA):
-// the reader may pick any of them, so none is visually preferred.
-const ResumeCard = ({ story, progress, width, onPress }) => {
-  const { colors, layout, lang } = useTheme();
-  const pct = Math.round(Math.max(0, Math.min(1, progress)) * 100);
-  const catLabel = t(story.parent_cat || story.cat, lang) || '';
-  const mins = Number(story?.min || story?.possible_read_minutes) || null;
-  return (
-    <TouchableOpacity
-      activeOpacity={0.9}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${t('libraryContinueCta', lang)}: ${story.title}`}
-      style={{
-        width, padding: 20, borderRadius: layout.radius.card, overflow: 'hidden',
-        backgroundColor: colors.heroSurface, borderWidth: 1, borderColor: colors.heroBorder,
-      }}
-    >
-      <HeroSun color={colors.dawn} />
-      <Text style={{ fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 1, color: colors.dawn, textTransform: 'uppercase' }} numberOfLines={1}>
-        {toUpperFor(catLabel, lang)}{mins ? `  ·  ${mins} ${t('minLabel', lang)}` : ''}
-      </Text>
-      <Text style={{ fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, lineHeight: 26, color: HERO_TEXT, marginTop: 10, marginBottom: 18, maxWidth: '78%' }} numberOfLines={3}>
-        {story.title}
-      </Text>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ flex: 1, height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)' }}>
-          <View style={{ width: `${Math.max(pct, 4)}%`, height: '100%', borderRadius: 3, backgroundColor: colors.dawn }} />
-        </View>
-        <Text style={{ fontFamily: 'Inter_500Medium', fontSize: 12, color: HERO_SUB }}>
-          {t('libraryProgressRead', lang, { pct })}
-        </Text>
-      </View>
-      <View style={{ minHeight: 48, marginTop: 16, borderRadius: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: HERO_TEXT }}>
-        <Text style={{ fontFamily: 'Inter_600SemiBold', fontSize: 16, color: '#1B4B48' }}>{t('libraryContinueCta', lang)}</Text>
-        <Ionicons name="arrow-forward" size={17} color="#1B4B48" />
-      </View>
-    </TouchableOpacity>
-  );
-};
-
-// Archive / "Sonra oku" row: category artwork, serif title, quiet meta tags.
-// Category colour lives only in the artwork and the small category label.
+// Archive / "Sonra oku" row: a card on the paper like Home's story rows. Story
+// artwork (or the category drawing when the story has none), serif title, one
+// quiet meta line.
 const LibraryRow = ({ story, readCount, hasRecording, usageDate, onPress, onUse }) => {
-  const { colors, isDark, lang } = useTheme();
-  const key = categoryKeyOf(story);
-  const catTheme = getCategoryTheme(key, isDark);
-  const img = getCategoryImage(key, isDark);
+  const { isDark, lang } = useTheme();
+  const c = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const catLabel = t(story.parent_cat || story.cat, lang) || '';
   const mins = Number(story?.min || story?.possible_read_minutes) || null;
-  const tile = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(36,33,30,0.05)';
 
-  const tags = [];
-  if (readCount > 0) tags.push({ id: 'read', icon: 'repeat', text: t('libraryReadCount', lang, { n: readCount }), accent: true });
-  if (hasRecording) tags.push({ id: 'rec', icon: 'mic', text: t('libraryCollectionRecordings', lang) });
-  if (usageDate) {
-    tags.push({
-      id: 'use', icon: 'chatbubble-ellipses-outline',
-      text: t('storyCraftedLabel', lang, { date: new Date(usageDate).toLocaleDateString(intlLocaleFor(lang)) }),
-    });
-  }
+  const meta = [
+    catLabel,
+    mins ? `${mins} ${t('minLabel', lang)}` : null,
+    readCount > 0 ? t('libraryReadCount', lang, { n: readCount }) : null,
+    hasRecording ? t('libraryCollectionRecordings', lang) : null,
+  ].filter(Boolean).join(' · ');
+  const usageText = usageDate
+    ? t('storyCraftedLabel', lang, { date: new Date(usageDate).toLocaleDateString(intlLocaleFor(lang)) })
+    : null;
 
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={story.title}
       style={{
-        flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, minHeight: 92,
-        borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.cardBackground,
+        flexDirection: 'row', alignItems: 'center', gap: 12, padding: 9, paddingRight: 12, minHeight: 96,
+        borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.card,
       }}
     >
-      <View style={{ width: 68, height: 68, borderRadius: 14, overflow: 'hidden', backgroundColor: catTheme.backgroundColor }}>
-        {img.source ? <Image source={img.source} style={{ width: '100%', height: '100%' }} resizeMode="cover" /> : null}
-      </View>
+      <StoryCover story={story} width={78} height={78} radius={12} />
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} style={{ fontFamily: 'Inter_600SemiBold', fontSize: 11.5, color: catTheme.textColor }}>{catLabel}</Text>
-        <Text numberOfLines={2} style={{ fontFamily: 'PlayfairDisplay_700Bold', fontSize: 16, lineHeight: 20, color: colors.text, marginTop: 3 }}>
+        <Text numberOfLines={2} style={{ fontFamily: 'PlayfairDisplay_700Bold', fontSize: 17, lineHeight: 22, color: c.petrol }}>
           {story.title}
         </Text>
-        {mins ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3 }}>
-            <Ionicons name="time-outline" size={12} color={colors.textSecondary} />
-            <Text style={{ fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary }}>{`${mins} ${t('minLabel', lang)}`}</Text>
-          </View>
+        {meta ? (
+          <Text numberOfLines={1} style={{ fontFamily: 'Inter_400Regular', fontSize: 13, color: c.textSecondary, marginTop: 3 }}>{meta}</Text>
         ) : null}
-        {tags.length ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 7 }}>
-            {tags.map((tag) => (
-              <View
-                key={tag.id}
-                style={{
-                  flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 22, paddingHorizontal: 8,
-                  borderRadius: 11, backgroundColor: tag.accent ? colors.primaryContainer : tile,
-                }}
-              >
-                <Ionicons name={tag.icon} size={11} color={tag.accent ? colors.primaryText : colors.textSecondary} />
-                <Text style={{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: tag.accent ? colors.primaryText : colors.textSecondary }}>{tag.text}</Text>
-              </View>
-            ))}
-          </View>
+        {usageText ? (
+          <Text numberOfLines={1} style={{ fontFamily: 'Inter_400Regular', fontSize: 12, color: c.textSecondary, marginTop: 2 }}>{usageText}</Text>
         ) : null}
       </View>
       {onUse ? (
@@ -191,9 +94,9 @@ const LibraryRow = ({ story, readCount, hasRecording, usageDate, onPress, onUse 
           hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           accessibilityRole="button"
           accessibilityLabel={t('story_detail_use_cta', lang)}
-          style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryContainer }}
+          style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: c.petrol }}
         >
-          <Ionicons name="chatbubble-ellipses-outline" size={20} color={colors.primaryText} />
+          <Ionicons name="chatbubble-ellipses-outline" size={19} color={c.onPetrol} />
         </TouchableOpacity>
       ) : null}
     </TouchableOpacity>
@@ -220,11 +123,14 @@ const LibraryScreen = ({ navigation }) => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeCollection, setActiveCollection] = useState('read');
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [sortModalVisible, setSortModalVisible] = useState(false);
   const [showAllReadLater, setShowAllReadLater] = useState(false);
 
   const isSearching = searchQuery.trim().length > 0;
   const hPad = layout.padding.horizontal;
+  // Editorial tokens shared with Home/Profile: paper, petrol, amber, hairlines.
+  const c = HOME_PALETTE[isDark ? 'dark' : 'light'];
 
   // ── Lookups ────────────────────────────────────────────────────────────
   const storyById = useMemo(() => {
@@ -382,70 +288,77 @@ const LibraryScreen = ({ navigation }) => {
   const openUseInConversation = useCallback((story) => navigation.navigate('UseInConversation', { story }), [navigation]);
 
   const styles = useMemo(() => StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.background },
+    safe: { flex: 1, backgroundColor: c.background },
+    titleWrap: {
+      paddingHorizontal: hPad, paddingTop: layout.padding.screenTop,
+      flexDirection: 'row', alignItems: 'center',
+    },
+    titleBar: { flex: 1, borderLeftWidth: 3, borderLeftColor: c.amber, paddingLeft: 12 },
+    searchToggleBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+    title: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 30, lineHeight: 38, color: c.petrol },
+    subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, color: c.textSecondary, marginTop: 2 },
     searchWrap: {
-      marginHorizontal: hPad, marginTop: 16, minHeight: 48, borderRadius: 18,
-      borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceContainerLowest,
+      marginHorizontal: hPad, marginTop: 20, minHeight: 48, borderRadius: 12,
+      borderWidth: 1, borderColor: c.hairline, backgroundColor: c.surfaceSoft,
       flexDirection: 'row', alignItems: 'center', paddingLeft: 14, paddingRight: 4,
     },
     searchInput: {
       flex: 1, minHeight: 48, paddingHorizontal: 10,
-      fontFamily: 'Inter_400Regular', fontSize: 15, color: colors.text,
+      fontFamily: 'Inter_400Regular', fontSize: 15, color: c.text,
     },
     searchClearBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     sectionRow: {
       flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between',
       marginHorizontal: hPad, marginTop: 28, marginBottom: 12,
     },
-    sectionTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, lineHeight: 26, color: colors.text, flexShrink: 1 },
-    sectionCount: { fontFamily: 'Inter_500Medium', fontSize: 13, color: colors.textSecondary },
-    sectionAction: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: colors.primaryText },
+    sectionTitle: {
+      fontFamily: 'PlayfairDisplay_700Bold', fontSize: 20, lineHeight: 26, color: c.petrol, flexShrink: 1,
+      borderLeftWidth: 3, borderLeftColor: c.amber, paddingLeft: 10,
+    },
+    sectionCount: { fontFamily: 'Inter_400Regular', fontSize: 17, color: c.petrol },
+    sectionAction: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: c.amberText },
     hList: { gap: 12, paddingHorizontal: hPad },
     stackList: { paddingHorizontal: hPad, gap: 10 },
     // Cebimdekiler
     pocketCard: {
-      width: Math.min(286, windowWidth * 0.74), minHeight: 200, borderRadius: 20, overflow: 'hidden',
-      borderWidth: 1, borderColor: colors.border, backgroundColor: colors.cardBackground, padding: 18,
+      width: Math.min(300, windowWidth * 0.78), minHeight: 150, borderRadius: 14, overflow: 'hidden',
+      borderWidth: 1.5, borderLeftWidth: 5, borderColor: c.amber, backgroundColor: c.surfaceSoft,
+      paddingTop: 16, paddingBottom: 6, paddingLeft: 18, paddingRight: 12,
     },
     pocketMark: {
-      position: 'absolute', right: 14, top: -6, fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 96, lineHeight: 110, opacity: 0.12,
+      position: 'absolute', right: 14, top: -10, fontFamily: 'PlayfairDisplay_700Bold',
+      fontSize: 96, lineHeight: 110, color: c.amber, opacity: 0.14,
     },
-    pocketEyebrow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    pocketEyebrowText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+    pocketEyebrow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    pocketEyebrowText: { fontFamily: 'Inter_500Medium', fontSize: 13, color: c.amberText },
     pocketText: {
-      fontFamily: 'PlayfairDisplay_400Regular_Italic', fontSize: 17, lineHeight: 24,
-      color: colors.text, marginTop: 12,
+      fontFamily: 'PlayfairDisplay_400Regular_Italic', fontSize: 16, lineHeight: 23,
+      color: c.text, marginTop: 10,
     },
-    pocketFooter: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto', paddingTop: 14 },
-    pocketSource: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary },
-    pocketUseBtn: {
-      width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: colors.primaryContainer,
-    },
+    pocketFooter: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto', paddingTop: 10 },
+    pocketSource: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, color: c.textSecondary },
+    pocketUseBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     // Arşiv
+    // Underline tabs: hairline under the row, amber bar under the active tab.
     segment: {
-      flexDirection: 'row', marginHorizontal: hPad, marginBottom: 14, padding: 3,
-      borderRadius: 18, backgroundColor: colors.cardBackground, borderWidth: 1, borderColor: colors.border,
+      flexDirection: 'row', marginHorizontal: hPad, marginBottom: 14,
+      borderBottomWidth: 1, borderBottomColor: c.hairline,
     },
     segmentItem: {
-      flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-      paddingHorizontal: 4, borderRadius: 15,
+      flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center',
+      paddingHorizontal: 4, marginBottom: -1, borderBottomWidth: 2.5, borderBottomColor: 'transparent',
     },
-    segmentItemActive: { backgroundColor: colors.primary },
-    segmentText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: colors.textSecondary, flexShrink: 1 },
-    segmentTextActive: { color: colors.onPrimary },
-    segmentCount: { fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary, opacity: 0.85 },
-    segmentCountActive: { color: colors.onPrimary },
+    segmentItemActive: { borderBottomColor: c.amber },
+    segmentText: { fontFamily: 'Inter_500Medium', fontSize: 15, color: c.textSecondary, flexShrink: 1 },
+    segmentTextActive: { fontFamily: 'Inter_600SemiBold', color: c.petrol },
     filterRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
     sortBtn: {
-      width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',
-      borderWidth: 1, borderColor: colors.border, backgroundColor: colors.cardBackground,
-      marginLeft: 8, marginRight: hPad,
+      width: 44, height: 44, alignItems: 'center', justifyContent: 'center',
+      marginLeft: 4, marginRight: hPad - 10,
     },
     countLine: {
-      fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary,
-      marginHorizontal: hPad + 4, marginBottom: 10,
+      fontFamily: 'Inter_400Regular', fontSize: 12, color: c.textSecondary,
+      marginHorizontal: hPad, marginBottom: 2,
     },
     rowWrap: { paddingHorizontal: hPad },
     emptyState: { paddingHorizontal: 36, paddingTop: 28, paddingBottom: 44, alignItems: 'center' },
@@ -453,31 +366,38 @@ const LibraryScreen = ({ navigation }) => {
       width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center',
       backgroundColor: colors.primaryContainer,
     },
-    emptyTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 21, color: colors.text, textAlign: 'center', marginTop: 18 },
+    emptyTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 21, color: c.petrol, textAlign: 'center', marginTop: 18 },
     emptyText: {
       fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, color: colors.textSecondary,
       textAlign: 'center', marginTop: 8,
     },
     emptyButton: {
       marginTop: 20, minHeight: 48, borderRadius: 24, paddingHorizontal: 24,
-      alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary,
+      alignItems: 'center', justifyContent: 'center', backgroundColor: c.petrol,
     },
-    emptyButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, color: colors.onPrimary },
+    emptyButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, color: c.onPetrol },
+    // Collection empty state: one quiet paper card. Albi + copy on top, a
+    // hairline, then a text-link CTA — no heavy filled block.
     heroEmpty: {
-      marginHorizontal: hPad, marginTop: 8, borderRadius: layout.radius.card, padding: 22, paddingTop: 26,
-      backgroundColor: colors.heroSurface, borderWidth: 1, borderColor: colors.heroBorder, overflow: 'hidden',
+      marginHorizontal: hPad, marginTop: 4, borderRadius: 14, overflow: 'hidden',
+      borderWidth: 1, borderColor: c.hairline, backgroundColor: c.surfaceSoft,
+    },
+    heroEmptyBody: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 },
+    heroEmptyArt: {
+      width: 64, height: 64, borderRadius: 32, overflow: 'hidden',
+      alignItems: 'center', justifyContent: 'center', backgroundColor: c.amberTrack,
     },
     heroEmptyTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, lineHeight: 30, color: '#F5F1E8', marginTop: 28,
+      fontFamily: 'PlayfairDisplay_700Bold', fontSize: 18, lineHeight: 24, color: c.petrol,
     },
     heroEmptyText: {
-      fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, color: 'rgba(245,241,232,0.78)', marginTop: 8,
+      fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, color: c.textSecondary, marginTop: 4,
     },
     heroEmptyButton: {
-      marginTop: 20, minHeight: 48, borderRadius: layout.radius.button, paddingHorizontal: 22,
-      alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', backgroundColor: colors.dawn,
+      minHeight: 48, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10,
+      borderTopWidth: 1, borderTopColor: c.hairline,
     },
-    heroEmptyButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, color: '#2A1E08' },
+    heroEmptyButtonText: { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 15, color: c.petrol },
     sortOverlay: { flex: 1, backgroundColor: colors.modalOverlay, justifyContent: 'flex-end' },
     sortSheet: {
       backgroundColor: colors.modalSurface, borderTopLeftRadius: 24, borderTopRightRadius: 24,
@@ -489,14 +409,14 @@ const LibraryScreen = ({ navigation }) => {
       minHeight: 52, borderBottomWidth: 1, borderColor: colors.border,
     },
     sortOptionText: { fontFamily: 'Inter_500Medium', fontSize: 16, color: colors.text },
-  }), [colors, layout, hPad, windowWidth]);
+  }), [colors, c, layout, hPad, windowWidth]);
 
   // ── Pieces ─────────────────────────────────────────────────────────────
   const SectionHeader = ({ title, count, actionLabel, onAction }) => (
     <View style={styles.sectionRow}>
       <Text style={styles.sectionTitle} numberOfLines={1}>
         {title}
-        {count ? <Text style={styles.sectionCount}>{`  ${count}`}</Text> : null}
+        {count ? <Text style={styles.sectionCount}>{` · ${count}`}</Text> : null}
       </Text>
       {actionLabel ? (
         <TouchableOpacity
@@ -510,21 +430,19 @@ const LibraryScreen = ({ navigation }) => {
     </View>
   );
 
-  const renderPocketCard = ({ story, text }) => {
-    const catTheme = getCategoryTheme(categoryKeyOf(story), isDark);
-    const accent = catTheme.textColor || colors.primaryText;
+  const renderPocketCard = ({ story, text }, fullWidth) => {
     return (
       <TouchableOpacity
         key={`pocket-${story.story_id}`}
         activeOpacity={0.86}
         onPress={() => openStory(story)}
         accessibilityRole="button"
-        style={styles.pocketCard}
+        style={[styles.pocketCard, fullWidth && { width: windowWidth - hPad * 2 }]}
       >
-        <Text style={[styles.pocketMark, { color: catTheme.accent || accent }]}>{'“'}</Text>
+        <Text style={styles.pocketMark}>{'“'}</Text>
         <View style={styles.pocketEyebrow}>
-          <Ionicons name="bookmark" size={13} color={accent} />
-          <Text style={[styles.pocketEyebrowText, { color: accent }]} numberOfLines={1}>
+          <Ionicons name="bookmark" size={13} color={c.amber} />
+          <Text style={styles.pocketEyebrowText} numberOfLines={1}>
             {t(story.parent_cat || story.cat, lang) || ''}
           </Text>
         </View>
@@ -537,7 +455,7 @@ const LibraryScreen = ({ navigation }) => {
             accessibilityLabel={t('story_detail_use_cta', lang)}
             style={styles.pocketUseBtn}
           >
-            <Ionicons name="chatbubble-ellipses-outline" size={20} color={colors.primaryText} />
+            <Ionicons name="chatbubble-ellipses-outline" size={18} color={c.textSecondary} />
           </TouchableOpacity>
         </View>
       </TouchableOpacity>
@@ -565,29 +483,45 @@ const LibraryScreen = ({ navigation }) => {
 
   const listHeader = (
     <View>
-      <ScreenHeader title={t('tabLibrary', lang)} subtitle={t('librarySubtitle', lang)} />
-      <View style={styles.searchWrap}>
-        <Ionicons name="search" size={18} color={colors.textSecondary} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder={t('searchPlaceholder', lang)}
-          placeholderTextColor={colors.textSecondary}
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          returnKeyType="search"
-          accessibilityLabel={t('searchInputAccessibility', lang)}
-        />
-        {isSearching && (
+      <View style={styles.titleWrap}>
+        <View style={styles.titleBar}>
+          <Text style={styles.title} numberOfLines={1} accessibilityRole="header">{t('tabLibrary', lang)}</Text>
+          <Text style={styles.subtitle}>{t('librarySubtitle', lang)}</Text>
+        </View>
+        {!searchOpen && (
           <TouchableOpacity
-            style={styles.searchClearBtn}
-            onPress={() => setSearchQuery('')}
+            style={styles.searchToggleBtn}
+            onPress={() => setSearchOpen(true)}
             accessibilityRole="button"
-            accessibilityLabel={t('searchClearAccessibility', lang)}
+            accessibilityLabel={t('searchInputAccessibility', lang)}
           >
-            <Ionicons name="close-circle" size={20} color={colors.textSecondary} />
+            <Ionicons name="search" size={24} color={c.petrol} />
           </TouchableOpacity>
         )}
       </View>
+      {searchOpen && (
+        <View style={styles.searchWrap}>
+          <Ionicons name="search" size={20} color={c.petrol} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder={t('searchPlaceholder', lang)}
+            placeholderTextColor={c.textSecondary}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            returnKeyType="search"
+            autoFocus
+            accessibilityLabel={t('searchInputAccessibility', lang)}
+          />
+          <TouchableOpacity
+            style={styles.searchClearBtn}
+            onPress={() => { setSearchQuery(''); setSearchOpen(false); }}
+            accessibilityRole="button"
+            accessibilityLabel={t('searchCloseAccessibility', lang)}
+          >
+            <Ionicons name="close" size={22} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* ── 1. Kaldığın yerden ─────────────────────────────── */}
       {showTopSections && continueItems.length > 0 && (
@@ -640,7 +574,7 @@ const LibraryScreen = ({ navigation }) => {
         <>
           <SectionHeader title={t('libraryPocketTitle', lang)} count={pocketItems.length} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hList}>
-            {pocketItems.map(renderPocketCard)}
+            {pocketItems.map((item) => renderPocketCard(item, pocketItems.length === 1))}
           </ScrollView>
         </>
       )}
@@ -679,6 +613,9 @@ const LibraryScreen = ({ navigation }) => {
               label={item.label}
               categoryName={item.rawName || item.label}
               active={effectiveCategory === item.id}
+              activeColor={c.petrol}
+              activeTextColor={c.onPetrol}
+              showImage={false}
               isDark={isDark}
               onPress={() => setActiveCategory(item.id)}
             />
@@ -691,7 +628,7 @@ const LibraryScreen = ({ navigation }) => {
             accessibilityRole="button"
             accessibilityLabel={t('librarySortAction', lang)}
           >
-            <Ionicons name="swap-vertical-outline" size={18} color={sortBy === 'recent' ? colors.textSecondary : colors.primaryText} />
+            <Ionicons name="swap-vertical-outline" size={20} color={sortBy === 'recent' ? c.petrol : c.amber} />
           </TouchableOpacity>
         )}
       </View>
@@ -706,7 +643,7 @@ const LibraryScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={colors.background} />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={c.background} />
 
       <FlatList
         data={listData}
@@ -720,17 +657,25 @@ const LibraryScreen = ({ navigation }) => {
         ListHeaderComponent={listHeader}
         ListEmptyComponent={emptyState.hero ? (
           <View style={styles.heroEmpty}>
-            <HeroSun color={colors.dawn} />
-            <Albi pose={emptyState.art === 'recordings' ? 'dinleme' : 'bos_kutuphane'} size={84} disc />
-            <Text style={styles.heroEmptyTitle}>{emptyState.title}</Text>
-            <Text style={styles.heroEmptyText}>{emptyState.sub}</Text>
+            <View style={styles.heroEmptyBody}>
+              <View style={styles.heroEmptyArt}>
+                <Albi pose={emptyState.art === 'recordings' ? 'dinleme' : 'bos_kutuphane'} size={72} />
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={styles.heroEmptyTitle}>{emptyState.title}</Text>
+                <Text style={styles.heroEmptyText}>{emptyState.sub}</Text>
+              </View>
+            </View>
             <TouchableOpacity
               style={styles.heroEmptyButton}
               onPress={emptyState.action}
+              activeOpacity={0.7}
               accessibilityRole="button"
               accessibilityLabel={emptyState.cta}
             >
+              <Ionicons name={emptyState.icon} size={18} color={c.amber} />
               <Text style={styles.heroEmptyButtonText}>{emptyState.cta}</Text>
+              <Ionicons name="arrow-forward" size={18} color={c.petrol} />
             </TouchableOpacity>
           </View>
         ) : (

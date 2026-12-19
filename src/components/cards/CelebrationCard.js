@@ -2,9 +2,9 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../context/ThemeContext';
-import { t } from '../locales/i18n';
-import { toUpperFor } from '../utils/locale';
+import { useTheme } from '../../context/ThemeContext';
+import { t } from '../../locales/i18n';
+import { toUpperFor } from '../../utils/locale';
 
 // DESIGN.md: petrol band + dawn sun on top, paper body below. Gold only for light/reward.
 const ON_DAWN = '#2A1E08';

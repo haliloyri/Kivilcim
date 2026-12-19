@@ -1,20 +1,33 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Image, StyleSheet, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { getCategoryImage, getCategoryTheme } from '../../utils/categoryImages';
+import { getCategoryEmblem } from '../../utils/categoryImages';
+import { getStoryImage } from '../../utils/storyImages';
 
-const StoryCover = ({
-  story,
-  width,
-  height,
-  locked = false,
-  showTitle = true,
-}) => {
+// Wall and floor tones of the small scene behind the category drawing.
+const TONES = {
+  light: [
+    ['#FBE6B8', '#E8C48B'], ['#C9DBE0', '#93AEB8'], ['#E9DDC6', '#CFBB98'],
+    ['#D8D0DF', '#B2A7BF'], ['#F5DCC6', '#DFB694'],
+  ],
+  dark: [
+    ['#3D3421', '#57472A'], ['#22343A', '#314A52'], ['#34302A', '#4A4338'],
+    ['#322D3A', '#463F52'], ['#3B2C22', '#543E2F'],
+  ],
+};
+
+/** Story artwork: the story's own image, or the category's drawing on a tinted scene that varies per story. */
+const StoryCover = ({ story, width = '100%', height, radius = 0 }) => {
   const { isDark } = useTheme();
-  const categoryName = story?.parent_cat_raw || story?.parent_cat || story?.cat;
-  const categoryTheme = getCategoryTheme(categoryName, isDark);
-  const categoryImage = getCategoryImage(categoryName, isDark);
+  const seed = Math.abs(Number(story?.story_id) || 0);
+  const tones = TONES[isDark ? 'dark' : 'light'];
+  const [wall, floor] = tones[seed % tones.length];
+  const sunOnLeft = seed % 2 === 0;
+  const artwork = getCategoryEmblem(story?.parent_cat_raw || story?.parent_cat || story?.cat);
+  const boxWidth = typeof width === 'number' ? width : Infinity;
+  const storyImage = getStoryImage(story?.story_id, boxWidth / height);
+  const artSize = Math.min(height * 0.82, boxWidth * 0.82);
+  const sunSize = Math.min(height, boxWidth) * 0.34;
 
   return (
     <View
@@ -22,59 +35,34 @@ const StoryCover = ({
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[styles.cover, { width, height, backgroundColor: categoryTheme.strongBackgroundColor }]}
+      style={[styles.cover, { width, height, borderRadius: radius, backgroundColor: wall }]}
     >
-      {categoryImage?.source ? (
-        <Image source={categoryImage.source} resizeMode="contain" style={styles.artwork} />
-      ) : null}
-      {showTitle && story?.title ? (
-        <Text numberOfLines={3} style={[styles.title, { color: categoryTheme.textColor }]}>
-          {story.title}
-        </Text>
-      ) : null}
-      {locked ? (
-        <View style={styles.lockBadge}>
-          <Ionicons name="lock-closed" size={14} color="#FFFFFF" />
-        </View>
-      ) : null}
+      {storyImage ? (
+        <Image source={storyImage} resizeMode="cover" style={styles.storyImage} />
+      ) : (
+        <>
+          <View
+            style={[
+              styles.sun,
+              { width: sunSize, height: sunSize, borderRadius: sunSize / 2, top: height * 0.12 },
+              sunOnLeft ? { left: '12%' } : { right: '12%' },
+            ]}
+          />
+          <View style={[styles.floor, { backgroundColor: floor }]} />
+          {artwork?.source ? (
+            <Image source={artwork.source} resizeMode="contain" style={{ width: artSize, height: artSize }} />
+          ) : null}
+        </>
+      )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  cover: {
-    position: 'relative',
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-    borderRadius: 16,
-  },
-  artwork: {
-    position: 'absolute',
-    top: '8%',
-    right: '6%',
-    width: '88%',
-    height: '76%',
-    opacity: 0.4,
-  },
-  title: {
-    paddingHorizontal: 13,
-    paddingBottom: 13,
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 17,
-    lineHeight: 21,
-    flexShrink: 1,
-  },
-  lockBadge: {
-    position: 'absolute',
-    top: 9,
-    right: 9,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.42)',
-  },
+  cover: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  storyImage: { width: '100%', height: '100%' },
+  sun: { position: 'absolute', backgroundColor: '#E87A24', opacity: 0.75 },
+  floor: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '30%' },
 });
 
 export default StoryCover;

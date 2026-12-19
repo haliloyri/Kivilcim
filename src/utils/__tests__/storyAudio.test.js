@@ -1,8 +1,8 @@
 const mockInvoke = jest.fn();
 
 jest.mock('../../services/supabase', () => ({
-  SUPABASE_LIVE: true,
-  supabase: { functions: { invoke: (...args) => mockInvoke(...args) } },
+  AUDIO_LOOKUP_LIVE: true,
+  invokeAudioUrl: (body) => mockInvoke('audio-url', { body }),
 }));
 
 const { getStoryAudioUrl, hasStoryAudio, __resetStoryAudioCache } = require('../storyAudio');

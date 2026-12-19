@@ -3,6 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from './ThemeContext';
 import { recordRead, getTotalReads, getStreak, getLongestStreak, getReadsPerCategory, getReadCountsByStory, recordStreakFreeze, getStreakFreezes, clearStreakFreezes, clearUserReads } from '../db/db';
 import { checkBadges } from '../utils/badges';
+import { FREE_NARRATIONS_STORAGE_KEY } from '../utils/narrationQuota';
+import { wipeLocalData } from '../utils/wipeLocalData';
 import { scheduleDailyNotifications } from '../utils/notifications';
 import { ANALYTICS_EVENTS, trackEvent, setAnalyticsContext } from '../utils/analytics';
 import { maybeRequestReview } from '../utils/review';
@@ -41,7 +43,7 @@ import { clearCareerData } from '../db/userDb';
 import { notifyCareerDataChanged, recordCareerApplication, recordCareerInsightSaved, recordCareerStoryCompletion } from '../services/careerEvents';
 import { migrateLegacyCareerPath } from '../services/migrateCareerPath';
 import { updateCareerIdeaPackage } from '../utils/careerIdeaPackage';
-import { STORY_COLLECTION_IDS, DEFAULT_STORY_COLLECTIONS } from '../constants/storyCollections';
+import { STORY_COLLECTION_IDS, DEFAULT_STORY_COLLECTIONS, withLaterStoryCollections, splitStoryCollections } from '../constants/storyCollections';
 
 const UserDataContext = createContext();
 const SEEN_BADGES_STORAGE_KEY = '@albor_seen_earned_badges';
@@ -167,12 +169,12 @@ const normalizePreferences = (storedPreferences) => {
   }
   const primary = buildReminderPreference({ reminderWindow: reminderWindows[0] });
   const storyCollections = Array.isArray(storedPreferences.storyCollections)
-    ? storedPreferences.storyCollections.filter((id) => STORY_COLLECTION_IDS.includes(id))
+    ? splitStoryCollections(storedPreferences.storyCollections).filter((id) => STORY_COLLECTION_IDS.includes(id))
     : [];
   // This preference did not previously have a visible control. Existing users
   // therefore move to the current collection instead of being trapped in V1.
   const selectedStoryCollections = storyCollections.length > 0
-    ? [...new Set(storyCollections)]
+    ? withLaterStoryCollections([...new Set(storyCollections)], storedPreferences.offeredStoryCollections)
     : DEFAULT_STORY_COLLECTIONS;
 
   return {
@@ -181,8 +183,10 @@ const normalizePreferences = (storedPreferences) => {
     reminderWindow: primary.reminderWindow,
     reminderHour: primary.reminderHour,
     reminderWindows,
-    storyVersion: selectedStoryCollections.includes('new') ? 2 : 1,
+    storyVersion: 2,
     storyCollections: selectedStoryCollections,
+    // Collections this choice has already been offered; see withLaterStoryCollections.
+    offeredStoryCollections: STORY_COLLECTION_IDS,
     // Master reminder switch (Profile). Missing = on, so existing users keep reminders.
     remindersEnabled: storedPreferences.remindersEnabled !== false,
   };
@@ -898,6 +902,7 @@ export const UserDataProvider = ({ children }) => {
         reminderHour: partialPrefs.reminderHour ?? preferences.reminderHour,
         storyVersion: partialPrefs.storyVersion ?? preferences.storyVersion ?? 1,
         storyCollections: partialPrefs.storyCollections ?? preferences.storyCollections ?? DEFAULT_STORY_COLLECTIONS,
+        offeredStoryCollections: preferences.offeredStoryCollections,
         remindersEnabled: partialPrefs.remindersEnabled ?? preferences.remindersEnabled ?? true,
       };
 
@@ -1404,6 +1409,7 @@ export const UserDataProvider = ({ children }) => {
         STREAK_FREEZE_CREDITS_STORAGE_KEY,
         ENTITLEMENT_STORAGE_KEY,
         FREE_READS_STORAGE_KEY,
+        FREE_NARRATIONS_STORAGE_KEY,
       ]);
       setFavorites([]);
       setHistory([]);
@@ -1453,6 +1459,14 @@ export const UserDataProvider = ({ children }) => {
   const deleteAccount = async () => {
     const ok = await deleteAccountOnServer();
     if (!ok) return false;
+    try {
+      await wipeLocalData();
+    } catch (error) {
+      console.error('Yerel veri silinemedi:', error);
+      return false;
+    }
+    setInProgressStories([]);
+    setPremiumBonusUntil(null);
     await clearUserData();
     return true;
   };

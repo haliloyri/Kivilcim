@@ -240,29 +240,29 @@ const CATEGORY_PILL_FAMILY_MAP = {
 
 
 // Base images
-const IMG_FINANCE = require('../../assets/categories/Finance.png');
-const IMG_PSYCHOLOGY = require('../../assets/categories/Psychology.png');
-const IMG_HISTORY = require('../../assets/categories/History.png');
-const IMG_LEADERSHIP = require('../../assets/categories/Leadership.png');
-const IMG_HEALTH = require('../../assets/categories/Health.png');
-const IMG_SCIENCE = require('../../assets/categories/Science.png');
-const IMG_PHILOSOPHY = require('../../assets/categories/Philosophy.png');
-const IMG_GROWTH = require('../../assets/categories/Growth.png');
-const IMG_PRODUCTIVITY = require('../../assets/categories/Productivity.png');
-const IMG_COMMUNICATION = require('../../assets/categories/Communication.png');
+const IMG_FINANCE = require('../../assets/categories/editorial/tiles/Finance.png');
+const IMG_PSYCHOLOGY = require('../../assets/categories/editorial/tiles/Psychology.png');
+const IMG_HISTORY = require('../../assets/categories/editorial/tiles/History.png');
+const IMG_LEADERSHIP = require('../../assets/categories/editorial/tiles/Leadership.png');
+const IMG_HEALTH = require('../../assets/categories/editorial/tiles/Health.png');
+const IMG_SCIENCE = require('../../assets/categories/editorial/tiles/Science.png');
+const IMG_PHILOSOPHY = require('../../assets/categories/editorial/tiles/Philosophy.png');
+const IMG_GROWTH = require('../../assets/categories/editorial/tiles/Growth.png');
+const IMG_PRODUCTIVITY = require('../../assets/categories/editorial/tiles/Productivity.png');
+const IMG_COMMUNICATION = require('../../assets/categories/editorial/tiles/Communication.png');
 const IMG_BUSINESS = IMG_FINANCE;
 
 // Dark mode category images
-const IMG_FINANCE_DARK = require('../../assets/categories/Finance-dark.png');
-const IMG_PSYCHOLOGY_DARK = require('../../assets/categories/Psychology-dark.png');
-const IMG_HISTORY_DARK = require('../../assets/categories/History-dark.png');
-const IMG_LEADERSHIP_DARK = require('../../assets/categories/Leadership-dark.png');
-const IMG_HEALTH_DARK = require('../../assets/categories/Health-dark.png');
-const IMG_SCIENCE_DARK = require('../../assets/categories/Science-dark.png');
-const IMG_PHILOSOPHY_DARK = require('../../assets/categories/Philosophy-dark.png');
-const IMG_GROWTH_DARK = require('../../assets/categories/Growth-dark.png');
-const IMG_PRODUCTIVITY_DARK = require('../../assets/categories/Productivity-dark.png');
-const IMG_COMMUNICATION_DARK = require('../../assets/categories/Communication-dark.png');
+const IMG_FINANCE_DARK = require('../../assets/categories/editorial/tiles/Finance-dark.png');
+const IMG_PSYCHOLOGY_DARK = require('../../assets/categories/editorial/tiles/Psychology-dark.png');
+const IMG_HISTORY_DARK = require('../../assets/categories/editorial/tiles/History-dark.png');
+const IMG_LEADERSHIP_DARK = require('../../assets/categories/editorial/tiles/Leadership-dark.png');
+const IMG_HEALTH_DARK = require('../../assets/categories/editorial/tiles/Health-dark.png');
+const IMG_SCIENCE_DARK = require('../../assets/categories/editorial/tiles/Science-dark.png');
+const IMG_PHILOSOPHY_DARK = require('../../assets/categories/editorial/tiles/Philosophy-dark.png');
+const IMG_GROWTH_DARK = require('../../assets/categories/editorial/tiles/Growth-dark.png');
+const IMG_PRODUCTIVITY_DARK = require('../../assets/categories/editorial/tiles/Productivity-dark.png');
+const IMG_COMMUNICATION_DARK = require('../../assets/categories/editorial/tiles/Communication-dark.png');
 const IMG_BUSINESS_DARK = IMG_FINANCE_DARK;
 
 // Dark mode image mapping
@@ -280,34 +280,47 @@ const DARK_IMAGE_MAP = {
   [IMG_BUSINESS]: IMG_BUSINESS_DARK,
 };
 
+// Transparent editorial emblems (same artwork as the tiles), keyed by light tile.
+const EMBLEM_MAP = {
+  [IMG_FINANCE]: require('../../assets/categories/editorial/emblems/Finance.png'),
+  [IMG_PSYCHOLOGY]: require('../../assets/categories/editorial/emblems/Psychology.png'),
+  [IMG_HISTORY]: require('../../assets/categories/editorial/emblems/History.png'),
+  [IMG_LEADERSHIP]: require('../../assets/categories/editorial/emblems/Leadership.png'),
+  [IMG_HEALTH]: require('../../assets/categories/editorial/emblems/Health.png'),
+  [IMG_SCIENCE]: require('../../assets/categories/editorial/emblems/Science.png'),
+  [IMG_PHILOSOPHY]: require('../../assets/categories/editorial/emblems/Philosophy.png'),
+  [IMG_GROWTH]: require('../../assets/categories/editorial/emblems/Growth.png'),
+  [IMG_PRODUCTIVITY]: require('../../assets/categories/editorial/emblems/Productivity.png'),
+  [IMG_COMMUNICATION]: require('../../assets/categories/editorial/emblems/Communication.png'),
+};
+
 // Category pill icons generated for home top filter row
 const PILL_ICON_ALL = require('../../assets/categories/pill_icons/All.png');
 const PILL_ICON_ALL_DARK = require('../../assets/categories/pill_icons/All-dark.png');
-const PILL_ICON_FINANCE = require('../../assets/categories/pill_icons/Finance.png');
-const PILL_ICON_PSYCHOLOGY = require('../../assets/categories/pill_icons/Psychology.png');
-const PILL_ICON_LEADERSHIP = require('../../assets/categories/pill_icons/Leadership.png');
-const PILL_ICON_HEALTH = require('../../assets/categories/pill_icons/Health.png');
-const PILL_ICON_SCIENCE = require('../../assets/categories/pill_icons/Science.png');
-const PILL_ICON_PHILOSOPHY = require('../../assets/categories/pill_icons/Philosophy.png');
-const PILL_ICON_GROWTH = require('../../assets/categories/pill_icons/Growth.png');
-const PILL_ICON_PRODUCTIVITY = require('../../assets/categories/pill_icons/Productivity.png');
-const PILL_ICON_COMMUNICATION = require('../../assets/categories/pill_icons/Communication.png');
-const PILL_ICON_HISTORY = require('../../assets/categories/pill_icons/History.png');
-const PILL_ICON_BUSINESS = require('../../assets/categories/pill_icons/Business.png');
+const PILL_ICON_FINANCE = require('../../assets/categories/editorial/emblems/Finance.png');
+const PILL_ICON_PSYCHOLOGY = require('../../assets/categories/editorial/emblems/Psychology.png');
+const PILL_ICON_LEADERSHIP = require('../../assets/categories/editorial/emblems/Leadership.png');
+const PILL_ICON_HEALTH = require('../../assets/categories/editorial/emblems/Health.png');
+const PILL_ICON_SCIENCE = require('../../assets/categories/editorial/emblems/Science.png');
+const PILL_ICON_PHILOSOPHY = require('../../assets/categories/editorial/emblems/Philosophy.png');
+const PILL_ICON_GROWTH = require('../../assets/categories/editorial/emblems/Growth.png');
+const PILL_ICON_PRODUCTIVITY = require('../../assets/categories/editorial/emblems/Productivity.png');
+const PILL_ICON_COMMUNICATION = require('../../assets/categories/editorial/emblems/Communication.png');
+const PILL_ICON_HISTORY = require('../../assets/categories/editorial/emblems/History.png');
+const PILL_ICON_BUSINESS = require('../../assets/categories/editorial/emblems/Finance.png');
 
-// Dark mode pill icon variants — same artwork, lightness-inverted so the
-// line icon reads clearly against the app's dark filter-pill background.
-const PILL_ICON_FINANCE_DARK = require('../../assets/categories/pill_icons/Finance-dark.png');
-const PILL_ICON_PSYCHOLOGY_DARK = require('../../assets/categories/pill_icons/Psychology-dark.png');
-const PILL_ICON_LEADERSHIP_DARK = require('../../assets/categories/pill_icons/Leadership-dark.png');
-const PILL_ICON_HEALTH_DARK = require('../../assets/categories/pill_icons/Health-dark.png');
-const PILL_ICON_SCIENCE_DARK = require('../../assets/categories/pill_icons/Science-dark.png');
-const PILL_ICON_PHILOSOPHY_DARK = require('../../assets/categories/pill_icons/Philosophy-dark.png');
-const PILL_ICON_GROWTH_DARK = require('../../assets/categories/pill_icons/Growth-dark.png');
-const PILL_ICON_PRODUCTIVITY_DARK = require('../../assets/categories/pill_icons/Productivity-dark.png');
-const PILL_ICON_COMMUNICATION_DARK = require('../../assets/categories/pill_icons/Communication-dark.png');
-const PILL_ICON_HISTORY_DARK = require('../../assets/categories/pill_icons/History-dark.png');
-const PILL_ICON_BUSINESS_DARK = require('../../assets/categories/pill_icons/Business-dark.png');
+// Dark mode pill icons — the editorial emblems read on dark too, so same files.
+const PILL_ICON_FINANCE_DARK = require('../../assets/categories/editorial/emblems/Finance.png');
+const PILL_ICON_PSYCHOLOGY_DARK = require('../../assets/categories/editorial/emblems/Psychology.png');
+const PILL_ICON_LEADERSHIP_DARK = require('../../assets/categories/editorial/emblems/Leadership.png');
+const PILL_ICON_HEALTH_DARK = require('../../assets/categories/editorial/emblems/Health.png');
+const PILL_ICON_SCIENCE_DARK = require('../../assets/categories/editorial/emblems/Science.png');
+const PILL_ICON_PHILOSOPHY_DARK = require('../../assets/categories/editorial/emblems/Philosophy.png');
+const PILL_ICON_GROWTH_DARK = require('../../assets/categories/editorial/emblems/Growth.png');
+const PILL_ICON_PRODUCTIVITY_DARK = require('../../assets/categories/editorial/emblems/Productivity.png');
+const PILL_ICON_COMMUNICATION_DARK = require('../../assets/categories/editorial/emblems/Communication.png');
+const PILL_ICON_HISTORY_DARK = require('../../assets/categories/editorial/emblems/History.png');
+const PILL_ICON_BUSINESS_DARK = require('../../assets/categories/editorial/emblems/Finance.png');
 
 // Banner background artwork (soft category-tinted gradient + faint watermark).
 // Used behind the home "badge journey / next step" card so it adopts the
@@ -803,6 +816,11 @@ export const getCategoryImage = (catName, isDark = false) => {
   // Kart görselleri artık kategoriye özel çizim: eski tek-görsel döndürme/renk katmanı uygulanmaz.
   return { source, rotate: '0deg', flip: false, tint: 'transparent' };
 };
+
+/** Transparent emblem for a category (same in light and dark); source is null when unknown. */
+export const getCategoryEmblem = (catName) => ({
+  source: EMBLEM_MAP[getCategoryImage(catName, false).source] ?? null,
+});
 
 /**
  * Banner background for the home primary card. Returns the category-tinted

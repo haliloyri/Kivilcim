@@ -36,16 +36,12 @@ import {
 import Svg, { Circle, Line } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
+import { HOME_PALETTE } from '../theme/theme';
 import Albi from './Albi';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import { preloadRewarded } from '../utils/ads';
 import { FREE_DAILY_STORY_QUOTA } from '../utils/freeQuota';
-
-const HERO_TEXT = '#F5F1E8';
-const HERO_COPY = '#D5E4E0';
-const HERO_PERK = '#E6EFEC';
-const ON_DAWN = '#2A1E08';
 
 const HeroSun = ({ color }) => (
   <Svg width={168} height={130} viewBox="0 0 168 130" style={styles.sun} pointerEvents="none">
@@ -72,7 +68,9 @@ const AdOrPremiumSheet = ({
   lang = 'tr',
 }) => {
   const { colors, isDark } = useTheme();
-  const cs = makeStyles(colors);
+  // Cream paper + deep petrol (#134E5E) for cards, accents and titles, as on Home.
+  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
+  const cs = makeStyles(colors, palette);
 
   // Start fetching the ad as soon as the sheet appears, so it is usually ready
   // by the time the user taps "Watch ad".
@@ -150,13 +148,13 @@ const AdOrPremiumSheet = ({
               <View style={cs.perks}>
                 {perks.map((k) => (
                   <View key={k} style={cs.perk}>
-                    <Ionicons name="checkmark" size={16} color={colors.dawn} />
+                    <Ionicons name="checkmark" size={16} color={palette.petrol} />
                     <Text style={cs.perkText}>{t(k, lang)}</Text>
                   </View>
                 ))}
               </View>
               <TouchableOpacity style={cs.cta} onPress={onGoPremium} activeOpacity={0.85} accessibilityRole="button">
-                <Ionicons name="star-outline" size={18} color={ON_DAWN} style={cs.btnIcon} />
+                <Ionicons name="star-outline" size={18} color={palette.onPetrol} style={cs.btnIcon} />
                 <Text style={cs.ctaLabel}>{t('premiumUpgradeCta', lang)}</Text>
               </TouchableOpacity>
             </View>
@@ -178,12 +176,12 @@ const AdOrPremiumSheet = ({
                 accessibilityRole="button"
               >
                 {isAdLoading ? (
-                  <ActivityIndicator size="small" color={colors.primaryText} />
+                  <ActivityIndicator size="small" color={palette.petrol} />
                 ) : (
                   <Ionicons
                     name="play-circle-outline"
                     size={22}
-                    color={adUnavailable ? colors.mutedText : colors.primaryText}
+                    color={adUnavailable ? colors.mutedText : palette.petrol}
                   />
                 )}
                 <Text style={[cs.adLabel, adUnavailable && cs.adLabelOff]}>{resolvedWatchLabel}</Text>
@@ -206,12 +204,12 @@ const styles = StyleSheet.create({
   sun: { position: 'absolute', right: -34, top: -30, transform: [{ scaleY: -1 }] },
 });
 
-const makeStyles = (colors) => StyleSheet.create({
+const makeStyles = (colors, palette) => StyleSheet.create({
   container: { flex: 1, justifyContent: 'flex-end' },
   backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: colors.modalOverlay },
   sheet: {
     maxHeight: '94%',
-    backgroundColor: colors.background,
+    backgroundColor: palette.background,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     overflow: 'hidden',
@@ -253,7 +251,7 @@ const makeStyles = (colors) => StyleSheet.create({
     fontSize: 28,
     lineHeight: 33,
     fontFamily: 'PlayfairDisplay_700Bold',
-    color: colors.text,
+    color: palette.petrol,
     textAlign: 'center',
   },
   subtitle: {
@@ -269,24 +267,24 @@ const makeStyles = (colors) => StyleSheet.create({
     marginTop: 24,
     padding: 16,
     borderRadius: 18,
-    backgroundColor: colors.cardBackground,
+    backgroundColor: palette.card,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderColor: palette.border,
   },
   stripRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   stripText: { fontSize: 14, fontFamily: 'Inter_600SemiBold', color: colors.text },
   resetRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   resetText: { fontSize: 13, fontFamily: 'Inter_400Regular', color: colors.textSecondary },
   segs: { flexDirection: 'row', gap: 6, marginTop: 12 },
-  seg: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.primary },
+  seg: { flex: 1, height: 6, borderRadius: 3, backgroundColor: palette.petrol },
   hero: {
     marginTop: 20,
     padding: 20,
     paddingTop: 22,
     borderRadius: 24,
-    backgroundColor: colors.heroSurface,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.heroBorder,
+    backgroundColor: palette.card,
+    borderWidth: 1.5,
+    borderColor: palette.petrol,
     overflow: 'hidden',
   },
   heroEyebrow: {
@@ -294,7 +292,7 @@ const makeStyles = (colors) => StyleSheet.create({
     letterSpacing: 1,
     fontFamily: 'Inter_600SemiBold',
     textTransform: 'uppercase',
-    color: colors.dawn,
+    color: colors.dawnText,
   },
   heroTitle: {
     marginTop: 10,
@@ -303,18 +301,18 @@ const makeStyles = (colors) => StyleSheet.create({
     fontSize: 26,
     lineHeight: 30,
     fontFamily: 'PlayfairDisplay_700Bold',
-    color: HERO_TEXT,
+    color: palette.petrol,
   },
   heroCopy: {
     maxWidth: '86%',
     fontSize: 14,
     lineHeight: 20,
     fontFamily: 'Inter_400Regular',
-    color: HERO_COPY,
+    color: colors.textSecondary,
   },
   perks: { marginTop: 16, gap: 10 },
   perk: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  perkText: { fontSize: 14, fontFamily: 'Inter_400Regular', color: HERO_PERK },
+  perkText: { fontSize: 14, fontFamily: 'Inter_400Regular', color: colors.text },
   cta: {
     marginTop: 20,
     minHeight: 52,
@@ -322,9 +320,9 @@ const makeStyles = (colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.dawn,
+    backgroundColor: palette.petrol,
   },
-  ctaLabel: { fontSize: 16, fontFamily: 'Inter_700Bold', color: ON_DAWN },
+  ctaLabel: { fontSize: 16, fontFamily: 'Inter_700Bold', color: palette.onPetrol },
   btnIcon: { marginRight: 8 },
   orRow: { flexDirection: 'row', alignItems: 'center', marginTop: 22, marginHorizontal: 20 },
   orLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
@@ -333,15 +331,15 @@ const makeStyles = (colors) => StyleSheet.create({
     marginTop: 18,
     padding: 16,
     borderRadius: 18,
-    backgroundColor: colors.cardBackground,
+    backgroundColor: palette.card,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderColor: palette.border,
   },
   adBtn: {
     minHeight: 48,
     borderRadius: 24,
     borderWidth: 1.5,
-    borderColor: colors.primary,
+    borderColor: palette.petrol,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -349,7 +347,7 @@ const makeStyles = (colors) => StyleSheet.create({
   },
   adBtnOff: { borderColor: colors.border },
   adBtnLoading: { opacity: 0.6 },
-  adLabel: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: colors.primaryText },
+  adLabel: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: palette.petrol },
   adLabelOff: { color: colors.mutedText },
   adHint: {
     marginTop: 10,

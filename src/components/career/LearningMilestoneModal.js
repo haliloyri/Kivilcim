@@ -15,7 +15,7 @@ import { getCategoryImage } from '../../utils/categoryImages';
 import { nextMilestoneState, pickMilestoneCelebration } from '../../utils/learningMilestones';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import BadgeShareSheet from '../BadgeShareSheet';
-import { CelebrationCard, CelebrationButton, celebrationBackdrop } from '../CelebrationCard';
+import { CelebrationCard, CelebrationButton, celebrationBackdrop } from '../cards/CelebrationCard';
 
 const STORAGE_KEY = '@albor_learning_milestones_v1';
 

@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useTheme } from '../context/ThemeContext';
+import { HOME_PALETTE } from '../theme/theme';
 import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
 import { useCareerPath } from '../context/CareerPathContext';
@@ -17,7 +18,7 @@ import { t } from '../locales/i18n';
 import BadgeIcon, { BADGE_MAP, BADGE_IMAGES } from '../components/BadgeIcon';
 import { BADGE_DEFINITIONS } from '../utils/badges';
 import BadgeShareSheet from '../components/BadgeShareSheet';
-import { CelebrationCard, CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../components/CelebrationCard';
+import { CelebrationCard, CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../components/cards/CelebrationCard';
 
 import OnboardingScreen from '../screens/OnboardingScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -35,8 +36,8 @@ import CareerToolkitScreen from '../screens/CareerToolkitScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 export const appNavigationRef = React.createRef();
-// Intro ends at ~2050 ms (tagline fade-in) + 1 s hold so the effect is seen in full.
-const LAUNCH_MIN_MS = 3050;
+// Intro ends at ~1700 ms (wordmark fade-in) + 1 s hold so the effect is seen in full.
+const LAUNCH_MIN_MS = 2700;
 // The trial offer may only land while the reader sits on a tab — never over the
 // reader, the paywall itself, or another full-screen route.
 const TAB_ROUTE_NAMES = ['HomeTab', 'LibraryTab', 'ProgressTab', 'ProfileTab'];
@@ -163,46 +164,56 @@ const getBadgeQuote = (id, lang) => {
   return table[id] || BADGE_QUOTES.en[id] || BADGE_QUOTES.tr[id] || null;
 };
 
-// Animated tab icon with a soft "pill" highlight behind the active tab.
-// Subtle by design: the pill fades + scales in using a low-opacity tint of the
-// primary gold, so the active tab reads clearly without dominating the bar.
-function TabBarIcon({ focused, color, name, badge }) {
-  const { colors, isDark } = useTheme();
-  const anim = useRef(new Animated.Value(focused ? 1 : 0)).current;
+const TAB_ICONS = {
+  HomeTab: require('../../assets/tabs/kesfet.png'),
+  LibraryTab: require('../../assets/tabs/kutuphane.png'),
+  ProgressTab: require('../../assets/tabs/ritim.png'),
+  ProfileTab: require('../../assets/tabs/profil.png'),
+};
 
-  useEffect(() => {
-    Animated.timing(anim, {
-      toValue: focused ? 1 : 0,
-      duration: 220,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    }).start();
-  }, [focused, anim]);
-
-  const pillScale = anim.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] });
-
+// Illustrated tab icon. When selected, only the image gets the frame from the
+// navigation icon spec: an amber outer border, a tinted face and a thin petrol
+// inset line.
+function TabBarIcon({ source, focused, badge }) {
+  const { isDark } = useTheme();
+  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
   return (
-    <View style={{ width: 58, height: 32, alignItems: 'center', justifyContent: 'center' }}>
-      <Animated.View
-        pointerEvents="none"
-        style={{
-          position: 'absolute',
-          width: 58,
-          height: 32,
-          borderRadius: 16,
-          backgroundColor: isDark ? `${colors.primary}26` : `${colors.activeNav}1A`,
-          opacity: anim,
-          transform: [{ scale: pillScale }],
-        }}
-      />
-      <Ionicons name={focused ? name : `${name}-outline`} size={23} color={color} />
+    <View style={{ width: 58, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+      {focused ? (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute', width: 46, height: 40,
+            borderRadius: 11, borderWidth: 1.5, borderColor: palette.amber,
+            backgroundColor: `${palette.amber}${isDark ? '1F' : '14'}`,
+          }}
+        >
+          <View style={{
+            position: 'absolute', top: 2.5, bottom: 2.5, left: 2.5, right: 2.5,
+            borderRadius: 8, borderWidth: StyleSheet.hairlineWidth * 2,
+            borderColor: palette.petrol, opacity: 0.55,
+          }} />
+        </View>
+      ) : null}
+      <Image source={source} style={{ width: 30, height: 30 }} resizeMode="contain" />
       {badge}
     </View>
   );
 }
 
+function TabLabel({ focused, color, children }) {
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <Text numberOfLines={1} style={{ marginTop: 2, fontSize: 11.5, letterSpacing: 0.2, color, fontFamily: focused ? 'Inter_700Bold' : 'Inter_500Medium' }}>
+        {children}
+      </Text>
+    </View>
+  );
+}
+
 function MainTabs() {
-  const { colors, typography, layout, isDark, lang } = useTheme();
+  const { isDark, lang } = useTheme();
+  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const { unseenEarnedBadgeCount } = useUserData();
   const { unseenPathNodeCount } = useCareerPath();
   // With Yolum on, the dot means "a new rank since you last opened Yolum".
@@ -221,25 +232,20 @@ function MainTabs() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colors.tabBarBackground,
-          borderTopWidth: isDark ? StyleSheet.hairlineWidth : layout.borderWidth,
-          borderTopColor: colors.tabBarBorder,
+          backgroundColor: palette.background,
+          borderTopWidth: 1,
+          borderTopColor: palette.hairline,
           height: 78 + tabBarInset,
           paddingBottom: tabBarInset + 2,
           paddingTop: 6,
           marginBottom: 0,
         },
-        tabBarActiveTintColor: colors.primaryText,
-        tabBarInactiveTintColor: colors.tabInactive,
-        tabBarLabelStyle: {
-          fontFamily: 'Inter_500Medium',
-          fontSize: 11.5,
-          textTransform: 'none',
-          letterSpacing: 0.2,
-          marginTop: 5,
-        },
+        // Same label color in both states; the selected label is only bold.
+        tabBarActiveTintColor: palette.textSecondary,
+        tabBarInactiveTintColor: palette.textSecondary,
         tabBarIconStyle: {
-          marginTop: 4,
+          marginTop: 2,
+          height: 40,
         },
       }}
     >
@@ -247,9 +253,10 @@ function MainTabs() {
         name="HomeTab" 
         component={HomeScreen} 
         options={{ 
-          tabBarLabel: t('tabHome', lang),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon focused={focused} color={color} name="compass" />
+          tabBarLabel: (props) => <TabLabel {...props}>{t('tabHome', lang)}</TabLabel>,
+          tabBarAccessibilityLabel: t('tabHome', lang),
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon source={TAB_ICONS.HomeTab} focused={focused} />
           ),
         }}
       />
@@ -257,9 +264,10 @@ function MainTabs() {
         name="LibraryTab" 
         component={LibraryScreen} 
         options={{ 
-          tabBarLabel: t('tabLibrary', lang),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon focused={focused} color={color} name="library" />
+          tabBarLabel: (props) => <TabLabel {...props}>{t('tabLibrary', lang)}</TabLabel>,
+          tabBarAccessibilityLabel: t('tabLibrary', lang),
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon source={TAB_ICONS.LibraryTab} focused={focused} />
           ),
         }}
       />
@@ -267,18 +275,18 @@ function MainTabs() {
         name="ProgressTab" 
         component={ProgressScreen} 
         options={{ 
-          tabBarLabel: t(FEATURE_FLAGS.careerPathV1 ? 'tabMyPath' : 'tabProgress', lang),
-          tabBarIcon: ({ color, focused }) => (
+          tabBarLabel: (props) => <TabLabel {...props}>{t(FEATURE_FLAGS.careerPathV1 ? 'tabMyPath' : 'tabProgress', lang)}</TabLabel>,
+          tabBarAccessibilityLabel: t(FEATURE_FLAGS.careerPathV1 ? 'tabMyPath' : 'tabProgress', lang),
+          tabBarIcon: ({ focused }) => (
             <TabBarIcon
+              source={TAB_ICONS.ProgressTab}
               focused={focused}
-              color={color}
-              name="trail-sign"
               badge={showProgressDot ? (
                 <View style={{
-                  position: 'absolute', top: 4, right: 14,
+                  position: 'absolute', top: 1, right: 8,
                   width: 9, height: 9, borderRadius: 5,
-                  backgroundColor: colors.primary,
-                  borderWidth: 1.5, borderColor: colors.tabBarBackground,
+                  backgroundColor: palette.amber,
+                  borderWidth: 1.5, borderColor: palette.background,
                 }} />
               ) : null}
             />
@@ -289,9 +297,10 @@ function MainTabs() {
         name="ProfileTab" 
         component={ProfileScreen} 
         options={{ 
-          tabBarLabel: t('tabProfile', lang),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon focused={focused} color={color} name="person" />
+          tabBarLabel: (props) => <TabLabel {...props}>{t('tabProfile', lang)}</TabLabel>,
+          tabBarAccessibilityLabel: t('tabProfile', lang),
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon source={TAB_ICONS.ProfileTab} focused={focused} />
           ),
         }}
       />
@@ -584,7 +593,7 @@ export default function AppNavigator() {
               <Stack.Screen 
                 name="Paywall" 
                 component={PaywallScreen} 
-                options={{ presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } }}
+                options={{ animation: 'slide_from_bottom' }}
               />
             </>
           )}

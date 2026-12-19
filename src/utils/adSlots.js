@@ -1,4 +1,4 @@
-// adSlots — where native ads go inside lists and the story reader.
+// adSlots — where native ads go inside lists.
 // Pure helpers, no native modules, so they can be tested without AdMob.
 
 /**
@@ -22,23 +22,3 @@ export const insertAdSlots = (items, every, max) => {
 };
 
 export const isAdSlot = (entry) => entry?.adSlot === true;
-
-// [[open]] and [[use]] sections draw no heading of their own in the reader.
-const HEADINGLESS_SECTIONS = new Set(['open', 'use']);
-
-/**
- * Index of the segment the reader ad goes right before: the section heading
- * nearest the middle of the story, never one of the first two segments.
- * Returns -1 when the story has no such heading (no ad then). A tie goes to
- * the earlier heading.
- */
-export const pickReaderAdIndex = (segments) => {
-  if (!Array.isArray(segments)) return -1;
-  const middle = segments.length / 2;
-  let best = -1;
-  segments.forEach((seg, idx) => {
-    if (idx < 2 || seg?.type !== 'section' || HEADINGLESS_SECTIONS.has(seg.section)) return;
-    if (best === -1 || Math.abs(idx - middle) < Math.abs(best - middle)) best = idx;
-  });
-  return best;
-};

@@ -25,6 +25,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import { SHARE_CARD_ICON } from '../constants/logos';
+import { ShareCardArtBackground, ShareCardArtTop, ShareCardArtBottom, hasArtTop } from './ShareCardArt';
 
 // App icon (navy rounded square, cropped to its edges) — reads as the Albor
 // logo on every card theme. The old transparent mark had ~25% empty padding
@@ -57,6 +58,21 @@ const BLOCK_GAP = 56;  // between content blocks
 // Playfair Display, averaged over mixed-case Turkish/English prose, is roughly
 // 0.5em per glyph. 0.52 plus a wrap allowance keeps the estimate on the safe
 // side so a fitted card never overflows.
+// Art themes draw a lightbulb above and a book below the text. Their height
+// (plus a gap) is taken out of the content zone before the text is fitted.
+const ART = {
+  post: { top: 84, bottom: 150 },
+  story: { top: 120, bottom: 240 },
+};
+const ART_GAP = 24;
+
+/** Height the art drawings take from the content zone. */
+export const getShareCardArtReserve = (art, format) => {
+  if (!art) return 0;
+  const size = format === 'post' ? ART.post : ART.story;
+  return (hasArtTop(art) ? size.top + ART_GAP : 0) + size.bottom + ART_GAP;
+};
+
 const CHAR_EM = 0.52;
 const WRAP_SLACK = 1.05;
 
@@ -72,14 +88,15 @@ const estimateLines = (text, fontSize, boxWidth) => {
  *
  * @param {{ type: string, label: string, text: string }[]} blocks
  * @param {'post'|'story'|'reel'} format
+ * @param {number} [reserve] height taken by art drawings (see getShareCardArtReserve)
  * @returns {{ titleSize, quoteSize, hookSize, titleLines, fits }}
  */
-export const fitShareCardText = (blocks, format) => {
+export const fitShareCardText = (blocks, format, reserve = 0) => {
   const isPost = format === 'post';
   const frame = isPost ? FRAME.post : FRAME.story;
   const available = getShareCardHeight(format)
     - frame.padTop - frame.padBottom
-    - HEADER_H - HEADER_GAP - FOOTER_H - FOOTER_GAP;
+    - HEADER_H - HEADER_GAP - FOOTER_H - FOOTER_GAP - reserve;
 
   const multi = blocks.length > 1;
   const baseTitle = multi ? 50 : 60;
@@ -124,7 +141,7 @@ export const fitShareCardText = (blocks, format) => {
 
 /**
  * @param {object}   props
- * @param {object}   props.theme        { bg: [a,b], text, accent, sub }
+ * @param {object}   props.theme        { bg: [a,b], text, accent, sub, art? }
  * @param {string}   props.format       'post' | 'story' | 'reel'
  * @param {string[]} props.contentTypes e.g. ['quote'] or ['hook','lesson']
  * @param {function} props.getText      (type) => card text for that type
@@ -158,11 +175,16 @@ export const ShareCardCanvas = ({
     }))
     .filter((b) => b.text);
 
-  const fit = fitShareCardText(blocks, format);
+  const art = th.art;
+  const artSize = isPost ? ART.post : ART.story;
+  const fit = fitShareCardText(blocks, format, getShareCardArtReserve(art, format));
+  // Vertical centre of the book, where the background glow sits.
+  const glowY = cardH - frame.padBottom - FOOTER_H - FOOTER_GAP - ART_GAP - artSize.bottom * 0.6;
 
   return (
     <View style={{ width: SHARE_CARD_WIDTH, height: cardH, overflow: 'hidden', backgroundColor: th.bg[0] }}>
       <LinearGradient colors={th.bg} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      {art ? <ShareCardArtBackground art={art} width={SHARE_CARD_WIDTH} height={cardH} glowY={glowY} /> : null}
 
       <View style={{ flex: 1, paddingHorizontal: PAD_H, paddingTop: frame.padTop, paddingBottom: frame.padBottom }}>
         {/* Brand row — icon + wordmark, one compact line */}
@@ -173,6 +195,12 @@ export const ShareCardCanvas = ({
           </Text>
           <View style={{ flex: 1, height: 3, backgroundColor: th.accent, opacity: 0.5, marginLeft: 28, borderRadius: 2 }} />
         </View>
+
+        {art && hasArtTop(art) ? (
+          <View style={{ marginBottom: ART_GAP }}>
+            <ShareCardArtTop art={art} size={artSize.top} />
+          </View>
+        ) : null}
 
         {/* Content — fitted to the space left; clips instead of overlapping */}
         <View style={{ flex: 1, minHeight: 0, justifyContent: 'center', overflow: 'hidden' }}>
@@ -207,6 +235,12 @@ export const ShareCardCanvas = ({
             );
           })}
         </View>
+
+        {art ? (
+          <View style={{ marginTop: ART_GAP }}>
+            <ShareCardArtBottom art={art} height={artSize.bottom} />
+          </View>
+        ) : null}
 
         {/* Footer — source on the left, CTA + link on the right */}
         <View style={{ height: FOOTER_H, marginTop: FOOTER_GAP, justifyContent: 'flex-end' }}>

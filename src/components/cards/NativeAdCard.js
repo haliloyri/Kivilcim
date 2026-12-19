@@ -5,11 +5,11 @@
 // (AdMob native ad policy): it must never read as story content.
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
-import { useTheme } from '../context/ThemeContext';
-import { t } from '../locales/i18n';
+import { useTheme } from '../../context/ThemeContext';
+import { t } from '../../locales/i18n';
 import {
   loadNativeAd, NativeAdView, NativeAsset, NativeAssetType, NativeMediaView,
-} from '../utils/ads';
+} from '../../utils/ads';
 
 // compact: one row (media beside the text), about two story rows tall, for the
 // lists between stories. The default stacks a card-wide media view.

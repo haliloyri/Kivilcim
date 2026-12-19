@@ -20,7 +20,7 @@ import { t } from '../locales/i18n';
 import { getStoryByLang } from '../db/db';
 import { getCategoryTheme, getCategoryPillImage } from '../utils/categoryImages';
 import { getStoryCollection } from '../constants/storyCollections';
-import { readableTextOn } from '../theme/theme';
+import { HOME_PALETTE, readableTextOn } from '../theme/theme';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import { ShareCardCanvas, ShareCardPreview } from '../components/ShareCardCanvas';
@@ -28,11 +28,9 @@ import { shouldShowAd, rewardedGate, loadRewarded, showRewarded, loadInterstitia
 import { getShareLabel, getShareUrl } from '../utils/share';
 import { hasReachedReadingCompletion, isShortStoryFullyVisible, ONE_MINUTE_SUMMARY_DWELL_MS, SHORT_STORY_DWELL_MS } from '../utils/storyCompletion';
 import { getStoryAudioUrl } from '../utils/storyAudio';
+import { canStartNarration, getFreeNarrationsUsed, recordFreeNarration } from '../utils/narrationQuota';
 import { intlLocaleFor, toUpperFor } from '../utils/locale';
-import StoryBody from '../components/story/StoryBody';
-import NativeAdCard from '../components/NativeAdCard';
-import useNativeAdsEnabled from '../hooks/useNativeAdsEnabled';
-import { pickReaderAdIndex } from '../utils/adSlots';
+import CardReader from '../components/story/CardReader';
 import ReaderPanels from '../components/story/ReaderPanels';
 import ReaderActions from '../components/story/ReaderActions';
 import Reanimated, { useAnimatedRef, useAnimatedStyle, useScrollOffset, useSharedValue } from 'react-native-reanimated';
@@ -54,7 +52,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const { stories } = useStories();
   const [fontSize, setFontSize] = useState(typography.sizes.body);
   const [shareModalVisible, setShareModalVisible] = useState(false);
-  const [shareTheme, setShareTheme] = useState('dark');
+  const [shareTheme, setShareTheme] = useState('petrol');
   const [shareContent, setShareContent] = useState(['quote']);
   const [shareFormat, setShareFormat] = useState('post');
   const [shareTextOverride, setShareTextOverride] = useState('');
@@ -140,6 +138,8 @@ const StoryDetailScreen = ({ route, navigation }) => {
   }, []);
 
   const narrationCapTimerRef = useRef(null);
+  const narrationCapRemainingRef = useRef(0);
+  const narrationCapStartedAtRef = useRef(0);
 
   const clearNarrationCap = React.useCallback(() => {
     if (narrationCapTimerRef.current) {
@@ -150,6 +150,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
   const stopStoryNarration = React.useCallback(() => {
     clearNarrationCap();
+    narrationCapRemainingRef.current = 0;
     Speech.stop();
     releaseStoryAudioPlayer();
     setIsSpeaking(false);
@@ -375,11 +376,6 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const displayTitle = localStory.title || '';
   const displayBody = localStory.body || '';
   const parsedBody = React.useMemo(() => parseStoryMarkup(displayBody), [displayBody]);
-  const nativeAdsOn = useNativeAdsEnabled();
-  const readerAdIndex = React.useMemo(
-    () => (nativeAdsOn && parsedBody.format === 'p1' ? pickReaderAdIndex(parsedBody.segments) : -1),
-    [nativeAdsOn, parsedBody],
-  );
   const storySectionHeadings = React.useMemo(() => ({
     story: t('storySectionStory', localLang),
     lessons: t('storySectionLessons', localLang),
@@ -651,13 +647,23 @@ const StoryDetailScreen = ({ route, navigation }) => {
     return () => { cancelled = true; };
   }, [audioStoryId, localLang]);
 
+  const isNarrationPaused = !isSpeaking && Boolean(storyAudioPlayerRef.current);
+  const listenLabelKey = isSpeaking
+    ? 'readerPause'
+    : isNarrationPaused
+      ? 'readerResume'
+      : storyAudioAvailable ? 'readerListen' : 'readerListenUnavailable';
+
   const toggleSpeech = async () => {
-    const startNarrationCap = () => {
+    // The cap counts listening time only: paused time is not deducted.
+    const startNarrationCap = (ms = NARRATION_MAX_MS) => {
       clearNarrationCap();
-      narrationCapTimerRef.current = setTimeout(stopStoryNarration, NARRATION_MAX_MS);
+      narrationCapRemainingRef.current = ms;
+      narrationCapStartedAtRef.current = Date.now();
+      narrationCapTimerRef.current = setTimeout(stopStoryNarration, ms);
     };
 
-    // Resume instead of restarting when playback was paused from the lock screen.
+    // Resume from where playback paused (in-app button or lock screen).
     if (!isSpeaking && storyAudioPlayerRef.current) {
       storyAudioPlayerRef.current.play();
       setIsSpeaking(true);
@@ -665,11 +671,17 @@ const StoryDetailScreen = ({ route, navigation }) => {
     }
 
     if (isSpeaking) {
-      stopStoryNarration();
+      storyAudioPlayerRef.current?.pause();
+      setIsSpeaking(false);
       return;
     }
 
     if (!storyAudioAvailable) return;
+
+    if (!canStartNarration({ isPremium, used: isPremium ? 0 : await getFreeNarrationsUsed() })) {
+      navigation.navigate('Paywall', { reason: 'narration_limit', source: 'story_detail_listen' });
+      return;
+    }
 
     // Fetch again at play time: the cached presigned URL may be close to expiry.
     const storyAudioUrl = await getStoryAudioUrl(audioStoryId, localLang);
@@ -677,6 +689,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
       setStoryAudioAvailable(false);
       return;
     }
+    if (!isPremium) await recordFreeNarration();
 
     try {
       await setAudioModeAsync({
@@ -705,7 +718,17 @@ const StoryDetailScreen = ({ route, navigation }) => {
         // a not-yet-started player is never reported as paused.
         if (!status.didJustFinish) {
           if (status.playing) playbackBegan = true;
-          if (playbackBegan) setIsSpeaking(status.playing);
+          if (playbackBegan) {
+            setIsSpeaking(status.playing);
+            if (!status.playing && narrationCapTimerRef.current) {
+              const elapsed = Date.now() - narrationCapStartedAtRef.current;
+              const remaining = Math.max(narrationCapRemainingRef.current - elapsed, 0);
+              clearNarrationCap();
+              narrationCapRemainingRef.current = remaining;
+            } else if (status.playing && !narrationCapTimerRef.current && narrationCapRemainingRef.current > 0) {
+              startNarrationCap(narrationCapRemainingRef.current);
+            }
+          }
           return;
         }
 
@@ -807,14 +830,11 @@ const StoryDetailScreen = ({ route, navigation }) => {
   };
 
   // --- Share card theme configs ---
-  // Unified palette — shares gold/slate/teal/plum accents with BadgeShareSheet
+  // Illustrated themes only — drawings live in components/ShareCardArt.js
   const SHARE_THEMES = [
-    { id: 'dark', label: t('themeInk', lang), bg: ['#14120E', '#211C14'], text: '#F2EAD8', accent: '#E5C27A', sub: '#A6977C' },
-    { id: 'light', label: t('themePaper', lang), bg: ['#F7F2E8', '#ECE4D5'], text: '#1A1208', accent: '#A86A1C', sub: '#6B5A48' },
-    { id: 'gold', label: t('themeGold', lang), bg: ['#4A3A16', '#6B5320'], text: '#FFF7E6', accent: '#F0D9A0', sub: 'rgba(255,247,230,0.78)' },
-    { id: 'slate', label: t('themeSlate', lang), bg: ['#29384A', '#41566E'], text: '#FFFFFF', accent: '#B8C8D8', sub: 'rgba(255,255,255,0.8)' },
-    { id: 'forest', label: t('themeForest', lang), bg: ['#1C3F35', '#2C6E5A'], text: '#FFFFFF', accent: '#A8D8C5', sub: 'rgba(255,255,255,0.8)' },
-    { id: 'plum', label: t('themePlum', lang), bg: ['#3E2433', '#6E3B52'], text: '#FFFFFF', accent: '#E6B8CC', sub: 'rgba(255,255,255,0.8)' },
+    { id: 'petrol', art: 'petrol', label: t('themePetrolNight', lang), bg: ['#123533', '#1F5F5B'], text: '#F7F3EC', accent: '#E9A94B', sub: '#B9D4CF' },
+    { id: 'notebook', art: 'paper', label: t('themeNotebook', lang), bg: ['#FFFDF9', '#EDE7DD'], text: '#24211E', accent: '#1F5F5B', sub: '#6B625A' },
+    { id: 'dawn', art: 'dawn', label: t('themeDawn', lang), bg: ['#14263D', '#2F4A63'], text: '#F7F3EC', accent: '#F0C170', sub: '#C9D4E2' },
   ];
 
   const currentTheme = SHARE_THEMES.find(th => th.id === shareTheme) || SHARE_THEMES[0];
@@ -1370,6 +1390,16 @@ const StoryDetailScreen = ({ route, navigation }) => {
       height: StyleSheet.hairlineWidth,
       backgroundColor: colors.border,
     },
+    sources: {
+      marginTop: 24,
+    },
+    sourceLink: {
+      fontFamily: 'Inter_400Regular',
+      fontSize: 13,
+      lineHeight: 22,
+      color: colors.textSecondary,
+      textDecorationLine: 'underline',
+    },
     moreOverlay: {
       flex: 1,
       justifyContent: 'flex-end',
@@ -1664,9 +1694,87 @@ const StoryDetailScreen = ({ route, navigation }) => {
     <ShareCardCanvas {...shareCardProps(contentTypes)} />
   );
 
+  const handleReaderLayout = (event) => {
+    scrollViewportHeight.current = event.nativeEvent.layout.height;
+    readerViewport.set(event.nativeEvent.layout.height);
+    evaluateShortStoryReadState();
+  };
+  const handleReaderContentSize = (contentWidth, contentHeight) => {
+    scrollContentHeight.current = contentHeight;
+    readerContentHeight.set(contentHeight);
+    evaluateShortStoryReadState();
+  };
+  const handleReaderScroll = (event) => {
+    if (!hasReachedBottom.current) {
+      const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+      // Report reading progress in 10% steps for Library's
+      // "Kaldığın yerden" row (cleared once the read completes).
+      const scrollable = contentSize.height - layoutMeasurement.height;
+      if (scrollable > 0 && story?.story_id && updateStoryProgress) {
+        const ratio = Math.min(1, Math.max(0, contentOffset.y / scrollable));
+        if (ratio >= 0.1 && ratio - lastProgressReport.current >= 0.1) {
+          lastProgressReport.current = ratio;
+          updateStoryProgress(story.story_id, ratio);
+        }
+      }
+      if (hasReachedReadingCompletion({
+        contentOffsetY: contentOffset.y,
+        contentHeight: contentSize.height,
+        viewportHeight: layoutMeasurement.height,
+      })) {
+        hasReachedBottom.current = true;
+        markStoryReadIfNeeded();
+        // Completion now triggered by navigating to UseInConversation
+        releasePendingBadge();
+      }
+    }
+  };
+  const handleFinishStory = async () => {
+    await markStoryReadIfNeeded();
+    releasePendingBadge();
+    navigation.goBack();
+  };
+
+  const summaryAction = oneMinuteSummary ? (
+    <TouchableOpacity onPress={handleOneMinuteSummaryPress} accessibilityRole="button" accessibilityLabel={t('oneMinuteSummaryCta', localLang)} accessibilityHint={t(isPremium ? 'oneMinuteSummarySubtitle' : 'readerSummaryLocked', localLang)} style={styles.summaryChip}>
+      <Ionicons name="time-outline" size={16} color={colors.primaryText} />
+      <Text style={styles.summaryChipText}>{t('oneMinuteSummaryCta', localLang)}</Text>
+      {!isPremium ? <Ionicons name="lock-closed-outline" size={14} color={colors.dawnText} /> : null}
+    </TouchableOpacity>
+  ) : null;
+  const sourceLinks = localStory.sources?.length > 0 && (
+    <View style={styles.sources}>
+      <Text style={styles.contrastLabel}>{t('sourcesLabel', localLang).toLocaleUpperCase(localLang)}</Text>
+      {localStory.sources
+        .map((url) => ({ url, host: url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] }))
+        .filter((s, i, all) => all.findIndex((o) => o.host === s.host) === i)
+        .slice(0, 3)
+        .map(({ url, host }, idx) => (
+          <TouchableOpacity key={url} onPress={() => Linking.openURL(url).catch(() => {})} accessibilityRole="link">
+            <Text style={styles.sourceLink} numberOfLines={1}>{`${idx + 1}. ${host}`}</Text>
+          </TouchableOpacity>
+        ))}
+    </View>
+  );
+  const renderLessonFooter = FEATURE_FLAGS.careerPathV1 ? (seg) => (seg.index !== 1 ? null : (
+    <TouchableOpacity
+      style={[styles.takeawaySaveButton, { borderColor: categoryTheme.borderColor, backgroundColor: isTakeawaySaved ? `${categoryTheme.accent}18` : colors.background }]}
+      onPress={saveTakeaway}
+      disabled={isTakeawaySaved}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isTakeawaySaved }}
+      accessibilityLabel={t(isTakeawaySaved ? 'career.takeaway.saved' : 'career.takeaway.save', lang)}
+    >
+      <Ionicons name={isTakeawaySaved ? 'checkmark-circle' : 'bookmark-outline'} size={16} color={categoryTheme.accent} />
+      <Text style={[styles.takeawaySaveText, { color: categoryTheme.textAccent }]}>
+        {t(isTakeawaySaved ? 'career.takeaway.saved' : 'career.takeaway.save', lang)}
+      </Text>
+    </TouchableOpacity>
+  )) : undefined;
+
   return (
     <>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
+      <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safe, parsedBody.format === 'p1' && { backgroundColor: HOME_PALETTE[isDark ? 'dark' : 'light'].background }]}>
         {/* ===== SHARE MODAL ===== */}
         <Modal
           animationType="slide"
@@ -1827,6 +1935,38 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
         <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
 
+        {parsedBody.format === 'p1' ? (
+          <CardReader
+            key={`${story.story_id}:${localLang}`}
+            story={story}
+            title={displayTitle}
+            segments={parsedBody.segments}
+            meta={[displayCat, `${story.min} ${t('minLabel', localLang)}`, displaySourceBook ? displaySourceBook.split(' — ')[0].trim() : '', story.author].filter(Boolean).join(' · ')}
+            collection={storyCollection}
+            lang={localLang}
+            fontSize={fontSize}
+            lineSpacing={lineSpacing}
+            categoryTheme={categoryTheme}
+            listen={{
+              playing: isSpeaking,
+              disabled: !storyAudioAvailable && !isSpeaking,
+              label: t(listenLabelKey, localLang),
+              onPress: toggleSpeech,
+            }}
+            menuActive={liked || savedForLater}
+            onOpenMenu={() => setReaderMoreOpen(true)}
+            onClose={() => navigation.goBack()}
+            summaryAction={summaryAction}
+            sources={sourceLinks}
+            renderLessonFooter={renderLessonFooter}
+            onConversation={openConversation}
+            onFinish={handleFinishStory}
+            onScroll={handleReaderScroll}
+            onViewportLayout={handleReaderLayout}
+            onContentSizeChange={handleReaderContentSize}
+          />
+        ) : (
+        <>
         <View style={styles.detailHeader}>
           <TouchableOpacity style={styles.toolbarButton} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel={t('backBtn', lang)}>
             <Ionicons name="arrow-back" size={20} color={colors.text} />
@@ -1838,10 +1978,10 @@ const StoryDetailScreen = ({ route, navigation }) => {
               disabled={!storyAudioAvailable && !isSpeaking}
               accessibilityRole="button"
               accessibilityState={{ disabled: !storyAudioAvailable && !isSpeaking }}
-              accessibilityLabel={t(isSpeaking ? 'readerStop' : storyAudioAvailable ? 'readerListen' : 'readerListenUnavailable', localLang)}
+              accessibilityLabel={t(listenLabelKey, localLang)}
             >
-              <Ionicons name={isSpeaking ? 'stop' : 'play'} size={16} color={colors.text} />
-              <Text style={styles.toolbarListenText}>{t(isSpeaking ? 'readerStop' : 'readerListen', localLang)}</Text>
+              <Ionicons name={isSpeaking ? 'pause' : 'play'} size={16} color={colors.text} />
+              <Text style={styles.toolbarListenText}>{t(listenLabelKey === 'readerListenUnavailable' ? 'readerListen' : listenLabelKey, localLang)}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.toolbarButton} onPress={() => setReaderSettingsOpen(true)} accessibilityRole="button" accessibilityLabel={t('readerSettings', localLang)}>
               <Text style={styles.toolbarAa}>Aa</Text>
@@ -1859,41 +1999,9 @@ const StoryDetailScreen = ({ route, navigation }) => {
           ref={readerScrollRef}
           contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 16) + 100 }}
           showsVerticalScrollIndicator={false}
-          onLayout={(event) => {
-            scrollViewportHeight.current = event.nativeEvent.layout.height;
-            readerViewport.set(event.nativeEvent.layout.height);
-            evaluateShortStoryReadState();
-          }}
-          onContentSizeChange={(contentWidth, contentHeight) => {
-            scrollContentHeight.current = contentHeight;
-            readerContentHeight.set(contentHeight);
-            evaluateShortStoryReadState();
-          }}
-          onScroll={(event) => {
-            if (!hasReachedBottom.current) {
-              const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-              // Report reading progress in 10% steps for Library's
-              // "Kaldığın yerden" row (cleared once the read completes).
-              const scrollable = contentSize.height - layoutMeasurement.height;
-              if (scrollable > 0 && story?.story_id && updateStoryProgress) {
-                const ratio = Math.min(1, Math.max(0, contentOffset.y / scrollable));
-                if (ratio >= 0.1 && ratio - lastProgressReport.current >= 0.1) {
-                  lastProgressReport.current = ratio;
-                  updateStoryProgress(story.story_id, ratio);
-                }
-              }
-              if (hasReachedReadingCompletion({
-                contentOffsetY: contentOffset.y,
-                contentHeight: contentSize.height,
-                viewportHeight: layoutMeasurement.height,
-              })) {
-                hasReachedBottom.current = true;
-                markStoryReadIfNeeded();
-                // Completion now triggered by navigating to UseInConversation
-                releasePendingBadge();
-              }
-            }
-          }}
+          onLayout={handleReaderLayout}
+          onContentSizeChange={handleReaderContentSize}
+          onScroll={handleReaderScroll}
           scrollEventThrottle={16}
         >
           <View style={styles.storyHero}>
@@ -1915,41 +2023,9 @@ const StoryDetailScreen = ({ route, navigation }) => {
           </View>
 
           <View style={{ paddingHorizontal: layout.padding.horizontal }}>
-            {oneMinuteSummary ? (
-              <TouchableOpacity onPress={handleOneMinuteSummaryPress} accessibilityRole="button" accessibilityLabel={t('oneMinuteSummaryCta', localLang)} accessibilityHint={t(isPremium ? 'oneMinuteSummarySubtitle' : 'readerSummaryLocked', localLang)} style={styles.summaryChip}>
-                <Ionicons name="time-outline" size={16} color={colors.primaryText} />
-                <Text style={styles.summaryChipText}>{t('oneMinuteSummaryCta', localLang)}</Text>
-                {!isPremium ? <Ionicons name="lock-closed-outline" size={14} color={colors.dawnText} /> : null}
-              </TouchableOpacity>
-            ) : null}
+            {summaryAction}
 
-            {parsedBody.format === 'p1' ? (
-              <StoryBody
-                segments={parsedBody.segments}
-                fontSize={fontSize}
-                lineSpacing={lineSpacing}
-                categoryTheme={categoryTheme}
-                lang={localLang}
-                adSlotIndex={readerAdIndex}
-                renderAdSlot={() => <NativeAdCard lang={localLang} compact style={{ marginVertical: 16 }} />}
-                renderLessonFooter={FEATURE_FLAGS.careerPathV1 ? (seg) => (seg.index !== 1 ? null : (
-                  <TouchableOpacity
-                    style={[styles.takeawaySaveButton, { borderColor: categoryTheme.borderColor, backgroundColor: isTakeawaySaved ? `${categoryTheme.accent}18` : colors.background }]}
-                    onPress={saveTakeaway}
-                    disabled={isTakeawaySaved}
-                    accessibilityRole="button"
-                    accessibilityState={{ disabled: isTakeawaySaved }}
-                    accessibilityLabel={t(isTakeawaySaved ? 'career.takeaway.saved' : 'career.takeaway.save', lang)}
-                  >
-                    <Ionicons name={isTakeawaySaved ? 'checkmark-circle' : 'bookmark-outline'} size={16} color={categoryTheme.accent} />
-                    <Text style={[styles.takeawaySaveText, { color: categoryTheme.textAccent }]}>
-                      {t(isTakeawaySaved ? 'career.takeaway.saved' : 'career.takeaway.save', lang)}
-                    </Text>
-                  </TouchableOpacity>
-                )) : undefined}
-              />
-            ) : null}
-            {parsedBody.format !== 'p1' && (() => {
+            {(() => {
               // Rich reading format is opt-in per story version (F7+ or C series).
               // Older stories (1/2/F5/F6) keep the legacy behaviour where the
               // lesson/reflection markers are stripped from the reading flow.
@@ -2082,12 +2158,19 @@ const StoryDetailScreen = ({ route, navigation }) => {
           <View style={{ paddingHorizontal: layout.padding.horizontal, paddingTop: 8 }}>
             <ReaderActions onConversation={openConversation} lang={localLang} />
           </View>
+          <View style={{ paddingHorizontal: layout.padding.horizontal }}>{sourceLinks}</View>
         </Reanimated.ScrollView>
+        </>
+        )}
 
         <Modal visible={readerMoreOpen} transparent animationType="fade" onRequestClose={() => setReaderMoreOpen(false)}>
           <View style={styles.moreOverlay}>
             <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setReaderMoreOpen(false)} accessibilityRole="button" accessibilityLabel={t('career.close', localLang)} />
             <View style={[styles.moreSheet, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+              <TouchableOpacity style={styles.moreRow} onPress={() => { setReaderMoreOpen(false); setReaderSettingsOpen(true); }} accessibilityRole="button">
+                <Ionicons name="text-outline" size={22} color={colors.text} />
+                <Text style={styles.moreRowText}>{t('readerSettings', localLang)}</Text>
+              </TouchableOpacity>
               <TouchableOpacity style={styles.moreRow} onPress={() => { setReaderMoreOpen(false); setTimeout(shareStoryAsText, 250); }} accessibilityRole="button">
                 <Ionicons name="share-social-outline" size={22} color={colors.text} />
                 <Text style={styles.moreRowText}>{t('shareBtn', localLang)}</Text>

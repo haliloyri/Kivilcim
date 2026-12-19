@@ -71,7 +71,7 @@ const ShareCardModal = ({
   const shareLink = getShareUrl(cLang, { storyId: story?.story_id });
   const shareLabel = getShareLabel(cLang);
 
-  const [shareTheme, setShareTheme] = useState('dark');
+  const [shareTheme, setShareTheme] = useState('petrol');
   const [shareContent, setShareContent] = useState(initialContent || ['quote']);
   const [shareFormat, setShareFormat] = useState(initialFormat);
   const [shareTextOverride, setShareTextOverride] = useState(initialOverrideText);
@@ -104,14 +104,11 @@ const ShareCardModal = ({
   const displayCat = t(story?.cat_display || story?.cat || '', cLang);
   const displayHook = story?.hook || '';
 
-  // --- Share card theme configs (unified with BadgeShareSheet) ----------
+  // --- Share card theme configs (illustrated themes, see ShareCardArt) ---
   const SHARE_THEMES = [
-    { id: 'dark', label: t('themeInk', lang), bg: ['#14120E', '#211C14'], text: '#F2EAD8', accent: '#E5C27A', sub: '#A6977C' },
-    { id: 'light', label: t('themePaper', lang), bg: ['#F7F2E8', '#ECE4D5'], text: '#1A1208', accent: '#A86A1C', sub: '#6B5A48' },
-    { id: 'gold', label: t('themeGold', lang), bg: ['#4A3A16', '#6B5320'], text: '#FFF7E6', accent: '#F0D9A0', sub: 'rgba(255,247,230,0.78)' },
-    { id: 'slate', label: t('themeSlate', lang), bg: ['#29384A', '#41566E'], text: '#FFFFFF', accent: '#B8C8D8', sub: 'rgba(255,255,255,0.8)' },
-    { id: 'forest', label: t('themeForest', lang), bg: ['#1C3F35', '#2C6E5A'], text: '#FFFFFF', accent: '#A8D8C5', sub: 'rgba(255,255,255,0.8)' },
-    { id: 'plum', label: t('themePlum', lang), bg: ['#3E2433', '#6E3B52'], text: '#FFFFFF', accent: '#E6B8CC', sub: 'rgba(255,255,255,0.8)' },
+    { id: 'petrol', art: 'petrol', label: t('themePetrolNight', lang), bg: ['#123533', '#1F5F5B'], text: '#F7F3EC', accent: '#E9A94B', sub: '#B9D4CF' },
+    { id: 'notebook', art: 'paper', label: t('themeNotebook', lang), bg: ['#FFFDF9', '#EDE7DD'], text: '#24211E', accent: '#1F5F5B', sub: '#6B625A' },
+    { id: 'dawn', art: 'dawn', label: t('themeDawn', lang), bg: ['#14263D', '#2F4A63'], text: '#F7F3EC', accent: '#F0C170', sub: '#C9D4E2' },
   ];
   const currentTheme = SHARE_THEMES.find(th => th.id === shareTheme) || SHARE_THEMES[0];
 

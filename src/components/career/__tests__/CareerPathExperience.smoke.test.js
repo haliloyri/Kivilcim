@@ -3,7 +3,8 @@ jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(() => Promise.resolve(false)), shareAsync: jest.fn() }));
 jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { primary: '#C89B3C', text: '#222', textSecondary: '#777', background: '#FFF', backgroundDark: '#F5F0E6', border: '#E4DBCB', onPrimary: '#FFF', danger: '#c00', success: '#2C8068' }, layout: { padding: { horizontal: 20 } }, isDark: false, lang: 'tr' }) }));
-jest.mock('../../../context/UserDataContext', () => ({ useUserData: () => ({ todayReadsCount: 1, streak: 3, totalReads: 9, longestStreak: 4, isPremium: false, streakFreezeCredits: 0, streakFreezeDates: [], useStreakFreeze: jest.fn(), setBadgePresentationBlocked: jest.fn(), userProfile: { displayName: 'Halil' } }) }));
+jest.mock('../../../context/UserDataContext', () => ({ useUserData: () => ({ todayReadsCount: 1, streak: 3, totalReads: 9, longestStreak: 4, isPremium: false, streakFreezeCredits: 0, streakFreezeDates: [], useStreakFreeze: jest.fn(), setBadgePresentationBlocked: jest.fn(), consumeFreeRead: (...args) => mockConsumeFreeRead(...args), userProfile: { displayName: 'Halil' } }) }));
+const mockConsumeFreeRead = jest.fn(() => Promise.resolve(true));
 let mockCareer = null;
 jest.mock('../../../context/CareerPathContext', () => ({ useCareerPath: () => ({ loading: false, error: null, isOffline: false, careerEvents: [{ creditType: 'H', storyId: '1', occurredAt: '2026-09-24T08:00:00Z', localDay: '2026-09-24' }], career: mockCareer, refreshCareer: jest.fn(), selectPath: jest.fn(), switchPath: jest.fn(), pathSwitchRequested: false, consumePathSwitchRequest: jest.fn(), conditionsRequested: false, consumeConditionsRequest: jest.fn() }) }));
 jest.mock('../../../context/StoriesContext', () => ({ useStories: () => ({ stories: [{ story_id: '1', title: 'Hikaye A', source_book_id: 1, source_book: 'Kitap', min: 3, parent_cat: 'Psikoloji', parent_cat_raw: 'Psychology' }] }) }));
@@ -17,6 +18,7 @@ jest.setTimeout(20000);
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import CareerPathExperience from '../CareerPathExperience';
+import AgendaPathSection from '../AgendaPathSection';
 import { CAREER_PREVIEW_SCENARIOS, buildCareerPreview } from '../../../utils/careerPreview';
 import { buildCareerViewModel } from '../../../utils/careerProgress';
 
@@ -74,5 +76,30 @@ describe('store screenshot flag', () => {
   it('hides the dev preview toggle when EXPO_PUBLIC_STORE_SHOTS=1', async () => {
     process.env.EXPO_PUBLIC_STORE_SHOTS = '1';
     expect(await hasPreviewToggle()).toBe(false);
+  });
+});
+
+describe('agenda path story opening', () => {
+  const openAgendaStory = async (allowed) => {
+    mockCareer = buildCareerPreview('common_progress');
+    mockConsumeFreeRead.mockClear();
+    mockConsumeFreeRead.mockImplementation(() => Promise.resolve(allowed));
+    const navigation = { addListener: () => () => {}, navigate: jest.fn() };
+    let tree; await act(async () => { tree = TestRenderer.create(<CareerPathExperience navigation={navigation} />); });
+    await act(async () => { await tree.root.findByType(AgendaPathSection).props.onOpenStory('1'); });
+    await act(async () => { tree.unmount(); });
+    return navigation.navigate;
+  };
+
+  it('spends the free quota before opening the story', async () => {
+    const navigate = await openAgendaStory(true);
+    expect(mockConsumeFreeRead).toHaveBeenCalledWith('1');
+    expect(navigate).toHaveBeenCalledWith('StoryDetail', { story: expect.objectContaining({ story_id: '1' }) });
+  });
+
+  it('sends the reader to the paywall when the quota is spent', async () => {
+    const navigate = await openAgendaStory(false);
+    expect(navigate).toHaveBeenCalledWith('Paywall', { reason: 'free_limit_reached', source: 'career_agenda_path_locked' });
+    expect(navigate).not.toHaveBeenCalledWith('StoryDetail', expect.anything());
   });
 });

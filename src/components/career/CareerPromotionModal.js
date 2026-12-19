@@ -15,7 +15,7 @@ import { buildLearningSummary } from '../../utils/careerLearning';
 import { buildRankShare } from '../../utils/careerShare';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { getCareerVisual } from '../../constants/careerVisuals';
-import { CelebrationCard, CelebrationButton, CelebrationChip, celebrationBackdrop } from '../CelebrationCard';
+import { CelebrationCard, CelebrationButton, CelebrationChip, celebrationBackdrop } from '../cards/CelebrationCard';
 
 const nodeIndex = new Map(CAREER_NODES.map((node, index) => [node.id, index]));
 

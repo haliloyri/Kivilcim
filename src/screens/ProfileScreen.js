@@ -2,15 +2,16 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   StatusBar, Platform, Switch, Alert, Linking, Modal, TextInput,
-  AppState, Image,
+  AppState, Image, KeyboardAvoidingView,
 } from 'react-native';
-import Svg, { Circle, Line } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import * as StoreReview from 'expo-store-review';
+import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
+import { HOME_PALETTE } from '../theme/theme';
 import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
 import { useCareerPath } from '../context/CareerPathContext';
@@ -20,8 +21,7 @@ import { getLegalUrls, localizedHomeUrl, SUPPORT_EMAIL, SUBSCRIPTION_URLS } from
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import CategoryPill from '../components/CategoryPill';
-import ScreenHeader from '../components/ScreenHeader';
-import { getCategoryPillImage, getCategoryTheme } from '../utils/categoryImages';
+import { getCategoryPillImage } from '../utils/categoryImages';
 import { isPrivacyOptionsRequired, showPrivacyOptions } from '../utils/adsConsent';
 
 // Profil = kimlik + okuma ritmi + tercihler + abonelik/destek.
@@ -39,26 +39,6 @@ const LANGUAGES = [
   { code: 'es', label: 'Español' },
   { code: 'de', label: 'Deutsch' },
 ];
-
-// Brand motif (same drawing as HomeScreen's hero). Decorative only.
-const HeroSun = ({ color }) => (
-  <Svg
-    width={168}
-    height={130}
-    viewBox="0 0 168 130"
-    pointerEvents="none"
-    style={{ position: 'absolute', right: -34, top: -30, transform: [{ scaleY: -1 }] }}
-  >
-    <Circle cx={96} cy={104} r={84} fill={color} opacity={0.08} />
-    <Circle cx={96} cy={104} r={62} fill={color} opacity={0.14} />
-    <Circle cx={96} cy={104} r={40} fill={color} opacity={0.95} />
-    <Line x1={96} y1={40} x2={96} y2={22} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={60} y1={52} x2={50} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={132} y1={52} x2={142} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={40} y1={78} x2={24} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={152} y1={78} x2={168} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-  </Svg>
-);
 
 const ProfileScreen = ({ navigation }) => {
   const {
@@ -200,7 +180,18 @@ const ProfileScreen = ({ navigation }) => {
   const sendFeedback = () => {
     const subject = encodeURIComponent(`Albor ${appVersion} — ${t('profileFeedback', lang)}`);
     const body = encodeURIComponent(`\n\n—\n${Platform.OS} ${Platform.Version} · ${appVersion} · ${lang}`);
-    openUrl(`mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`);
+    Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`).catch(() => {
+      // No mail client configured (simulator, or a phone with no Mail account):
+      // show the address so the reader can still reach us.
+      Alert.alert(
+        t('profileFeedback', lang),
+        t('profileFeedbackNoMail', lang, { email: SUPPORT_EMAIL }),
+        [
+          { text: t('profileFeedbackCopy', lang), onPress: () => Clipboard.setStringAsync(SUPPORT_EMAIL) },
+          { text: t('alert_ok', lang), style: 'cancel' },
+        ],
+      );
+    });
   };
 
   const handleResetData = () => {
@@ -245,171 +236,161 @@ const ProfileScreen = ({ navigation }) => {
     testNotifIndex.current = (testNotifIndex.current + 1) % keys.length;
   };
 
-  // ── Tokens (soft-minimal, B2 neutral) ────────────────────────────────────
-  const neutral = isDark
-    ? { bg: '#232326', border: '#34343A', text: '#B7B9BE' }
-    : { bg: '#F1ECE1', border: '#E4DBCB', text: '#857E6E' };
+  // ── Tokens: rows sit directly on the paper, split by hairlines ───────────
+  const c = HOME_PALETTE[isDark ? 'dark' : 'light'];
 
   const s = StyleSheet.create({
-    safe: { flex: 1, backgroundColor: colors.background },
+    safe: { flex: 1, backgroundColor: c.background },
     scroll: { paddingBottom: 120 },
 
-    // Header
+    // Title
+    titleWrap: { paddingHorizontal: layout.padding.horizontal, paddingTop: layout.padding.screenTop },
+    title: {
+      fontFamily: 'PlayfairDisplay_700Bold', fontSize: 30, lineHeight: 38, color: c.petrol,
+      borderLeftWidth: 3, borderLeftColor: c.amber, paddingLeft: 12,
+    },
+
+    // Identity
     header: {
       flexDirection: 'row', alignItems: 'center', gap: 16,
-      paddingHorizontal: layout.padding.horizontal, paddingTop: 18, paddingBottom: 4, minHeight: 76,
+      paddingHorizontal: layout.padding.horizontal, paddingTop: 20, paddingBottom: 4, minHeight: 76,
     },
     avatar: {
-      width: 72, height: 72, borderRadius: 36,
-      backgroundColor: colors.primary,
-      borderWidth: 2, borderColor: colors.dawn,
+      width: 68, height: 68, borderRadius: 34,
+      backgroundColor: c.petrol,
+      borderWidth: 2, borderColor: c.amber,
       alignItems: 'center', justifyContent: 'center',
     },
-    avatarText: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 26, color: colors.onPrimary },
+    avatarText: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 26, color: c.onPetrol },
     editBtn: {
       width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: colors.cardBackground, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border,
+      borderWidth: 1, borderColor: c.hairline,
     },
     headerInfo: { flex: 1, minWidth: 0 },
     nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    name: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, color: colors.text, flexShrink: 1 },
+    name: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, color: c.petrol, flexShrink: 1 },
     premiumTag: {
-      paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.primary,
+      paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: c.petrol,
     },
-    premiumTagText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: colors.onPrimary },
-    subline: { fontFamily: 'Inter_400Regular', fontSize: 13, color: colors.textSecondary, marginTop: 3 },
-    sublineAccent: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: colors.primaryText, marginTop: 3 },
-    guestHint: { fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary, marginTop: 2 },
+    premiumTagText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: c.onPetrol },
+    sublineAccent: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.amber, marginTop: 3 },
+    guestHint: { fontFamily: 'Inter_400Regular', fontSize: 12, color: c.textSecondary, marginTop: 2 },
 
-    // Premium strip
-    premiumHero: {
-      marginHorizontal: layout.padding.horizontal, marginTop: 18, padding: 20, overflow: 'hidden',
-      borderRadius: 24, backgroundColor: colors.heroSurface,
-      borderWidth: StyleSheet.hairlineWidth, borderColor: colors.heroBorder,
+    // Premium card
+    premiumCard: {
+      marginHorizontal: layout.padding.horizontal, marginTop: 20, padding: 18,
+      borderRadius: 16, backgroundColor: c.surfaceSoft,
+      borderWidth: 1.5, borderLeftWidth: 6, borderColor: c.amber,
     },
-    premiumEyebrow: {
-      fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', color: colors.dawn,
-    },
-    premiumHeroTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold', fontSize: 26, lineHeight: 30, color: '#F5F1E8', marginTop: 10, maxWidth: '72%',
-    },
-    premiumHeroSub: {
-      fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, color: '#D5E4E0', marginTop: 6, maxWidth: '84%',
-    },
-    perks: { marginTop: 14, gap: 8 },
+    premiumEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 12, letterSpacing: 1, color: c.amber },
+    premiumTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, lineHeight: 28, color: c.petrol, marginTop: 6 },
+    premiumSub: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, color: c.text, marginTop: 6 },
+    perks: { marginTop: 12, gap: 8 },
     perkRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    perkText: { fontFamily: 'Inter_400Regular', fontSize: 13, color: '#E6EFEC' },
+    perkText: { fontFamily: 'Inter_500Medium', fontSize: 13, color: c.text },
     premiumCta: {
-      minHeight: 48, borderRadius: 24, marginTop: 18, backgroundColor: colors.dawn,
+      minHeight: 48, borderRadius: 12, marginTop: 16, backgroundColor: c.amber,
       alignItems: 'center', justifyContent: 'center',
     },
-    premiumCtaText: { fontFamily: 'Inter_600SemiBold', fontSize: 16, color: '#2A1E08' },
+    premiumCtaText: { fontFamily: 'Inter_700Bold', fontSize: 16, color: c.onAmber },
 
     // Sections
-    section: { marginTop: 26, paddingHorizontal: layout.padding.horizontal },
+    section: { marginTop: 30, paddingHorizontal: layout.padding.horizontal },
     sectionLabel: {
-      fontFamily: 'Inter_500Medium', fontSize: 12, color: colors.textSecondary,
-      letterSpacing: 0.6, textTransform: 'uppercase', marginBottom: 10, marginLeft: 4,
+      fontFamily: 'Inter_700Bold', fontSize: 12, lineHeight: 16, color: c.petrol, letterSpacing: 0.96,
+      borderLeftWidth: 3, borderLeftColor: c.amber, paddingLeft: 10, marginBottom: 12,
     },
-    card: {
-      backgroundColor: colors.surfaceContainerLowest, borderRadius: 18,
-      borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, overflow: 'hidden',
-    },
-    row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 8, gap: 12, minHeight: 56 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
-    rowIcon: {
-      width: 32, height: 32, borderRadius: 10, backgroundColor: neutral.bg,
-      alignItems: 'center', justifyContent: 'center',
-    },
+    sectionBody: { borderTopWidth: 1, borderTopColor: c.hairline },
+    row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, gap: 12, minHeight: 52 },
+    divider: { borderTopWidth: 1, borderTopColor: c.hairline },
     rowBody: { flex: 1, minWidth: 0 },
-    rowTitle: { fontFamily: 'Inter_500Medium', fontSize: 15, color: colors.text },
-    rowSub: { fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary, marginTop: 2 },
-    rowValue: { fontFamily: 'Inter_400Regular', fontSize: 14, color: colors.textSecondary },
+    rowTitle: { fontFamily: 'Inter_500Medium', fontSize: 15, color: c.text },
+    rowSub: { fontFamily: 'Inter_400Regular', fontSize: 12, color: c.textSecondary, marginTop: 2 },
+    rowValue: { fontFamily: 'Inter_400Regular', fontSize: 14, color: c.textSecondary },
     rowRight: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    rowExtra: { paddingHorizontal: 14, paddingBottom: 14 },
+    rowExtra: { paddingTop: 4, paddingBottom: 14 },
 
-    // Segmented control (Library pattern)
+    // Segmented control
     segTrack: {
-      flexDirection: 'row', backgroundColor: neutral.bg, borderRadius: 14, padding: 3, gap: 3,
+      flexDirection: 'row', borderWidth: 1, borderColor: c.hairline, borderRadius: 12,
+      backgroundColor: c.surfaceSoft, overflow: 'hidden',
     },
-    seg: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 44, borderRadius: 11 },
-    segActive: { backgroundColor: colors.primary },
-    segTitle: { fontFamily: 'Inter_500Medium', fontSize: 13, color: neutral.text },
-    segSub: { fontFamily: 'Inter_400Regular', fontSize: 11, color: neutral.text, marginTop: 1 },
-    segActiveText: { color: colors.onPrimary },
+    seg: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
+    segDivider: { borderLeftWidth: 1, borderLeftColor: c.hairline },
+    segActive: { backgroundColor: c.petrol },
+    segTitle: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.text },
+    segActiveText: { color: c.onPetrol },
 
-    // Chips (B2)
+    // Chips
     chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     chip: {
       flexDirection: 'row', alignItems: 'center', gap: 6,
-      paddingHorizontal: 16, minHeight: 44, borderRadius: 22,
-      backgroundColor: neutral.bg, borderWidth: 1, borderColor: neutral.border,
+      paddingHorizontal: 14, minHeight: 44, borderRadius: 22,
+      backgroundColor: c.surfaceSoft, borderWidth: 1, borderColor: c.hairline,
     },
-    chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-    chipText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: neutral.text },
-    chipActiveText: { color: colors.onPrimary },
+    chipActive: { backgroundColor: c.petrol, borderColor: c.petrol },
+    chipDisabled: { opacity: 0.45 },
+    chipText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.text },
+    chipActiveText: { color: c.onPetrol },
 
-    // Interest preview (category icon badges)
-    previewRow: { flexDirection: 'row', gap: 8, paddingLeft: 58, paddingRight: 14, paddingBottom: 14, flexWrap: 'wrap' },
-    previewBadge: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-    previewImg: { width: 28, height: 28 },
+    // Interest preview (category icon tiles)
+    previewRow: { flexDirection: 'row', gap: 8, paddingBottom: 14, flexWrap: 'wrap' },
+    previewBadge: {
+      width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center',
+      borderWidth: 1, borderColor: c.hairline, backgroundColor: c.surfaceSoft,
+    },
+    previewImg: { width: 30, height: 30 },
 
     // Footer
     footer: { alignItems: 'center', marginTop: 30, gap: 2 },
     footLink: { minHeight: 44, justifyContent: 'center' },
-    resetText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: colors.danger },
-    versionText: { fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.textSecondary },
+    resetText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.danger },
+    versionText: { fontFamily: 'Inter_400Regular', fontSize: 12, color: c.textSecondary },
 
     // Bottom sheet
-    overlay: { flex: 1, backgroundColor: colors.modalOverlay, justifyContent: 'flex-end' },
+    overlay: { flex: 1, backgroundColor: colors.modalOverlay },
+    overlayTap: { flex: 1, justifyContent: 'flex-end' },
     sheet: {
-      backgroundColor: colors.modalSurface,
+      backgroundColor: c.surfaceSoft,
       borderTopLeftRadius: 24, borderTopRightRadius: 24,
       paddingHorizontal: layout.padding.horizontal, paddingTop: 10, paddingBottom: 34,
     },
-    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border, marginBottom: 14 },
-    sheetTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, color: colors.text },
-    sheetSub: { fontFamily: 'Inter_400Regular', fontSize: 13, color: colors.textSecondary, marginTop: 4, marginBottom: 16 },
+    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: c.hairline, marginBottom: 14 },
+    sheetTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 22, color: c.petrol },
+    sheetSub: { fontFamily: 'Inter_400Regular', fontSize: 13, color: c.textSecondary, marginTop: 4, marginBottom: 16 },
     input: {
-      borderWidth: 1, borderColor: colors.border, borderRadius: 12,
+      borderWidth: 1, borderColor: c.hairline, borderRadius: 12,
       paddingHorizontal: 14, paddingVertical: 12, fontSize: 15,
-      color: colors.text, fontFamily: 'Inter_400Regular', backgroundColor: colors.backgroundDark,
+      color: c.text, fontFamily: 'Inter_400Regular', backgroundColor: c.background,
     },
     sheetActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 16 },
     btnGhost: { paddingHorizontal: 14, paddingVertical: 11 },
-    btnGhostText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: colors.textSecondary },
-    btnPrimary: { backgroundColor: colors.primary, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 11 },
-    btnPrimaryText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: colors.onPrimary },
+    btnGhostText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.textSecondary },
+    btnPrimary: { backgroundColor: c.petrol, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 11 },
+    btnPrimaryText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.onPetrol },
     btnPrimaryWide: {
-      backgroundColor: colors.primary, borderRadius: 999, minHeight: 48,
+      backgroundColor: c.petrol, borderRadius: 12, minHeight: 48,
       alignItems: 'center', justifyContent: 'center', marginTop: 20,
     },
-    btnPrimaryWideText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, color: colors.onPrimary },
+    btnPrimaryWideText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, color: c.onPetrol },
     langRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14 },
-    langText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 16, color: colors.text },
-
-    // Dev
-    devCard: { borderStyle: 'dashed' },
+    langText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 16, color: c.text },
   });
 
   // ── Small building blocks ────────────────────────────────────────────────
-  const Row = ({ icon, title, sub, value, onPress, right, first, danger, chevron = !!onPress }) => {
+  const Row = ({ icon, title, sub, value, onPress, right, first, chevron = !!onPress }) => {
     const Wrapper = onPress ? TouchableOpacity : View;
     return (
       <Wrapper style={[s.row, !first && s.divider]} onPress={onPress} activeOpacity={0.7}>
-        {icon ? (
-          <View style={s.rowIcon}>
-            <Ionicons name={icon} size={17} color={danger ? colors.danger : neutral.text} />
-          </View>
-        ) : null}
+        {icon ? <Ionicons name={icon} size={20} color={c.petrol} /> : null}
         <View style={s.rowBody}>
-          <Text style={[s.rowTitle, danger && { color: colors.danger }]}>{title}</Text>
+          <Text style={s.rowTitle}>{title}</Text>
           {sub ? <Text style={s.rowSub}>{sub}</Text> : null}
         </View>
         <View style={s.rowRight}>
           {value ? <Text style={s.rowValue} numberOfLines={1}>{value}</Text> : null}
           {right}
-          {chevron && !right ? <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} /> : null}
+          {chevron && !right ? <Ionicons name="chevron-forward" size={16} color={c.textSecondary} /> : null}
         </View>
       </Wrapper>
     );
@@ -417,34 +398,39 @@ const ProfileScreen = ({ navigation }) => {
 
   const Section = ({ label, children, style }) => (
     <View style={s.section}>
-      {label ? <Text style={s.sectionLabel}>{toUpperFor(label, lang)}</Text> : null}
-      <View style={[s.card, style]}>{children}</View>
+      <Text style={s.sectionLabel} accessibilityRole="header">{toUpperFor(label, lang)}</Text>
+      <View style={[s.sectionBody, style]}>{children}</View>
     </View>
   );
 
   const Segmented = ({ options, value, onChange }) => (
     <View style={s.segTrack}>
-      {options.map((o) => {
+      {options.map((o, i) => {
         const active = o.value === value;
         return (
           <TouchableOpacity
             key={o.value}
-            style={[s.seg, active && s.segActive]}
+            style={[s.seg, i > 0 && s.segDivider, active && s.segActive]}
             onPress={() => onChange(o.value)}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
           >
             <Text style={[s.segTitle, active && s.segActiveText]}>{o.title}</Text>
-            {o.sub ? <Text style={[s.segSub, active && s.segActiveText]}>{o.sub}</Text> : null}
           </TouchableOpacity>
         );
       })}
     </View>
   );
 
-  const Chip = ({ label, icon, active, onPress }) => (
-    <TouchableOpacity style={[s.chip, active && s.chipActive]} onPress={onPress}>
-      {icon ? <Ionicons name={icon} size={14} color={active ? colors.onPrimary : neutral.text} /> : null}
+  const Chip = ({ label, icon, active, disabled = false, onPress }) => (
+    <TouchableOpacity
+      style={[s.chip, active && s.chipActive, disabled && s.chipDisabled]}
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active, disabled }}
+    >
+      {icon ? <Ionicons name={icon} size={14} color={active ? c.onPetrol : c.text} /> : null}
       <Text style={[s.chipText, active && s.chipActiveText]}>{label}</Text>
     </TouchableOpacity>
   );
@@ -459,11 +445,13 @@ const ProfileScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={s.safe}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={colors.background} />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={c.background} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.scroll}>
 
-        <ScreenHeader title={t('tabProfile', lang)} />
+        <View style={s.titleWrap}>
+          <Text style={s.title} numberOfLines={1} accessibilityRole="header">{t('tabProfile', lang)}</Text>
+        </View>
 
         {/* 1 · Kimlik */}
         <TouchableOpacity style={s.header} onPress={openNameSheet} activeOpacity={0.8}
@@ -491,20 +479,20 @@ const ProfileScreen = ({ navigation }) => {
               </Text>
             ) : null}
           </View>
-          <View style={s.editBtn}><Ionicons name="create-outline" size={19} color={colors.textSecondary} /></View>
+          <View style={s.editBtn}><Ionicons name="create-outline" size={19} color={c.petrol} /></View>
         </TouchableOpacity>
 
-        {/* 2 · Premium şeridi */}
+        {/* 2 · Premium kartı */}
         {!isPremium && (
-          <View style={s.premiumHero}>
-            <HeroSun color={colors.dawn} />
-            <Text style={s.premiumEyebrow}>{t('profilePremiumStripTitle', lang)}</Text>
-            <Text style={s.premiumHeroTitle}>{t('profilePremiumHeadline', lang)}</Text>
-            <Text style={s.premiumHeroSub}>{t('profilePremiumCopy', lang)}</Text>
+          <View style={s.premiumCard}>
+            {/* Brand name, so no locale casing: Turkish would give PREMİUM. */}
+            <Text style={s.premiumEyebrow}>{t('profilePremiumStripTitle', lang).toUpperCase()}</Text>
+            <Text style={s.premiumTitle}>{t('profilePremiumHeadline', lang)}</Text>
+            <Text style={s.premiumSub}>{t('profilePremiumCopy', lang)}</Text>
             <View style={s.perks}>
               {['profilePerkQuota', 'profilePerkNoAds', 'profilePerkFreeze'].map((k) => (
                 <View key={k} style={s.perkRow}>
-                  <Ionicons name="checkmark" size={15} color={colors.dawn} />
+                  <Ionicons name="checkmark" size={16} color={c.amber} />
                   <Text style={s.perkText}>{t(k, lang)}</Text>
                 </View>
               ))}
@@ -541,99 +529,78 @@ const ProfileScreen = ({ navigation }) => {
                   <Switch
                     value={remindersOn}
                     onValueChange={handleRemindersEnabled}
-                    trackColor={{ false: colors.border, true: colors.primary }}
-                    thumbColor={Platform.OS === 'ios' ? '#FFFFFF' : remindersOn ? colors.primary : '#f4f3f4'}
+                    trackColor={{ false: c.hairline, true: c.petrol }}
+                    thumbColor="#FFFFFF"
                   />
                 )}
               />
-              {remindersOn ? (
-                <View style={[s.rowExtra, s.chipRow]}>
-                  {REMINDER_OPTIONS.map((o) => (
-                    <Chip
-                      key={o.value}
-                      icon={o.icon}
-                      label={t(o.labelKey, lang)}
-                      active={selectedReminders.includes(o.value)}
-                      onPress={() => handleReminderToggle(o.value)}
-                    />
-                  ))}
-                </View>
-              ) : null}
-            </View>
-          )}
-        </Section>
-
-        {/* 4 · İçerik */}
-        <Section label={t('profileSectionContent', lang)}>
-          <Row first icon="compass-outline" title={t('profileInterests', lang)} value={interestSummary} onPress={() => setSheet('interests')} />
-          {interestPreview.length > 0 ? (
-            <View style={s.previewRow}>
-              {interestPreview.map((p) => {
-                const name = p.raw_name || p.name;
-                const img = getCategoryPillImage(name, isDark).source;
-                const accent = getCategoryTheme(name, isDark).accent || colors.primary;
-                return (
-                  <View
-                    key={p.id}
-                    style={[s.previewBadge, { backgroundColor: `${accent}${isDark ? '4D' : '24'}`, borderColor: `${accent}${isDark ? '73' : '33'}` }]}
-                  >
-                    {img ? <Image source={img} style={s.previewImg} resizeMode="contain" /> : null}
-                  </View>
-                );
-              })}
-            </View>
-          ) : null}
-          <Row icon="globe-outline" title={t('languageLabel', lang)} value={langLabel} onPress={() => setSheet('language')} />
-          {/* Collection picker names internal generation batches (model names);
-              readers get DEFAULT_STORY_COLLECTIONS, so it stays a dev tool. */}
-          {__DEV__ && (
-            <View style={s.divider}>
-              <Row first icon="albums-outline" title={t('storyVersionSetting', lang)} sub={t('storyVersionSettingSub', lang)} chevron={false} />
               <View style={[s.rowExtra, s.chipRow]}>
-                {STORY_COLLECTIONS.map(({ id, label, icon }) => (
-                  <Chip key={id} label={t(label, lang)} icon={icon}
-                    active={selectedStoryCollections.includes(id)}
-                    onPress={() => handleStoryCollectionToggle(id)} />
+                {REMINDER_OPTIONS.map((o) => (
+                  <Chip
+                    key={o.value}
+                    icon={o.icon}
+                    label={t(o.labelKey, lang)}
+                    active={selectedReminders.includes(o.value)}
+                    disabled={!remindersOn}
+                    onPress={() => handleReminderToggle(o.value)}
+                  />
                 ))}
               </View>
             </View>
           )}
         </Section>
 
+        {/* 4 · İçerik */}
+        <Section label={t('profileSectionContent', lang)}>
+          <Row first title={t('profileInterests', lang)} value={interestSummary} onPress={() => setSheet('interests')} />
+          {interestPreview.length > 0 ? (
+            <View style={s.previewRow}>
+              {interestPreview.map((p) => {
+                const name = p.raw_name || p.name;
+                const img = getCategoryPillImage(name, isDark).source;
+                return (
+                  <View key={p.id} style={s.previewBadge}>
+                    {img ? <Image source={img} style={s.previewImg} resizeMode="contain" /> : null}
+                  </View>
+                );
+              })}
+            </View>
+          ) : null}
+          <Row title={t('languageLabel', lang)} value={langLabel} onPress={() => setSheet('language')} />
+        </Section>
+
         {/* 5 · Görünüm */}
-        <Section label={t('profileSectionAppearance', lang)}>
-          <View style={{ padding: 14 }}>
-            <Segmented
-              value={themeValue}
-              onChange={setThemePreference}
-              options={[
-                { value: 'light', title: t('themeModeLight', lang) },
-                { value: 'dark', title: t('themeModeDark', lang) },
-                { value: 'system', title: t('themeModeSystem', lang) },
-              ]}
-            />
-          </View>
+        <Section label={t('profileSectionAppearance', lang)} style={{ borderTopWidth: 0 }}>
+          <Segmented
+            value={themeValue}
+            onChange={setThemePreference}
+            options={[
+              { value: 'light', title: t('themeModeLight', lang) },
+              { value: 'dark', title: t('themeModeDark', lang) },
+              { value: 'system', title: t('themeModeSystem', lang) },
+            ]}
+          />
         </Section>
 
         {/* 6 · Abonelik & destek */}
         <Section label={t('profileSectionSupport', lang)}>
           {isPremium ? (
-            <Row first icon="card-outline" title={t('profileManageSubscription', lang)} onPress={manageSubscription} />
+            <Row first title={t('profileManageSubscription', lang)} onPress={manageSubscription} />
           ) : (
-            <Row first icon="key-outline" title={t('profileGoPremium', lang)}
+            <Row first title={t('profileGoPremium', lang)}
               onPress={() => navigation.navigate('Paywall', { source: 'profile_settings', reason: 'profile_upgrade' })} />
           )}
-          <Row icon="refresh-outline" title={t('profileRestorePurchases', lang)}
+          <Row title={t('profileRestorePurchases', lang)}
             value={restoring ? t('profileRestoring', lang) : null} onPress={handleRestore} />
           {SUPPORT_EMAIL ? (
-            <Row icon="mail-outline" title={t('profileFeedback', lang)} onPress={sendFeedback} />
+            <Row title={t('profileFeedback', lang)} onPress={sendFeedback} />
           ) : null}
-          <Row icon="star-outline" title={t('profileRateApp', lang)} onPress={rateApp} />
-          <Row icon="shield-checkmark-outline" title={t('privacy', lang)} onPress={() => openUrl(getLegalUrls(lang).privacy)} />
+          <Row title={t('profileRateApp', lang)} onPress={rateApp} />
+          <Row title={t('privacy', lang)} onPress={() => openUrl(getLegalUrls(lang).privacy)} />
           {isPrivacyOptionsRequired() ? (
-            <Row icon="options-outline" title={t('profileAdPrivacy', lang)} onPress={showPrivacyOptions} />
+            <Row title={t('profileAdPrivacy', lang)} onPress={showPrivacyOptions} />
           ) : null}
-          <Row icon="document-text-outline" title={t('profileTerms', lang)} onPress={() => openUrl(getLegalUrls(lang).terms)} />
+          <Row title={t('profileTerms', lang)} onPress={() => openUrl(getLegalUrls(lang).terms)} />
         </Section>
 
         {/* 7 · Alt kısım */}
@@ -649,16 +616,26 @@ const ProfileScreen = ({ navigation }) => {
 
         {/* 8 · Geliştirici (yalnızca __DEV__) */}
         {__DEV__ && (
-          <Section label="Developer" style={s.devCard}>
+          <Section label="Developer">
             <Row
               first icon="construct-outline" title="Premium"
               sub={isPremium ? 'Premium (reklam yok)' : 'Free (reklam açık)'}
               right={(
                 <Switch value={isPremium} onValueChange={(v) => devSetPremium(v)}
-                  trackColor={{ false: colors.border, true: colors.primary }} thumbColor="#FFFFFF" />
+                  trackColor={{ false: c.hairline, true: c.petrol }} thumbColor="#FFFFFF" />
               )}
             />
             <Row icon="paper-plane-outline" title={t('notifyTest', lang)} onPress={scheduleTestNotification} />
+            {/* Collection picker names internal generation batches (model names);
+                readers get DEFAULT_STORY_COLLECTIONS, so it stays a dev tool. */}
+            <Row icon="albums-outline" title={t('storyVersionSetting', lang)} sub={t('storyVersionSettingSub', lang)} />
+            <View style={[s.rowExtra, s.chipRow]}>
+              {STORY_COLLECTIONS.map(({ id, label, icon }) => (
+                <Chip key={id} label={t(label, lang)} icon={icon}
+                  active={selectedStoryCollections.includes(id)}
+                  onPress={() => handleStoryCollectionToggle(id)} />
+              ))}
+            </View>
           </Section>
         )}
       </ScrollView>
@@ -670,7 +647,9 @@ const ProfileScreen = ({ navigation }) => {
         animationType="slide"
         onRequestClose={() => setSheet(null)}
       >
-        <TouchableOpacity style={s.overlay} activeOpacity={1} onPress={() => setSheet(null)}>
+        {/* Keeps the name field above the keyboard, which opens with the sheet. */}
+        <KeyboardAvoidingView style={s.overlay} behavior="padding">
+        <TouchableOpacity style={s.overlayTap} activeOpacity={1} onPress={() => setSheet(null)}>
           <TouchableOpacity activeOpacity={1} style={s.sheet} onPress={() => {}}>
             <View style={s.grabber} />
 
@@ -682,7 +661,7 @@ const ProfileScreen = ({ navigation }) => {
                   value={editName}
                   onChangeText={setEditName}
                   placeholder={t('profileNamePlaceholder', lang)}
-                  placeholderTextColor={colors.textSecondary}
+                  placeholderTextColor={c.textSecondary}
                   autoFocus
                   maxLength={40}
                   returnKeyType="done"
@@ -736,13 +715,14 @@ const ProfileScreen = ({ navigation }) => {
                     onPress={() => { setLang(l.code); setSheet(null); }}
                   >
                     <Text style={s.langText}>{l.label}</Text>
-                    {lang === l.code ? <Ionicons name="checkmark" size={20} color={colors.primaryText} /> : null}
+                    {lang === l.code ? <Ionicons name="checkmark" size={20} color={c.petrol} /> : null}
                   </TouchableOpacity>
                 ))}
               </>
             )}
           </TouchableOpacity>
         </TouchableOpacity>
+        </KeyboardAvoidingView>
       </Modal>
     </SafeAreaView>
   );

@@ -72,9 +72,9 @@ const CategoryPill = ({
   const verticalTextColor = active ? onActiveColor : themePalette.textSecondary;
 
   if (inline) {
-    const inlineBackground = active ? themePalette.primary : themePalette.cardBackground;
-    const inlineBorder = active ? themePalette.primary : themePalette.border;
-    const inlineText = active ? themePalette.onPrimary : themePalette.text;
+    const inlineBackground = active ? (activeColor || themePalette.primary) : themePalette.cardBackground;
+    const inlineBorder = active ? (activeColor || themePalette.primary) : themePalette.border;
+    const inlineText = active ? (activeTextColor || themePalette.onPrimary) : themePalette.text;
     return (
       <TouchableOpacity
         activeOpacity={0.82}

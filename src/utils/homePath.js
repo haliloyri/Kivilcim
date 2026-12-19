@@ -6,6 +6,7 @@ const categoryIdOf = (category) => category?.id ?? category?.categoryId ?? null;
 const sameId = (left, right) => left != null && right != null && String(left) === String(right);
 
 const normalizeEvent = (event, index) => ({
+  eventId: String(event?.eventId ?? event?.event_id ?? ''),
   creditType: event?.creditType ?? event?.credit_type,
   storyId: String(event?.storyId ?? event?.story_id ?? ''),
   categoryId: event?.categoryId ?? event?.category_id ?? null,
@@ -53,11 +54,14 @@ export const buildHomePath = ({
 } = {}) => {
   const readIdSet = readIds instanceof Set ? readIds : new Set(readIds || []);
   const canOpenStory = (story) => Boolean(story && canOpen(storyIdOf(story)));
+  const creditedEventIds = Array.isArray(career?.creditedEventIds)
+    ? new Set(career.creditedEventIds.map(String))
+    : null;
   const events = (careerEvents || [])
     .map(normalizeEvent)
+    .filter((event) => !creditedEventIds || creditedEventIds.has(event.eventId))
     .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.index - b.index);
   const hEvents = events.filter((event) => event.creditType === 'H' && event.storyId);
-  const hStoryIds = new Set(hEvents.map((event) => event.storyId));
   const hCategoryIds = new Set(hEvents.map((event) => event.categoryId).filter((id) => id != null).map(String));
   const dStoryIds = new Set(events.filter((event) => event.creditType === 'D').map((event) => event.storyId));
   const uStoryIds = new Set(events.filter((event) => event.creditType === 'U').map((event) => event.storyId));
@@ -137,6 +141,7 @@ export const buildHomePath = ({
       let kind = null;
       let story = null;
       let route = null;
+      let requirement = type;
 
       if (type === 'applications') {
         story = applicationTarget();
@@ -152,8 +157,12 @@ export const buildHomePath = ({
         if (story) kind = 'story';
       } else if (type === 'activeDays') {
         if (career.nextNode?.hasMeaningfulActivityToday) {
-          kind = 'today_complete';
-          route = 'ProgressTab';
+          // Today already counts: keep the reader reading instead of saying "come back tomorrow".
+          story = firstRecommended();
+          if (story) {
+            kind = 'story';
+            requirement = 'continue';
+          }
         } else {
           story = storiesTarget();
           if (story) kind = 'story';
@@ -161,61 +170,15 @@ export const buildHomePath = ({
       }
 
       if (kind) {
-        step = makeStep(kind, { missingRequirement: type, remaining, story, route });
+        step = makeStep(kind, { missingRequirement: requirement, remaining, story, route });
         break;
       }
     }
     if (!step) step = makeStep('open_path', { route: 'ProgressTab' });
   }
 
-  const lastH = hEvents[hEvents.length - 1] || null;
-  const firstUnreadRecommended = (recommended || []).find((story) => isUnread(story, readIdSet)) || null;
-  const sameCategoryId = lastH?.categoryId ?? categoryIdOfStory(firstUnreadRecommended);
-  let sameCategory = null;
-  if (sameCategoryId != null) {
-    const categoryStories = (recommended || [])
-      .map((story, index) => ({ story, index }))
-      .filter(({ story }) => sameId(categoryIdOfStory(story), sameCategoryId) && isUnread(story, readIdSet))
-      .sort((a, b) => Number(canOpenStory(b.story)) - Number(canOpenStory(a.story)) || a.index - b.index)
-      .slice(0, 4)
-      .map(({ story }) => story);
-    if (categoryStories.length && canOpenStory(categoryStories[0])) {
-      sameCategory = { categoryId: sameCategoryId, stories: categoryStories };
-    }
-  }
-
-  const readCategoryIds = new Set((stories || [])
-    .filter((story) => readIdSet.has(storyIdOf(story)))
-    .map(categoryIdOfStory)
-    .filter((id) => id != null)
-    .map(String));
-  const newCategories = [];
-  for (const category of parentCategories || []) {
-    if (newCategories.length >= 3) break;
-    const categoryId = categoryIdOf(category);
-    if (categoryId == null || hCategoryIds.has(String(categoryId)) || readCategoryIds.has(String(categoryId))) continue;
-    const candidate = unreadOpenableInCategory(categoryId, stories);
-    if (candidate) newCategories.push({ categoryId, story: candidate });
-  }
-
-  const stepStoryId = storyIdOf(step.story);
-  const deepen = [];
-  for (const event of latestHEvents) {
-    if (deepen.length >= 2) break;
-    if (event.storyId === stepStoryId) continue;
-    const story = storyForEvent(event);
-    if (!story) continue;
-    let action = null;
-    if (!dStoryIds.has(event.storyId)) action = 'insight';
-    else if (!uStoryIds.has(event.storyId) && career?.activePath && isOnline) action = 'conversation';
-    if (action) deepen.push({ story, action });
-  }
-
   return {
     header: { titleKey: career?.displayedTitle ?? null, progress: headerProgress(career) },
     step,
-    sameCategory,
-    newCategories,
-    deepen,
   };
 };

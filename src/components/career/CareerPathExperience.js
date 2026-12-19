@@ -16,16 +16,18 @@ import CareerNodeSheet from './CareerNodeSheet';
 import CareerPathSwitchSheet from './CareerPathSwitchSheet';
 import CareerHero from './CareerHero';
 import CareerMap from './CareerMap';
+import CareerSectionHeading from './CareerSectionHeading';
 import CareerNodeMark from './CareerNodeMark';
-import { getCareerHeroImage } from '../../constants/careerVisuals';
 import CareerRhythmSection from './CareerRhythmSection';
 import CareerLearnedSection from './CareerLearnedSection';
+import AgendaPathSection from './AgendaPathSection';
+import useAgendaPaths from '../../hooks/useAgendaPaths';
 import { MilestoneReviewModal } from './LearningMilestoneModal';
 import BadgeShareSheet from '../BadgeShareSheet';
-import ScreenHeader from '../ScreenHeader';
-import NativeAdCard from '../NativeAdCard';
+import { HOME_PALETTE } from '../../theme/theme';
+import NativeAdCard from '../cards/NativeAdCard';
 import useNativeAdsEnabled from '../../hooks/useNativeAdsEnabled';
-import { buildBooksMilestoneShare, buildRankShare, buildWeeklyShare } from '../../utils/careerShare';
+import { buildAgendaPageShare, buildBooksMilestoneShare, buildRankShare, buildWeeklyShare } from '../../utils/careerShare';
 import { toUpperFor } from '../../utils/locale';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -54,8 +56,9 @@ const showCareerPreview = () => __DEV__ && process.env.EXPO_PUBLIC_STORE_SHOTS !
 
 const CareerPathExperience = ({ navigation, route }) => {
   const canPreview = showCareerPreview();
-  const { colors, layout, isDark, lang } = useTheme();
-  const { userProfile, todayReadsCount, streak, totalReads, longestStreak, isPremium, streakFreezeCredits, streakFreezeDates, useStreakFreeze, setBadgePresentationBlocked } = useUserData();
+  const { layout, isDark, lang } = useTheme();
+  const p = HOME_PALETTE[isDark ? 'dark' : 'light'];
+  const { userProfile, todayReadsCount, streak, totalReads, longestStreak, isPremium, streakFreezeCredits, streakFreezeDates, useStreakFreeze, setBadgePresentationBlocked, consumeFreeRead } = useUserData();
   const { stories } = useStories();
   const { loading, error, isOffline, careerEvents, career: persistedCareer, refreshCareer, selectPath, switchPath, pathSwitchRequested, consumePathSwitchRequest, conditionsRequested, consumeConditionsRequest } = useCareerPath();
   const [showPathChoices, setShowPathChoices] = useState(false);
@@ -77,6 +80,7 @@ const CareerPathExperience = ({ navigation, route }) => {
   const nativeAdsOn = useNativeAdsEnabled();
   const career = previewCareer || persistedCareer;
   const learning = useMemo(() => buildLearningSummary({ events: careerEvents, stories }), [careerEvents, stories]);
+  const agenda = useAgendaPaths();
   const openTitleShare = () => {
     if (isPreviewing || !career?.displayedTitle) return;
     const node = NODE_BY_TITLE[career.displayedTitle];
@@ -186,11 +190,11 @@ const CareerPathExperience = ({ navigation, route }) => {
 
   if (loading || !career) {
     return (
-      <View style={[styles.centered, { backgroundColor: colors.background }]}> 
-        <Ionicons name="compass-outline" size={28} color={colors.primaryText} />
-        <Text selectable style={[styles.loading, { color: colors.textSecondary }]}>{t('career.loading', lang)}</Text>
-        {error ? <Text selectable style={[styles.error, { color: colors.textSecondary }]}>{t('career.unavailable', lang)}</Text> : null}
-        {error ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.retry', lang)} onPress={() => refreshCareer()} style={[styles.retryButton, { borderColor: colors.border, backgroundColor: colors.backgroundDark }]}><Ionicons name="refresh-outline" size={17} color={colors.primaryText} /><Text selectable style={[styles.retryText, { color: colors.text }]}>{t('career.retry', lang)}</Text></TouchableOpacity> : null}
+      <View style={[styles.centered, { backgroundColor: p.background }]}> 
+        <Ionicons name="compass-outline" size={28} color={p.petrol} />
+        <Text selectable style={[styles.loading, { color: p.textSecondary }]}>{t('career.loading', lang)}</Text>
+        {error ? <Text selectable style={[styles.error, { color: p.textSecondary }]}>{t('career.unavailable', lang)}</Text> : null}
+        {error ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.retry', lang)} onPress={() => refreshCareer()} style={[styles.retryButton, { borderColor: p.hairline, backgroundColor: p.backgroundDark }]}><Ionicons name="refresh-outline" size={17} color={p.petrol} /><Text selectable style={[styles.retryText, { color: p.text }]}>{t('career.retry', lang)}</Text></TouchableOpacity> : null}
       </View>
     );
   }
@@ -259,7 +263,8 @@ const CareerPathExperience = ({ navigation, route }) => {
   const weekLine = learning.week.stories > 0
     ? t('career.rhythm.week', lang, { stories: learning.week.stories, minutes: learning.week.minutes })
     : t('career.weekStrip.empty', lang);
-  const card = { borderColor: colors.border, backgroundColor: colors.cardBackground || colors.background };
+  const card = { borderColor: p.hairline, backgroundColor: p.surfaceSoft };
+
   // Dev preview only: tapping a path row jumps the preview to that path.
   const previewPath = (pathId) => { setPreviewScenarioId(`path_${pathId}`); setShowPathChoices(false); setShowConditions(false); setSelectedNode(null); };
   const pathIconName = getCareerPathIconName;
@@ -269,17 +274,17 @@ const CareerPathExperience = ({ navigation, route }) => {
     const current = Math.min(requirement.current, requirement.target);
     const ratio = requirement.target > 0 ? Math.min(1, current / requirement.target) : 1;
     return (
-      <View key={requirement.type} style={[styles.requirement, { borderColor: colors.border }]}>
-        <View style={[styles.requirementIcon, { backgroundColor: requirement.completed ? colors.primary : colors.primaryContainer || `${colors.primary}18` }]}>
-          <Ionicons name={requirement.completed ? 'checkmark' : REQUIREMENT_ICONS[requirement.type]} size={18} color={requirement.completed ? colors.onPrimary : colors.primaryText || colors.primary} />
+      <View key={requirement.type} style={[styles.requirement, { borderColor: p.hairline }]}>
+        <View style={[styles.requirementIcon, { backgroundColor: requirement.completed ? p.petrol : p.amberTrack }]}>
+          <Ionicons name={requirement.completed ? 'checkmark' : REQUIREMENT_ICONS[requirement.type]} size={18} color={requirement.completed ? p.onPetrol : p.petrol} />
         </View>
         <View style={{ flex: 1 }}>
           <View style={styles.requirementHeader}>
-            <Text selectable style={[styles.requirementLabel, { color: colors.text }]}>{t(requirement.labelKey, lang)}</Text>
-            <Text selectable style={[styles.requirementValue, { color: requirement.completed ? colors.primaryText || colors.primary : colors.text }]}>{`${current}/${requirement.target}`}</Text>
+            <Text selectable style={[styles.requirementLabel, { color: p.text }]}>{t(requirement.labelKey, lang)}</Text>
+            <Text selectable style={[styles.requirementValue, { color: p.petrol }]}>{`${current}/${requirement.target}`}</Text>
           </View>
-          {requirement.completed ? null : <View style={[styles.miniTrack, { backgroundColor: colors.surfaceContainerHigh || colors.border }]}><View style={[styles.miniFill, { width: `${Math.round(ratio * 100)}%`, backgroundColor: colors.primary }]} /></View>}
-          {requirement.completed ? null : <Text selectable style={[styles.requirementHelpCopy, { color: colors.textSecondary }]}>{t(`career.requirementHow.${requirement.type}`, lang)}</Text>}
+          {requirement.completed ? null : <View style={[styles.miniTrack, { backgroundColor: p.amberTrack }]}><View style={[styles.miniFill, { width: `${Math.round(ratio * 100)}%`, backgroundColor: p.petrol }]} /></View>}
+          {requirement.completed ? null : <Text selectable style={[styles.requirementHelpCopy, { color: p.textSecondary }]}>{t(`career.requirementHow.${requirement.type}`, lang)}</Text>}
         </View>
       </View>
     );
@@ -292,40 +297,41 @@ const CareerPathExperience = ({ navigation, route }) => {
     const rest = rows.filter((row) => !top.includes(row));
     return (
       <View style={styles.section}>
-        <Text ref={conditionsTitleRef} accessible accessibilityRole="header" selectable style={[styles.sectionTitle, { color: colors.text }]}>{t('career.nextStep', lang)}</Text>
+        <CareerSectionHeading p={p} headingRef={conditionsTitleRef}>{t('career.nextStep', lang)}</CareerSectionHeading>
         <View style={[styles.card, card]}>
+          <View pointerEvents="none" style={[styles.strip, { backgroundColor: p.amber }]} />
           <View style={styles.nextHead}>
-            <CareerNodeMark node={career.nextNode} status="future" isDark={isDark} size={64} />
+            <CareerNodeMark node={career.nextNode} status="future" isDark={isDark} size={56} />
             <View style={{ flex: 1 }}>
-              {activePathDefinition ? <Text selectable style={[styles.nextEyebrow, { color: colors.primaryText || colors.primary }]}>{toUpperFor(t(activePathDefinition.titleKey, lang), lang)}</Text> : null}
-              <Text selectable style={[styles.nextTitle, { color: colors.text }]}>{t(career.nextNode.titleKey, lang)}</Text>
+              {activePathDefinition ? <Text selectable style={[styles.nextEyebrow, { color: p.amberText }]}>{toUpperFor(t(activePathDefinition.titleKey, lang), lang)}</Text> : null}
+              <Text selectable style={[styles.nextTitle, { color: p.petrol }]}>{t(career.nextNode.titleKey, lang)}</Text>
             </View>
           </View>
-          {career.nextNode.descriptionKey ? <Text selectable style={[styles.requirementHelpCopy, { color: colors.textSecondary, marginTop: 12, marginBottom: 4, fontSize: 14, lineHeight: 21 }]}>{t(career.nextNode.descriptionKey, lang)}</Text> : null}
+          {career.nextNode.descriptionKey ? <Text selectable style={[styles.requirementHelpCopy, { color: p.text, marginTop: 12, marginBottom: 4, fontSize: 14, lineHeight: 21 }]}>{t(career.nextNode.descriptionKey, lang)}</Text> : null}
           {top.map(requirementRow)}
           {showConditions ? rest.map(requirementRow) : null}
-          {showConditions && showsDeepInteractionHelp ? <Text selectable style={[styles.requirementHelpCopy, { color: colors.textSecondary }]}>{t('career.requirementHelp.deepInteractions', lang)}</Text> : null}
+          {showConditions && showsDeepInteractionHelp ? <Text selectable style={[styles.requirementHelpCopy, { color: p.textSecondary }]}>{t('career.requirementHelp.deepInteractions', lang)}</Text> : null}
           {rest.length ? (
             <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: showConditions }} accessibilityLabel={t(showConditions ? 'career.hideConditions' : 'career.conditions.all', lang, { count: rows.length })} onPress={toggleConditions} style={styles.moreRow}>
-              <Text selectable style={[styles.moreText, { color: colors.primaryText || colors.primary }]}>{t(showConditions ? 'career.hideConditions' : 'career.conditions.all', lang, { count: rows.length })}</Text>
-              <Ionicons name={showConditions ? 'chevron-up' : 'chevron-forward'} size={16} color={colors.primaryText || colors.primary} />
+              <Text selectable style={[styles.moreText, { color: p.petrol }]}>{t(showConditions ? 'career.hideConditions' : 'career.conditions.all', lang, { count: rows.length })}</Text>
+              <Ionicons name={showConditions ? 'chevron-up' : 'chevron-forward'} size={16} color={p.petrol} />
             </TouchableOpacity>
           ) : null}
-          {career.nextNode.unlockKey ? <View style={[styles.reward, { borderColor: colors.mutedText }]}><Ionicons name="gift-outline" size={18} color={colors.dawnText} /><Text selectable style={[styles.rewardText, { color: colors.textSecondary, flex: 1 }]}>{t(career.nextNode.unlockKey, lang)}</Text></View> : null}
+          {career.nextNode.unlockKey ? <View style={[styles.reward, { borderColor: p.hairline }]}><Ionicons name="gift-outline" size={18} color={p.amberText} /><Text selectable style={[styles.rewardText, { color: p.textSecondary, flex: 1 }]}>{t(career.nextNode.unlockKey, lang)}</Text></View> : null}
         </View>
       </View>
     );
   };
 
   const pathRow = ({ path, onPress, trailing, subtitle, hint, highlighted }) => (
-    <TouchableOpacity key={path.id} accessibilityRole="button" disabled={!onPress} accessibilityLabel={t(path.titleKey, lang)} onPress={onPress} style={[styles.pathRow, card, highlighted && { borderColor: colors.primary, backgroundColor: colors.primaryContainer || card.backgroundColor }]}>
-      <View style={[styles.pathIcon, { backgroundColor: colors.primaryContainer || `${colors.primary}18` }]}>
-        <Ionicons name={pathIconName(path.id)} size={21} color={colors.primaryText || colors.primary} />
+    <TouchableOpacity key={path.id} accessibilityRole="button" disabled={!onPress} accessibilityLabel={t(path.titleKey, lang)} onPress={onPress} style={[styles.pathRow, card, highlighted && { borderColor: p.petrol, backgroundColor: card.backgroundColor }]}>
+      <View style={[styles.pathIcon, { backgroundColor: p.amberTrack }]}>
+        <Ionicons name={pathIconName(path.id)} size={21} color={p.petrol} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text selectable style={[styles.pathName, { color: colors.text }]}>{t(path.titleKey, lang)}</Text>
-        <Text selectable style={[styles.pathDescription, { color: colors.textSecondary }]}>{subtitle || t(path.descriptionKey, lang)}</Text>
-        {hint ? <Text selectable style={[styles.pathHint, { color: colors.primaryText || colors.primary }]}>{hint}</Text> : null}
+        <Text selectable style={[styles.pathName, { color: p.text }]}>{t(path.titleKey, lang)}</Text>
+        <Text selectable style={[styles.pathDescription, { color: p.textSecondary }]}>{subtitle || t(path.descriptionKey, lang)}</Text>
+        {hint ? <Text selectable style={[styles.pathHint, { color: p.petrol }]}>{hint}</Text> : null}
       </View>
       {trailing}
     </TouchableOpacity>
@@ -333,23 +339,23 @@ const CareerPathExperience = ({ navigation, route }) => {
 
   const renderJourney = () => (
     <>
-      {career.activePath ? <TouchableOpacity accessibilityRole="button" accessibilityState={{ disabled: isPreviewing }} accessibilityLabel={t('career.toolkit.open', lang)} onPress={() => { if (!isPreviewing) navigation.navigate('CareerToolkit', { pathId: career.activePath }); }} style={[styles.toolkitLink, card, { opacity: isPreviewing ? 0.55 : 1 }]}><Ionicons name="construct-outline" size={18} color={colors.primaryText || colors.primary} /><Text selectable style={[styles.smallAction, { color: colors.text }]}>{t('career.toolkit.open', lang)}</Text><Ionicons name="chevron-forward" size={17} color={colors.textSecondary} /></TouchableOpacity> : null}
+      {career.activePath ? <TouchableOpacity accessibilityRole="button" accessibilityState={{ disabled: isPreviewing }} accessibilityLabel={t('career.toolkit.open', lang)} onPress={() => { if (!isPreviewing) navigation.navigate('CareerToolkit', { pathId: career.activePath }); }} style={[styles.lineRow, { borderColor: p.hairline, opacity: isPreviewing ? 0.55 : 1 }]}><Ionicons name="construct-outline" size={18} color={p.petrol} /><Text selectable style={[styles.smallAction, { flex: 1, color: p.text }]}>{t('career.toolkit.open', lang)}</Text><Ionicons name="chevron-forward" size={17} color={p.textSecondary} /></TouchableOpacity> : null}
 
       {career.isPathSelectionDue ? (
         <View style={styles.section}>
-          <Text selectable style={[styles.sectionTitle, { color: colors.text }]}>{t('career.selection.title', lang)}</Text>
-          <Text selectable style={[styles.sectionCopy, { color: colors.textSecondary }]}>{t('career.selection.free', lang)}</Text>
+          <CareerSectionHeading p={p}>{t('career.selection.title', lang)}</CareerSectionHeading>
+          <Text selectable style={[styles.sectionCopy, { color: p.textSecondary }]}>{t('career.selection.free', lang)}</Text>
           {PATH_DEFINITIONS.map((path) => pathRow({
             path,
             onPress: () => { if (isPreviewing) previewPath(path.id); else navigation.navigate('CareerPathSelection'); },
             hint: instantUnlocks(path.id) > 0 ? t('career.selection.instantUnlock', lang, { count: instantUnlocks(path.id) }) : null,
-            trailing: <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />,
+            trailing: <Ionicons name="chevron-forward" size={18} color={p.textSecondary} />,
           }))}
         </View>
       ) : showPathChoices ? (
         <View style={styles.section}>
-          <Text selectable style={[styles.sectionTitle, { color: colors.text }]}>{t('career.switchPath', lang)}</Text>
-          <Text selectable style={[styles.sectionCopy, { color: colors.textSecondary }]}>{t('career.choosePathCopy', lang)}</Text>
+          <CareerSectionHeading p={p}>{t('career.switchPath', lang)}</CareerSectionHeading>
+          <Text selectable style={[styles.sectionCopy, { color: p.textSecondary }]}>{t('career.choosePathCopy', lang)}</Text>
           {PATH_DEFINITIONS.map((path) => pathRow({
             path,
             highlighted: path.id === career.activePath,
@@ -359,7 +365,7 @@ const CareerPathExperience = ({ navigation, route }) => {
               else { await selectPath(path.id); setShowPathChoices(false); }
             },
             hint: path.id !== career.activePath && instantUnlocks(path.id) > 0 ? t('career.selection.instantUnlock', lang, { count: instantUnlocks(path.id) }) : null,
-            trailing: <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />,
+            trailing: <Ionicons name="chevron-forward" size={18} color={p.textSecondary} />,
           }))}
         </View>
       ) : (
@@ -368,18 +374,18 @@ const CareerPathExperience = ({ navigation, route }) => {
 
       {!career.activePath && !career.isPathSelectionDue ? (
         <View style={styles.section}>
-          <Text selectable style={[styles.sectionTitle, { color: colors.text }]}>{t('career.pathsAhead', lang)}</Text>
-          <Text selectable style={[styles.sectionCopy, { color: colors.textSecondary }]}>{t('career.pathsAheadCopy', lang)}</Text>
+          <CareerSectionHeading p={p}>{t('career.pathsAhead', lang)}</CareerSectionHeading>
+          <Text selectable style={[styles.sectionCopy, { color: p.textSecondary }]}>{t('career.pathsAheadCopy', lang)}</Text>
           {PATH_DEFINITIONS.map((path) => pathRow({
             path,
             subtitle: t(path.descriptionKey, lang),
             hint: null,
             onPress: isPreviewing ? () => previewPath(path.id) : undefined,
-            trailing: <Ionicons name={isPreviewing ? 'chevron-forward' : 'lock-closed-outline'} size={16} color={colors.textSecondary} />,
+            trailing: <Ionicons name={isPreviewing ? 'chevron-forward' : 'lock-closed-outline'} size={16} color={p.textSecondary} />,
           }))}
-          <View style={[styles.summitCard, { borderColor: colors.textSecondary }]}>
-            <Ionicons name="trophy-outline" size={22} color={colors.rewardText || colors.textSecondary} />
-            <Text selectable style={[styles.sectionCopy, { color: colors.textSecondary, flex: 1 }]}>{summitLabel}</Text>
+          <View style={[styles.summitCard, { borderColor: p.hairline }]}>
+            <Ionicons name="trophy-outline" size={22} color={p.amberText} />
+            <Text selectable style={[styles.sectionCopy, { color: p.textSecondary, flex: 1 }]}>{summitLabel}</Text>
           </View>
         </View>
       ) : null}
@@ -388,7 +394,7 @@ const CareerPathExperience = ({ navigation, route }) => {
         <CareerMap
           career={career}
           activePathDefinition={activePathDefinition}
-          colors={colors}
+          p={p}
           isDark={isDark}
           lang={lang}
           summitLabel={summitLabel}
@@ -400,12 +406,32 @@ const CareerPathExperience = ({ navigation, route }) => {
         />
       ) : null}
 
+      {!isPreviewing ? (
+        <AgendaPathSection
+          agenda={agenda}
+          onOpenStory={async (storyId) => {
+            trackEvent(ANALYTICS_EVENTS.PERSONALIZED_STORY_OPENED, { storyId, source: 'career_agenda_path', lang });
+            const story = (stories || []).find((item) => String(item?.story_id ?? item?.id) === String(storyId));
+            if (!story) return;
+            // Same free-tier gate as Home, Search and the toolkit.
+            const allowed = await consumeFreeRead(story.story_id ?? storyId);
+            if (!allowed) {
+              navigation.navigate('Paywall', { reason: 'free_limit_reached', source: 'career_agenda_path_locked' });
+              return;
+            }
+            navigation.navigate('StoryDetail', { story });
+          }}
+          onSharePage={(page) => setShareAchievement(buildAgendaPageShare({ path: page, lang }))}
+          p={p}
+        />
+      ) : null}
+
       {career.activePath && summitReached ? (
         <View style={styles.section}>
           <View style={styles.sectionHeading}>
-            <Text selectable style={[styles.sectionTitle, { color: colors.text }]}>{t(summitReached ? 'career.paths.completedTitle' : 'career.paths.summitTitle', lang)}</Text>
+            <CareerSectionHeading p={p}>{t(summitReached ? 'career.paths.completedTitle' : 'career.paths.summitTitle', lang)}</CareerSectionHeading>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.switchPath', lang)} style={styles.linkButton} onPress={() => setShowPathChoices(true)}>
-              <Text selectable style={[styles.smallAction, { color: colors.primaryText || colors.primary }]}>{t('career.switchPath', lang)}</Text>
+              <Text selectable style={[styles.smallAction, { color: p.petrol }]}>{t('career.switchPath', lang)}</Text>
             </TouchableOpacity>
           </View>
           {summitReached ? PATH_DEFINITIONS.map((path) => {
@@ -416,12 +442,12 @@ const CareerPathExperience = ({ navigation, route }) => {
               highlighted: done,
               subtitle: done ? t(nodes[nodes.length - 1].titleKey, lang) : t('career.paths.continueHint', lang),
               onPress: done ? undefined : () => { if (!isPreviewing) setPendingPath(path); },
-              trailing: <Ionicons name={done ? 'checkmark' : 'chevron-forward'} size={18} color={done ? colors.primaryText || colors.primary : colors.textSecondary} />,
+              trailing: <Ionicons name={done ? 'checkmark' : 'chevron-forward'} size={18} color={done ? p.petrol : p.textSecondary} />,
             });
           }) : (
-            <View style={[styles.summitCard, { borderColor: colors.textSecondary }]}>
-              <Ionicons name="trophy-outline" size={22} color={colors.rewardText || colors.textSecondary} />
-              <Text selectable style={[styles.sectionCopy, { color: colors.textSecondary, flex: 1 }]}>{summitLabel}</Text>
+            <View style={[styles.summitCard, { borderColor: p.hairline }]}>
+              <Ionicons name="trophy-outline" size={22} color={p.amberText} />
+              <Text selectable style={[styles.sectionCopy, { color: p.textSecondary, flex: 1 }]}>{summitLabel}</Text>
             </View>
           )}
         </View>
@@ -432,39 +458,41 @@ const CareerPathExperience = ({ navigation, route }) => {
   return (
     // Same top edge as the other tabs: content scrolls under an opaque safe
     // area instead of behind the status bar and Dynamic Island.
-    <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: p.background }}>
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{ flex: 1, backgroundColor: p.background }}
       contentContainerStyle={[styles.content, { paddingHorizontal: layout.padding.horizontal, paddingBottom: 36 }]}
     >
-      <ScreenHeader
-        style={styles.screenHeader}
-        title={t('career.title', lang)}
-        subtitle={t('career.subtitle', lang)}
-        right={(
-          <View style={styles.headerActions}>
-        {canPreview ? <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: showPreviewControls }} accessibilityLabel={t('career.preview.toggle', lang)} onPress={() => setShowPreviewControls((visible) => !visible)} style={[styles.iconButton, card, (showPreviewControls || isPreviewing) && { backgroundColor: colors.primaryContainer || `${colors.primary}18`, borderColor: colors.primary }]}><Ionicons name="eye-outline" size={20} color={colors.primaryText || colors.primary} /></TouchableOpacity> : null}
-        <View accessible accessibilityLabel={`${streak || 0} ${t('streakDays', lang)}`} style={[styles.streakPill, card]}>
-          <Ionicons name="flame" size={16} color={colors.reward || colors.primary} />
-          <Text style={[styles.streakText, { color: colors.rewardText || colors.text }]}>{String(streak || 0)}</Text>
-        </View>
+      <View style={styles.screenHeader}>
+        <View style={styles.headerRow}>
+          <View style={[styles.headerBar, { backgroundColor: p.amber }]} />
+          <View style={{ flex: 1 }}>
+            <Text accessibilityRole="header" numberOfLines={1} style={[styles.screenTitle, { color: p.petrol }]}>{t('career.title', lang)}</Text>
+            <Text style={[styles.screenSubtitle, { color: p.textSecondary }]}>{t('career.subtitle', lang)}</Text>
           </View>
-        )}
-      />
+          <View style={styles.headerActions}>
+            {canPreview ? <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: showPreviewControls }} accessibilityLabel={t('career.preview.toggle', lang)} onPress={() => setShowPreviewControls((visible) => !visible)} style={[styles.iconButton, card, (showPreviewControls || isPreviewing) && { borderColor: p.petrol }]}><Ionicons name="eye-outline" size={20} color={p.petrol} /></TouchableOpacity> : null}
+            <View accessible accessibilityLabel={`${streak || 0} ${t('streakDays', lang)}`} style={[styles.streakPill, card]}>
+              <Ionicons name="flame" size={16} color={p.amber} />
+              <Text style={[styles.streakText, { color: p.text }]}>{String(streak || 0)}</Text>
+            </View>
+          </View>
+        </View>
+      </View>
 
-      {canPreview && showPreviewControls ? <View style={[styles.previewPanel, { borderColor: `${colors.primary}66`, backgroundColor: `${colors.primary}10` }]}>
-        <View><Text selectable style={[styles.previewTitle, { color: colors.text }]}>{t('career.preview.toggle', lang)}</Text><Text selectable style={[styles.previewCopy, { color: colors.textSecondary }]}>{t(isPreviewing ? 'career.preview.activeNotice' : 'career.preview.copy', lang)}</Text></View>
+
+      {canPreview && showPreviewControls ? <View style={[styles.previewPanel, { borderColor: `${p.petrol}66`, backgroundColor: `${p.petrol}10` }]}>
+        <View><Text selectable style={[styles.previewTitle, { color: p.text }]}>{t('career.preview.toggle', lang)}</Text><Text selectable style={[styles.previewCopy, { color: p.textSecondary }]}>{t(isPreviewing ? 'career.preview.activeNotice' : 'career.preview.copy', lang)}</Text></View>
         <View style={styles.previewChoices}>
-          {CAREER_PREVIEW_SCENARIOS.map((scenario) => <TouchableOpacity key={scenario.id} accessibilityRole="button" accessibilityState={{ selected: previewScenarioId === scenario.id }} accessibilityLabel={t(scenario.labelKey, lang)} onPress={() => { setPreviewScenarioId(scenario.id); setShowConditions(false); setShowPathChoices(false); setSelectedNode(null); }} style={[styles.previewChoice, { borderColor: previewScenarioId === scenario.id ? colors.primary : colors.border, backgroundColor: previewScenarioId === scenario.id ? `${colors.primary}18` : colors.background }]}><Text selectable style={[styles.previewChoiceText, { color: previewScenarioId === scenario.id ? colors.primary : colors.text }]}>{t(scenario.labelKey, lang)}</Text></TouchableOpacity>)}
-          {isPreviewing ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.preview.exit', lang)} onPress={() => setPreviewScenarioId(null)} style={[styles.previewExit, { borderColor: colors.border }]}><Text selectable style={[styles.smallAction, { color: colors.textSecondary }]}>{t('career.preview.exit', lang)}</Text></TouchableOpacity> : null}
+          {CAREER_PREVIEW_SCENARIOS.map((scenario) => <TouchableOpacity key={scenario.id} accessibilityRole="button" accessibilityState={{ selected: previewScenarioId === scenario.id }} accessibilityLabel={t(scenario.labelKey, lang)} onPress={() => { setPreviewScenarioId(scenario.id); setShowConditions(false); setShowPathChoices(false); setSelectedNode(null); }} style={[styles.previewChoice, { borderColor: previewScenarioId === scenario.id ? p.petrol : p.hairline, backgroundColor: previewScenarioId === scenario.id ? `${p.petrol}18` : p.background }]}><Text selectable style={[styles.previewChoiceText, { color: previewScenarioId === scenario.id ? p.petrol : p.text }]}>{t(scenario.labelKey, lang)}</Text></TouchableOpacity>)}
+          {isPreviewing ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('career.preview.exit', lang)} onPress={() => setPreviewScenarioId(null)} style={[styles.previewExit, { borderColor: p.hairline }]}><Text selectable style={[styles.smallAction, { color: p.textSecondary }]}>{t('career.preview.exit', lang)}</Text></TouchableOpacity> : null}
         </View>
       </View> : null}
 
-      {isOffline ? <View accessibilityRole="alert" style={[styles.offlineBanner, { borderColor: `${colors.primary}55`, backgroundColor: `${colors.primary}12` }]}><Ionicons name="cloud-offline-outline" size={18} color={colors.primaryText || colors.primary} /><Text selectable style={[styles.offlineCopy, { color: colors.textSecondary }]}>{t('career.offline', lang)}</Text></View> : null}
+      {isOffline ? <View accessibilityRole="alert" style={[styles.offlineBanner, { borderColor: `${p.petrol}55`, backgroundColor: `${p.petrol}12` }]}><Ionicons name="cloud-offline-outline" size={18} color={p.petrol} /><Text selectable style={[styles.offlineCopy, { color: p.textSecondary }]}>{t('career.offline', lang)}</Text></View> : null}
 
       <CareerHero
-        colors={colors}
-        background={getCareerHeroImage({ pathId: career.activePath, isDark, summit: summitReached, start: isNewUser })}
+        p={p}
         eyebrow={heroEyebrow}
         title={heroTitle}
         copy={heroIdentity}
@@ -476,19 +504,20 @@ const CareerPathExperience = ({ navigation, route }) => {
         lang={lang}
       />
 
-      <TouchableOpacity accessibilityRole="button" accessibilityLabel={weekLine} onPress={() => setSegment('rhythm')} style={[styles.weekStrip, card]}>
-        <Ionicons name="calendar-outline" size={18} color={colors.primaryText || colors.primary} />
-        <Text selectable style={[styles.weekText, { color: colors.text }]}>{weekLine}</Text>
-        <Ionicons name="chevron-forward" size={17} color={colors.textSecondary} />
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel={weekLine} onPress={() => setSegment('rhythm')} style={[styles.lineRow, { borderColor: p.hairline }]}>
+        <Ionicons name="calendar-outline" size={18} color={p.petrol} />
+        <Text selectable style={[styles.weekText, { color: p.text }]}>{weekLine}</Text>
+        <Ionicons name="chevron-forward" size={17} color={p.textSecondary} />
       </TouchableOpacity>
 
-      <View accessibilityRole="tablist" style={[styles.segments, { backgroundColor: colors.surfaceContainerHigh || colors.border }]}>
+      <View accessibilityRole="tablist" style={[styles.segments, { borderColor: p.hairline }]}>
         {SEGMENTS.map(([id, labelKey]) => (
-          <TouchableOpacity key={id} accessibilityRole="tab" accessibilityState={{ selected: segment === id }} accessibilityLabel={t(labelKey, lang)} onPress={() => setSegment(id)} style={[styles.segment, segment === id && { backgroundColor: colors.cardBackground || colors.background }]}>
-            <Text style={[styles.segmentText, { color: segment === id ? colors.primaryText || colors.primary : colors.textSecondary }]}>{t(labelKey, lang)}</Text>
+          <TouchableOpacity key={id} accessibilityRole="tab" accessibilityState={{ selected: segment === id }} accessibilityLabel={t(labelKey, lang)} onPress={() => setSegment(id)} style={[styles.segment, { borderBottomColor: segment === id ? p.amber : 'transparent' }]}>
+            <Text style={[styles.segmentText, { color: segment === id ? p.petrol : p.textSecondary }]}>{t(labelKey, lang)}</Text>
           </TouchableOpacity>
         ))}
       </View>
+
 
       {segment === 'journey' ? renderJourney() : null}
       {segment === 'learned' ? <CareerLearnedSection summary={learning} onOpenStory={isPreviewing ? null : openStoryById} onOpenMilestone={setReviewMilestone} /> : null}
@@ -515,7 +544,11 @@ const styles = StyleSheet.create({
   retryButton: { minHeight: 44, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 7 },
   retryText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
   content: { gap: 14 },
-  screenHeader: { paddingHorizontal: 0 },
+  screenHeader: { paddingTop: 8 },
+  headerRow: { flexDirection: 'row', alignItems: 'stretch', gap: 12, minHeight: 56 },
+  headerBar: { width: 3, borderRadius: 2 },
+  screenTitle: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 30, lineHeight: 36 },
+  screenSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, marginTop: 2 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   streakPill: { minWidth: 44, height: 44, paddingHorizontal: 12, borderRadius: 22, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   streakText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, fontVariant: ['tabular-nums'] },
@@ -529,19 +562,18 @@ const styles = StyleSheet.create({
   previewExit: { minHeight: 36, justifyContent: 'center', borderWidth: 1, borderRadius: 11, paddingHorizontal: 10 },
   offlineBanner: { minHeight: 48, borderWidth: 1, borderRadius: 15, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', gap: 9 },
   offlineCopy: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 13, lineHeight: 18 },
-  weekStrip: { minHeight: 52, borderRadius: 16, borderWidth: 1, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  lineRow: { minHeight: 48, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   weekText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14, fontVariant: ['tabular-nums'] },
-  segments: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 22, marginTop: 6 },
-  segment: { flex: 1, minHeight: 44, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  segments: { flexDirection: 'row', borderBottomWidth: 1, marginTop: 2 },
+  segment: { flex: 1, minHeight: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2.5, marginBottom: -1 },
   segmentText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  toolkitLink: { minHeight: 52, borderRadius: 16, borderWidth: 1, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 },
   section: { gap: 10, marginTop: 8 },
   sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
   sectionCopy: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   linkButton: { minHeight: 44, justifyContent: 'center' },
   smallAction: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  card: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 6 },
+  card: { borderWidth: 1, borderLeftWidth: 0, borderRadius: 16, paddingVertical: 14, paddingLeft: 20, paddingRight: 16, overflow: 'hidden' },
+  strip: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 4 },
   requirement: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
   requirementIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   requirementHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },

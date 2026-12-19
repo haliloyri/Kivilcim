@@ -14,11 +14,13 @@ import { FEATURE_FLAGS } from '../config/featureFlags';
 import { resolveCareerActionDestination } from '../utils/careerNavigation';
 import { getCareerPathIconName } from '../utils/careerProgress';
 import { buildHomePath } from '../utils/homePath';
+import { buildHomeSections, orderHomeStories } from '../utils/homeSections';
 import { toLocalDay } from '../utils/localDate';
 import { getSelectedCategories } from '../db/db';
-import StoryCard from '../components/StoryCard';
-import NativeAdCard from '../components/NativeAdCard';
+import StoryCard from '../components/cards/StoryCard';
+import NativeAdCard from '../components/cards/NativeAdCard';
 import useNativeAdsEnabled from '../hooks/useNativeAdsEnabled';
+import useAgendaPaths from '../hooks/useAgendaPaths';
 import { insertAdSlots, isAdSlot } from '../utils/adSlots';
 import CategoryPill from '../components/CategoryPill';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
@@ -31,8 +33,9 @@ import Svg, { Circle, Line } from 'react-native-svg';
 import { t, getGreeting } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
-import { getStoryCollectionId } from '../constants/storyCollections';
+import { getStoryCollectionId, DEFAULT_STORY_COLLECTIONS } from '../constants/storyCollections';
 import { getCategoryImage, getCategoryTheme, getCategoryBanner, getBadgeBanner, getCategoryPillImage } from '../utils/categoryImages';
+import { getStoryImage } from '../utils/storyImages';
 import { shouldShowAd, loadRewarded, showRewarded } from '../utils/ads';
 import BadgeIcon, { BADGE_MAP } from '../components/BadgeIcon';
 import { readableTextOn, colors as brandColors } from '../theme/theme';
@@ -291,7 +294,7 @@ const DATE_LOCALES = { tr: 'tr-TR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 
 const HomeScreen = ({ navigation }) => {
   const { colors, typography, layout, isDark, lang, setLang, selectedCategories, setSelectedCategories } = useTheme();
-  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, earnedBadges, totalReads, todayReadsCount, streak, longestStreak, categoryStats, shareCount, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead } = useUserData();
+  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, earnedBadges, totalReads, todayReadsCount, streak, longestStreak, categoryStats, shareCount, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite } = useUserData();
   const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline } = useStories();
   const { career, careerEvents, requestConditions } = useCareerPath();
   const insets = useSafeAreaInsets();
@@ -299,6 +302,7 @@ const HomeScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
+  const [feedList, setFeedList] = useState('all'); // which list the bottom feed shows
   // Discover now opens on the path-first HomeHorizon design.
   const showHorizonHome = true;
   const [visibleCount, setVisibleCount] = useState(11);
@@ -410,7 +414,7 @@ const HomeScreen = ({ navigation }) => {
   const todayRecommendationCta = t('home_today_recommendation_cta', lang);
   const continueCta = t('home_continue_cta', lang);
 
-  const checkIfRead = (id) => history.includes(id);
+  const checkIfRead = (id) => (history || []).some((readId) => String(readId) === String(id));
 
   const getUniqueCats = (stats) => (stats && typeof stats === 'object' ? Object.keys(stats).length : 0);
   const getMaxCatReads = (stats) => (stats && typeof stats === 'object' ? Math.max(0, ...Object.values(stats)) : 0);
@@ -508,7 +512,7 @@ const HomeScreen = ({ navigation }) => {
     const paddingToBottom = 200;
     const { layoutMeasurement, contentOffset, contentSize } = nativeEvent;
     const isCloseToBottom = layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
-    if (isCloseToBottom && !isFetchingRef.current && visibleCountRef.current < sortedStories.length) {
+    if (isCloseToBottom && !isFetchingRef.current && visibleCountRef.current < remainingStories.length) {
       isFetchingRef.current = true;
       setIsFetchingMore(true);
       setTimeout(() => {
@@ -627,10 +631,11 @@ const HomeScreen = ({ navigation }) => {
   // 1. Profilde seçilen içerik sürümünü ve yayın tarihini uygula.
   const selectedStoryCollections = preferences?.storyCollections?.length
     ? preferences.storyCollections
-    : ['new', 'opus55'];
-  const collectionStories = (stories || []).filter((story) =>
-    selectedStoryCollections.includes(getStoryCollectionId(story.version))
-  );
+    : DEFAULT_STORY_COLLECTIONS;
+  const collectionStories = (stories || []).filter((story) => {
+    const collectionId = getStoryCollectionId(story.version);
+    return !collectionId || selectedStoryCollections.includes(collectionId);
+  });
   // Supabase decides which stories are active; never let a stale collection
   // preference hide all of them.
   const versionStories = collectionStories.length ? collectionStories : (stories || []);
@@ -751,9 +756,7 @@ const HomeScreen = ({ navigation }) => {
 
   const remainingStories = isSearchActive
     ? sortedStories
-    : sortedStories.filter((story) =>
-      !personalizedStoryIds.has(story.story_id) && !historySet.has(String(story.story_id))
-    );
+    : orderHomeStories(sortedStories, feedList).filter((story) => !historySet.has(String(story.story_id)));
 
   const firstSessionFocusCategories = React.useMemo(() => {
     const preferred = (selectedCategories || []).filter(Boolean);
@@ -870,7 +873,8 @@ const HomeScreen = ({ navigation }) => {
       onEarned: () => trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source }),
       onClosed: () => {
         if (pendingStoryId) {
-          const story = sortedStories.find(s => String(s.story_id) === String(pendingStoryId));
+          // Home sections also show stories outside the active category filter.
+          const story = (stories || []).find(s => String(s.story_id) === String(pendingStoryId));
           if (story) {
             trackEvent(ANALYTICS_EVENTS.PERSONALIZED_STORY_OPENED, { storyId: pendingStoryId, source: 'ad_unlocked', lang });
             // The rewarded ad is the payment for this open, so it doesn't also
@@ -991,10 +995,29 @@ const HomeScreen = ({ navigation }) => {
     isOnline: !isOffline,
     today: homePathToday,
   }), [careerHomeEnabled, career, careerEvents, publishedStories, homePathRecommended, parentCategories, homeReadIds, isPremium, canOpenStoryFree, isOffline, homePathToday]);
+  const canOpenAgendaStory = React.useCallback((storyId) => Boolean(isPremium || canOpenStoryFree(storyId)), [isPremium, canOpenStoryFree]);
+  const { current: agendaPath } = useAgendaPaths({ canOpen: canOpenAgendaStory });
+
+  const homeSections = React.useMemo(() => buildHomeSections({
+    stories: prefFiltered,
+    readIds: homeReadIds,
+    heroStoryId: homePath.step?.story?.story_id ?? null,
+    activeFilter,
+  }), [prefFiltered, homeReadIds, homePath, activeFilter]);
+  const showFeedList = (list, filter) => {
+    setFeedList(list);
+    setActiveFilter(filter);
+    visibleCountRef.current = 11;
+    setVisibleCount(11);
+  };
 
   const dailyDeck = (personalizedStories.length > 0 ? personalizedStories : sortedStories).slice(0, 3);
   const primaryHomeAction = React.useMemo(() => {
-    const nextStory = personalizedStories.find((story) => !historySet.has(String(story.story_id))) || personalizedStories[0] || sortedStories[0] || null;
+    // Plan listesindeki hikâyelerin hepsi okunduysa (bir kısmı önceki günlerde),
+    // personalizedStories[0]'a düşmek az önce okunan hikâyeyi tekrar açar;
+    // önce tüm listede okunmamış bir hikâye ara.
+    const isUnread = (story) => !historySet.has(String(story.story_id));
+    const nextStory = personalizedStories.find(isUnread) || sortedStories.find(isUnread) || personalizedStories[0] || sortedStories[0] || null;
     const isComplete = doneCount >= personalizedTarget;
 
     if (isComplete) {
@@ -1338,6 +1361,19 @@ const HomeScreen = ({ navigation }) => {
     safe: { 
       flex: 1, 
       backgroundColor: colors.background
+    },
+    designLink: {
+      alignSelf: 'flex-end',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2,
+      minHeight: 32,
+      paddingHorizontal: layout.padding.horizontal,
+    },
+    designLinkText: {
+      fontFamily: 'Inter_500Medium',
+      fontSize: typography.scale.label,
+      color: colors.primaryText,
     },
     homeHeader: {
       flexDirection: 'row', 
@@ -2373,6 +2409,7 @@ const HomeScreen = ({ navigation }) => {
         <HomeHorizon
           navigation={navigation}
           homePath={homePath}
+          agendaPath={homeReadIds.size > 0 ? agendaPath : null}
           nextRankTitle={career?.nextNode?.titleKey ? t(career.nextNode.titleKey, lang) : ''}
           onOpenPath={openHomePath}
           onStepPress={openHomePathStep}
@@ -2380,19 +2417,21 @@ const HomeScreen = ({ navigation }) => {
           streak={streak}
           loading={loading}
           isOffline={isOffline && stories.length > 0}
-          resumeItem={resumeItem ? {
-            ...resumeItem,
-            minutesLeft: Math.max(1, Math.ceil((Number(resumeItem.story.min || resumeItem.story.possible_read_minutes) || personalizedMinutes) * (1 - resumeItem.percent / 100))),
-          } : null}
           openStory={openStory}
           getCategoryLabel={(story) => toPascalCase(t(story.parent_cat || story.cat, lang) || '')}
           getDurationLabel={(story) => `${Number(story?.min || story?.possible_read_minutes) || personalizedMinutes} ${t('minLabel', lang)}`}
-          doneCount={doneCount}
-          dailyTarget={Math.max(personalizedTarget, 1)}
           defaultMinutes={personalizedMinutes}
           categories={visibleCategoriesList}
           activeFilter={activeFilter}
           onSelectFilter={setActiveFilter}
+          sections={homeSections}
+          feedList={feedList}
+          onShowList={showFeedList}
+          isFavorite={isFavorite}
+          onToggleFavorite={toggleFavorite}
+          showPremiumBanner={!isPremium}
+          dailyQuota={freeDailyQuota}
+          onPremiumPress={() => navigation.navigate('Paywall', { source: 'home_premium_banner', reason: 'home_upgrade' })}
           entries={gridEntries}
           hasStories={publishedStories.length > 0}
           isSearchActive={isSearchActive}
@@ -2917,7 +2956,8 @@ const HomeScreen = ({ navigation }) => {
                   .sort((x, y) => Number(x.locked) - Number(y.locked))
                   .map(({ story, idx, locked: isLocked }) => {
                     const catTheme = getCategoryTheme(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
-                    const catImg = getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
+                    const storyImage = getStoryImage(story.story_id, 1);
+                    const catImg = storyImage ? { source: storyImage } : getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
                     const displayCat = toPascalCase(t(story.parent_cat || story.cat, lang) || '');
                     const isRead = checkIfRead(story.story_id);
                     const mins = Number(story.min || story.possible_read_minutes) || personalizedMinutes;

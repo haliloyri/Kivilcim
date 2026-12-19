@@ -1,3 +1,4 @@
+import './src/utils/devDateShift';
 import React, { useEffect, useState } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';

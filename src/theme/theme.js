@@ -39,6 +39,9 @@ const NEUTRALS = {
     dawnText: '#8A5A0E',                 // dawn as text on paper (5.3:1)
     heroSurface: '#1B4B48',              // petrol hero card (white text 9.5:1)
     heroBorder: '#1B4B48',               // reward as text on paper (5.4:1)
+    onHero: '#F5F1E8',                   // primary text on the petrol hero surface
+    onHeroSoft: 'rgba(245,241,232,0.78)', // secondary text on the petrol hero surface
+    onDawn: '#2A1E08',                   // text on a dawn-filled button
     overlaySoft: 'rgba(0,0,0,0.03)',
     overlayDark: 'rgba(0,0,0,0.24)',
     modalOverlay: 'rgba(18,17,15,0.26)',
@@ -71,6 +74,9 @@ const NEUTRALS = {
     dawnText: '#F0C170',
     heroSurface: '#1F3A37',
     heroBorder: '#2E5A55',
+    onHero: '#F5F1E8',
+    onHeroSoft: 'rgba(245,241,232,0.78)',
+    onDawn: '#2A1E08',
     overlaySoft: 'rgba(0,0,0,0.06)',
     overlayDark: 'rgba(0,0,0,0.4)',
     modalOverlay: 'rgba(0,0,0,0.4)',
@@ -161,6 +167,53 @@ export const colors = {
   dark: buildPalette('dark', DEFAULT_ACCENT),
 };
 
+// Home ("Keşfet"), Profile and tab bar palette, from the Rev 2.4 home design spec. Kept
+// apart from the app palette so the other screens keep their current colours.
+export const HOME_PALETTE = {
+  light: {
+    background: '#F6F1E7',
+    card: '#FFFFFF',
+    surfaceSoft: '#FBF8F2',              // Profile: Premium card, selectors, sheets
+    border: '#E6DFD0',
+    hairline: '#E5DEC9',                 // Profile rows and the tab bar's top line
+    danger: '#B84A27',                   // reset / delete links, 4.6:1 on background
+    petrol: '#134E5E',                   // titles, selected chip, rank numbers
+    onPetrol: '#FFFFFF',
+    amber: '#E87A24',                    // progress, main button, Premium banner
+    onAmber: '#FFFFFF',                  // 2.9:1, set by the design: keep it bold
+    amberText: '#A8500C',                // small amber labels, 5.5:1 on card
+    amberTrack: '#EADFCB',
+    text: '#0B2B33',
+    textSecondary: '#5B6078',
+    heroSurface: '#134E5E',              // next-step card
+    heroBorder: '#134E5E',
+    heroAccent: '#F0C170',
+    onHero: '#FFFFFF',
+    onHeroSoft: 'rgba(255,255,255,0.82)',
+  },
+  dark: {
+    background: '#141413',
+    card: '#201F1D',
+    surfaceSoft: '#201F1D',
+    border: '#34322E',
+    hairline: '#34322E',
+    danger: '#F06A4A',
+    petrol: '#7CC0B6',
+    onPetrol: '#12201F',
+    amber: '#E87A24',
+    onAmber: '#FFFFFF',
+    amberText: '#F0A264',
+    amberTrack: '#34322E',
+    text: '#F2EEE8',
+    textSecondary: '#A8A29A',
+    heroSurface: '#123F4B',
+    heroBorder: '#24596A',
+    heroAccent: '#F0C170',
+    onHero: '#F5F1E8',
+    onHeroSoft: 'rgba(245,241,232,0.8)',
+  },
+};
+
 // Picks the most readable text colour (#1A1A1A vs #FFFFFF) for a given filled
 // background using WCAG relative luminance. Used wherever a pill/badge/button is
 // filled with a variable accent colour (e.g. per-category gold/blue/green), so
@@ -227,6 +280,8 @@ export const typography = {
     screenTitle: 28,
     heroTitle: 34,
   },
+  // Scale for new and redesigned screens (see TASARIM_YAPILACAKLAR.md, G3).
+  scale: { caption: 12, label: 14, body: 16, title: 20, display: 26 },
   spacing: {
     screenTitleLineHeight: 34,
     bodyLineHeight: 28,
@@ -242,6 +297,8 @@ export const layout = {
     card: 22,
     featuredCard: 24,
     categoryPill: 25,
+    thumb: 8,
+    full: 999,
   },
   heights: {
     buttonPrimary: 52,

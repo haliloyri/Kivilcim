@@ -99,9 +99,9 @@ const OnboardingScreen = ({ navigation }) => {
 
   const allCats = parentCategories.map((p) => Number(p.id));
   const reminderOptions = [
-    { label: t('reminder_morning', lang), sub: t('reminder_morning_sub', lang), iconName: 'sunny-outline', icon: '\uD83C\uDF05', reminderWindow: 'morning', reminderHour: 8 },
-    { label: t('reminder_noon', lang), sub: t('reminder_noon_sub', lang), iconName: 'partly-sunny-outline', icon: '\u2600\uFE0F', reminderWindow: 'noon', reminderHour: 13 },
-    { label: t('reminder_evening', lang), sub: t('reminder_evening_sub', lang), iconName: 'moon-outline', icon: '\uD83C\uDF19', reminderWindow: 'evening', reminderHour: 21 },
+    { label: t('reminder_morning', lang), sub: t('reminder_morning_sub', lang), iconName: 'sunny', iconColor: '#E9A94B', icon: '\uD83C\uDF05', reminderWindow: 'morning', reminderHour: 8 },
+    { label: t('reminder_noon', lang), sub: t('reminder_noon_sub', lang), iconName: 'partly-sunny', iconColor: '#E0823D', icon: '\u2600\uFE0F', reminderWindow: 'noon', reminderHour: 13 },
+    { label: t('reminder_evening', lang), sub: t('reminder_evening_sub', lang), iconName: 'moon', iconColor: '#5B63B7', icon: '\uD83C\uDF19', reminderWindow: 'evening', reminderHour: 21 },
   ];
   // Step 0: Welcome + one real story, 1: Categories, 2: Daily plan (time budget
   // + reminder window).
@@ -117,6 +117,11 @@ const OnboardingScreen = ({ navigation }) => {
   const isCompactPhone = isSmallPhone || screenHeight < 740;
   const catGridGap = isPhone ? 8 : 10;
   const catTileWidth = (screenWidth - (isCompactPhone ? 40 : 64) - catGridGap) / 2;
+  // Category step header: Albi and the two-line title sit side by side and
+  // scale together with the screen width (402 pt = iPhone 17 Pro baseline).
+  const catHeadScale = Math.min(Math.max(screenWidth / 402, 0.78), 1.2);
+  const catTileHeight = isSmallPhone ? 56 : 60;
+  const catTileInset = 4;
 
   const animateStep = (direction, cb) => {
     if (reduceMotion) {
@@ -496,9 +501,11 @@ const OnboardingScreen = ({ navigation }) => {
     },
     catTile: {
       width: catTileWidth,
-      minHeight: isSmallPhone ? 56 : 60,
-      paddingVertical: isSmallPhone ? 12 : isPhone ? 14 : 16,
-      paddingHorizontal: isSmallPhone ? 10 : isPhone ? 12 : 16,
+      minHeight: catTileHeight,
+      // The category image nearly fills the tile: only a thin inset on its side.
+      paddingVertical: catTileInset,
+      paddingLeft: catTileInset,
+      paddingRight: isSmallPhone ? 10 : isPhone ? 12 : 16,
       borderRadius: 16,
       backgroundColor: cardBg,
       borderWidth: 1,
@@ -567,9 +574,12 @@ const OnboardingScreen = ({ navigation }) => {
       borderColor: colors.primary,
     },
     timeTileIcon: {
-      marginRight: 16,
-      width: 28,
-      textAlign: 'center',
+      marginRight: 14,
+      width: 40,
+      height: 40,
+      borderRadius: 12,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     timeTileName: {
       fontFamily: 'Inter_500Medium',
@@ -790,17 +800,23 @@ const OnboardingScreen = ({ navigation }) => {
     </View>,
 
     /* -- Step 1: Category selection (min. 2) -- */
-    <View style={{ flex: 1, justifyContent: 'center' }} key="step1">
-      {!isCompactPhone && <Albi pose="bos_kutuphane" size={64} disc={isDark} style={{ marginBottom: 12 }} />}
-      <Text style={s.sectionTitle} numberOfLines={2} adjustsFontSizeToFit>
-        {t('onboarding_why', lang)}
-      </Text>
-      <Text style={s.sectionSubtitle}>{t('onboarding_why_sub', lang)}</Text>
+    <View style={{ flex: 1, justifyContent: 'flex-start', paddingTop: 8 }} key="step1">
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Math.round(12 * catHeadScale), marginBottom: 8 }}>
+        <Albi pose="bos_kutuphane" size={Math.round(76 * catHeadScale)} disc={isDark} />
+        <Text
+          style={[s.sectionTitle, { flexShrink: 1, marginBottom: 0, fontSize: Math.round(30 * catHeadScale), lineHeight: Math.round(38 * catHeadScale) }]}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+        >
+          {t('onboarding_why', lang)}
+        </Text>
+      </View>
+      <Text style={[s.sectionSubtitle, { textAlign: 'center', marginBottom: 20 }]}>{t('onboarding_why_sub', lang)}</Text>
       <View style={s.catGrid}>
         {allCats.map(cat => {
           const category = parentCategories.find((p) => Number(p.id) === Number(cat));
           const imgSource = getCategoryImage(category?.raw_name || '', isDark).source;
-          const imageSize = isSmallPhone ? 28 : 32;
+          const imageSize = catTileHeight - 2 * catTileInset - 2;
           const catLabel = String(category?.name || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
           const sel = selectedCats.includes(cat);
           return (
@@ -818,7 +834,7 @@ const OnboardingScreen = ({ navigation }) => {
                   <View style={{
                     width: imageSize,
                     height: imageSize,
-                    borderRadius: 8,
+                    borderRadius: 12,
                     backgroundColor: sel ? `${colors.primary}16` : `${colors.primary}08`,
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -862,12 +878,18 @@ const OnboardingScreen = ({ navigation }) => {
     /* -- Step 2: Daily plan - time budget and reminder window on one screen.
        Two taps that used to be two screens; neither needs a screen of its own,
        and the summary step that restated them is gone. -- */
-    <View style={{ flex: 1, justifyContent: 'center' }} key="step2">
-      {!isCompactPhone && <Albi pose="okuma" size={64} disc={isDark} style={{ marginBottom: 12 }} />}
-      <Text style={s.sectionTitle} numberOfLines={2} adjustsFontSizeToFit>
-        {t('onboarding_plan_title', lang)}
-      </Text>
-      <Text style={[s.sectionSubtitle, { marginBottom: 18 }]}>{t('onboarding_how_long_sub', lang)}</Text>
+    <View style={{ flex: 1, justifyContent: 'flex-start', paddingTop: 8 }} key="step2">
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Math.round(12 * catHeadScale), marginBottom: 8 }}>
+        <Albi pose="okuma" size={Math.round(76 * catHeadScale)} disc={isDark} />
+        <Text
+          style={[s.sectionTitle, { flexShrink: 1, marginBottom: 0, fontSize: Math.round(30 * catHeadScale), lineHeight: Math.round(38 * catHeadScale) }]}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+        >
+          {t('onboarding_plan_title', lang)}
+        </Text>
+      </View>
+      <Text style={[s.sectionSubtitle, { textAlign: 'center', marginBottom: 20 }]}>{t('onboarding_how_long_sub', lang)}</Text>
 
       <Text style={s.groupLabel}>{toUpperFor(t('reminderTime', lang), lang)}</Text>
       {reminderOptions.map((option, i) => {
@@ -882,7 +904,9 @@ const OnboardingScreen = ({ navigation }) => {
             accessibilityState={{ checked: isSelected }}
             accessibilityLabel={`${option.label} — ${option.sub}`}
           >
-            <Ionicons name={option.iconName} size={24} color={isSelected ? colors.primary : colors.textSecondary} style={s.timeTileIcon} />
+            <View style={[s.timeTileIcon, { backgroundColor: `${option.iconColor}${isDark ? '33' : '22'}` }]}>
+              <Ionicons name={option.iconName} size={22} color={option.iconColor} />
+            </View>
             <View style={{ flex: 1 }}>
               <Text style={s.timeTileName}>{option.label}</Text>
               <Text style={s.timeTileSub}>{option.sub}</Text>

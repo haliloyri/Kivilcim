@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { useStories } from '../context/StoriesContext';
 import { useUserData } from '../context/UserDataContext';
-import StoryCard from '../components/StoryCard';
+import StoryCard from '../components/cards/StoryCard';
 import CategoryPill from '../components/CategoryPill';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
