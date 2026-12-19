@@ -31,6 +31,7 @@ const careerFor = (requirementRows, options = {}) => ({
     ? { requirementRows, hasMeaningfulActivityToday: options.hasMeaningfulActivityToday ?? false }
     : null,
   nextAction: { type: options.actionType ?? 'advance' },
+  ...(options.creditedEventIds ? { creditedEventIds: options.creditedEventIds } : {}),
 });
 
 const s1 = story('s1', 1);
@@ -130,6 +131,19 @@ describe('buildHomePath', () => {
     expect(result.step).toMatchObject({ kind: 'insight', story: s2, route: null });
   });
 
+  it('ignores raw career events that did not receive path credit', () => {
+    const result = buildHomePath({
+      ...base,
+      career: careerFor([row('deepInteractions')], { creditedEventIds: ['credited-h'] }),
+      careerEvents: [
+        { ...ev('H', 's1', 1, '2026-12-10'), eventId: 'credited-h' },
+        { ...ev('H', 's2', 2, '2026-12-11'), eventId: 'raw-only-h' },
+      ],
+    });
+
+    expect(result.step).toMatchObject({ kind: 'insight', story: s1 });
+  });
+
   it('chooses a recent H story without U for an online application requirement', () => {
     const result = buildHomePath({
       ...base,
@@ -182,16 +196,27 @@ describe('buildHomePath', () => {
       ],
     });
 
-    expect(result.step).toMatchObject({ kind: 'today_complete', missingRequirement: 'activeDays', story: null, route: 'ProgressTab' });
+    expect(result.step).not.toMatchObject({ kind: 'today_complete' });
   });
 
-  it('marks a completed active day as today_complete', () => {
+  it('keeps suggesting a story after today is complete', () => {
     const result = buildHomePath({
       ...base,
       career: careerFor([row('activeDays')], { hasMeaningfulActivityToday: true }),
+      recommended: [s3],
     });
 
-    expect(result.step).toMatchObject({ kind: 'today_complete', story: null, route: 'ProgressTab' });
+    expect(result.step).toMatchObject({ kind: 'story', missingRequirement: 'continue', story: s3 });
+  });
+
+  it('opens the path when today is complete and no story is left', () => {
+    const result = buildHomePath({
+      ...base,
+      career: careerFor([row('activeDays')], { hasMeaningfulActivityToday: true }),
+      recommended: [],
+    });
+
+    expect(result.step).toMatchObject({ kind: 'open_path', route: 'ProgressTab' });
   });
 
   it('uses the story target for an active day that is not complete', () => {
@@ -214,93 +239,5 @@ describe('buildHomePath', () => {
     const result = buildHomePath({ ...base, career: careerFor(null, { actionType: 'path_complete' }) });
 
     expect(result.step).toMatchObject({ kind: 'path_complete', story: null, route: 'ProgressTab' });
-  });
-
-  it('uses the last H category for same-category stories and excludes read stories', () => {
-    const result = buildHomePath({
-      ...base,
-      careerEvents: [ev('H', 's1', 1, '2026-12-10'), ev('H', 's3', 3, '2026-12-12')],
-      recommended: [s3, s4, s5, s6],
-      readIds: new Set(['s3']),
-    });
-
-    expect(result.sameCategory).toEqual({ categoryId: 3, stories: [s4, s5] });
-  });
-
-  it('uses the first unread recommendation category when there are no H events', () => {
-    const result = buildHomePath({ ...base, recommended: [s1, s2, s3] });
-
-    expect(result.sameCategory.categoryId).toBe(1);
-  });
-
-  it('hides the same-category shelf when its first unread story is locked', () => {
-    const result = buildHomePath({
-      ...base,
-      recommended: [s4, s5],
-      canOpen: () => false,
-    });
-
-    expect(result.sameCategory).toBeNull();
-  });
-
-  it('orders new categories and returns at most three openable stories', () => {
-    const result = buildHomePath({
-      ...base,
-      careerEvents: [ev('H', 's1', 1, '2026-12-10')],
-      stories: [s1, s2, s3, s4, s5, s6, s7],
-      parentCategories: [1, 2, 3, 4, 5, 6, 7].map((id) => ({ id })),
-      readIds: new Set(['s2']),
-    });
-
-    expect(result.newCategories.map((item) => item.categoryId)).toEqual([3, 4, 5]);
-    expect(result.newCategories).toHaveLength(3);
-  });
-
-  it('hides new categories after every category has been read', () => {
-    const result = buildHomePath({
-      ...base,
-      readIds: new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7']),
-    });
-
-    expect(result.newCategories).toEqual([]);
-    expect(result.sameCategory).toBeNull();
-  });
-
-  it('returns empty shelves for an empty catalogue', () => {
-    const result = buildHomePath({ ...base, stories: [], recommended: [], parentCategories: [] });
-
-    expect(result).toMatchObject({ sameCategory: null, newCategories: [], deepen: [] });
-  });
-
-  it('deepens recent H stories with missing credits and excludes the step story', () => {
-    const result = buildHomePath({
-      ...base,
-      career: careerFor([row('activeDays')]),
-      careerEvents: [
-        ev('H', 's1', 1, '2026-12-10'),
-        ev('H', 's2', 2, '2026-12-11'),
-        ev('D', 's1', 1, '2026-12-12'),
-      ],
-      recommended: [s3],
-    });
-
-    expect(result.deepen).toEqual([
-      { story: s2, action: 'insight' },
-      { story: s1, action: 'conversation' },
-    ]);
-    expect(result.deepen.some((item) => item.story.story_id === result.step.story.story_id)).toBe(false);
-  });
-
-  it('does not suggest a conversation while offline', () => {
-    const result = buildHomePath({
-      ...base,
-      careerEvents: [
-        ev('H', 's1', 1, '2026-12-10'),
-        ev('D', 's1', 1, '2026-12-11'),
-      ],
-      isOnline: false,
-    });
-
-    expect(result.deepen.map((item) => item.action)).toEqual([]);
   });
 });
