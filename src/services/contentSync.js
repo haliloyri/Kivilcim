@@ -21,7 +21,8 @@ const fetchAll = async (table, columns) => {
     const { data, error } = await supabase
       .from(table)
       .select(columns)
-      .order(table === 'story_conversation_variants' ? 'story_id' : 'id')
+      .order(table === 'story_conversation_variants' ? 'story_id'
+        : table === 'agenda_path_translations' || table === 'agenda_path_stories' ? 'path_id' : 'id')
       .range(from, from + PAGE - 1);
     if (error) throw new Error(`${table}: ${error.message}`);
     rows.push(...data);
@@ -61,6 +62,22 @@ const replaceRows = async (db, table, columns, rows) => {
   }
 };
 
+// Agenda paths are optional: if any of their tables fails to load (e.g. not
+// migrated yet), skip them and keep the local copies as they are.
+const fetchAgendaPaths = async () => {
+  try {
+    const [paths, translations, stories] = await Promise.all([
+      fetchAll('agenda_paths', 'id, publish_month'),
+      fetchAll('agenda_path_translations', 'path_id, lang_code, title, idea'),
+      fetchAll('agenda_path_stories', 'path_id, story_id, position'),
+    ]);
+    return { paths, translations, stories };
+  } catch (error) {
+    console.warn('contentSync: agenda paths skipped:', error.message);
+    return null;
+  }
+};
+
 /**
  * @returns {Promise<{ changed: boolean, stories?: number }>}
  */
@@ -90,6 +107,7 @@ export const syncContentFromSupabase = async () => {
     fetchAll('story_translations', 'story_id, lang_code, title, description, content, hook, one_minute_summary'),
     fetchAll('story_conversation_variants', 'story_id, lang_code, punchline, thirty_sec, question, key_contrast'),
   ]);
+  const agenda = await fetchAgendaPaths();
 
   // An empty catalogue almost certainly means a broken upload — never let it
   // hide every story on the device.
@@ -161,6 +179,16 @@ export const syncContentFromSupabase = async () => {
 
     await replaceRows(db, 'story_conversation_variants',
       ['story_id', 'lang_code', 'punchline', 'thirty_sec', 'question', 'key_contrast'], variants);
+
+    // Agenda paths are fully owned by the server: a path deleted there goes here too.
+    if (agenda) {
+      await db.runAsync('DELETE FROM agenda_path_stories');
+      await db.runAsync('DELETE FROM agenda_path_translations');
+      await db.runAsync('DELETE FROM agenda_paths');
+      await replaceRows(db, 'agenda_paths', ['id', 'publish_month'], agenda.paths);
+      await replaceRows(db, 'agenda_path_translations', ['path_id', 'lang_code', 'title', 'idea'], agenda.translations);
+      await replaceRows(db, 'agenda_path_stories', ['path_id', 'story_id', 'position'], agenda.stories);
+    }
 
     // Every story is visible: collection selection (profile) filters, not is_active.
     await db.runAsync('UPDATE stories SET is_active = 1');

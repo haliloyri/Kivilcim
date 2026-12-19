@@ -30,7 +30,9 @@ jest.mock('../supabase', () => {
   const query = (table) => {
     const q = {
       select: () => q, order: () => q, eq: () => q,
-      range: async (from, to) => ({ data: (mockRemote[table] || []).slice(from, to + 1), error: null }),
+      range: async (from, to) => (mockRemote.errors?.[table]
+        ? { data: null, error: mockRemote.errors[table] }
+        : { data: (mockRemote[table] || []).slice(from, to + 1), error: null }),
       maybeSingle: async () => ({ data: mockRemote.content_seed_versions?.[0] || null, error: null }),
     };
     return q;
@@ -52,7 +54,14 @@ beforeEach(() => {
             CREATE UNIQUE INDEX idx_stories_sort_order ON stories(sort_order);
             ALTER TABLE stories ADD COLUMN thirty_sec TEXT;
             ALTER TABLE stories ADD COLUMN is_active INTEGER DEFAULT 0;
-            UPDATE stories SET is_active = CASE WHEN version = 'Opus55' THEN 1 ELSE 0 END;`);
+            UPDATE stories SET is_active = CASE WHEN version = 'Opus55' THEN 1 ELSE 0 END;
+            CREATE TABLE IF NOT EXISTS agenda_paths (id TEXT PRIMARY KEY, publish_month TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS agenda_path_translations (
+              path_id TEXT NOT NULL, lang_code TEXT NOT NULL, title TEXT, idea TEXT,
+              PRIMARY KEY (path_id, lang_code));
+            CREATE TABLE IF NOT EXISTS agenda_path_stories (
+              path_id TEXT NOT NULL, story_id INTEGER NOT NULL, position INTEGER NOT NULL,
+              PRIMARY KEY (path_id, story_id));`);
   mockDb = adapter(raw);
   const ids = raw.prepare(`SELECT id FROM stories WHERE version = 'Opus55' ORDER BY id LIMIT 3`).all().map((r) => r.id);
   const pick = (sql, ...p) => raw.prepare(sql).all(...p).map((r) => ({ ...r }));
@@ -93,4 +102,48 @@ it('never hides every story when the server returns an empty catalogue', async (
   expect(before).toBeGreaterThan(0);
   await expect(syncContentFromSupabase()).resolves.toEqual({ changed: false });
   expect(activeCount()).toBe(before);
+});
+
+const agendaRows = () => ({
+  paths: raw.prepare('SELECT id, publish_month FROM agenda_paths').all().map((r) => ({ ...r })),
+  translations: raw.prepare('SELECT path_id, lang_code, title, idea FROM agenda_path_translations').all().map((r) => ({ ...r })),
+  stories: raw.prepare('SELECT path_id, story_id, position FROM agenda_path_stories ORDER BY position').all().map((r) => ({ ...r })),
+});
+
+it('gündem tabloları yerel tablolara yazılır ve sunucuda silinen yol yerelde de silinir', async () => {
+  mockRemote.agenda_paths = [{ id: 'p1', publish_month: '2027-01' }];
+  mockRemote.agenda_path_translations = [{ path_id: 'p1', lang_code: 'tr', title: 'Yol', idea: 'Fikir' }];
+  mockRemote.agenda_path_stories = [
+    { path_id: 'p1', story_id: mockRemote.ids[0], position: 1 },
+    { path_id: 'p1', story_id: 999001, position: 2 },
+  ];
+  await expect(syncContentFromSupabase()).resolves.toEqual({ changed: true, stories: 4 });
+  expect(agendaRows()).toEqual({
+    paths: [{ id: 'p1', publish_month: '2027-01' }],
+    translations: [{ path_id: 'p1', lang_code: 'tr', title: 'Yol', idea: 'Fikir' }],
+    stories: [
+      { path_id: 'p1', story_id: mockRemote.ids[0], position: 1 },
+      { path_id: 'p1', story_id: 999001, position: 2 },
+    ],
+  });
+
+  mockRemote.agenda_paths = [];
+  mockRemote.agenda_path_translations = [];
+  mockRemote.agenda_path_stories = [];
+  mockRemote.content_seed_versions = [{ version: 2 }];
+  await expect(syncContentFromSupabase()).resolves.toEqual({ changed: true, stories: 4 });
+  expect(agendaRows()).toEqual({ paths: [], translations: [], stories: [] });
+});
+
+it('gündem tablosu sorgusu hata verirse katalog yine eşitlenir', async () => {
+  raw.exec(`INSERT INTO agenda_paths VALUES ('eski', '2026-12');
+            INSERT INTO agenda_path_translations VALUES ('eski', 'tr', 'Eski yol', 'Eski fikir');
+            INSERT INTO agenda_path_stories VALUES ('eski', 1, 1);`);
+  const before = agendaRows();
+  mockRemote.agenda_path_translations = [{ path_id: 'p1', lang_code: 'tr', title: 'Yol', idea: 'Fikir' }];
+  mockRemote.errors = { agenda_paths: { message: 'relation does not exist' } };
+  await expect(syncContentFromSupabase()).resolves.toEqual({ changed: true, stories: 4 });
+  const tr = raw.prepare(`SELECT title FROM story_translations WHERE story_id = 999001 AND lang_code = 'tr'`).all();
+  expect(tr).toEqual([{ title: 'Yeni hikâye' }]);
+  expect(agendaRows()).toEqual(before);
 });

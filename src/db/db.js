@@ -158,6 +158,24 @@ const migrateOneMinuteSummaryContent = async (db) => {
         version INTEGER NOT NULL,
         applied_at TEXT NOT NULL
       );
+
+      CREATE TABLE IF NOT EXISTS agenda_paths (
+        id TEXT PRIMARY KEY,
+        publish_month TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS agenda_path_translations (
+        path_id TEXT NOT NULL,
+        lang_code TEXT NOT NULL,
+        title TEXT,
+        idea TEXT,
+        PRIMARY KEY (path_id, lang_code)
+      );
+      CREATE TABLE IF NOT EXISTS agenda_path_stories (
+        path_id TEXT NOT NULL,
+        story_id INTEGER NOT NULL,
+        position INTEGER NOT NULL,
+        PRIMARY KEY (path_id, story_id)
+      );
     `);
 
     const applied = await db.getFirstAsync(
@@ -730,6 +748,37 @@ export const getParentCategories = async (lang = 'tr') => {
     name: cleanCategoryLabel(row.name),
     raw_name: cleanCategoryLabel(row.raw_name),
   }));
+};
+
+/**
+ * Returns the monthly agenda paths that have a translation in `lang`, oldest
+ * month first, each with its story ids in position order. [] when the tables
+ * are missing or the query fails.
+ */
+export const getAgendaPathsForLang = async (lang = 'tr') => {
+  await waitForData();
+  const db = getDb();
+  try {
+    const paths = await db.getAllAsync(`
+      SELECT p.id, p.publish_month, t.title, t.idea
+      FROM agenda_paths p
+      JOIN agenda_path_translations t ON t.path_id = p.id AND t.lang_code = ?
+      ORDER BY p.publish_month ASC, p.id ASC
+    `, [lang]);
+    const stories = await db.getAllAsync(
+      'SELECT path_id, story_id FROM agenda_path_stories ORDER BY path_id, position ASC'
+    );
+    return paths.map((p) => ({
+      id: p.id,
+      publishMonth: p.publish_month,
+      title: p.title || '',
+      idea: p.idea || '',
+      storyIds: stories.filter((s) => s.path_id === p.id).map((s) => String(s.story_id)),
+    }));
+  } catch (error) {
+    console.warn('getAgendaPathsForLang failed:', error);
+    return [];
+  }
 };
 
 /**
