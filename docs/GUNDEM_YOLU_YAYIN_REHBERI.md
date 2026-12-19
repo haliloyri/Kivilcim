@@ -30,6 +30,20 @@ Bu adım yalnızca ilk yoldan önce yapılır.
 
 Tablolar yokken uygulama gündem yollarını atlar ve hikâye eşitlemesine devam eder. `--apply` ise ilk yazmada hata verip durur.
 
+## Bir kez: ilk sürüm mağazaya çıktıktan sonra
+
+Cihaz katalogu yalnızca sunucudaki `catalog` sürümü cihazdakinden büyükse çeker (`src/services/contentSync.js`). Gündem tabloları ise cihazda ancak bu özelliği içeren uygulama sürümüyle oluşur.
+
+Eski sürümle eşitlenmiş bir cihaz yeni sürüme geçtiğinde gündem tabloları boştur, ama cihazdaki `catalog` sürümü sunucudakiyle aynıdır. Bu yüzden sürümden önce yüklenen yollar o cihazda bir sonraki sürüm artışına kadar görünmez. Yeni sürüm `src/db/db.js` içindeki `DB_VERSION` değerini artırıyorsa cihazın veritabanı uygulamayla gelen dosyadan yeniden kurulur ve eşitleme baştan yapılır; açık o zaman oluşmaz. Yine de bu duruma güvenme.
+
+Bu özelliği içeren ilk uygulama sürümü mağazalarda yayına girdikten sonra yükleme komutunu bir kez yeniden çalıştır. Komut `catalog` sürümünü artırır ve bütün cihazlar yolları çeker. Bu, depo sahibinin bilerek yaptığı bir adımdır:
+
+```bash
+node scripts/supabase/import-agenda-paths.mjs --apply
+```
+
+Çalıştırmadan önce 6. adımdaki denetimleri yap.
+
 ## Her ay: yolu yayınla
 
 ### 1. Temayı seç
@@ -48,7 +62,7 @@ Yol 5–7 hikâyeden oluşur. Betik yalnızca sayıyı, tekrarı ve kimliğin `a
 
 - **Kategori ve dil:** aday kimlikleri aşağıdaki sorguya yaz. `kategori` sütununda en az üç farklı değer, `dil_sayisi` sütununda her satırda `4` görmelisin.
 - **Kilit:** ücretsiz okuyucunun günlük kotası dışında kilitli olan hikâye seçkiye alınmaz. Bugün kodda kota dışında bir hikâye kilidi yok: ücretsiz okuyucu için tek sınır günlük kotadır. Bu kural şimdilik kendiliğinden sağlanır.
-- **Mağazadaki sürümde var mı:** bir hikâye okuyucunun cihazında yoksa yol o cihazda hiç görünmez. Betik yerel `assets/albor.db` içindeki her kimliği kabul eder. Mağazaya çıkmamış bir hikâyeyle kurulan yol denetimden geçer, yüklenir ve hiçbir cihazda görünmez. Bunu aşağıdaki ikinci sorguyla denetle. Ayrıntı 4. adımda.
+- **Mağazadaki sürümde var mı:** bir hikâye okuyucunun cihazında yoksa yol o cihazda hiç görünmez. Betik yerel `assets/albor.db` içindeki her kimliği kabul eder. Mağazaya çıkmamış bir hikâyeyle kurulan yol denetimden geçer, yüklenir ve hiçbir cihazda görünmez. Tek istisna, `import-content.mjs --apply` ile sunucuya yüklenmiş, vaka olmayan `Opus55` hikâyeleridir; bunlar eşitlemeyle cihaza iner. Bunu aşağıdaki ikinci sorguyla denetle. Ayrıntı 4. adımda.
 
 ```bash
 sqlite3 -header -column assets/albor.db "SELECT s.id, s.version, s.is_case, c.category_name AS kategori, (SELECT COUNT(DISTINCT st.lang_code) FROM story_translations st WHERE st.story_id = s.id AND st.lang_code IN ('tr','en','es','de') AND COALESCE(st.content, '') <> '') AS dil_sayisi FROM stories s LEFT JOIN books b ON b.list_no = s.book_no LEFT JOIN subcategories sub ON sub.id = b.category_id LEFT JOIN categories c ON c.id = sub.categori_id WHERE s.id IN (1060, 1300, 1320) ORDER BY s.id;"
@@ -68,7 +82,7 @@ Sonra adayları o dosyada ara:
 sqlite3 /tmp/albor-surum.db "SELECT id FROM stories WHERE id IN (1060, 1300, 1320) ORDER BY id;"
 ```
 
-Başarılıysa her aday kimliği listede çıkar. Çıkmayan hikâye mağazadaki sürümde yoktur ve yolu o sürümü kullanan cihazlarda gizler.
+Başarılıysa her aday kimliği listede çıkar. Çıkmayan hikâye mağazadaki sürümde yoktur ve yolu o sürümü kullanan cihazlarda gizler. Hikâye vaka olmayan bir `Opus55` hikâyesiyse ve `import-content.mjs --apply` ile yüklendiyse durum farklıdır: eşitlemeyle cihaza iner ve yolu gizlemez.
 
 ### 3. Yolu dosyaya ekle
 
@@ -147,11 +161,19 @@ Hata varsa `N validation error(s):` başlığı altında tek tek yazılır ve be
 
 `--apply` dosyada olmayan her yolu sunucudan siler. Eski ya da başka bir daldaki dosyayla çalıştırılırsa yayınlanmış yollar silinir. Örneğin dosyanın ilk hâli `"paths": []` idi; o hâliyle `--apply` sunucudaki bütün yolları siler. Silme, `deleted N stale paths` satırı yazılmadan önce yapılmış olur. Bu yüzden yüklemeden önce iki şeyi denetle.
 
-Önce dosyanın ana daldaki son hâlinden farkına bak. Yerel `main` dalını önce güncelle:
+Önce dosyanın ana daldaki son hâlinden farkına bak. Uzak depodaki son hâli çek:
 
 ```bash
-git diff main -- content/agenda-paths.json
+git fetch origin
 ```
+
+Sonra farka bak:
+
+```bash
+git diff origin/main -- content/agenda-paths.json
+```
+
+Bu dal ana dala birleştirilene kadar dosya `main` üzerinde yoktur. O zamana kadar fark dosyanın tamamını eklenmiş olarak gösterir.
 
 Başarılıysa fark yalnızca bu ay eklediğin yolu gösterir. Başka bir yolun silindiğini ya da değiştiğini görürsen durup nedenini bul.
 
@@ -163,7 +185,7 @@ select count(*) from agenda_paths;
 
 Kuru koşunun ilk satırındaki `DRY RUN — N paths` sayısı, sunucudaki sayıyla bu sefer eklediğin yol sayısının toplamı olmalı. Her ay bir yol ekliyorsan bir fazlası, yalnızca metin düzeltiyorsan aynısı. Tutmuyorsa `--apply` çalıştırma.
 
-**Yanlışlıkla silinen yol:** okuyucunun ilerlemesi ayrı saklanmadığı için sayfalar yok olmaz, yalnızca görünmez olur. Yolu aynı `id` ve aynı `storyIds` ile git geçmişinden dosyaya geri koy ve `--apply` adımını yeniden çalıştır. Cihazlar eşitlendiğinde kazanılmış sayfalar geri gelir.
+**Yanlışlıkla silinen yol:** okuyucunun ilerlemesi ayrı saklanmadığı için sayfalar yok olmaz, yalnızca görünmez olur. Yolun bütün girdisini (aynı `id`, `publishMonth` ve `storyIds`) git geçmişinden dosyaya geri koy ve `--apply` adımını yeniden çalıştır. Cihazlar eşitlendiğinde kazanılmış sayfalar geri gelir.
 
 ### 7. Yükleme
 
@@ -232,7 +254,7 @@ curl -X POST https://<project>.supabase.co/functions/v1/notify-new-story \
 
 Başarılıysa yanıt `{"sent": N, "results": [...]}` olur. Token bulunmazsa `{"sent": 0, "message": "No tokens found"}`, geçerli Expo tokenı yoksa `{"sent": 0, "message": "No valid Expo tokens"}` döner.
 
-- `title`: uygulamadaki ad. Diller için karşılıkları: tr "Gündem Yolu", en "Topical Path", es "Ruta de actualidad", de "Zeitgeist-Pfad".
+- `title`: uygulamadaki ad. Diller için karşılıkları: tr "Gündem Yolu", en "Topical Path", es "Ruta del momento", de "Zeitgeist-Pfad".
 - `body`: o dildeki tema adı (`translations.<dil>.title`). Tema adında kesme işareti (`'`) varsa tek tırnaklı `-d '…'` bozulur. O karakteri `'\''` olarak yaz.
 - `lang`: yukarıdaki seçeneklere göre.
 
@@ -250,7 +272,7 @@ Bu yüzden:
 
 - **Hikâye eklemek** yolu tamamlamış okuyucunun sayfasını, yeni hikâyeyi okuyana kadar geri alır.
 - **Hikâye çıkarmak** tamamlanma gününü ve işareti değiştirebilir. Çıkan hikâye yolun tek D hikâyesiyse sayfa geri alınır.
-- **Yolu dosyadan silmek** onu sunucudan ve eşitlemeyle cihazlardan da siler. O yoldan kazanılmış sayfalar görünmez olur. Yol aynı `id` ve `storyIds` ile geri yüklenene kadar böyle kalır (6. adımdaki kurtarma).
+- **Yolu dosyadan silmek** onu sunucudan ve eşitlemeyle cihazlardan da siler. O yoldan kazanılmış sayfalar görünmez olur. Yolun bütün girdisi (aynı `id`, `publishMonth` ve `storyIds`) geri yüklenene kadar böyle kalır (6. adımdaki kurtarma).
 - **`id` değiştirmek** yolu silip yenisini kurmak demektir.
 - **`publishMonth` değiştirmek** gündem penceresini ve işareti değiştirir.
 

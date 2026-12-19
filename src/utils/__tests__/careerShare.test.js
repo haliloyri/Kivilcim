@@ -57,6 +57,6 @@ describe('agenda page share', () => {
     expect(buildAgendaPageShare({ path, lang: 'en' }).line).toBe('I completed the "Yapay zekâ ve iş" path.');
     expect(buildAgendaPageShare({ path, lang: 'es' }).line).toBe('Completé la ruta "Yapay zekâ ve iş".');
     expect(buildAgendaPageShare({ path, lang: 'de' }).line).toBe('Ich habe den Pfad „Yapay zekâ ve iş“ abgeschlossen.');
-    expect(buildAgendaPageShare({ path: { ...path, inWindow: true }, lang: 'de' }).pathLabel).toBe('Abgeschlossen, solange es aktuell war');
+    expect(buildAgendaPageShare({ path: { ...path, inWindow: true }, lang: 'de' }).pathLabel).toBe('Abgeschlossen, als er noch aktuell war');
   });
 });

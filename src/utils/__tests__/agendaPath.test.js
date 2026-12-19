@@ -261,3 +261,49 @@ describe('detectNewAgendaPages', () => {
     expect(ids(detectNewAgendaPages(['p1', 'p2'], pages, TODAY))).toEqual([]);
   });
 });
+
+describe('ay sınırı', () => {
+  const H_JAN = hEvents(['2027-01-27', '2027-01-28', '2027-01-29', '2027-01-30', '2027-01-31']);
+
+  test('31 Ocak tamamlanan Ocak yolu 1 Şubat günü arşivde ve gündemdeyken işaretli', () => {
+    const { current, archive } = build({
+      today: '2027-02-01',
+      careerEvents: [...H_JAN, ev('D', 3, '2027-01-31')],
+    });
+    expect(current).toBeNull();
+    expect(ids(archive)).toEqual(['p1']);
+    expect(archive[0].completed).toBe(true);
+    expect(archive[0].completedDay).toBe('2027-01-31');
+    expect(archive[0].inWindow).toBe(true);
+  });
+
+  test('1 Şubat tamamlanan Ocak yolu gündemdeyken işaretini almaz', () => {
+    const { archive } = build({
+      today: '2027-02-01',
+      careerEvents: [...H_JAN.slice(0, 4), ev('H', 5, '2027-02-01'), ev('D', 3, '2027-01-31')],
+    });
+    expect(archive[0].completed).toBe(true);
+    expect(archive[0].completedDay).toBe('2027-02-01');
+    expect(archive[0].inWindow).toBe(false);
+  });
+
+  test('UTC olarak Şubat ama yerel gün 31 Ocak olan olay localDay ile sayılır', () => {
+    const westOfUtc = { ...ev('H', 5, '2027-01-31'), occurredAt: '2027-02-01T03:30:00.000Z' };
+    const { archive } = build({
+      today: '2027-02-01',
+      careerEvents: [...H_JAN.slice(0, 4), westOfUtc, ev('D', 3, '2027-01-30')],
+    });
+    expect(archive[0].completedDay).toBe('2027-01-31');
+    expect(archive[0].inWindow).toBe(true);
+  });
+
+  test('31 Ocak ile 1 Şubat arasında güncel yol değişir', () => {
+    const paths = [path(), path({ id: 'p2', publishMonth: '2027-02', title: 'Path 2' })];
+    const jan = build({ paths, today: '2027-01-31' });
+    expect(jan.current.id).toBe('p1');
+    expect(ids(jan.archive)).toEqual([]);
+    const feb = build({ paths, today: '2027-02-01' });
+    expect(feb.current.id).toBe('p2');
+    expect(ids(feb.archive)).toEqual(['p1']);
+  });
+});
