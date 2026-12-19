@@ -5,7 +5,7 @@
 // Refreshes automatically when the language changes.
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useTheme } from './ThemeContext';
-import { getStoriesForLang, getCategoriesFromDb, getParentCategories, waitForData } from '../db/db';
+import { getStoriesForLang, getCategoriesFromDb, getParentCategories, getAgendaPathsForLang, waitForData } from '../db/db';
 import { SUPABASE_LIVE } from '../services/supabase';
 import { syncContentFromSupabase } from '../services/contentSync';
 import { isOnline, onConnectivityChange } from '../services/connectivity';
@@ -30,6 +30,7 @@ export const StoriesProvider = ({ children }) => {
   const [stories, setStories] = useState([]);
   const [categories, setCategories] = useState([]);
   const [parentCategories, setParentCategories] = useState([]);
+  const [agendaPaths, setAgendaPaths] = useState([]);
   const [contentLang, setContentLang] = useState(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
@@ -68,10 +69,11 @@ export const StoriesProvider = ({ children }) => {
 
     const loadFromSqlite = async () => {
       await waitForData();
-      const [storiesList, catsList, parents] = await Promise.all([
+      const [storiesList, catsList, parents, paths] = await Promise.all([
         getStoriesForLang(lang),
         getCategoriesFromDb(lang),
         getParentCategories(lang),
+        USE_REMOTE_STORIES ? getAgendaPathsForLang(lang) : [],
       ]);
       setStories(cleanStoryCategoryLabels(storiesList));
       setCategories(catsList.map((category) => cleanCategoryLabel(category)));
@@ -79,6 +81,7 @@ export const StoriesProvider = ({ children }) => {
         ...category,
         name: cleanCategoryLabel(category.name),
       })));
+      setAgendaPaths(paths);
       setContentLang(lang);
       return storiesList.length > 0;
     };
@@ -133,13 +136,14 @@ export const StoriesProvider = ({ children }) => {
     stories,
     categories,
     parentCategories,
+    agendaPaths,
     contentLang,
     storiesLoading: loading,
     errorMsg,
     refreshStories: refresh,
     storiesSource,
     isOffline,
-  }), [stories, categories, parentCategories, contentLang, loading, errorMsg, refresh, storiesSource, isOffline]);
+  }), [stories, categories, parentCategories, agendaPaths, contentLang, loading, errorMsg, refresh, storiesSource, isOffline]);
 
   return (
     <StoriesContext.Provider value={value}>
