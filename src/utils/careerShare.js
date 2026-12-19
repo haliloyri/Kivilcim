@@ -54,6 +54,24 @@ export const buildWeeklyShare = ({ learning, currentTitleKey = null, name, lang 
   };
 };
 
+/**
+ * Share payload for an earned agenda notebook page. Same fields as
+ * buildRankShare so BadgeShareSheet takes it unchanged. A page is not a
+ * title: the emblem is a notebook icon, never a rank visual.
+ */
+export const buildAgendaPageShare = ({ path, lang }) => ({
+  kind: 'agenda_page',
+  kicker: t('agenda.title', lang),
+  rankTitle: path.title,
+  pathLabel: path.inWindow ? t('agenda.inWindow', lang) : null,
+  line: t('agenda.share.text', lang, { title: path.title }),
+  hook: null,
+  stats: null,
+  icon: 'journal-outline',
+  visualKey: 'first_light',
+  earnedDate: path.completedDay || null,
+});
+
 export const getShareIcon = (achievement) => achievement?.icon || getCareerVisual(achievement?.visualKey).icon;
 
 /** Share payload for a book milestone ("10 kitap!"). */

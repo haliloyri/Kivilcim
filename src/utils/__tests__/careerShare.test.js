@@ -25,3 +25,37 @@ describe('career share copy', () => {
     expect(share.stats.map((item) => item.value)).toEqual([5, 3, 22]);
   });
 });
+
+describe('agenda page share', () => {
+  const { buildAgendaPageShare } = require('../careerShare');
+  const path = { id: 'p1', title: 'Yapay zekâ ve iş', idea: 'Araçlar değişir, yargı kalır.', completedDay: '2026-12-19', inWindow: false };
+
+  test('buildAgendaPageShare: tema adı başlıkta, inWindow etiketi yalnızca pencere içinde', () => {
+    const outside = buildAgendaPageShare({ path, lang: 'tr' });
+    expect(outside.rankTitle).toBe('Yapay zekâ ve iş');
+    expect(outside.kicker).toBe('Gündem Yolu');
+    expect(outside.pathLabel).toBeNull();
+    expect(outside.stats).toBeNull();
+    expect(outside.earnedDate).toBe('2026-12-19');
+    expect(Object.keys(outside).sort()).toEqual(expect.arrayContaining(['kind', 'kicker', 'rankTitle', 'pathLabel', 'line', 'hook', 'stats', 'visualKey', 'earnedDate']));
+    const inside = buildAgendaPageShare({ path: { ...path, inWindow: true }, lang: 'tr' });
+    expect(inside.pathLabel).toBe('Gündemdeyken tamamlandı');
+  });
+
+  // Existing share builders never put reader-saved text on a card, so the
+  // takeaway stays on the earned screen only (controller ruling 3).
+  test('buildAgendaPageShare: takeaway paylaşım kartına girmez', () => {
+    const plain = buildAgendaPageShare({ path, lang: 'tr' });
+    const withTakeaway = buildAgendaPageShare({ path, takeaway: 'Kaydedilen içgörü metni', lang: 'tr' });
+    expect(withTakeaway).toEqual(plain);
+    expect(JSON.stringify(withTakeaway)).not.toContain('Kaydedilen içgörü metni');
+  });
+
+  test('buildAgendaPageShare: dört dilde metin döner', () => {
+    expect(buildAgendaPageShare({ path, lang: 'tr' }).line).toBe('"Yapay zekâ ve iş" yolunu tamamladım.');
+    expect(buildAgendaPageShare({ path, lang: 'en' }).line).toBe('I completed the "Yapay zekâ ve iş" path.');
+    expect(buildAgendaPageShare({ path, lang: 'es' }).line).toBe('Completé la ruta "Yapay zekâ ve iş".');
+    expect(buildAgendaPageShare({ path, lang: 'de' }).line).toBe('Ich habe den Pfad „Yapay zekâ ve iş“ abgeschlossen.');
+    expect(buildAgendaPageShare({ path: { ...path, inWindow: true }, lang: 'de' }).pathLabel).toBe('Abgeschlossen, solange es aktuell war');
+  });
+});

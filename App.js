@@ -43,6 +43,7 @@ import { UserDataProvider, useUserData } from './src/context/UserDataContext';
 import { StoriesProvider } from './src/context/StoriesContext';
 import { CareerPathProvider } from './src/context/CareerPathContext';
 import CareerPromotionModal from './src/components/career/CareerPromotionModal';
+import AgendaPageModal from './src/components/career/AgendaPageModal';
 import LearningMilestoneModal from './src/components/career/LearningMilestoneModal';
 import { appNavigationRef } from './src/navigation/AppNavigator';
 
@@ -282,6 +283,7 @@ export default function App() {
             <CareerPathProvider>
               <Main />
               <CareerPromotionModal />
+              <AgendaPageModal />
               <LearningMilestoneModal />
             </CareerPathProvider>
           </StoriesProvider>
