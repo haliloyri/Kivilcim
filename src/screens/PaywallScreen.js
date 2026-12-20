@@ -13,7 +13,7 @@ import { t } from '../locales/i18n';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import { revenueAttrs, getTrialEligibility } from '../services/billing';
 import { formatCurrency } from '../utils/locale';
-import { getLogo } from '../constants/logos';
+import { LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK } from '../constants/logos';
 import Albi from '../components/Albi';
 
 // Trial copy (paywallTrial*, paywallEarlyTrialTrial*) says "7 days".
@@ -433,15 +433,9 @@ const PaywallScreen = ({ navigation, route }) => {
       alignItems: 'center',
       gap: 8,
     },
-    brandLogo: {
-      width: 28,
-      height: 28,
-    },
-    brandName: {
-      fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 22,
-      color: colors.primaryText,
-    },
+    // Same lockup sizing as the home header and AdOrPremiumSheet.
+    brandLogo: { width: 120, height: 40, marginLeft: -6, marginTop: -5, marginBottom: -5 },
+    brandLogoDark: { width: 108, height: 30 },
     closeBtn: {
       width: 44,
       height: 44,
@@ -730,8 +724,12 @@ const PaywallScreen = ({ navigation, route }) => {
 
       <View style={styles.topBar}>
         <View style={styles.brandRow} accessibilityRole="image" accessibilityLabel="Albor">
-          <Image source={getLogo(isDark)} style={styles.brandLogo} resizeMode="contain" />
-          <Text style={styles.brandName}>Albor</Text>
+          <Image
+            source={isDark ? LOGO_HORIZONTAL_DARK : LOGO_HORIZONTAL}
+            style={isDark ? styles.brandLogoDark : styles.brandLogo}
+            resizeMode="contain"
+            accessible={false}
+          />
         </View>
         <TouchableOpacity
           onPress={handleClose}
@@ -755,9 +753,8 @@ const PaywallScreen = ({ navigation, route }) => {
               not the offer: first story finished, daily quota used up. */}
           {isEarlyTrial || isFreeLimitReached ? (
             <Albi
-              pose={isEarlyTrial ? 'hedef_tamam' : 'kota_doldu'}
+              pose={isEarlyTrial ? 'tamamlama' : 'gece'}
               size={64}
-              disc
               style={{ position: 'absolute', right: 0, top: 0 }}
             />
           ) : (

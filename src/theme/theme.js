@@ -214,6 +214,45 @@ export const HOME_PALETTE = {
   },
 };
 
+// "Story of the day" home (Albor design kit, tokens.json). Kept apart from
+// HOME_PALETTE so the new home cannot restyle the other tabs.
+export const DAILY_PALETTE = {
+  light: {
+    page: '#FFF9EF',
+    surface: '#F3EBDD',
+    title: '#182335',
+    body: '#413F3C',
+    muted: '#625F5C',
+    accent: '#A4431E',
+    divider: '#DDD4C7',
+    primary: '#172B44',
+    onPrimary: '#FFF9EF',
+  },
+  dark: {
+    page: '#101E30',
+    surface: '#1E3046',
+    title: '#FFF5E6',
+    body: '#D6DCE4',
+    muted: '#AFBED0',
+    accent: '#FFBE82',
+    divider: '#39495A',
+    primary: '#FFC085',
+    onPrimary: '#152233',
+  },
+};
+
+// [fontFamily, size, lineHeight] per text role, from tokens.json.
+export const DAILY_TYPE = {
+  hero: ['Lora_700Bold', 33.5, 37],
+  section: ['Lora_700Bold', 23, 29],
+  storyRow: ['Lora_700Bold', 16, 21],
+  quote: ['Lora_400Regular_Italic', 17, 23],
+  body: ['Inter_400Regular', 15, 21],
+  meta: ['Inter_400Regular', 13, 18],
+  eyebrow: ['Inter_700Bold', 11, 15],
+  button: ['Inter_700Bold', 16, 22],
+};
+
 // Picks the most readable text colour (#1A1A1A vs #FFFFFF) for a given filled
 // background using WCAG relative luminance. Used wherever a pill/badge/button is
 // filled with a variable accent colour (e.g. per-category gold/blue/green), so

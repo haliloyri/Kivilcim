@@ -1,112 +1,224 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
+  Image,
   StyleSheet,
-  ActivityIndicator,
   Text,
   TouchableOpacity,
   Animated,
   Easing,
   AccessibilityInfo,
+  useWindowDimensions,
 } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { useTheme } from '../context/ThemeContext';
 import { t } from '../locales/i18n';
-import AnimatedLogo, { LOGO_BACKGROUND } from '../components/AnimatedLogo';
 
-// Must match expo-splash-screen imageWidth in app.json so the native splash
-// (book only) hands over seamlessly to the animated mark.
-const LOGO_SIZE = 200;
-const FEEDBACK_DELAY_MS = 1500;
+// Measurements come from the splash design (reference frame 390 × 844).
+const REF_WIDTH = 390;
+const BG_SIZE = { width: 596, height: 1290 };
+const LOGO = { width: 146, aspect: 438 / 395, centerY: 0.3896, maxWidthOfHeight: 0.2 };
+const DOTS = {
+  delayMs: 450,
+  fadeMs: 160,
+  diameter: 5.33,
+  centerDistance: 15,
+  centerY: 0.5154,
+  cycleMs: 1350,
+  staggerMs: 180,
+  restOpacity: 0.25,
+  staticOpacity: 0.7,
+};
+const LOAD_TIMEOUT_MS = 12000;
 
-const LaunchScreen = ({ status = 'stories', errorMessage = null, onRetry }) => {
-  const { colors, layout, lang } = useTheme();
-  const [elapsedMs, setElapsedMs] = useState(0);
+export const LAUNCH_THEMES = {
+  light: {
+    background: require('../../assets/logo/splash/albor-splash-bg-light.webp'),
+    logo: require('../../assets/logo/splash/albor-splash-logo-light.png'),
+    fallback: '#FFF9EF',
+    indicator: '#A4431E',
+    text: '#172B44',
+  },
+  dark: {
+    background: require('../../assets/logo/splash/albor-splash-bg-dark.webp'),
+    logo: require('../../assets/logo/splash/albor-splash-logo-dark.png'),
+    fallback: '#101E30',
+    indicator: '#FFBE82',
+    text: '#FFF9EF',
+  },
+};
 
-  useEffect(() => {
-    setElapsedMs(0);
-    const start = Date.now();
-    const timer = setInterval(() => setElapsedMs(Date.now() - start), 500);
-    return () => clearInterval(timer);
-  }, [status, errorMessage]);
+// One looping 0→1 driver; each dot peaks 180 ms after the previous one.
+const dotOpacity = (pulse, index) => {
+  const start = (index * DOTS.staggerMs) / DOTS.cycleMs;
+  const rest = DOTS.restOpacity;
+  const inputRange = [start, start + 0.3, start + 0.65, 1];
+  const outputRange = [rest, 1, rest, rest];
+  if (start > 0) {
+    inputRange.unshift(0);
+    outputRange.unshift(rest);
+  }
+  return pulse.interpolate({ inputRange, outputRange });
+};
 
-  const phaseMessage = useMemo(() => {
-    if (errorMessage || elapsedMs >= 12000) return t('launch_loading_failed', lang);
-    if (elapsedMs >= 5000) return t('launch_taking_longer', lang);
-    if (status === 'user') return t('launch_preparing_plan', lang);
-    if (status === 'stories') return t('launch_loading_stories', lang);
-    return t('launch_preparing_library', lang);
-  }, [elapsedMs, errorMessage, lang, status]);
+const LaunchScreen = ({ errorMessage = null, onRetry }) => {
+  const { isDark, layout, lang } = useTheme();
+  const { width, height } = useWindowDimensions();
+  const theme = isDark ? LAUNCH_THEMES.dark : LAUNCH_THEMES.light;
 
-  const showRetry = Boolean(onRetry) && (Boolean(errorMessage) || elapsedMs >= 12000);
-  const showFeedback = Boolean(errorMessage) || elapsedMs >= FEEDBACK_DELAY_MS;
+  const [attempt, setAttempt] = useState(0);
+  const [showDots, setShowDots] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const announced = useRef(false);
+  const fade = useRef(new Animated.Value(0)).current;
+  const pulse = useRef(new Animated.Value(0)).current;
 
-  const wordmark = useRef(new Animated.Value(0)).current;
+  const failed = Boolean(errorMessage) || timedOut;
 
   useEffect(() => {
     let cancelled = false;
-    const run = (reduceMotion) => {
-      if (cancelled) return;
-      if (reduceMotion) {
-        wordmark.setValue(1);
-        return;
-      }
-      Animated.timing(wordmark, {
-        toValue: 1,
-        duration: 700,
-        delay: 1000,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }).start();
-    };
     AccessibilityInfo.isReduceMotionEnabled()
-      .then(run)
-      .catch(() => run(false));
-    return () => {
-      cancelled = true;
-      wordmark.stopAnimation();
-    };
-  }, [wordmark]);
+      .then((enabled) => { if (!cancelled) setReduceMotion(Boolean(enabled)); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
-  const wordmarkStyle = {
-    opacity: wordmark,
-    transform: [
-      { translateY: wordmark.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) },
-    ],
-  };
+  // Dots only appear when preparation outlasts the delay; a load that never
+  // finishes ends in the retry state instead of an endless wait.
+  useEffect(() => {
+    setShowDots(false);
+    setTimedOut(false);
+    const dotsTimer = setTimeout(() => setShowDots(true), DOTS.delayMs);
+    const timeoutTimer = setTimeout(() => setTimedOut(true), LOAD_TIMEOUT_MS);
+    return () => {
+      clearTimeout(dotsTimer);
+      clearTimeout(timeoutTimer);
+    };
+  }, [attempt]);
+
+  const dotsVisible = showDots && !failed;
+
+  useEffect(() => {
+    if (!dotsVisible) return undefined;
+    if (!announced.current) {
+      announced.current = true;
+      AccessibilityInfo.announceForAccessibility(t('launch_loading', lang));
+    }
+    if (reduceMotion) {
+      fade.setValue(1);
+      return undefined;
+    }
+    fade.setValue(0);
+    pulse.setValue(0);
+    const fadeIn = Animated.timing(fade, {
+      toValue: 1,
+      duration: DOTS.fadeMs,
+      useNativeDriver: true,
+    });
+    const loop = Animated.loop(
+      Animated.timing(pulse, {
+        toValue: 1,
+        duration: DOTS.cycleMs,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      })
+    );
+    fadeIn.start();
+    loop.start();
+    return () => {
+      fadeIn.stop();
+      loop.stop();
+    };
+  }, [dotsVisible, reduceMotion, fade, pulse, lang]);
+
+  // Cover, anchored to the bottom so the landscape is never cropped; any
+  // spare room above it is filled with the theme colour.
+  const bgScale = Math.max(width / BG_SIZE.width, height / BG_SIZE.height);
+  const bgWidth = BG_SIZE.width * bgScale;
+  const bgHeight = BG_SIZE.height * bgScale;
+
+  const logoWidth = Math.min((width * LOGO.width) / REF_WIDTH, height * LOGO.maxWidthOfHeight);
+  const logoHeight = logoWidth / LOGO.aspect;
+  const unit = logoWidth / LOGO.width;
+  const dotSize = DOTS.diameter * unit;
+  const dotsTop = height * DOTS.centerY;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.content}>
-        <AnimatedLogo size={LOGO_SIZE} />
-      </View>
+    <View style={[styles.container, { backgroundColor: theme.fallback }]}>
+      <Image
+        source={theme.background}
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: (width - bgWidth) / 2,
+          width: bgWidth,
+          height: bgHeight,
+        }}
+        fadeDuration={0}
+        accessible={false}
+        // The native splash hands over once the full scene is on screen.
+        onLoadEnd={() => { SplashScreen.hideAsync().catch(() => {}); }}
+      />
 
-      <View style={styles.brandBlock} pointerEvents="none">
-        <Animated.Text
-          style={[styles.wordmark, { color: colors.onHero }, wordmarkStyle]}
-          accessibilityRole="header"
+      <Image
+        source={theme.logo}
+        style={{
+          position: 'absolute',
+          left: (width - logoWidth) / 2,
+          top: height * LOGO.centerY - logoHeight / 2,
+          width: logoWidth,
+          height: logoHeight,
+        }}
+        fadeDuration={0}
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel="Albor"
+      />
+
+      {dotsVisible ? (
+        <Animated.View
+          style={[styles.dots, { top: dotsTop - dotSize / 2, opacity: fade }]}
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
         >
-          Albor
-        </Animated.Text>
-      </View>
+          {[0, 1, 2].map((index) => (
+            <Animated.View
+              key={index}
+              style={{
+                width: dotSize,
+                height: dotSize,
+                borderRadius: dotSize / 2,
+                marginHorizontal: ((DOTS.centerDistance - DOTS.diameter) * unit) / 2,
+                backgroundColor: theme.indicator,
+                opacity: reduceMotion ? DOTS.staticOpacity : dotOpacity(pulse, index),
+              }}
+            />
+          ))}
+        </Animated.View>
+      ) : null}
 
-      {showFeedback ? (
-        <View style={styles.feedbackContainer}>
-          {showRetry ? null : <ActivityIndicator size="small" color={colors.dawn} />}
+      {failed ? (
+        <View style={[styles.failure, { top: dotsTop - 10 }]}>
           <Text
-            style={[styles.statusText, { color: colors.onHeroSoft }]}
+            style={[styles.statusText, { color: theme.text }]}
             accessibilityLiveRegion="polite"
           >
-            {phaseMessage}
+            {t('launch_loading_failed', lang)}
           </Text>
-          {showRetry ? (
+          {onRetry ? (
             <TouchableOpacity
-              style={[styles.retryButton, { backgroundColor: colors.dawn, borderRadius: layout.radius.button }]}
-              onPress={onRetry}
+              style={[styles.retryButton, { backgroundColor: theme.indicator, borderRadius: layout.radius.button }]}
+              onPress={() => {
+                setAttempt((n) => n + 1);
+                onRetry();
+              }}
               activeOpacity={0.85}
               accessibilityRole="button"
               accessibilityLabel={t('launch_try_again', lang)}
             >
-              <Text style={[styles.retryButtonText, { color: colors.onDawn }]}>
+              <Text style={[styles.retryButtonText, { color: theme.fallback }]}>
                 {t('launch_try_again', lang)}
               </Text>
             </TouchableOpacity>
@@ -120,38 +232,23 @@ const LaunchScreen = ({ status = 'stories', errorMessage = null, onRetry }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: LOGO_BACKGROUND,
-    justifyContent: 'center',
-    alignItems: 'center',
+    overflow: 'hidden',
   },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  // Logo is centred; the brand block hangs below it so the mark does not shift
-  // from the native splash position.
-  brandBlock: {
+  dots: {
     position: 'absolute',
     left: 0,
     right: 0,
-    top: '50%',
-    marginTop: LOGO_SIZE / 2 + 20,
-    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
-  wordmark: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 38,
-    lineHeight: 46,
-  },
-  feedbackContainer: {
+  failure: {
     position: 'absolute',
-    bottom: 86,
+    left: 0,
+    right: 0,
     alignItems: 'center',
     paddingHorizontal: 28,
   },
   statusText: {
-    marginTop: 14,
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
     lineHeight: 20,

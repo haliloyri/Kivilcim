@@ -1,0 +1,31 @@
+{
+  "title":"Albor | Her gün bir hikâye",
+  "nav":["Hikâyeler","Nasıl çalışır?","Uygulama","Sık sorulanlar"],
+  "hero":["Dur, sana bir","hikâye anlatayım."],
+  "intro":"Albor’da kitaplardan ve gerçek olaylardan kısa hikâyeler oku ya da dinle. Her hikâye, kendi hayatına dönüp bakacağın bir soruyla biter.",
+  "sample":{
+    "title":"Fotoğrafı neden hemen göremiyorum?",
+    "caption":"Santa Fe, 1943",
+    "image":"Polaroid-Acik",
+    "lead":"Edwin Land kızının fotoğrafını çekti. Küçük kız, fotoğrafı hemen görmek istedi. Land, “Makineler böyle çalışır” deyip geçebilirdi. O ise bir yürüyüşe çıktı.",
+    "ending":"Land’in yıllar sonra anlattığına göre, o yürüyüşte aklına bir fikir geldi. Karanlık odada yapılan işlemleri makinenin içine taşısa ne olurdu? İlk Polaroid fotoğraf makinesi 1948’de satışa çıktı. Bir çocuğun birkaç saniyede sorduğu sorunun cevabını elde tutabilmek beş yıl almıştı.",
+    "tabs":[["Düşün","Sen en son neyi “Hep böyle yapılıyor” diye sorgulamadan kabul ettin?"],["Sohbette kullan","Polaroid’in hikâyesinin, bir çocuğun fotoğrafını hemen görmek istemesiyle başladığını biliyor muydun?"],["Yanında götür","Bugün alıştığın bir bekleme anını seç. Bu adımı ortadan kaldırmak için neyi değiştirirdin?"]]
+  },
+  "stories":[
+    ["Kodak","Yenilik","Kodak kendi icadından neden korktu?","Yeni bir teknoloji, en çok para kazandığın işi değiştirecekse ona ne kadar alan açarsın?"],
+    ["Psikoloji","Psikoloji","Kaybetmekten neden korkarız?","Elindekini kaybetme ihtimali, kazanabileceğin şeyi görmeni engelledi mi?"],
+    ["Son-Yaklasma","Karar verme","Son Yaklaşma","Kokpitte bir sorun herkesin dikkatini çekmişti. Peki geriye kalan yakıtı kim takip ediyordu?"]
+  ],
+  "features":[
+    ["Headphones","İster oku, ister dinle","Bir yürüyüşte kulaklığını tak, eve dönünce kaldığın satırdan devam et."],
+    ["BookOpen","Kitaplığını oluştur","Aklında kalan hikâyeleri kaydet, dilediğinde yeniden aç."],
+    ["Route","Yolunu sen seç","İlgini çeken konuları ve kariyer rotanı kendi ritminde keşfet."]
+  ],
+  "faq":[
+    ["Albor’da ne okuyabilirim?","Kitaplardan ve gerçek olaylardan seçilmiş kısa hikâyeler bulursun. Her birinin sonunda bir fikir, bir soru ve sohbette kullanabileceğin bir cümle var."],
+    ["Albor’u ücretsiz kullanabilir miyim?","Bu sayfadaki örnek hikâyeyi ücretsiz okuyabilirsin. Uygulamanın fiyatlandırması burada henüz açıklanmadı."],
+    ["Hangi dillerde okuyabilirim?","Türkçe, İngilizce, Almanca ve İspanyolca."],
+    ["Albor ne zaman çıkacak?","Henüz bir çıkış tarihi paylaşılmadı."]
+  ],
+  "signup":{"heading":"Albor çıkınca haberin olsun.","copy":"E-posta adresini bırak, Albor yayınlandığında sana yazalım.","consent":"E-posta adresimin erken erişim için kullanılmasına izin veriyorum."}
+}

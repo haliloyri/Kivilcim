@@ -3,7 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { 
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  StatusBar, Platform, Animated, Modal, TextInput, Image, ImageBackground, useWindowDimensions, FlatList, ActivityIndicator
+  StatusBar, Platform, Animated, Modal, TextInput, Image, ImageBackground, useWindowDimensions, FlatList, ActivityIndicator, AppState
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
@@ -16,17 +16,23 @@ import { getCareerPathIconName } from '../utils/careerProgress';
 import { buildHomePath } from '../utils/homePath';
 import { buildHomeSections, orderHomeStories } from '../utils/homeSections';
 import { toLocalDay } from '../utils/localDate';
+import { ONBOARDING_SAMPLE_KEY } from './OnboardingScreen';
+import { REMINDER_OFFER_KEY } from './ReadingReminderScreen';
 import { getSelectedCategories } from '../db/db';
 import StoryCard from '../components/cards/StoryCard';
 import NativeAdCard from '../components/cards/NativeAdCard';
 import useNativeAdsEnabled from '../hooks/useNativeAdsEnabled';
-import useAgendaPaths from '../hooks/useAgendaPaths';
 import { insertAdSlots, isAdSlot } from '../utils/adSlots';
 import CategoryPill from '../components/CategoryPill';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import DawnGlow from '../components/DawnGlow';
 import Albi from '../components/Albi';
-import HomeHorizon from './HomeHorizon';
+import HomeDaily from '../components/home/HomeDaily';
+import useDailyStoryPin from '../hooks/useDailyStoryPin';
+import {
+  STORY_CARD_STATES, buildDailyHome, getStoryCardState, pickDiscoveryStory, pinWithDaily, pinWithDiscovery,
+  pinWithPrevious, remainingMinutes, resolveDailyStoryId,
+} from '../utils/dailyHome';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Line } from 'react-native-svg';
@@ -292,18 +298,21 @@ const HeroSun = ({ color }) => (
 const FEATURED_CARD_WIDTH = 216;
 const DATE_LOCALES = { tr: 'tr-TR', en: 'en-US', es: 'es-ES', de: 'de-DE' };
 
+const EMPTY_BADGE_PROGRESS = Object.freeze({ total: 0, earned: 0, completionRatio: 0, nextCandidates: [] });
+
 const HomeScreen = ({ navigation }) => {
   const { colors, typography, layout, isDark, lang, setLang, selectedCategories, setSelectedCategories } = useTheme();
-  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, earnedBadges, totalReads, todayReadsCount, streak, longestStreak, categoryStats, shareCount, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite } = useUserData();
-  const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline } = useStories();
+  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, totalReads, todayReadsCount, streak, categoryStats, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite, variantUsage, removeVariantUsage, isStorySavedForLater, toggleReadLater, favoriteCollections } = useUserData();
+  const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline, refreshStories } = useStories();
   const { career, careerEvents, requestConditions } = useCareerPath();
   const insets = useSafeAreaInsets();
   const { width: viewportWidth } = useWindowDimensions();
-  const [loading, setLoading] = useState(true);
+  // Stories are normally loaded behind the launch screen, so Home starts ready.
+  const [loading, setLoading] = useState(storiesLoading);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
   const [feedList, setFeedList] = useState('all'); // which list the bottom feed shows
-  // Discover now opens on the path-first HomeHorizon design.
+  // Home opens on the story-of-the-day design (HomeDaily).
   const showHorizonHome = true;
   const [visibleCount, setVisibleCount] = useState(11);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
@@ -416,71 +425,9 @@ const HomeScreen = ({ navigation }) => {
 
   const checkIfRead = (id) => (history || []).some((readId) => String(readId) === String(id));
 
-  const getUniqueCats = (stats) => (stats && typeof stats === 'object' ? Object.keys(stats).length : 0);
-  const getMaxCatReads = (stats) => (stats && typeof stats === 'object' ? Math.max(0, ...Object.values(stats)) : 0);
-
-  const badgeProgressInfo = React.useMemo(() => {
-    if (FEATURE_FLAGS.careerPathV1) {
-      return { total: 0, earned: 0, completionRatio: 0, nextCandidates: [] };
-    }
-    const badges = earnedBadges || [];
-    const total = badges.length;
-    const earned = badges.filter((b) => b.earned).length;
-    const uniqueCats = getUniqueCats(categoryStats);
-    const maxCatReads = getMaxCatReads(categoryStats);
-    const philosophyReads = (categoryStats?.Felsefe || 0) + (categoryStats?.Philosophy || 0);
-
-    const metricById = {
-      first_read: { current: totalReads, target: 1 },
-      explorer: { current: totalReads, target: 10 },
-      sage: { current: totalReads, target: 25 },
-      bookworm: { current: totalReads, target: 50 },
-      streak_7: { current: Math.max(streak, longestStreak), target: 7 },
-      cat_variety_3: { current: uniqueCats, target: 3 },
-      cat_variety_5: { current: uniqueCats, target: 5 },
-      cat_variety_10: { current: uniqueCats, target: 10 },
-      cat_master_5: { current: maxCatReads, target: 5 },
-      cat_master_10: { current: maxCatReads, target: 10 },
-      cat_master_25: { current: maxCatReads, target: 25 },
-      cat_master_50: { current: maxCatReads, target: 50 },
-      cat_master_100: { current: maxCatReads, target: 100 },
-      philosopher: { current: philosophyReads, target: 5 },
-      save_5: { current: favorites.length, target: 5 },
-      save_10: { current: favorites.length, target: 10 },
-      save_50: { current: favorites.length, target: 50 },
-      save_100: { current: favorites.length, target: 100 },
-      share_1: { current: shareCount, target: 1 },
-      share_10: { current: shareCount, target: 10 },
-      share_20: { current: shareCount, target: 20 },
-      share_30: { current: shareCount, target: 30 },
-      share_50: { current: shareCount, target: 50 },
-    };
-
-    const nextCandidates = badges
-      .filter((b) => !b.earned && metricById[b.id])
-      .map((b) => {
-        const { current, target } = metricById[b.id];
-        const ratio = target > 0 ? Math.min(current / target, 1) : 0;
-        return {
-          ...b,
-          current,
-          target,
-          ratio,
-          remaining: Math.max(target - current, 0),
-        };
-      })
-      .sort((a, b) => {
-        if (b.ratio !== a.ratio) return b.ratio - a.ratio;
-        return a.remaining - b.remaining;
-      });
-
-    return {
-      total,
-      earned,
-      completionRatio: total > 0 ? earned / total : 0,
-      nextCandidates: nextCandidates.slice(0, 5),
-    };
-  }, [earnedBadges, totalReads, streak, longestStreak, categoryStats, shareCount, favorites.length]);
+  // Achievement thresholds are evaluated only in features/achievements; the
+  // legacy badge carousel no longer computes its own progress.
+  const badgeProgressInfo = EMPTY_BADGE_PROGRESS;
 
   // Badge carousel data: first 3 next-closest candidates + a trailing
   // "See all" card (max 4 cards total).
@@ -868,11 +815,19 @@ const HomeScreen = ({ navigation }) => {
     const pendingStoryId = adSheet.storyId;
     // Queue the ad and close the sheet. It is shown from the Modal's onDismiss
     // (iOS) or a fallback timer (Android) — never while the Modal is presented.
+    // The story opens only for a finished ad (reward earned), once, and only
+    // while Home is still the screen the user is on.
+    let earned = false;
     pendingRewardedRef.current = {
       ad,
-      onEarned: () => trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source }),
+      onEarned: () => {
+        earned = true;
+        trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source });
+      },
       onClosed: () => {
-        if (pendingStoryId) {
+        if (!earned) return;
+        earned = false;
+        if (pendingStoryId && navigation.isFocused()) {
           // Home sections also show stories outside the active category filter.
           const story = (stories || []).find(s => String(s.story_id) === String(pendingStoryId));
           if (story) {
@@ -995,8 +950,6 @@ const HomeScreen = ({ navigation }) => {
     isOnline: !isOffline,
     today: homePathToday,
   }), [careerHomeEnabled, career, careerEvents, publishedStories, homePathRecommended, parentCategories, homeReadIds, isPremium, canOpenStoryFree, isOffline, homePathToday]);
-  const canOpenAgendaStory = React.useCallback((storyId) => Boolean(isPremium || canOpenStoryFree(storyId)), [isPremium, canOpenStoryFree]);
-  const { current: agendaPath } = useAgendaPaths({ canOpen: canOpenAgendaStory });
 
   const homeSections = React.useMemo(() => buildHomeSections({
     stories: prefFiltered,
@@ -1010,6 +963,239 @@ const HomeScreen = ({ navigation }) => {
     visibleCountRef.current = 11;
     setVisibleCount(11);
   };
+
+  // ─── Story of the day (HomeDaily) ─────────────────────────────────────────
+  // The day's pick follows the path rule above (buildHomePath), then the
+  // recommended order; it is pinned on the device for the whole local day.
+  // Discovery ("Another story") changes only the story on the card; today's
+  // story stays pinned and comes back through the compact row below the card.
+  const { pin: dailyPin, ready: dailyPinReady, save: saveDailyPin } = useDailyStoryPin();
+  const [isDiscovering, setIsDiscovering] = useState(false);
+  const discoveringRef = useRef(false);
+  const [discoveryNotice, setDiscoveryNotice] = useState(null);
+  // Re-render on focus and on return to the foreground, so a day that turned
+  // while the app stayed open brings the new day's story to Home.
+  const [, setDayCheck] = useState(0);
+  useFocusEffect(React.useCallback(() => { setDayCheck((n) => n + 1); }, []));
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') setDayCheck((n) => n + 1);
+    });
+    return () => subscription.remove();
+  }, []);
+  const storyByIdAll = React.useMemo(
+    () => new Map(publishedStories.map((story) => [String(story.story_id), story])),
+    [publishedStories],
+  );
+  const canOpenDaily = React.useCallback((storyId) => Boolean(isPremium || canOpenStoryFree(storyId)), [isPremium, canOpenStoryFree]);
+  // Reading reminder link: offered once to readers who came through the new
+  // onboarding, after a first finished story, until they set one or skip.
+  const [reminderOfferPending, setReminderOfferPending] = useState(false);
+  useFocusEffect(React.useCallback(() => {
+    AsyncStorage.getItem(REMINDER_OFFER_KEY)
+      .then((value) => setReminderOfferPending(value === 'pending'))
+      .catch(() => {});
+  }, []));
+  const showReminderOffer = reminderOfferPending && totalReads > 0 && preferences?.remindersEnabled === false;
+
+  // The onboarding sample is not offered again as the story of that same day.
+  // `undefined` until read, so the day's story is not pinned before this is known.
+  const [onboardingSample, setOnboardingSample] = useState(undefined);
+  useEffect(() => {
+    AsyncStorage.getItem(ONBOARDING_SAMPLE_KEY)
+      .then((raw) => setOnboardingSample(raw ? JSON.parse(raw) : null))
+      .catch(() => setOnboardingSample(null));
+  }, []);
+  const dailyCandidates = React.useMemo(() => {
+    const all = [homePath.step?.story, ...homePathRecommended].filter(Boolean);
+    if (onboardingSample?.day !== homePathToday) return all;
+    const others = all.filter((story) => String(story.story_id) !== String(onboardingSample.storyId));
+    return others.length ? others : all;
+  }, [homePath, homePathRecommended, onboardingSample, homePathToday]);
+  const dailyPinToday = dailyPin?.day === homePathToday ? dailyPin : null;
+  const dailyStoryId = dailyPinReady && onboardingSample !== undefined && !loading
+    ? resolveDailyStoryId({
+      pin: dailyPin,
+      today: homePathToday,
+      candidates: dailyCandidates,
+      readIds: homeReadIds,
+      canOpen: canOpenDaily,
+      storyExists: (id) => storyByIdAll.has(String(id)),
+    })
+    : null;
+  const dailyStory = dailyStoryId ? storyByIdAll.get(dailyStoryId) || null : null;
+  const isDailyComplete = Boolean(dailyStoryId && isStoryCompleted(dailyStoryId));
+
+  useEffect(() => {
+    if (!dailyStoryId || (dailyPinToday && dailyPinToday.storyId === dailyStoryId)) return;
+    saveDailyPin({
+      day: homePathToday,
+      storyId: dailyStoryId,
+      completionSeen: false,
+      activeStoryId: null,
+      history: [],
+      seen: [],
+    }).catch(() => {});
+  }, [dailyStoryId, dailyPinToday, homePathToday, saveDailyPin]);
+
+  const homePin = dailyPinToday && dailyPinToday.storyId === dailyStoryId ? dailyPinToday : null;
+  const activeStoryId = homePin?.activeStoryId && storyByIdAll.has(homePin.activeStoryId)
+    ? homePin.activeStoryId
+    : dailyStoryId;
+  const activeStory = activeStoryId ? storyByIdAll.get(activeStoryId) || null : null;
+  const isDiscoveryCard = Boolean(activeStoryId && activeStoryId !== dailyStoryId);
+  // Reading and conversation use are kept apart; the card state joins them.
+  const usedStoryIds = React.useMemo(() => new Set(
+    (variantUsage || []).filter((entry) => entry.action === 'mark_used').map((entry) => String(entry.storyId)),
+  ), [variantUsage]);
+  const progressOf = (id) => (inProgressStories || []).find((entry) => String(entry?.id) === String(id)) || null;
+  const cardStateOf = (id) => (id
+    ? getStoryCardState({ isCompleted: isStoryCompleted(id), progress: progressOf(id)?.progress, isUsed: usedStoryIds.has(String(id)) })
+    : STORY_CARD_STATES.NOT_STARTED);
+  const activeCardState = cardStateOf(activeStoryId);
+  const dailyCardState = cardStateOf(dailyStoryId);
+  const isActiveDone = activeCardState === STORY_CARD_STATES.COMPLETED || activeCardState === STORY_CARD_STATES.USED_IN_CONVERSATION;
+  const activeProgressEntry = activeCardState === STORY_CARD_STATES.IN_PROGRESS ? progressOf(activeStoryId) : null;
+  const activeProgress = activeProgressEntry ? {
+    percent: Math.max(1, Math.min(99, Math.round(Number(activeProgressEntry.progress) * 100))),
+    chapter: activeProgressEntry.chapter || null,
+    chapters: activeProgressEntry.chapters || null,
+    minutesLeft: remainingMinutes(activeStory?.min || activeStory?.possible_read_minutes, activeProgressEntry.progress),
+  } : null;
+  const homeStoryEvent = (story, extra = {}) => ({
+    story_id: String(story?.story_id ?? ''),
+    category_id: story?.parent_cat_id ?? null,
+    story_source: String(story?.story_id ?? '') === dailyStoryId ? 'daily' : 'discovery',
+    reading_status: cardStateOf(story?.story_id),
+    discovery_position: homePin?.history?.length || 0,
+    language: lang,
+    ...extra,
+  });
+
+  const dailyTopicLabels = React.useMemo(() => {
+    const labels = new Map();
+    publishedStories.forEach((story) => {
+      if (story.parent_cat_raw && story.parent_cat && !labels.has(story.parent_cat_raw)) {
+        labels.set(story.parent_cat_raw, toPascalCase(story.parent_cat));
+      }
+    });
+    return labels;
+  }, [publishedStories]);
+  const dailyView = React.useMemo(() => buildDailyHome({
+    dailyStory: activeStory,
+    isComplete: isActiveDone,
+    recommended: homePathRecommended,
+    storyById: storyByIdAll,
+    readIds: homeReadIds,
+    inProgress: inProgressStories,
+    history,
+    shownIds: isDiscoveryCard && dailyStoryId ? [dailyStoryId] : [],
+    totalReads,
+    categoryStats,
+    topicLabels: dailyTopicLabels,
+    today: homePathToday,
+  }), [activeStory, isActiveDone, homePathRecommended, storyByIdAll, homeReadIds, inProgressStories, history, isDiscoveryCard, dailyStoryId, totalReads, categoryStats, dailyTopicLabels, homePathToday]);
+  // Stores the new pin first and swaps the card only after the write lands; a
+  // failed write keeps the current story and its progress.
+  const discoverStory = async () => {
+    if (discoveringRef.current || !homePin || !activeStoryId) return;
+    discoveringRef.current = true;
+    setIsDiscovering(true);
+    setDiscoveryNotice(null);
+    trackEvent(ANALYTICS_EVENTS.HOME_STORY_DISCOVERY_REQUESTED, homeStoryEvent(activeStory));
+    try {
+      const input = {
+        stories: publishedStories,
+        currentId: activeStoryId,
+        dailyId: dailyStoryId,
+        readIds: homeReadIds,
+        canOpen: canOpenDaily,
+        seenIds: homePin.seen,
+        recentIds: homePin.history,
+        inProgressIds: (inProgressStories || []).map((entry) => String(entry?.id)),
+        savedIds: favoriteCollections?.saved_for_later || [],
+        preferredCategoryIds: selectedCategories || [],
+        categoryStats,
+        storyById: storyByIdAll,
+      };
+      // With today's free reads spent nothing is "openable"; offer an unread
+      // story anyway: opening it goes through the usual paywall rule.
+      const next = pickDiscoveryStory(input) || pickDiscoveryStory({ ...input, canOpen: () => true });
+      if (!next) {
+        setDiscoveryNotice('allDiscovered');
+        return;
+      }
+      const nextPin = pinWithDiscovery(homePin, next.story_id);
+      await saveDailyPin(nextPin);
+      trackEvent(ANALYTICS_EVENTS.HOME_STORY_DISCOVERY_LOADED, homeStoryEvent(next, {
+        story_source: 'discovery',
+        discovery_position: nextPin.history.length,
+      }));
+    } catch (error) {
+      console.warn('[HomeScreen] story discovery failed:', error?.message || error);
+      setDiscoveryNotice('error');
+      trackEvent(ANALYTICS_EVENTS.HOME_STORY_DISCOVERY_FAILED, homeStoryEvent(activeStory));
+    } finally {
+      discoveringRef.current = false;
+      setIsDiscovering(false);
+    }
+  };
+  const moveHomeCard = async (nextPin, eventName) => {
+    if (!homePin || discoveringRef.current || nextPin === homePin) return;
+    setDiscoveryNotice(null);
+    try {
+      await saveDailyPin(nextPin);
+      const story = storyByIdAll.get(String(nextPin.activeStoryId || nextPin.storyId));
+      trackEvent(eventName, homeStoryEvent(story, { discovery_position: nextPin.history.length }));
+    } catch (error) {
+      console.warn('[HomeScreen] home card change failed:', error?.message || error);
+    }
+  };
+  const readHomeStory = (story) => {
+    const state = cardStateOf(story?.story_id);
+    if (state === STORY_CARD_STATES.NOT_STARTED) trackEvent(ANALYTICS_EVENTS.HOME_STORY_STARTED, homeStoryEvent(story));
+    else if (state === STORY_CARD_STATES.IN_PROGRESS) trackEvent(ANALYTICS_EVENTS.HOME_STORY_RESUMED, homeStoryEvent(story));
+    openStory(story, { source: isDiscoveryCard ? 'home_discovery' : 'home_daily' });
+  };
+  const undoConversationUse = async (story) => {
+    const id = String(story?.story_id ?? '');
+    const entries = (variantUsage || []).filter((entry) => String(entry.storyId) === id && entry.action === 'mark_used');
+    await Promise.all(entries.map((entry) => removeVariantUsage({
+      storyId: id,
+      variantId: entry.variantId,
+      variantKey: entry.variantKey || null,
+    })));
+    trackEvent(ANALYTICS_EVENTS.STORY_CONVERSATION_USE_UNDONE, homeStoryEvent(story, { source: 'home' }));
+  };
+
+  // home_story_viewed once per story on the card; home_story_completed when a
+  // story on the card turns finished while Home is mounted.
+  const viewedStoryRef = useRef(null);
+  const cardStatesRef = useRef({});
+  useEffect(() => {
+    if (!showHorizonHome || !activeStory || loading) return;
+    const id = String(activeStory.story_id);
+    if (viewedStoryRef.current !== id) {
+      viewedStoryRef.current = id;
+      trackEvent(ANALYTICS_EVENTS.HOME_STORY_VIEWED, homeStoryEvent(activeStory));
+    }
+    const before = cardStatesRef.current[id];
+    cardStatesRef.current[id] = activeCardState;
+    if ((before === STORY_CARD_STATES.NOT_STARTED || before === STORY_CARD_STATES.IN_PROGRESS)
+      && activeCardState === STORY_CARD_STATES.COMPLETED) {
+      trackEvent(ANALYTICS_EVENTS.HOME_STORY_COMPLETED, homeStoryEvent(activeStory));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHorizonHome, activeStory, activeCardState, loading]);
+
+  // After today's story is finished, the first return to Home opens at the top.
+  const markDailyCompletionSeen = React.useCallback(() => {
+    if (!dailyPinToday || dailyPinToday.completionSeen) return;
+    saveDailyPin({ ...dailyPinToday, completionSeen: true }).catch(() => {});
+  }, [dailyPinToday, saveDailyPin]);
+  const dailyStatus = loading || !dailyPinReady
+    ? 'loading'
+    : dailyStory ? 'ready' : errorMsg ? 'error' : 'empty';
 
   const dailyDeck = (personalizedStories.length > 0 ? personalizedStories : sortedStories).slice(0, 3);
   const primaryHomeAction = React.useMemo(() => {
@@ -2403,42 +2589,41 @@ const HomeScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView edges={showHorizonHome ? ['left', 'right'] : ['top', 'left', 'right']} style={styles.safe}>
-      {/* Always mounted: the base status bar entry, also underneath HomeHorizon's own. */}
+      {/* Always mounted: the base status bar entry, also underneath HomeDaily's own. */}
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
       {showHorizonHome ? (
-        <HomeHorizon
-          navigation={navigation}
-          homePath={homePath}
-          agendaPath={homeReadIds.size > 0 ? agendaPath : null}
-          nextRankTitle={career?.nextNode?.titleKey ? t(career.nextNode.titleKey, lang) : ''}
+        <HomeDaily
+          status={dailyStatus}
+          story={activeStory}
+          dailyStory={dailyStory}
+          isDiscovery={isDiscoveryCard}
+          cardState={activeCardState}
+          dailyState={dailyCardState}
+          progress={activeProgress}
+          hasConversation={dailyView.hasConversation}
+          isSaved={Boolean(activeStoryId && isStorySavedForLater(activeStoryId))}
+          canGoBack={Boolean(homePin?.history?.length)}
+          isDiscovering={isDiscovering}
+          discoveryNotice={discoveryNotice}
+          view={dailyView}
+          getTopicLabel={(story) => toPascalCase(t(story.parent_cat || story.cat, lang) || '')}
+          onRead={readHomeStory}
+          onToggleSave={(story) => toggleReadLater(story.story_id)}
+          onDiscover={discoverStory}
+          onPrevious={() => homePin && moveHomeCard(pinWithPrevious(homePin), ANALYTICS_EVENTS.HOME_STORY_PREVIOUS_SELECTED)}
+          onReturnDaily={() => homePin && moveHomeCard(pinWithDaily(homePin), ANALYTICS_EVENTS.HOME_DAILY_STORY_RETURNED)}
+          onUseInConversation={(story) => {
+            trackEvent(ANALYTICS_EVENTS.HOME_CONVERSATION_OPENED, homeStoryEvent(story));
+            navigation.navigate('UseInConversation', { story, entrySource: isDiscoveryCard ? 'home_discovery' : 'home_daily' });
+          }}
+          onUndoUsed={undoConversationUse}
+          onOpenStory={(story, source) => openStory(story, { source })}
+          onOpenLibrary={() => navigation.navigate('LibraryTab', { screen: 'LibraryHome', params: { tab: 'stories' } })}
           onOpenPath={openHomePath}
-          onStepPress={openHomePathStep}
-          isLocked={(storyId) => Boolean(!isPremium && !canOpenStoryFree(storyId))}
-          streak={streak}
-          loading={loading}
-          isOffline={isOffline && stories.length > 0}
-          openStory={openStory}
-          getCategoryLabel={(story) => toPascalCase(t(story.parent_cat || story.cat, lang) || '')}
-          getDurationLabel={(story) => `${Number(story?.min || story?.possible_read_minutes) || personalizedMinutes} ${t('minLabel', lang)}`}
-          defaultMinutes={personalizedMinutes}
-          categories={visibleCategoriesList}
-          activeFilter={activeFilter}
-          onSelectFilter={setActiveFilter}
-          sections={homeSections}
-          feedList={feedList}
-          onShowList={showFeedList}
-          isFavorite={isFavorite}
-          onToggleFavorite={toggleFavorite}
-          showPremiumBanner={!isPremium}
-          dailyQuota={freeDailyQuota}
-          onPremiumPress={() => navigation.navigate('Paywall', { source: 'home_premium_banner', reason: 'home_upgrade' })}
-          entries={gridEntries}
-          hasStories={publishedStories.length > 0}
-          isSearchActive={isSearchActive}
-          checkIfRead={checkIfRead}
-          onLockedPress={openPaywallFromFreeLimit}
-          onLoadMore={handleLoadMore}
-          isFetchingMore={isFetchingMore}
+          onSetReminder={showReminderOffer ? () => navigation.navigate('ReadingReminder') : undefined}
+          onRetry={refreshStories}
+          scrollToTop={Boolean(!isDiscoveryCard && isDailyComplete && homePin && !homePin.completionSeen)}
+          onScrolledToTop={markDailyCompletionSeen}
         />
       ) : (
       <>
@@ -2879,7 +3064,7 @@ const HomeScreen = ({ navigation }) => {
             <View style={styles.dailyStripTop}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 {doneCount >= Math.max(personalizedTarget, 1) && (
-                  <Albi pose={isDark ? 'dark_mode' : 'hedef_tamam'} size={36} />
+                  <Albi pose={isDark ? 'gece' : 'tamamlama'} size={36} />
                 )}
                 <Text style={styles.dailyStripTitle}>
                   {t('home_daily_strip_title', lang, { done: doneCount, total: Math.max(personalizedTarget, 1) })}
@@ -2956,7 +3141,7 @@ const HomeScreen = ({ navigation }) => {
                   .sort((x, y) => Number(x.locked) - Number(y.locked))
                   .map(({ story, idx, locked: isLocked }) => {
                     const catTheme = getCategoryTheme(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
-                    const storyImage = getStoryImage(story.story_id, 1);
+                    const storyImage = getStoryImage(story.story_id, 1, story.parent_cat_raw || story.parent_cat || story.cat);
                     const catImg = storyImage ? { source: storyImage } : getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
                     const displayCat = toPascalCase(t(story.parent_cat || story.cat, lang) || '');
                     const isRead = checkIfRead(story.story_id);

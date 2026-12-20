@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { typography, layout, buildPalette, ACCENTS, DEFAULT_ACCENT } from '../theme/theme';
-import { getDeviceLang } from '../utils/locale';
+import { DEFAULT_LANG } from '../utils/locale';
 
 const ThemeContext = createContext();
 const THEME_MODE_STORAGE_KEY = 'themeMode';
@@ -27,7 +27,7 @@ export const ThemeProvider = ({ children }) => {
   // Start as null — render nothing until AsyncStorage preferences are loaded
   const [themeMode, setThemeModeState] = useState(null);
   // What the user chose: 'light' | 'dark' | 'system' (follow the device).
-  const [themePreference, setThemePreferenceState] = useState('system');
+  const [themePreference, setThemePreferenceState] = useState('light');
   const [lang, setLangState] = useState(null);
 
   React.useEffect(() => {
@@ -37,18 +37,22 @@ export const ThemeProvider = ({ children }) => {
         if (savedThemeMode === 'light' || savedThemeMode === 'dark') {
           setThemeModeState(savedThemeMode);
           setThemePreferenceState(savedThemeMode);
-        } else {
+        } else if (savedThemeMode === 'system') {
           setThemeModeState(getSystemThemeMode());
           setThemePreferenceState('system');
+        } else {
+          // No choice yet: the app opens in light mode.
+          setThemeModeState('light');
+          setThemePreferenceState('light');
         }
       } catch (e) {
-        setThemeModeState(getSystemThemeMode());
-        setThemePreferenceState('system');
+        setThemeModeState('light');
+        setThemePreferenceState('light');
       }
     })();
   }, [systemColorScheme]);
   
-  // Load saved language on mount; fall back to device locale
+  // Load saved language on mount; fall back to English
   React.useEffect(() => {
     (async () => {
       try {
@@ -56,10 +60,10 @@ export const ThemeProvider = ({ children }) => {
         if (['tr', 'en', 'es', 'de'].includes(saved)) {
           setLangState(saved);
         } else {
-          setLangState(getDeviceLang());
+          setLangState(DEFAULT_LANG);
         }
       } catch (e) {
-        setLangState(getDeviceLang());
+        setLangState(DEFAULT_LANG);
       }
     })();
   }, []);
@@ -154,7 +158,8 @@ export const ThemeProvider = ({ children }) => {
     setThemeModeState(systemThemeMode);
     setThemePreferenceState('system');
     try {
-      await AsyncStorage.removeItem(THEME_MODE_STORAGE_KEY);
+      // Stored explicitly: a missing key now means "default", which is light.
+      await AsyncStorage.setItem(THEME_MODE_STORAGE_KEY, 'system');
     } catch {
       // ignore
     }
@@ -180,9 +185,9 @@ export const ThemeProvider = ({ children }) => {
       // ignore
     }
 
-    setThemeModeState(getSystemThemeMode());
-    setThemePreferenceState('system');
-    setLangState(getDeviceLang());
+    setThemeModeState('light');
+    setThemePreferenceState('light');
+    setLangState(DEFAULT_LANG);
     setAccentState(DEFAULT_ACCENT);
     await updateSelectedCategories([]);
   };

@@ -1,0 +1,90 @@
+{
+  "layout": {
+    "reference": [
+      390,
+      844
+    ],
+    "hero": [
+      390,
+      219
+    ],
+    "inset": 22,
+    "rowMinHeight": 51,
+    "icon": 21,
+    "textStart": 60,
+    "valueEnd": 340,
+    "chevronCenter": 360,
+    "sectionBaselines": [
+      250,
+      612
+    ],
+    "rowCenters": [
+      286,
+      337,
+      388,
+      439,
+      490,
+      541,
+      648,
+      702
+    ],
+    "navStart": 757
+  },
+  "hero": {
+    "light": "assets/hero/profile-light.png",
+    "dark": "assets/hero/profile-dark.png"
+  },
+  "languages": {
+    "tr": "Türkçe",
+    "en": "English",
+    "es": "Español",
+    "de": "Deutsch"
+  },
+  "rows": [
+    {
+      "id": "edit",
+      "icon": "PenLine",
+      "group": "header"
+    },
+    {
+      "id": "topics",
+      "icon": "Heart",
+      "group": "prefs"
+    },
+    {
+      "id": "lang",
+      "icon": "Globe",
+      "group": "prefs"
+    },
+    {
+      "id": "theme",
+      "icon": "SunMoon",
+      "group": "prefs"
+    },
+    {
+      "id": "size",
+      "icon": "Type",
+      "group": "prefs"
+    },
+    {
+      "id": "audio",
+      "icon": "Headphones",
+      "group": "prefs"
+    },
+    {
+      "id": "bell",
+      "icon": "Bell",
+      "group": "prefs"
+    },
+    {
+      "id": "account",
+      "icon": "ShieldCheck",
+      "group": "support"
+    },
+    {
+      "id": "help",
+      "icon": "CircleHelp",
+      "group": "support"
+    }
+  ]
+}

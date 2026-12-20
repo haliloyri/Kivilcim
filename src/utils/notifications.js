@@ -60,6 +60,18 @@ const getReminderMinute = (windowKey, isWeekend = false) => {
   return REMINDER_WINDOW_MINUTES[windowKey] ?? REMINDER_WINDOW_MINUTES.evening;
 };
 
+/**
+ * The single daily reminder time picked on the Profile tab.
+ * @returns {{hour: number, minute: number}|null} null when not set or not valid
+ */
+export const normalizeReminderTime = (time) => {
+  const hour = Number(time?.hour);
+  const minute = Number(time?.minute);
+  const valid = time != null && Number.isInteger(hour) && Number.isInteger(minute)
+    && hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59;
+  return valid ? { hour, minute } : null;
+};
+
 // Albi thumbnail pose per notification type (iOS only, see notificationImages.js).
 const NOTIFICATION_POSE = { daily: 'okuma', streak: 'dark_mode', weekly: 'hedef_tamam' };
 
@@ -218,6 +230,9 @@ export async function scheduleDailyNotifications(options = 'tr') {
   // Explicit hour preference (0-23), if the user set one — overrides the
   // window's default weekday/weekend hours. Validated inside getReminderHour.
   const reminderHour = normalized.reminderHour;
+  // Set on the Profile tab: one reminder a day at this local time, in place of
+  // the windows.
+  const reminderTime = normalizeReminderTime(normalized.reminderTime);
   const dailyStoryTarget = Number(normalized.dailyStoryTarget) || 3;
   const totalReads = Number(normalized.totalReads) || 0;
   const streak = Number(normalized.streak) || 0;
@@ -281,8 +296,15 @@ export async function scheduleDailyNotifications(options = 'tr') {
     ...(Platform.OS === 'android' ? { channelId: 'default' } : {}),
   }, kind);
 
+  if (reminderTime) {
+    await Notifications.scheduleNotificationAsync({
+      content: await notifContent(body, 'daily'),
+      trigger: { type: 'daily', hour: reminderTime.hour, minute: reminderTime.minute },
+    });
+  }
+
   // Schedule weekday (Mon–Fri) and weekend (Sat–Sun) notifications per window
-  for (const window of reminderWindows) {
+  for (const window of reminderTime ? [] : reminderWindows) {
     const weekdayHour = getReminderHour(window, reminderHour, false);
     const weekdayMinute = getReminderMinute(window, false);
     const weekendHour = getReminderHour(window, reminderHour, true);
@@ -351,6 +373,7 @@ export async function scheduleDailyNotifications(options = 'tr') {
     lang,
     reminderWindows,
     reminderWindow,
+    reminderTime,
     reminderHourWeekday: getReminderHour(reminderWindow, reminderHour, false),
     reminderHourWeekend: getReminderHour(reminderWindow, reminderHour, true),
     dailyStoryTarget,

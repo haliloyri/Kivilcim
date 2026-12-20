@@ -8,6 +8,7 @@ jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
 jest.mock('../../../utils/categoryImages', () => ({
   getCategoryImage: () => ({ source: null }),
   getCategoryTheme: () => ({ borderColor: '#445566', backgroundColor: '#EEEEEE', accent: '#112233', textColor: '#112233' }),
+  getCategoryCover: () => null,
 }));
 jest.mock('../../../context/ThemeContext', () => {
   const theme = require('../../../theme/theme');

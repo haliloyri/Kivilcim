@@ -21,7 +21,7 @@ const requirements = (stories, categories, deepInteractions, applications, activ
 });
 
 export const CAREER_NODES = Object.freeze([
-  { id: 'common_first_light', pathId: COMMON_PATH_ID, order: 1, titleKey: 'careerNode.firstLight.title', descriptionKey: 'careerNode.firstLight.description', identityKey: 'careerNode.firstLight.identity', requirements: requirements(1, 0, 0, 0, 0), unlockKey: 'careerNode.firstLight.unlock', visualKey: 'first_light' },
+  { id: 'common_first_light', pathId: COMMON_PATH_ID, order: 1, titleKey: 'careerNode.firstLight.title', descriptionKey: 'careerNode.firstLight.description', identityKey: 'careerNode.firstLight.identity', reasonKey: 'careerNode.firstLight.reason', requirements: requirements(1, 0, 0, 0, 0), unlockKey: 'careerNode.firstLight.unlock', visualKey: 'first_light' },
   { id: 'common_curious', pathId: COMMON_PATH_ID, order: 2, titleKey: 'careerNode.curious.title', descriptionKey: 'careerNode.curious.description', identityKey: 'careerNode.curious.identity', requirements: requirements(3, 2, 1, 0, 3), unlockKey: 'careerNode.curious.unlock', visualKey: 'curious' },
   { id: 'common_traveler', pathId: COMMON_PATH_ID, order: 3, titleKey: 'careerNode.traveler.title', descriptionKey: 'careerNode.traveler.description', identityKey: 'careerNode.traveler.identity', requirements: requirements(7, 3, 2, 0, 5), unlockKey: 'careerNode.traveler.unlock', visualKey: 'traveler' },
   { id: 'exploration_route_seeker', pathId: PATH_IDS.EXPLORATION, order: 1, titleKey: 'careerNode.routeSeeker.title', descriptionKey: 'careerNode.routeSeeker.description', identityKey: 'careerNode.routeSeeker.identity', requirements: requirements(12, 4, 3, 1, 8), unlockKey: 'careerNode.routeSeeker.unlock', visualKey: 'route_seeker' },

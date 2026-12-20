@@ -12,7 +12,7 @@ import { setupNotificationHandler, registerAndSavePushToken, WEEKLY_RECAP_NOTIFI
 import { ANALYTICS_EVENTS, trackEvent, initAnalytics, setAnalyticsContext } from './src/utils/analytics';
 import { initAds } from './src/utils/ads';
 import { initInstallGrace } from './src/utils/installGrace';
-import { getDeviceLang } from './src/utils/locale';
+import { DEFAULT_LANG } from './src/utils/locale';
 
 setupNotificationHandler();
 
@@ -43,12 +43,13 @@ import { ThemeProvider } from './src/context/ThemeContext';
 import { UserDataProvider, useUserData } from './src/context/UserDataContext';
 import { StoriesProvider } from './src/context/StoriesContext';
 import { CareerPathProvider } from './src/context/CareerPathContext';
+import { AchievementsProvider } from './src/features/achievements/AchievementsContext';
 import CareerPromotionModal from './src/components/career/CareerPromotionModal';
 import AgendaPageModal from './src/components/career/AgendaPageModal';
 import LearningMilestoneModal from './src/components/career/LearningMilestoneModal';
 import { appNavigationRef } from './src/navigation/AppNavigator';
 
-// Keep the native launch screen visible until the bundled fonts are ready.
+// Keep the native launch screen visible until LaunchScreen has drawn its scene.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 import { initDb, seedData } from './src/db/db';
 import { initUserDb } from './src/db/userDb';
@@ -137,10 +138,9 @@ function Main() {
   // Initialize DB and seed data on first run
   useEffect(() => {
     const startup = async () => {
-      // Device language, not 'tr': until the user picks one, ThemeContext also
-      // starts from the device locale, so a 'tr' default here mislabels the
-      // language on every first-run event (onboarding included).
-      let savedLang = getDeviceLang();
+      // Same default as ThemeContext (English): a different default here would
+      // mislabel the language on every first-run event (onboarding included).
+      let savedLang = DEFAULT_LANG;
       try {
         const stored = await AsyncStorage.getItem('lang');
         if (stored) {
@@ -247,6 +247,10 @@ function Main() {
     Inter_400Regular_Italic,
     Inter_500Medium_Italic,
     Inter_700Bold_Italic,
+    // Home "story of the day" serif (assets/fonts/lora, SIL OFL).
+    Lora_400Regular: require('./assets/fonts/lora/Lora_400Regular.ttf'),
+    Lora_400Regular_Italic: require('./assets/fonts/lora/Lora_400Regular_Italic.ttf'),
+    Lora_700Bold: require('./assets/fonts/lora/Lora_700Bold.ttf'),
   });
 
   const [fontTimeout, setFontTimeout] = useState(false);
@@ -264,13 +268,10 @@ function Main() {
     }
   }, [appReady]);
 
-  if (!appReady) {
-    return null;
-  }
-
+  // LaunchScreen needs no custom font, so it covers the font wait as well.
   return (
     <View style={{ flex: 1 }}>
-      <AppNavigator />
+      <AppNavigator fontsReady={appReady} />
     </View>
   );
 }
@@ -282,10 +283,12 @@ export default function App() {
         <UserDataProvider>
           <StoriesProvider>
             <CareerPathProvider>
-              <Main />
-              <CareerPromotionModal />
-              <AgendaPageModal />
-              <LearningMilestoneModal />
+              <AchievementsProvider>
+                <Main />
+                <CareerPromotionModal />
+                <AgendaPageModal />
+                <LearningMilestoneModal />
+              </AchievementsProvider>
             </CareerPathProvider>
           </StoriesProvider>
         </UserDataProvider>

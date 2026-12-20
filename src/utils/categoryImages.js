@@ -19,6 +19,8 @@
  * and apply custom rotations/tints to make the 6 Parent Groups unique.
  */
 
+import { CATEGORY_COVERS } from '../constants/categoryCovers';
+
 export const CAT_STYLES = {
   'Mind & Psychology': { rotate: '0deg', flip: false, tint: 'rgba(26, 41, 128, 0.08)' }, // Midnight Indigo
   'Career & Success': { rotate: '0deg', flip: false, tint: 'rgba(204, 167, 48, 0.12)' }, // Golden Grain
@@ -280,19 +282,19 @@ const DARK_IMAGE_MAP = {
   [IMG_BUSINESS]: IMG_BUSINESS_DARK,
 };
 
-// Transparent editorial emblems (same artwork as the tiles), keyed by light tile.
-const EMBLEM_MAP = {
-  [IMG_FINANCE]: require('../../assets/categories/editorial/emblems/Finance.png'),
-  [IMG_PSYCHOLOGY]: require('../../assets/categories/editorial/emblems/Psychology.png'),
-  [IMG_HISTORY]: require('../../assets/categories/editorial/emblems/History.png'),
-  [IMG_LEADERSHIP]: require('../../assets/categories/editorial/emblems/Leadership.png'),
-  [IMG_HEALTH]: require('../../assets/categories/editorial/emblems/Health.png'),
-  [IMG_SCIENCE]: require('../../assets/categories/editorial/emblems/Science.png'),
-  [IMG_PHILOSOPHY]: require('../../assets/categories/editorial/emblems/Philosophy.png'),
-  [IMG_GROWTH]: require('../../assets/categories/editorial/emblems/Growth.png'),
-  [IMG_PRODUCTIVITY]: require('../../assets/categories/editorial/emblems/Productivity.png'),
-  [IMG_COMMUNICATION]: require('../../assets/categories/editorial/emblems/Communication.png'),
-};
+// Category cover id (constants/categoryCovers.js) for each parent group, keyed by light tile.
+const COVER_ID_MAP = new Map([
+  [IMG_FINANCE, 'finance'],
+  [IMG_PSYCHOLOGY, 'psychology'],
+  [IMG_LEADERSHIP, 'leadership'],
+  [IMG_HEALTH, 'health'],
+  [IMG_GROWTH, 'growth'],
+  [IMG_SCIENCE, 'science'],
+  [IMG_PHILOSOPHY, 'philosophy'],
+  [IMG_COMMUNICATION, 'communication'],
+  [IMG_PRODUCTIVITY, 'productivity'],
+  [IMG_HISTORY, 'history'],
+]);
 
 // Category pill icons generated for home top filter row
 const PILL_ICON_ALL = require('../../assets/categories/pill_icons/All.png');
@@ -817,10 +819,16 @@ export const getCategoryImage = (catName, isDark = false) => {
   return { source, rotate: '0deg', flip: false, tint: 'transparent' };
 };
 
-/** Transparent emblem for a category (same in light and dark); source is null when unknown. */
-export const getCategoryEmblem = (catName) => ({
-  source: EMBLEM_MAP[getCategoryImage(catName, false).source] ?? null,
-});
+/** Category cover id for a category name or parent group; 'general' when unknown. */
+export const getCategoryCoverId = (catName) =>
+  COVER_ID_MAP.get(getCategoryImage(catName, false).source) || 'general';
+
+/** The single cover picture of a category (the general cover when unknown). */
+export const getCategoryCover = (catName) => CATEGORY_COVERS[getCategoryCoverId(catName)].source;
+
+/** Category label colour from the cover palette, readable on the page background. */
+export const getCategoryCoverColor = (catName, isDark = false) =>
+  CATEGORY_COVERS[getCategoryCoverId(catName)][isDark ? 'dark' : 'light'];
 
 /**
  * Banner background for the home primary card. Returns the category-tinted

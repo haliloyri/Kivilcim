@@ -14,13 +14,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { useUserData } from '../context/UserDataContext';
+import { reportConfirmedShare } from '../features/achievements/events';
 import { useStories } from '../context/StoriesContext';
 import { FEATURE_FLAGS } from '../config/featureFlags';
 import { t } from '../locales/i18n';
 import { getStoryByLang } from '../db/db';
 import { getCategoryTheme, getCategoryPillImage } from '../utils/categoryImages';
 import { getStoryCollection } from '../constants/storyCollections';
-import { HOME_PALETTE, readableTextOn } from '../theme/theme';
+import { DAILY_PALETTE, readableTextOn } from '../theme/theme';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import { ShareCardCanvas, ShareCardPreview } from '../components/ShareCardCanvas';
@@ -29,6 +30,7 @@ import { getShareLabel, getShareUrl } from '../utils/share';
 import { hasReachedReadingCompletion, isShortStoryFullyVisible, ONE_MINUTE_SUMMARY_DWELL_MS, SHORT_STORY_DWELL_MS } from '../utils/storyCompletion';
 import { getStoryAudioUrl } from '../utils/storyAudio';
 import { canStartNarration, getFreeNarrationsUsed, recordFreeNarration } from '../utils/narrationQuota';
+import { TEXT_SIZES, loadReaderPrefs } from '../utils/readerPrefs';
 import { intlLocaleFor, toUpperFor } from '../utils/locale';
 import CardReader from '../components/story/CardReader';
 import ReaderPanels from '../components/story/ReaderPanels';
@@ -48,9 +50,17 @@ const { width, height } = Dimensions.get('window');
 const StoryDetailScreen = ({ route, navigation }) => {
   const { story } = route.params;
   const { colors, typography, layout, isDark, lang, themePreference, setThemePreference } = useTheme();
-  const { isFavorite, toggleFavorite, addToHistory, isPremium, incrementShareCount, releasePendingBadge, isStorySavedForLater, toggleReadLater, isStoryCompleted, markStoryCompleted, variantUsage, setBadgePresentationBlocked, saveCareerTakeaway, isCareerTakeawaySaved, recordCareerInsight, updateStoryProgress } = useUserData();
+  const { isFavorite, toggleFavorite, addToHistory, isPremium, incrementShareCount, releasePendingBadge, isStorySavedForLater, toggleReadLater, isStoryCompleted, markStoryCompleted, variantUsage, setBadgePresentationBlocked, saveCareerTakeaway, isCareerTakeawaySaved, recordCareerInsight, updateStoryProgress, inProgressStories } = useUserData();
   const { stories } = useStories();
   const [fontSize, setFontSize] = useState(typography.sizes.body);
+  // Text size and narration speed chosen on the Profile tab.
+  const narrationRateRef = useRef(1);
+  React.useEffect(() => {
+    loadReaderPrefs().then((prefs) => {
+      setFontSize(TEXT_SIZES[prefs.textSize]);
+      narrationRateRef.current = prefs.narrationRate;
+    });
+  }, []);
   const [shareModalVisible, setShareModalVisible] = useState(false);
   const [shareTheme, setShareTheme] = useState('petrol');
   const [shareContent, setShareContent] = useState(['quote']);
@@ -93,9 +103,28 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const [oneMinuteSummaryOpen, setOneMinuteSummaryOpen] = useState(false);
   const [readerIsActive, setReaderIsActive] = useState(AppState.currentState === 'active');
   const [isTakeawaySaved, setIsTakeawaySaved] = useState(false);
+  const [storyFinished, setStoryFinished] = useState(false);
+  const isFinishingStory = useRef(false);
+  React.useEffect(() => {
+    setStoryFinished(false);
+    isFinishingStory.current = false;
+  }, [story?.story_id]);
   // Last scroll ratio reported to the Library "Kaldığın yerden" tracker.
   const lastProgressReport = React.useRef(0);
   React.useEffect(() => { lastProgressReport.current = 0; }, [story?.story_id]);
+  // Where a half-read story was left, read once per story so later progress
+  // reports do not move the reader again.
+  const savedPlace = React.useMemo(
+    () => (inProgressStories || []).find((entry) => String(entry?.id) === String(story?.story_id)) || null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [story?.story_id],
+  );
+  const placeRestored = React.useRef(false);
+  React.useEffect(() => { placeRestored.current = false; }, [story?.story_id]);
+  const readerCard = React.useRef({ chapter: null, chapters: null });
+  const handleCardChange = React.useCallback((index, total) => {
+    readerCard.current = { chapter: index + 1, chapters: total };
+  }, []);
   const [adSheet, setAdSheet] = useState(false);
   const [isAdLoading, setIsAdLoading] = useState(false);
   const [adUnavailable, setAdUnavailable] = useState(false);
@@ -236,7 +265,8 @@ const StoryDetailScreen = ({ route, navigation }) => {
         trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'story_detail_next' });
       },
       onClosed: () => {
-        if (earned) goToNextStory();
+        if (earned && navigation.isFocused()) goToNextStory();
+        earned = false;
       },
     };
     setAdSheet(false);
@@ -292,7 +322,8 @@ const StoryDetailScreen = ({ route, navigation }) => {
         trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'story_detail_card' });
       },
       onClosed: () => {
-        if (!earned) return;
+        if (!earned || !navigation.isFocused()) return;
+        earned = false;
         setCardUnlocked(true);
         setShareModalVisible(true);
       },
@@ -376,6 +407,12 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const displayTitle = localStory.title || '';
   const displayBody = localStory.body || '';
   const parsedBody = React.useMemo(() => parseStoryMarkup(displayBody), [displayBody]);
+  // A new title waits until the reader has finished the closing card.
+  const holdsCelebrations = parsedBody.format === 'p1' && !storyFinished;
+  React.useEffect(() => {
+    setBadgePresentationBlocked('story_ending', holdsCelebrations);
+    return () => setBadgePresentationBlocked('story_ending', false);
+  }, [holdsCelebrations, setBadgePresentationBlocked]);
   const storySectionHeadings = React.useMemo(() => ({
     story: t('storySectionStory', localLang),
     lessons: t('storySectionLessons', localLang),
@@ -454,14 +491,15 @@ const StoryDetailScreen = ({ route, navigation }) => {
     if (result.saved || result.reason === 'already_saved') setIsTakeawaySaved(true);
   }, [localStory, markStoryReadIfNeeded, story, saveCareerTakeaway]);
 
-  const openConversation = React.useCallback(() => {
+  // completeStory: false for the card reader, where only "Hikâyeyi tamamla" completes the story.
+  const openConversation = React.useCallback(({ completeStory = true } = {}) => {
     const activeStory = localStory || story;
     trackEvent(ANALYTICS_EVENTS.USE_IN_CONVO_OPENED, {
       storyId: activeStory?.story_id,
       source: 'story_detail_engagement',
       lang,
     });
-    if (isPremium && activeStory?.story_id && !isStoryCompleted(activeStory.story_id)) {
+    if (completeStory && isPremium && activeStory?.story_id && !isStoryCompleted(activeStory.story_id)) {
       markStoryCompleted(activeStory.story_id);
     }
     navigation.navigate('UseInConversation', { story: activeStory });
@@ -738,6 +776,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
         speechStartedAt.current = null;
       });
 
+      player.setPlaybackRate(narrationRateRef.current);
       player.play();
       startNarrationCap();
     } catch (error) {
@@ -779,6 +818,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
       });
       const wasDismissed = Share.dismissedAction && result?.action === Share.dismissedAction;
       if (!wasDismissed) {
+        reportConfirmedShare(story?.story_id);
         await incrementShareCount?.();
         trackEvent(ANALYTICS_EVENTS.STORY_SHARED, {
           source: 'story_detail_header',
@@ -1701,6 +1741,16 @@ const StoryDetailScreen = ({ route, navigation }) => {
   };
   const handleReaderContentSize = (contentWidth, contentHeight) => {
     scrollContentHeight.current = contentHeight;
+    // The scrolling reader reopens a half-read story at its saved place; the
+    // card reader does the same through its `initialCard`.
+    if (!placeRestored.current && parsedBody.format !== 'p1' && savedPlace?.progress > 0 && !isStoryCompleted(story?.story_id)) {
+      const scrollable = contentHeight - scrollViewportHeight.current;
+      if (scrollViewportHeight.current > 0 && scrollable > 0) {
+        placeRestored.current = true;
+        lastProgressReport.current = savedPlace.progress;
+        readerScrollRef.current?.scrollTo({ y: savedPlace.progress * scrollable, animated: false });
+      }
+    }
     readerContentHeight.set(contentHeight);
     evaluateShortStoryReadState();
   };
@@ -1714,7 +1764,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
         const ratio = Math.min(1, Math.max(0, contentOffset.y / scrollable));
         if (ratio >= 0.1 && ratio - lastProgressReport.current >= 0.1) {
           lastProgressReport.current = ratio;
-          updateStoryProgress(story.story_id, ratio);
+          updateStoryProgress(story.story_id, ratio, parsedBody.format === 'p1' ? readerCard.current : null);
         }
       }
       if (hasReachedReadingCompletion({
@@ -1729,10 +1779,17 @@ const StoryDetailScreen = ({ route, navigation }) => {
       }
     }
   };
+  // First press records the completion once; the button then leads home.
   const handleFinishStory = async () => {
+    if (storyFinished) {
+      navigation.navigate('MainTabs', { screen: 'HomeTab' });
+      return;
+    }
+    if (isFinishingStory.current) return;
+    isFinishingStory.current = true;
     await markStoryReadIfNeeded();
     releasePendingBadge();
-    navigation.goBack();
+    setStoryFinished(true);
   };
 
   const summaryAction = oneMinuteSummary ? (
@@ -1774,7 +1831,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
   return (
     <>
-      <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safe, parsedBody.format === 'p1' && { backgroundColor: HOME_PALETTE[isDark ? 'dark' : 'light'].background }]}>
+      <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safe, parsedBody.format === 'p1' && { backgroundColor: DAILY_PALETTE[isDark ? 'dark' : 'light'].page }]}>
         {/* ===== SHARE MODAL ===== */}
         <Modal
           animationType="slide"
@@ -1959,11 +2016,14 @@ const StoryDetailScreen = ({ route, navigation }) => {
             summaryAction={summaryAction}
             sources={sourceLinks}
             renderLessonFooter={renderLessonFooter}
-            onConversation={openConversation}
+            onConversation={() => openConversation({ completeStory: false })}
             onFinish={handleFinishStory}
+            finished={storyFinished}
             onScroll={handleReaderScroll}
             onViewportLayout={handleReaderLayout}
             onContentSizeChange={handleReaderContentSize}
+            initialCard={savedPlace?.chapter && !isStoryCompleted(story?.story_id) ? savedPlace.chapter - 1 : null}
+            onCardChange={handleCardChange}
           />
         ) : (
         <>
@@ -2239,6 +2299,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
         }}
         title={t('cardGateTitle', lang)}
         subtitle={t('cardGateSubtitle', lang)}
+        adHint={t('limitWatchAdHintCard', lang)}
         adUnavailable={cardAdUnavailable}
         isAdLoading={cardAdLoading}
         lang={lang}

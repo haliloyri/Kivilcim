@@ -1,0 +1,84 @@
+{
+  "tabs": [
+    {
+      "id": "home",
+      "lucide": "House",
+      "label": {
+        "tr": "Ana Sayfa",
+        "en": "Home",
+        "de": "Startseite",
+        "es": "Inicio"
+      }
+    },
+    {
+      "id": "library",
+      "lucide": "Library",
+      "label": {
+        "tr": "Kitaplık",
+        "en": "Library",
+        "de": "Bibliothek",
+        "es": "Biblioteca"
+      }
+    },
+    {
+      "id": "path",
+      "lucide": "Route",
+      "label": {
+        "tr": "Yolum",
+        "en": "My Path",
+        "de": "Mein Weg",
+        "es": "Mi camino"
+      }
+    },
+    {
+      "id": "profile",
+      "lucide": "UserRound",
+      "label": {
+        "tr": "Profil",
+        "en": "Profile",
+        "de": "Profil",
+        "es": "Perfil"
+      }
+    }
+  ],
+  "themes": {
+    "light": {
+      "page": "#FFF9EF",
+      "divider": "#DDD4C7",
+      "accent": "#A4431E",
+      "muted": "#625F5C"
+    },
+    "dark": {
+      "page": "#101E30",
+      "divider": "#39495A",
+      "accent": "#FFBE82",
+      "muted": "#AFBED0"
+    }
+  },
+  "layout": {
+    "unit": "logical",
+    "referenceWidth": 390,
+    "horizontalInset": 7,
+    "minBarHeight": 58,
+    "exampleBottomSafeInset": 29,
+    "iconSize": 23,
+    "labelGap": 4,
+    "topPadding": 9,
+    "bottomPadding": 6,
+    "dividerPhysicalPx": 1,
+    "minTarget": 48
+  },
+  "label": {
+    "font": "Inter",
+    "size": 11.5,
+    "lineHeight": 16,
+    "unselectedWeight": 400,
+    "selectedWeight": 700
+  },
+  "iconStroke": {
+    "viewBox": 24,
+    "default": 1.65,
+    "selected": 2.1
+  },
+  "transitionMs": 180
+}

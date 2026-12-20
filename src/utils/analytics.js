@@ -164,6 +164,20 @@ const ANALYTICS_EVENTS = {
   STORYTELLER_MODE_OPENED: 'storyteller_mode_opened',
   STORYTELLER_PRACTICE_COMPLETED: 'storyteller_practice_completed',
   SOCIAL_SHARE_PLATFORM: 'social_share_platform',
+  // One flag per story: only the "I used it" button sets it, undo clears it.
+  STORY_USED_IN_CONVERSATION: 'story_used_in_conversation',
+  STORY_CONVERSATION_USE_UNDONE: 'story_conversation_use_undone',
+  // Home story card and discovery
+  HOME_STORY_VIEWED: 'home_story_viewed',
+  HOME_STORY_STARTED: 'home_story_started',
+  HOME_STORY_RESUMED: 'home_story_resumed',
+  HOME_STORY_COMPLETED: 'home_story_completed',
+  HOME_STORY_DISCOVERY_REQUESTED: 'home_story_discovery_requested',
+  HOME_STORY_DISCOVERY_LOADED: 'home_story_discovery_loaded',
+  HOME_STORY_DISCOVERY_FAILED: 'home_story_discovery_failed',
+  HOME_STORY_PREVIOUS_SELECTED: 'home_story_previous_selected',
+  HOME_DAILY_STORY_RETURNED: 'home_daily_story_returned',
+  HOME_CONVERSATION_OPENED: 'home_conversation_opened',
   // Premium one-minute story reader
   ONE_MINUTE_SUMMARY_CTA_VIEWED: 'one_minute_summary_cta_viewed',
   ONE_MINUTE_SUMMARY_CLICKED: 'one_minute_summary_clicked',

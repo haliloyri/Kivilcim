@@ -12,6 +12,8 @@ import { ANALYTICS_EVENTS, trackEvent } from '../../utils/analytics';
 import { buildLearningSummary } from '../../utils/careerLearning';
 import { buildBooksMilestoneShare } from '../../utils/careerShare';
 import { getCategoryImage } from '../../utils/categoryImages';
+import { CATEGORY_SLOT_BY_NAME } from '../../features/achievements/metrics';
+import { sceneFor } from '../../features/achievements/visuals';
 import { nextMilestoneState, pickMilestoneCelebration } from '../../utils/learningMilestones';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import BadgeShareSheet from '../BadgeShareSheet';
@@ -20,9 +22,9 @@ import { CelebrationCard, CelebrationButton, celebrationBackdrop } from '../card
 const STORAGE_KEY = '@albor_learning_milestones_v1';
 
 /**
- * Small celebrations between titles: 5/10/25/50… books and the first idea
- * from a new category. Waits for title promotions and badge modals so two
- * RN modals are never open at once.
+ * Small celebrations between titles: 5/10/25/50… books. A new category is
+ * celebrated by the achievements badge instead. Waits for title promotions
+ * and badge modals so two RN modals are never open at once.
  */
 const LearningMilestoneModal = () => {
   const { lang } = useTheme();
@@ -100,22 +102,28 @@ const LearningMilestoneModal = () => {
 
 /** The milestone card itself; shared by the live celebration and the review from "Öğrendiklerin". */
 export const MilestoneModalView = ({ milestone, kickerKey, primaryKey, onClose, onShare }) => {
-  const { colors, isDark, lang } = useTheme();
+  const { isDark, lang } = useTheme();
   if (!milestone) return null;
   const isBooks = milestone.type === 'books';
   const categoryArt = isBooks ? null : getCategoryImage(milestone.categoryRaw || milestone.category, isDark).source;
+  // Books milestones use the reading scene; a new category its own scene, else the discovery one.
+  const scene = isBooks
+    ? sceneFor('reading')
+    : sceneFor(CATEGORY_SLOT_BY_NAME[milestone.categoryRaw] || CATEGORY_SLOT_BY_NAME[milestone.category]) || sceneFor('discovery');
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose} accessibilityViewIsModal>
-      <View style={celebrationBackdrop(isDark)}>
+      <View style={celebrationBackdrop()}>
         <CelebrationCard
           onClose={onClose}
           closeLabel={t('career.close', lang)}
+          scene={scene}
+          pose={isBooks ? 'raise' : 'hold'}
           emblem={categoryArt ? (
             <Image accessible={false} source={categoryArt} resizeMode="cover" style={styles.emblemImage} />
           ) : (
-            <View accessible={false} style={[styles.emblemDisc, { backgroundColor: colors.heroSurface }]}>
-              <Ionicons name={isBooks ? 'library-outline' : 'compass-outline'} size={46} color={colors.dawn} />
+            <View accessible={false} style={styles.emblemDisc}>
+              <Ionicons name={isBooks ? 'library-outline' : 'compass-outline'} size={30} color="#FFF9EF" />
             </View>
           )}
           kicker={t(kickerKey, lang)}
@@ -143,8 +151,8 @@ export const MilestoneReviewModal = ({ milestone, onClose, onShare }) => (
 );
 
 const styles = StyleSheet.create({
-  emblemImage: { width: '100%', height: '100%', borderRadius: 55 },
-  emblemDisc: { flex: 1, alignSelf: 'stretch', borderRadius: 55, alignItems: 'center', justifyContent: 'center' },
+  emblemImage: { width: '100%', height: '100%' },
+  emblemDisc: { flex: 1, alignSelf: 'stretch', backgroundColor: '#172B44', borderWidth: 3, borderColor: '#C9893F', borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });
 
 export default LearningMilestoneModal;

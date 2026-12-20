@@ -15,10 +15,10 @@ describe('learning milestones', () => {
     const { newIds } = nextMilestoneState(stored, s);
     expect(newIds).toEqual(['books_10', 'cat_philosophy']);
     expect(pickMilestoneCelebration(newIds, s)).toMatchObject({ type: 'books', count: 10 });
-    expect(pickMilestoneCelebration(['cat_philosophy'], s)).toMatchObject({ type: 'category', category: 'Philosophy' });
+    expect(pickMilestoneCelebration(['cat_philosophy'], s)).toBeNull();
   });
 
-  it('never celebrates the very first category', () => {
+  it('never celebrates a category; the achievement badge does', () => {
     expect(pickMilestoneCelebration(['cat_psychology'], summary(1, 1, ['Psychology']))).toBeNull();
     expect(getReachedMilestoneIds(null)).toEqual([]);
   });

@@ -13,18 +13,35 @@
         <scene sceneID="EXPO-SCENE-1">
             <objects>
                 <viewController storyboardIdentifier="SplashScreenViewController" id="EXPO-VIEWCONTROLLER-1" sceneMemberID="viewController">
-                    <view key="view" userInteractionEnabled="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="EXPO-ContainerView" userLabel="ContainerView">
+                    <view key="view" userInteractionEnabled="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" clipsSubviews="YES" id="EXPO-ContainerView" userLabel="ContainerView">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <imageView id="EXPO-SplashScreen" userLabel="SplashScreenLogo" image="SplashScreenLogo" contentMode="scaleAspectFit" clipsSubviews="true" userInteractionEnabled="false" translatesAutoresizingMaskIntoConstraints="false">
-                                <rect key="frame" x="96.5" y="326" width="200" height="200"/>
+                            <!-- Same layout as src/screens/LaunchScreen.js: scene covers the screen, anchored to the bottom. -->
+                            <imageView id="ALBOR-SplashScene" userLabel="SplashScreenScene" image="SplashScreenScene" contentMode="scaleAspectFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO">
+                                <rect key="frame" x="0.0" y="1.5" width="393" height="850.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="ALBOR-SplashScene" secondAttribute="height" multiplier="596:1290" id="ALBOR-scene-aspect"/>
+                                </constraints>
+                            </imageView>
+                            <!-- Logo: 146/390 of the width, centred at 38.96% of the height. -->
+                            <imageView id="EXPO-SplashScreen" userLabel="SplashScreenLogo" image="SplashScreenLogo" contentMode="scaleAspectFit" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO">
+                                <rect key="frame" x="123.0" y="265.5" width="147" height="132.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="EXPO-SplashScreen" secondAttribute="height" multiplier="438:395" id="ALBOR-logo-aspect"/>
+                                </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Rmq-lb-GrQ"/>
                         <constraints>
+                            <constraint firstItem="ALBOR-SplashScene" firstAttribute="bottom" secondItem="EXPO-ContainerView" secondAttribute="bottom" id="ALBOR-scene-bottom"/>
+                            <constraint firstItem="ALBOR-SplashScene" firstAttribute="centerX" secondItem="EXPO-ContainerView" secondAttribute="centerX" id="ALBOR-scene-centerx"/>
+                            <constraint firstItem="ALBOR-SplashScene" firstAttribute="width" relation="greaterThanOrEqual" secondItem="EXPO-ContainerView" secondAttribute="width" id="ALBOR-scene-minw"/>
+                            <constraint firstItem="ALBOR-SplashScene" firstAttribute="height" relation="greaterThanOrEqual" secondItem="EXPO-ContainerView" secondAttribute="height" id="ALBOR-scene-minh"/>
+                            <constraint firstItem="ALBOR-SplashScene" firstAttribute="width" secondItem="EXPO-ContainerView" secondAttribute="width" priority="750" id="ALBOR-scene-fitw"/>
                             <constraint firstItem="EXPO-SplashScreen" firstAttribute="centerX" secondItem="EXPO-ContainerView" secondAttribute="centerX" id="cad2ab56f97c5429bf29decf850647a4216861d4"/>
-                            <constraint firstItem="EXPO-SplashScreen" firstAttribute="centerY" secondItem="EXPO-ContainerView" secondAttribute="centerY" id="1a145271b085b6ce89b1405a310f5b1bb7656595"/>
+                            <constraint firstItem="EXPO-SplashScreen" firstAttribute="centerY" secondItem="EXPO-ContainerView" secondAttribute="centerY" multiplier="0.7792" id="1a145271b085b6ce89b1405a310f5b1bb7656595"/>
+                            <constraint firstItem="EXPO-SplashScreen" firstAttribute="width" secondItem="EXPO-ContainerView" secondAttribute="width" multiplier="146:390" id="ALBOR-logo-width"/>
                         </constraints>
                         <color key="backgroundColor" name="SplashScreenBackground"/>
                     </view>
@@ -35,12 +52,13 @@
         </scene>
     </scenes>
     <resources>
-        <image name="SplashScreenLogo" width="200" height="200"/>
+        <image name="SplashScreenLogo" width="146" height="131.66667175292969"/>
+        <image name="SplashScreenScene" width="298" height="645"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <namedColor name="SplashScreenBackground">
-            <color alpha="1.000" blue="0.298039215686275" green="0.184313725490196" red="0.113725490196078" customColorSpace="sRGB" colorSpace="custom"/>
+            <color alpha="1.000" blue="0.937254901960784" green="0.976470588235294" red="1.000000000000000" customColorSpace="sRGB" colorSpace="custom"/>
         </namedColor>
     </resources>
 </document>

@@ -81,7 +81,7 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
 
   const stackRotate = isCompact ? `${Math.max(-6, Math.min(6, (stackIndex - 1) * 1.8))}deg` : '0deg';
   const stackTranslateY = isCompact ? Math.max(0, stackIndex) * 3 : 0;
-  const storyImage = getStoryImage(story.story_id, isHero ? 2 : 1);
+  const storyImage = getStoryImage(story.story_id, isHero ? 2 : 1, story.parent_cat_raw || story.parent_cat || story.cat);
   const catImg = storyImage
     ? { source: storyImage, rotate: '0deg', flip: false, tint: 'transparent' }
     : getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);

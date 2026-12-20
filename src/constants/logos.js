@@ -5,6 +5,11 @@
 export const LOGO_LIGHT = require('../../assets/logo/albor_logo.png');
 export const LOGO_DARK = require('../../assets/logo/albor_logo_dark.png');
 
+// Full horizontal lockup (mark + wordmark) for the home screen: navy wordmark
+// on light, cream wordmark on dark.
+export const LOGO_HORIZONTAL = require('../../assets/logo/AlborYatayMarkaLogosu.png');
+export const LOGO_HORIZONTAL_DARK = require('../../assets/logo/AlborYatayMarkaLogosuDark.png');
+
 // Mark used on generated share cards.
 export const SHARE_CARD_ICON = require('../../assets/logo/share_card_icon.png');
 

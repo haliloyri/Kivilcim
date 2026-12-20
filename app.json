@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#1D4A47",
-    "icon": "./assets/logo/albor_app_icon.png",
+    "icon": "./assets/logo/albor_app_icon_bookmark.png",
     "locales": {
       "en": "./ios-locales/en.json",
       "es": "./ios-locales/es.json",
@@ -62,8 +62,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo/albor_app_icon.png",
-        "backgroundColor": "#131311"
+        "foregroundImage": "./assets/logo/albor_app_icon_bookmark_foreground.png",
+        "backgroundColor": "#FFF9EF"
       },
       "package": "com.albor.app"
     },
@@ -158,10 +158,14 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/logo/splash/albor-splash-book.png",
-          "backgroundColor": "#1D4A47",
-          "imageWidth": 200,
-          "resizeMode": "contain"
+          "image": "./assets/logo/splash/albor-splash-bookmark.png",
+          "backgroundColor": "#FFF9EF",
+          "imageWidth": 60,
+          "resizeMode": "contain",
+          "dark": {
+            "image": "./assets/logo/splash/albor-splash-bookmark.png",
+            "backgroundColor": "#101E30"
+          }
         }
       ],
       "expo-tracking-transparency",

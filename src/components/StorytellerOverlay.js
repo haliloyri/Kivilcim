@@ -183,7 +183,7 @@ const StorytellerOverlay = ({
 
             {/* 30s Timer */}
             <View style={styles.timerSection}>
-              <Albi pose={timerDone ? 'hedef_tamam' : 'dinleme'} size={88} disc={isDark} style={{ marginBottom: 14 }} />
+              <Albi pose={timerDone ? 'tamamlama' : 'dinleme'} size={88} style={{ marginBottom: 14 }} />
               <Text style={styles.timerLabel}>{t('mv_storyteller_practice_30s', lang)}</Text>
               <Animated.View style={[styles.timerCircle, { transform: [{ scale: pulseAnim }] },
                 timerDone && { borderColor: colors.primary },

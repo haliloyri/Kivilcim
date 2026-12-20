@@ -1,46 +1,36 @@
 jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ isDark: false }) }));
-jest.mock('../../../utils/categoryImages', () => ({
-  getCategoryEmblem: jest.fn(() => ({ source: 17 })),
-}));
 
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import StoryCover from '../StoryCover';
-import { getCategoryEmblem } from '../../../utils/categoryImages';
+import { CATEGORY_COVERS } from '../../../constants/categoryCovers';
 
 let tree;
 afterEach(() => {
   if (tree) act(() => tree.unmount());
   tree = null;
-  getCategoryEmblem.mockReturnValue({ source: 17 });
 });
 
 const mount = (props = {}) => {
   act(() => {
     tree = TestRenderer.create(
-      <StoryCover story={{ story_id: '10', parent_cat: 'Growth' }} width={180} height={90} {...props} />
+      <StoryCover story={{ story_id: '10', parent_cat: 'Psikoloji' }} width={180} height={90} {...props} />
     );
   });
 };
-const coverStyle = () => StyleSheet.flatten(tree.root.findAllByType(View)[0].props.style);
+const image = () => tree.root.findAllByType(Image)[0];
+const fail = () => act(() => image().props.onError());
 
 describe('StoryCover', () => {
-  it('keeps the same scene for a story and varies it between stories', () => {
+  it('shows the category cover for a story without its own image', () => {
     mount();
-    const first = coverStyle().backgroundColor;
-    act(() => tree.unmount());
-    mount();
-    expect(coverStyle().backgroundColor).toBe(first);
-    act(() => tree.unmount());
-    mount({ story: { story_id: '11', parent_cat: 'Growth' } });
-    expect(coverStyle().backgroundColor).not.toBe(first);
+    expect(image().props.source).toBe(CATEGORY_COVERS.psychology.source);
   });
 
-  it('renders without artwork when there is no drawing', () => {
-    getCategoryEmblem.mockReturnValue({ source: null });
-    mount({ story: {} });
-    expect(tree.root.findAllByType(Image)).toHaveLength(0);
+  it('shows the general cover when the category is unknown', () => {
+    mount({ story: { story_id: '10', parent_cat: 'Bilinmeyen' } });
+    expect(image().props.source).toBe(CATEGORY_COVERS.general.source);
   });
 
   it.each([
@@ -50,8 +40,29 @@ describe('StoryCover', () => {
     [undefined, 150, '1456-16x9.webp'],
   ])('shows the story image cropped for a %s x %s box', (width, height, file) => {
     mount({ story: { story_id: '1456', parent_cat: 'Growth' }, width, height });
-    const images = tree.root.findAllByType(Image);
-    expect(images).toHaveLength(1);
-    expect(images[0].props.source.uri).toContain(file);
+    expect(image().props.source.uri).toContain(file);
+  });
+
+  it('moves to the category cover, then the general cover, then the plain surface on errors', () => {
+    mount({ story: { story_id: '1456', parent_cat: 'Psikoloji' } });
+    expect(image().props.source.uri).toContain('1456');
+    fail();
+    expect(image().props.source).toBe(CATEGORY_COVERS.psychology.source);
+    fail();
+    expect(image().props.source).toBe(CATEGORY_COVERS.general.source);
+    fail();
+    expect(tree.root.findAllByType(Image)).toHaveLength(0);
+  });
+
+  it('starts again from the first source for a new story and ignores a late error from the old one', () => {
+    mount({ story: { story_id: '1456', parent_cat: 'Psikoloji' } });
+    const staleError = image().props.onError;
+    fail();
+    act(() => tree.update(
+      <StoryCover story={{ story_id: '1463', parent_cat: 'Psikoloji' }} width={180} height={90} />
+    ));
+    expect(image().props.source.uri).toContain('1463');
+    act(() => staleError());
+    expect(image().props.source.uri).toContain('1463');
   });
 });

@@ -33,9 +33,9 @@ export const listReachedMilestones = (summary) => {
 
 /**
  * Decides which of the newly reached milestones deserves a celebration.
- * The biggest new book milestone wins; otherwise the first new category.
- * A reader's very first category is never celebrated here because the
- * "İlk Işık" title promotion already marks that moment.
+ * Only book milestones are celebrated here, the biggest new one winning.
+ * A new category is celebrated by the achievements badge (`<slot>_1`), so it
+ * stays on the "Öğrendiklerin" shelf without a second window.
  */
 export const pickMilestoneCelebration = (newIds = [], summary) => {
   if (!newIds.length || !summary) return null;
@@ -44,10 +44,7 @@ export const pickMilestoneCelebration = (newIds = [], summary) => {
     .map((id) => Number(id.slice(6)))
     .filter(Number.isFinite)
     .sort((a, b) => b - a);
-  if (bookTargets.length) return { id: `books_${bookTargets[0]}`, type: 'books', count: bookTargets[0] };
-  if ((summary.ideas || 0) <= 1) return null;
-  const newCategory = (summary.allCategories || []).find((category) => newIds.includes(categoryKey(category)));
-  return newCategory ? { id: categoryKey(newCategory), type: 'category', category: displayCategoryName(newCategory), categoryRaw: newCategory.rawName } : null;
+  return bookTargets.length ? { id: `books_${bookTargets[0]}`, type: 'books', count: bookTargets[0] } : null;
 };
 
 /**

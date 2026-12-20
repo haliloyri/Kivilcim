@@ -10,8 +10,10 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 }));
 jest.mock('../../utils/categoryImages', () => ({
   getCategoryPillImage: () => ({ source: 17 }),
-  getCategoryEmblem: () => ({ source: 17 }),
+  getCategoryCoverId: () => 'general',
+  getCategoryCoverColor: () => '#A4431E',
   getCategoryImage: () => ({ source: 18 }),
+  getCategoryCover: () => null,
 }));
 jest.mock('../../components/cards/NativeAdCard', () => {
   const mockReact = require('react');

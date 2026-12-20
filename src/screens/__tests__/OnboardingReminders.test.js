@@ -1,6 +1,7 @@
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 jest.mock('expo-haptics', () => ({ selectionAsync: jest.fn().mockResolvedValue() }));
-jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Ionicons' }));
+jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
+jest.mock('../../components/home/HomeDaily', () => ({ getDailyArt: () => 1 }));
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: 'SafeAreaView',
   useSafeAreaInsets: () => ({ top: 0, bottom: 0 }),
@@ -8,18 +9,18 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('../../hooks/useReducedMotion', () => () => true);
 jest.mock('../../context/ThemeContext', () => ({
   useTheme: () => ({
-    colors: { primary: '#142A4A', background: '#FFF', text: '#222' },
+    isDark: false,
     lang: 'tr',
+    setLang: jest.fn(),
     setSelectedCategories: jest.fn().mockResolvedValue(),
   }),
 }));
 jest.mock('../../context/StoriesContext', () => ({
   useStories: () => ({
-    stories: [], categories: [], storiesLoading: false,
-    parentCategories: [{ id: 1, name: 'Bilim' }, { id: 2, name: 'Tarih' }],
+    storiesLoading: false, contentLang: 'tr',
+    parentCategories: [{ id: 1, name: 'Bilim', raw_name: 'Science' }, { id: 2, name: 'Tarih', raw_name: 'History' }],
   }),
 }));
-jest.mock('../../utils/categoryImages', () => ({ getCategoryImage: () => ({ source: null }) }));
 jest.mock('../../utils/analytics', () => ({
   ANALYTICS_EVENTS: {}, trackEvent: jest.fn(), setAnalyticsContext: jest.fn(),
 }));
@@ -48,13 +49,12 @@ jest.mock('expo-notifications', () => ({
 }));
 
 import React from 'react';
-import { Text, TouchableOpacity } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { UserDataProvider, useUserData } from '../../context/UserDataContext';
 import { translations } from '../../locales/i18n';
-import OnboardingScreen from '../OnboardingScreen';
+import OnboardingScreen, { ONBOARDING_SAMPLE_KEY } from '../OnboardingScreen';
 
 let tree;
 let userData;
@@ -66,18 +66,16 @@ const App = () => (
   </UserDataProvider>
 );
 const press = async (button) => { await act(async () => { await button.props.onPress(); }); };
-const primary = () => tree.root.findAllByType(TouchableOpacity).find(
-  (node) => node.props.accessibilityRole === 'button' && node.props.accessibilityState,
-);
-const checkbox = (label) => tree.root.findAllByType(TouchableOpacity).find(
-  (node) => node.props.accessibilityRole === 'checkbox' && node.props.accessibilityLabel.startsWith(label),
-);
+const button = (testID) => tree.root.findAll((node) => node.props.testID === testID && node.props.accessibilityRole === 'button')[0];
+const checkbox = (label) => tree.root.findAll(
+  (node) => node.props.accessibilityRole === 'checkbox' && node.props.accessibilityLabel === label && node.props.onPress,
+)[0];
 const mount = async () => { await act(async () => { tree = TestRenderer.create(<App />); }); };
-const goToPlan = async () => {
-  await press(primary());
-  await press(checkbox('Bilim'));
-  await press(checkbox('Tarih'));
-  await press(primary());
+const expectNoReminderPrompt = () => {
+  expect(userData.preferences).toMatchObject({ remindersEnabled: false, reminderWindows: [] });
+  expect(Notifications.getPermissionsAsync).not.toHaveBeenCalled();
+  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+  expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
 };
 
 beforeEach(async () => {
@@ -87,47 +85,47 @@ beforeEach(async () => {
 }, 15000);
 afterEach(async () => { await act(async () => { tree.unmount(); }); });
 
-it('completes with no reminders or permission prompt and preserves opt-out after reload', async () => {
-  await goToPlan();
-  await press(checkbox('Akşam'));
-  expect(checkbox('Akşam').props.accessibilityState.checked).toBe(false);
-  expect(tree.root.findAllByType(Text).map((node) => node.props.children))
-    .toContain('Hatırlatma gönderilmeyecek.');
-  expect(primary().props.accessibilityState.disabled).toBe(false);
-
-  await press(primary());
+it('goes straight home without topics, reminders or a permission prompt', async () => {
+  await press(button('onboarding-skip'));
   expect(userData.isOnboarded).toBe(true);
-  expect(userData.preferences).toMatchObject({
-    categories: [1, 2], time: { minutes: 9, dailyStoryTarget: 3 },
-    remindersEnabled: false, reminderWindows: [],
-  });
-  const writes = AsyncStorage.setItem.mock.calls
-    .filter(([key]) => key === '@albor_preferences')
-    .map(([, value]) => JSON.parse(value));
-  expect(writes.length).toBeGreaterThan(0);
-  expect(writes.every((prefs) => prefs.remindersEnabled === false)).toBe(true);
-  expect(Notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+  expect(userData.preferences.categories).toEqual([]);
+  expectNoReminderPrompt();
+  expect(JSON.parse(await AsyncStorage.getItem(ONBOARDING_SAMPLE_KEY))).toMatchObject({ storyId: '1321' });
 
   await act(async () => { tree.unmount(); });
   await mount();
-  expect(userData.preferences).toMatchObject({ remindersEnabled: false, reminderWindows: [] });
-  expect(Notifications.getPermissionsAsync).not.toHaveBeenCalled();
-  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
-  expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  expectNoReminderPrompt();
 });
 
-it('lets a reader reselect a window and keeps their plan when permission is denied', async () => {
-  await goToPlan();
-  await press(checkbox('Akşam'));
-  await press(checkbox('Sabah'));
-  expect(checkbox('Sabah').props.accessibilityState.checked).toBe(true);
-  await press(primary());
-  expect(Notifications.requestPermissionsAsync).toHaveBeenCalled();
-  expect(userData.preferences).toMatchObject({
-    categories: [1, 2], time: { minutes: 9 }, remindersEnabled: true,
-    reminderWindows: ['morning'], reminderHour: 8,
-  });
+it('continues from the topic page with nothing selected', async () => {
+  await press(button('onboarding-choose'));
+  expect(button('onboarding-save').props.accessibilityLabel).toBe('Seçmeden devam et');
+  await press(button('onboarding-save'));
   expect(userData.isOnboarded).toBe(true);
+  expect(userData.preferences.categories).toEqual([]);
+  expectNoReminderPrompt();
+});
+
+it('saves a single topic and lets the reader undo a choice', async () => {
+  await press(button('onboarding-choose'));
+  await press(checkbox('Bilim'));
+  await press(checkbox('Tarih'));
+  await press(checkbox('Tarih'));
+  expect(checkbox('Bilim').props.accessibilityState.checked).toBe(true);
+  expect(checkbox('Tarih').props.accessibilityState.checked).toBe(false);
+  expect(button('onboarding-save').props.accessibilityLabel).toBe('Seçimlerimi kaydet');
+  await press(button('onboarding-save'));
+  expect(userData.isOnboarded).toBe(true);
+  expect(userData.preferences.categories).toEqual([1]);
+  expectNoReminderPrompt();
+});
+
+it('keeps the choices when the reader steps back to the first page', async () => {
+  await press(button('onboarding-choose'));
+  await press(checkbox('Bilim'));
+  await press(button('onboarding-back'));
+  await press(button('onboarding-choose'));
+  expect(checkbox('Bilim').props.accessibilityState.checked).toBe(true);
 });
 
 it('keeps the legacy default when onboarding has no explicit reminder answer', async () => {

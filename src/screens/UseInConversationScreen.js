@@ -1,143 +1,67 @@
 /**
- * UseInConversationScreen  (v3 — context-first layout)
+ * UseInConversationScreen  (v4 — Albor "Sohbette kullan" design kit)
  *
- * "Use in Conversation" screen. Flow follows SOHBETTE_KULLAN_ENTEGRASYON_PLANI:
- *   1. "Where will you tell it?" — context chips (meeting / 1-on-1 / family /
- *      social / self). Preselected when the screen is opened from a story's
- *      [[use]] card; picking one suggests the best-fitting length.
- *   2. Length — 3-way segmented control (One line / 30 sec / As a question)
- *      with a one-line "when to use it" hint.
- *   3. One large preview card: the text, its key contrast ("In short"),
- *      estimated speaking time, and an inline copy button.
- *   4. One-row bottom dock: "Practice" (primary) + "I used it" (toggle).
+ * One stack screen with three views (design: codex/Sohbet, light + dark):
+ *   home      – story hero, "Where will you use it?" segmented tabs built from
+ *               the story's [[use]] cards, the situation, the line to say with
+ *               its estimated speaking time and Copy, a link to the 30-second
+ *               retelling, and a dock: Practice (premium) + I used it.
+ *   short     – the 30-second retelling with Copy and a practice button.
+ *   rehearse  – voice practice: ready → recording → review (listen / retry).
+ *               The recording is temporary: it stays on the device, is deleted
+ *               on retry and when the view closes, and is never uploaded.
  *
- * Sharing (Instagram card / other apps / copy) lives in a bottom sheet opened
- * from the app bar's share icon, so it no longer eats the bottom of the screen.
+ * "I used it" stores one flag per user and story; tapping again does not add
+ * another record, and Undo in the confirmation sheet removes it.
  *
- * Premium gates: Storyteller Mode + Instagram visual card.
  * Receives: route.params.story (same shape as StoryDetailScreen),
  *           route.params.initialContext, route.params.entrySource
  */
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
   View,
   Text,
   ScrollView,
-  TouchableOpacity,
+  Pressable,
   StyleSheet,
   StatusBar,
   Share,
   Animated,
   Modal,
-  Pressable,
+  Image,
+  Alert,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import {
+  useAudioRecorder,
+  useAudioRecorderState,
+  RecordingPresets,
+  AudioModule,
+  setAudioModeAsync,
+  createAudioPlayer,
+} from 'expo-audio';
+import { File } from 'expo-file-system';
+import * as Haptics from 'expo-haptics';
 import { useTheme } from '../context/ThemeContext';
 import { useUserData } from '../context/UserDataContext';
+import { holdAchievements, reportConfirmedShare } from '../features/achievements/events';
+import { DAILY_PALETTE } from '../theme/theme';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
-import StorytellerOverlay from '../components/StorytellerOverlay';
-import VoiceRecorderSheet, { useStoryVoiceRecorder } from '../components/story/VoiceRecorderSheet';
-import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
-import ShareCardModal from '../components/ShareCardModal';
+import Albi from '../components/Albi';
+import VoiceRecorderSheet, { useStoryVoiceRecorder, MAX_DURATION_MS } from '../components/story/VoiceRecorderSheet';
+import { getDailyArt } from '../components/home/HomeDaily';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
-import { shouldShowAd, rewardedGate, loadRewarded, showRewarded } from '../utils/ads';
 import { getCategoryTheme } from '../utils/categoryImages';
 import { extractShareParts, getNarrativeText, parseStoryMarkup } from '../utils/storyMarkup';
 
-// ─── helpers ────────────────────────────────────────────────────────────────
+// ─── content helpers ────────────────────────────────────────────────────────
 
-/** Marker extraction and clean body text come from the shared story markup module. */
-const extractMarker = (body, marker) => {
-  const parts = extractShareParts(body);
-  if (marker === '##') return parts.quote;
-  if (marker === '$$') return parts.lesson;
-  if (marker === '&&') return parts.reflection;
-  return '';
-};
-
-const cleanBodyText = (body) => getNarrativeText(body);
-
-const normalizeHashtag = (value = '') =>
-  value
-    .toString()
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^\p{L}\p{N}]/gu, '');
-
-const buildVariantShareMessage = ({ story, variant, lang, categoryLabel }) => {
-  const body = (variant?.body || '').trim();
-  const storyTitle = (story?.title || '').trim();
-
-  const hookByLang = {
-    tr: {
-      PUNCHLINE: 'Bugünün en vurucu çıkarımı:',
-      QUESTION: 'Bugün kendine sor:',
-      THIRTY_SEC: '30 saniyede anlatım:',
-      fallback: 'Bu hikayeyi sevdim:',
-      engage: 'Sence bunun en kritik noktası ne?',
-      tags: '#Albor #Farkındalık #KişiselGelişim #KitapNotları',
-    },
-    en: {
-      PUNCHLINE: 'Today\'s sharpest takeaway:',
-      QUESTION: 'Ask yourself this today:',
-      THIRTY_SEC: 'This in 30 seconds:',
-      fallback: 'This story stayed with me:',
-      engage: 'What part resonates with you most?',
-      tags: '#Albor #Mindset #Growth #BookNotes',
-    },
-    es: {
-      PUNCHLINE: 'La idea mas potente de hoy:',
-      QUESTION: 'Preguntate esto hoy:',
-      THIRTY_SEC: 'Esto en 30 segundos:',
-      fallback: 'Esta historia me impacto:',
-      engage: 'Que parte te resuena mas?',
-      tags: '#Albor #Mentalidad #Crecimiento #NotasDeLibros',
-    },
-    de: {
-      PUNCHLINE: 'Die kraftigste Erkenntnis heute:',
-      QUESTION: 'Stell dir heute diese Frage:',
-      THIRTY_SEC: 'In 30 Sekunden:',
-      fallback: 'Diese Geschichte bleibt haengen:',
-      engage: 'Welcher Teil spricht dich am meisten an?',
-      tags: '#Albor #Mindset #Weiterentwicklung #BuchImpulse',
-    },
-  };
-
-  const copy = hookByLang[lang] || hookByLang.tr;
-  const hook = copy[variant?.type] || copy.fallback;
-  const categoryTag = normalizeHashtag(categoryLabel || story?.parent_cat || story?.cat || '');
-  const hashtags = categoryTag ? `#${categoryTag} ${copy.tags}` : copy.tags;
-
-  return `${hook}\n\n${body || storyTitle}\n\n${copy.engage}\n\n${hashtags}`;
-};
-
-/** Truncate a string to maxLen, breaking at word boundary */
-const truncate = (str, maxLen) => {
-  if (!str || str.length <= maxLen) return str;
-  const cut = str.lastIndexOf(' ', maxLen);
-  return str.substring(0, cut > 0 ? cut : maxLen) + '…';
-};
-
-/** Build the native-share text (safe length for most platforms) */
-const buildNativeShareText = ({ story, variant, lang, categoryLabel }) => {
-  const base = buildVariantShareMessage({ story, variant, lang, categoryLabel });
-  return truncate(base, 280);
-};
-
-/** Map variant type → share preset name used by the share-card modal */
-const mapVariantToPreset = (variant) => {
-  switch (variant?.type) {
-    case 'PUNCHLINE':  return 'quote';
-    case 'THIRTY_SEC': return 'lesson';
-    case 'QUESTION':   return 'reflection';
-    default:           return 'quote';
-  }
-};
-
-const getUsageVariantKey = (storyId, variantId) => `${String(storyId)}:${String(variantId)}`;
+const HERO_RATIO = 390 / 139;
+const LONG_TITLE = 26;
 
 /** Average conversational pace ≈ 140 words/min → ~2.3 words/sec. */
 const estimateSpeakSeconds = (text = '') => {
@@ -145,95 +69,254 @@ const estimateSpeakSeconds = (text = '') => {
   return Math.max(2, Math.round(words / 2.3));
 };
 
-/**
- * Three lengths, one axis ("how do you open it?"). The old 4th format
- * (key contrast) is no longer a separate choice — it is shown as the
- * "In short" line under the preview.
- */
-const buildMicroVariants = (story, lang) => {
-  const body = story.body || '';
-  const quote       = extractMarker(body, '##');
-  const lesson      = extractMarker(body, '$$');
-  const punchline   = (story.conversation_punchline || '').trim();
-  const thirtySec   = (story.conversation_thirty_sec || story.thirty_sec || '').trim();
-  const clean       = cleanBodyText(body);
-
-  const candidates = [
-    {
-      id: 'punchline',
-      type: 'PUNCHLINE',
-      title: t('mv_len_punchline', lang),
-      hint: t('mv_hint_punchline', lang),
-      body: punchline || lesson || quote,
-    },
-    {
-      id: 'thirty_sec',
-      type: 'THIRTY_SEC',
-      title: t('mv_len_thirty', lang),
-      hint: t('mv_hint_thirty', lang),
-      body: thirtySec || (clean.length > 320 ? clean.substring(0, 320).trimEnd() + '…' : clean),
-    },
-  ];
-
-  return candidates.filter(v => v.body.length > 0);
-};
-
-/** Context chips, same slugs as the story's [[use]] cards. Fallback for stories without cards. */
-const CONTEXTS = ['meeting', 'oneonone', 'family', 'social', 'self'];
+const CONTEXT_ICONS = { meeting: 'people-outline', oneonone: 'person-outline', family: 'home-outline', social: 'cafe-outline' };
 
 /**
- * The story's [[use]] cards as ready-to-say variants, keyed by context.
- * 'self' cards are personal commitments, not things to tell someone, so they
- * stay on the reading page.
+ * The story's [[use]] cards, one per context. 'self' cards are personal
+ * commitments, not things to tell someone, so they stay on the reading page.
+ * Stories without cards get a single context-free line.
  */
-const buildUseCardVariants = (story, lang) => {
-  const out = {};
+const buildLines = (story) => {
+  const seen = new Set();
+  const cards = [];
   parseStoryMarkup(story?.body || '').segments.forEach((seg) => {
     if (seg.type !== 'usecase' || !seg.line || !seg.context || seg.context === 'self') return;
-    if (out[seg.context]) return;
-    out[seg.context] = {
-      id: `use_${seg.context}`,
-      type: 'PUNCHLINE',
-      body: seg.line,
-      situation: seg.label || '',
-      context: seg.context,
-    };
+    if (seen.has(seg.context)) return;
+    seen.add(seg.context);
+    cards.push({ id: `use_${seg.context}`, type: 'PUNCHLINE', context: seg.context, situation: seg.label || '', body: seg.line });
   });
-  return out;
+  if (cards.length) return cards;
+  const parts = extractShareParts(story?.body || '');
+  const body = (story?.conversation_punchline || '').trim() || parts.lesson || parts.quote;
+  return body ? [{ id: 'punchline', type: 'PUNCHLINE', context: null, situation: '', body }] : [];
 };
 
-/** Context → the length that fits it best (suggested when a chip is picked). */
-const CONTEXT_TO_VARIANT = {
-  meeting: 'thirty_sec',
-  oneonone: 'question',
-  family: 'punchline',
-  social: 'thirty_sec',
-  self: 'question',
+const buildShortText = (story) => {
+  const own = (story?.conversation_thirty_sec || story?.thirty_sec || '').trim();
+  if (own) return own;
+  const clean = getNarrativeText(story?.body || '');
+  return clean.length > 320 ? `${clean.substring(0, 320).trimEnd()}…` : clean;
 };
 
-/** Context slug → its display label. 'self' has no Storyteller practice context, so it uses its own key. */
-const contextLabel = (context, lang) =>
-  context === 'self' ? t('convoContextSelf', lang) : t(`mv_storyteller_context_${context}`, lang);
+const contextLabel = (context, lang) => t(`mv_storyteller_context_${context}`, lang);
+
+const formatClock = (ms) => {
+  const total = Math.floor((ms || 0) / 1000);
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+};
+
+const WAVE = Array.from({ length: 42 }, (_, i) => 4 + Math.abs(Math.cos(i * 0.64) * Math.sin(i * 0.37)) * 48);
+
+// ─── temporary practice recording ───────────────────────────────────────────
+
+const deleteFile = (uri) => {
+  if (!uri) return;
+  try {
+    const file = new File(uri);
+    if (file.exists) file.delete();
+  } catch (e) {
+    console.warn('Practice recording cleanup failed', e);
+  }
+};
+
+/** phase: ready | denied | record | review. One recording at a time, never persisted. */
+const usePracticeRecorder = ({ onRecorded }) => {
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorderState = useAudioRecorderState(recorder, 250);
+  const [phase, setPhase] = useState('ready');
+  const [uri, setUri] = useState(null);
+  const [durationMs, setDurationMs] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const phaseRef = useRef('ready');
+  const uriRef = useRef(null);
+  const durationRef = useRef(0);
+  const sawRecordingRef = useRef(false);
+  const playerRef = useRef(null);
+
+  const setPhaseBoth = (next) => { phaseRef.current = next; setPhase(next); };
+
+  const stopPlayer = useCallback(() => {
+    if (playerRef.current) {
+      try { playerRef.current.remove(); } catch (e) { /* already released */ }
+      playerRef.current = null;
+    }
+    setPlaying(false);
+  }, []);
+
+  const stop = useCallback(async () => {
+    if (phaseRef.current !== 'record') return;
+    setPhaseBoth('review');
+    sawRecordingRef.current = false;
+    try {
+      await recorder.stop();
+    } catch (e) {
+      console.warn('Practice recording stop failed', e);
+    }
+    uriRef.current = recorder.uri || null;
+    setUri(uriRef.current);
+    setDurationMs(durationRef.current);
+    onRecorded?.(durationRef.current);
+  }, [recorder, onRecorded]);
+
+  const start = useCallback(async () => {
+    stopPlayer();
+    try {
+      const permission = await AudioModule.requestRecordingPermissionsAsync();
+      if (!permission.granted) {
+        setPhaseBoth('denied');
+        return;
+      }
+      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      await recorder.prepareToRecordAsync();
+      recorder.record();
+      durationRef.current = 0;
+      setDurationMs(0);
+      setPhaseBoth('record');
+    } catch (e) {
+      console.warn('Practice recording start failed', e);
+      setPhaseBoth('ready');
+    }
+  }, [recorder, stopPlayer]);
+
+  const discard = useCallback(async () => {
+    stopPlayer();
+    if (phaseRef.current === 'record') {
+      try { await recorder.stop(); } catch (e) { /* not recording */ }
+      deleteFile(recorder.uri);
+    }
+    deleteFile(uriRef.current);
+    uriRef.current = null;
+    sawRecordingRef.current = false;
+    durationRef.current = 0;
+    setUri(null);
+    setDurationMs(0);
+    setPhaseBoth('ready');
+  }, [recorder, stopPlayer]);
+
+  const togglePlay = useCallback(async () => {
+    if (playing) {
+      stopPlayer();
+      return;
+    }
+    if (!uriRef.current) return;
+    try {
+      // allowsRecording:false routes playback to the loud speaker on iOS.
+      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+      const player = createAudioPlayer({ uri: uriRef.current });
+      playerRef.current = player;
+      player.addListener('playbackStatusUpdate', (status) => {
+        if (status.didJustFinish) stopPlayer();
+      });
+      player.play();
+      setPlaying(true);
+    } catch (e) {
+      console.warn('Practice playback failed', e);
+      stopPlayer();
+    }
+  }, [playing, stopPlayer]);
+
+  // Mirror the live duration, stop at the length limit, and keep what was
+  // captured when the system interrupts the recording (a call, another app).
+  useEffect(() => {
+    if (phaseRef.current !== 'record') return;
+    durationRef.current = recorderState.durationMillis || durationRef.current;
+    if (recorderState.isRecording) sawRecordingRef.current = true;
+    if (durationRef.current >= MAX_DURATION_MS) stop();
+    else if (sawRecordingRef.current && !recorderState.isRecording) stop();
+  }, [recorderState.durationMillis, recorderState.isRecording, stop]);
+
+  // The file never outlives the screen.
+  const discardRef = useRef(discard);
+  discardRef.current = discard;
+  useEffect(() => () => { discardRef.current(); }, []);
+
+  return { phase, uri, durationMs, liveMs: recorderState.durationMillis || 0, playing, start, stop, discard, togglePlay };
+};
+
+// Defined outside the screen so they keep their identity across renders: the
+// screen re-renders every 250 ms while recording, and an inner component would
+// remount and drop the tap.
+const ConvoButton = ({ ui, icon, label, onPress, kind = 'primary', style, selected, a11yLabel, badge }) => {
+  const { styles, P, largeText } = ui;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={a11yLabel || label}
+      accessibilityState={selected === undefined ? undefined : { selected }}
+      style={({ pressed }) => [
+        kind === 'primary' ? styles.btnPrimary : kind === 'outline' ? styles.btnOutline : styles.btnLink,
+        largeText && kind !== 'link' && styles.btnStacked,
+        pressed && { opacity: 0.7 },
+        style,
+      ]}
+    >
+      {icon ? <Ionicons name={icon} size={20} color={kind === 'primary' ? P.onPrimary : P.accent} /> : null}
+      <Text style={kind === 'primary' ? styles.btnPrimaryText : styles.btnAccentText} numberOfLines={largeText ? 2 : 1}>{label}</Text>
+      {badge}
+    </Pressable>
+  );
+};
+
+const MetaRow = ({ ui, text, style }) => {
+  const { styles, P, lang, onCopy } = ui;
+  return (
+    <View style={[styles.metaRow, style]}>
+      <View style={styles.metaLeft}>
+        <Ionicons name="time-outline" size={17} color={P.muted} />
+        <Text style={styles.metaText}>{t('convo_speak_about', lang, { sec: estimateSpeakSeconds(text) })}</Text>
+      </View>
+      <Pressable onPress={onCopy} style={styles.copyBtn} accessibilityRole="button" accessibilityLabel={t('mv_copy', lang)}>
+        <Ionicons name="copy-outline" size={19} color={P.accent} />
+        <Text style={styles.btnAccentText}>{t('mv_copy', lang)}</Text>
+      </Pressable>
+    </View>
+  );
+};
 
 // ─── screen ─────────────────────────────────────────────────────────────────
 
 const UseInConversationScreen = ({ route, navigation }) => {
   const { story, initialContext, entrySource } = route.params;
-  const { colors, layout, isDark, lang } = useTheme();
-  const { isPremium, recordVariantUsage, removeVariantUsage, variantUsage, incrementShareCount, isStoryCompleted, setBadgePresentationBlocked } = useUserData();
+  const { isDark, lang } = useTheme();
+  const {
+    isPremium, recordVariantUsage, removeVariantUsage, variantUsage, incrementShareCount,
+    isStoryCompleted, setBadgePresentationBlocked,
+  } = useUserData();
   const insets = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
+  const P = DAILY_PALETTE[isDark ? 'dark' : 'light'];
+  const gutter = width < 360 ? 16 : 22;
+  const largeText = fontScale >= 1.3;
+  const styles = useMemo(() => buildStyles(P, gutter, insets), [P, gutter, insets]);
 
-  const baseVariants = useMemo(() => buildMicroVariants(story, lang), [story, lang]);
-  const cardByContext = useMemo(() => buildUseCardVariants(story, lang), [story, lang]);
-  const cardContexts = useMemo(() => Object.keys(cardByContext), [cardByContext]);
-  // Stories with [[use]] cards show only their own contexts; older stories keep all chips.
-  const chipContexts = cardContexts.length ? cardContexts : CONTEXTS;
-
+  const lines = useMemo(() => buildLines(story), [story]);
+  const shortText = useMemo(() => buildShortText(story), [story]);
+  const storyCompleted = isStoryCompleted(story?.story_id);
   const displayCat = t(story.parent_cat || story.cat || '', lang);
   const categoryTheme = getCategoryTheme(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
-  const storyCompleted = isStoryCompleted(story?.story_id);
+  const heroArt = getDailyArt(
+    story?.story_id,
+    HERO_RATIO,
+    isDark,
+    story?.parent_cat_raw || story?.parent_cat || story?.cat,
+  );
+  const titleBelowHero = !heroArt || largeText || (story.title || '').length > LONG_TITLE;
 
-  // Track screen open
+  const [lineIndex, setLineIndex] = useState(() => Math.max(0, lines.findIndex(l => l.context === initialContext)));
+  const line = lines[lineIndex] || lines[0] || null;
+  // view: home | short | rehearse.  practiceFrom: which text the practice uses.
+  const [view, setView] = useState('home');
+  const [practiceFrom, setPracticeFrom] = useState('home');
+  const viewRef = useRef('home');
+  viewRef.current = view;
+
+  const practiceText = practiceFrom === 'short' ? shortText : line?.body || '';
+  const activeText = view === 'short' ? shortText : line?.body || '';
+  const activeVariant = view === 'short'
+    ? { id: 'thirty_sec', type: 'THIRTY_SEC' }
+    : { id: line?.id, type: line?.type };
+
   useEffect(() => {
     trackEvent(ANALYTICS_EVENTS.USE_IN_CONVO_OPENED, {
       storyId: story?.story_id,
@@ -244,585 +327,456 @@ const UseInConversationScreen = ({ route, navigation }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const [selectedContext, setSelectedContext] = useState(() => {
-    if (chipContexts.includes(initialContext)) return initialContext;
-    return cardContexts[0] || null;
-  });
-
-  // Selected length (single-select). With a [[use]] card the context's own
-  // line is the default; otherwise a preselected context suggests the length
-  // that fits it best.
-  const [selectedId, setSelectedId] = useState(() => {
-    const startContext = chipContexts.includes(initialContext) ? initialContext : cardContexts[0];
-    if (startContext && cardByContext[startContext]) return cardByContext[startContext].id;
-    const preferred = initialContext && CONTEXT_TO_VARIANT[initialContext];
-    if (preferred && baseVariants.some(v => v.id === preferred)) return preferred;
-    return baseVariants[0]?.id ?? null;
-  });
-  // The context's card replaces the generic one-line variant.
-  const variants = useMemo(() => {
-    const card = selectedContext ? cardByContext[selectedContext] : null;
-    return card ? [card, ...baseVariants.filter(v => v.id === 'thirty_sec')] : baseVariants;
-  }, [baseVariants, cardByContext, selectedContext]);
-  const selected = useMemo(
-    () => variants.find(v => v.id === selectedId) || variants[0] || null,
-    [variants, selectedId],
-  );
-  // With a context card the card is the content; the 30-second retelling is
-  // a context-free alternative reached through a link, not a tab.
-  const activeCard = selectedContext ? cardByContext[selectedContext] : null;
-  const retell = variants.find(v => v.id === 'thirty_sec') || null;
-
-  const voiceRecorder = useStoryVoiceRecorder(story, lang);
-  const [voiceSheetVisible, setVoiceSheetVisible] = useState(false);
-  const [copyToastVisible, setCopyToastVisible] = useState(false);
+  // ── toast ──
   const [toastMsg, setToastMsg] = useState('');
-  const [showStorytellerFor, setShowStorytellerFor] = useState(null);
-  const [shareSheetVisible, setShareSheetVisible] = useState(false);
-  const [markedUsedIds, setMarkedUsedIds] = useState(() => {
-    const storyId = String(story?.story_id);
-    return new Set(
-      (variantUsage || [])
-        .filter(item => String(item.storyId) === storyId && item.action === 'mark_used')
-        .map(item => item.variantKey || getUsageVariantKey(item.storyId, item.variantId))
-    );
-  });
-  const toastAnim = React.useRef(new Animated.Value(0)).current;
-
-  const [adSheet, setAdSheet] = React.useState(false);
-  const [isAdLoading, setIsAdLoading] = React.useState(false);
-  const [adUnavailable, setAdUnavailable] = React.useState(false);
-  // Separate gate state for the social-share (Instagram) flow.
-  const [shareGate, setShareGate] = React.useState(false);
-  const [shareAdLoading, setShareAdLoading] = React.useState(false);
-  const [shareAdUnavailable, setShareAdUnavailable] = React.useState(false);
-  const pendingShareVariantRef = React.useRef(null);
-  // Local "create card" modal — rendered on THIS screen so it overlays the
-  // Use-in-Conversation screen instead of navigating to StoryDetail.
-  const [shareCardVisible, setShareCardVisible] = React.useState(false);
-  const [shareCardContent, setShareCardContent] = React.useState(['quote']);
-  const [shareCardOverride, setShareCardOverride] = React.useState('');
-  // Holds a loaded rewarded ad to show only after the sheet Modal is fully
-  // dismissed — showing it while the Modal is still presented makes iOS throw
-  // "already presenting another view controller" and Android freeze.
-  const pendingRewardedRef = React.useRef(null);
-
-  useEffect(() => {
-    const blocked = Boolean(showStorytellerFor || shareSheetVisible || shareGate || adSheet || shareCardVisible);
-    setBadgePresentationBlocked('conversation_overlay', blocked);
-    return () => setBadgePresentationBlocked('conversation_overlay', false);
-  }, [showStorytellerFor, shareSheetVisible, shareGate, adSheet, shareCardVisible, setBadgePresentationBlocked]);
-
-  const flushPendingRewarded = () => {
-    const p = pendingRewardedRef.current;
-    if (!p) return;
-    pendingRewardedRef.current = null;
-    showRewarded(p.ad, { onEarned: p.onEarned, onClosed: p.onClosed });
-  };
-
+  const toastAnim = useRef(new Animated.Value(0)).current;
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
-    setCopyToastVisible(true);
+    toastAnim.stopAnimation();
     Animated.sequence([
       Animated.timing(toastAnim, { toValue: 1, duration: 180, useNativeDriver: true }),
-      Animated.delay(1300),
+      Animated.delay(1600),
       Animated.timing(toastAnim, { toValue: 0, duration: 220, useNativeDriver: true }),
-    ]).start(() => setCopyToastVisible(false));
+    ]).start(({ finished }) => { if (finished) setToastMsg(''); });
   }, [toastAnim]);
 
-  const handlePremiumTap = useCallback(() => {
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, {
-      source: 'use_in_conversation_storyteller_gate',
-      choice: 'premium',
+  // ── practice recording ──
+  const onRecorded = useCallback((ms) => {
+    trackEvent(ANALYTICS_EVENTS.STORYTELLER_PRACTICE_COMPLETED, {
+      storyId: story?.story_id,
+      variantType: practiceFrom === 'short' ? 'THIRTY_SEC' : line?.type,
+      durationSec: Math.round((ms || 0) / 1000),
+      lang,
     });
-    // Close the Storyteller (Practice) overlay FIRST. It's a full-screen
-    // native Modal — stacking the ad/premium sheet or the Paywall screen
-    // underneath/on top of it leaves the overlay stuck and unresponsive
-    // (can't be closed, buttons stop registering taps) once the second
-    // modal is dismissed. Dismiss it before presenting anything else.
-    setShowStorytellerFor(null);
-    setTimeout(() => {
+  }, [story?.story_id, practiceFrom, line?.type, lang]);
+  const practice = usePracticeRecorder({ onRecorded });
+
+  // "Tell it aloud" keeps its own saved recordings, apart from practice.
+  const voiceRecorder = useStoryVoiceRecorder(story, lang);
+  const [voiceSheetVisible, setVoiceSheetVisible] = useState(false);
+
+  // ── navigation between views ──
+  const leaveView = useCallback(() => {
+    if (viewRef.current === 'rehearse') {
+      practice.discard();
+      setView(practiceFrom);
+    } else if (viewRef.current === 'short') {
+      setView('home');
+    }
+  }, [practice, practiceFrom]);
+
+  // Hardware back and the iOS swipe step back through the views first.
+  useEffect(() => navigation.addListener('beforeRemove', (e) => {
+    if (viewRef.current === 'home') return;
+    e.preventDefault();
+    leaveView();
+  }), [navigation, leaveView]);
+
+  const handleBack = useCallback(() => {
+    if (view === 'home') navigation.goBack();
+    else leaveView();
+  }, [view, navigation, leaveView]);
+
+  const openPractice = useCallback((from) => {
+    trackEvent(ANALYTICS_EVENTS.STORYTELLER_MODE_OPENED, {
+      storyId: story?.story_id,
+      variantType: from === 'short' ? 'THIRTY_SEC' : line?.type,
+      lang,
+    });
+    if (!isPremium) {
       navigation.navigate('Paywall', { source: 'use_in_conversation', reason: 'storyteller_mode' });
-    }, 250);
-  }, [navigation]);
-
-  const handleWatchAdUIC = async () => {
-    setIsAdLoading(true);
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation', choice: 'ad' });
-    const ad = await loadRewarded();
-    setIsAdLoading(false);
-    if (!ad) {
-      setAdUnavailable(true);
-      trackEvent(ANALYTICS_EVENTS.AD_FAILED_TO_LOAD, { source: 'use_in_conversation', storyId: story?.story_id, lang });
       return;
     }
-    setAdUnavailable(false);
-    // Queue the ad and close the sheet. Shown from the Modal's onDismiss (iOS)
-    // or a fallback timer (Android) — never while the Modal is presented.
-    pendingRewardedRef.current = {
-      ad,
-      onEarned: () => trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'use_in_conversation' }),
-    };
-    setAdSheet(false);
-    setTimeout(flushPendingRewarded, 600);
-  };
+    setPracticeFrom(from);
+    setView('rehearse');
+  }, [isPremium, navigation, story?.story_id, line?.type, lang]);
 
-  // --- Social-share (Instagram visual card) gate -------------------------
-  // Run the premium/ad gate HERE, then open the card modal ON this screen so
-  // the Use-in-Conversation screen stays in the background (no navigation).
-  const openShareCard = (variant) => {
-    setShareCardContent([mapVariantToPreset(variant)]);
-    setShareCardOverride(variant?.body || '');
-    setShareCardVisible(true);
-  };
-
-  const handleWatchAdForShare = async () => {
-    const variant = pendingShareVariantRef.current;
-    setShareAdLoading(true);
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation_share', choice: 'ad' });
-    const ad = await loadRewarded();
-    setShareAdLoading(false);
-    if (!ad) {
-      setShareAdUnavailable(true);
-      trackEvent(ANALYTICS_EVENTS.AD_FAILED_TO_LOAD, { source: 'use_in_conversation_share', storyId: story?.story_id, lang });
-      return;
-    }
-    setShareAdUnavailable(false);
-    let earned = false;
-    pendingRewardedRef.current = {
-      ad,
-      onEarned: () => {
-        earned = true;
-        trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'use_in_conversation_share' });
-      },
-      // Open the share card only after the ad fully closes, so nothing
-      // changes on screen while the ad is showing.
-      onClosed: () => { if (earned && variant) openShareCard(variant); },
-    };
-    setShareGate(false);
-    setTimeout(flushPendingRewarded, 600);
-  };
-
-  const handleSelect = useCallback((id) => {
-    setSelectedId(id);
-  }, []);
-
-  const handleSelectContext = useCallback((context) => {
-    if (cardByContext[context]) {
-      setSelectedContext(context);
-      setSelectedId(cardByContext[context].id);
-      return;
-    }
-    setSelectedContext(prev => {
-      const next = prev === context ? null : context;
-      const preferred = next && CONTEXT_TO_VARIANT[next];
-      if (preferred && baseVariants.some(v => v.id === preferred)) setSelectedId(preferred);
-      return next;
-    });
-  }, [baseVariants, cardByContext]);
-
+  // ── copy / share: always the active text ──
   const handleCopy = useCallback(async () => {
-    if (!selected) return;
+    if (!activeText) return;
     const Clipboard = require('expo-clipboard');
-    await Clipboard.setStringAsync(selected.body);
+    await Clipboard.setStringAsync(activeText);
     trackEvent(ANALYTICS_EVENTS.MICRO_VARIANT_COPIED, {
       storyId: story?.story_id,
-      variantType: selected.type,
-      variantId: selected.id,
+      variantType: activeVariant.type,
+      variantId: activeVariant.id,
       lang,
     });
     recordVariantUsage({
       storyId: story?.story_id,
       storyTitle: story?.title,
       storyCategory: story?.parent_cat || story?.cat || null,
-      variantType: selected.type,
-      variantId: selected.id,
+      variantType: activeVariant.type,
+      variantId: activeVariant.id,
       action: 'copy',
     });
     showToast(t('mv_copy_toast', lang));
-  }, [selected, story, lang, recordVariantUsage, showToast]);
+  }, [activeText, activeVariant.id, activeVariant.type, story, lang, recordVariantUsage, showToast]);
 
-  const handleSharePlatform = useCallback(async (platform) => {
-    if (!selected) return;
-    const variant = selected;
-
-    // Instagram → visual share card. Gate premium/ad HERE first so the ad
-    // shows over this screen.
-    if (platform === 'instagram') {
-      trackEvent(ANALYTICS_EVENTS.SOCIAL_SHARE_PLATFORM, {
-        platform: 'instagram',
-        storyId: story?.story_id,
-        variantType: variant.type,
-        lang,
-      });
-      const gate = rewardedGate({ isPremium });
-      if (gate === 'allow') {
-        openShareCard(variant);
-      } else {
-        trackEvent(ANALYTICS_EVENTS.FREE_LIMIT_TO_PAYWALL, {
-          source: 'use_in_conversation_share',
-          storyId: story?.story_id,
-          lang,
-        });
-        // Without rewarded inventory the visual card stays a paid feature.
-        if (gate === 'paywall') {
-          navigation.navigate('Paywall', { reason: 'image_card', source: 'use_in_conversation' });
-        } else {
-          pendingShareVariantRef.current = variant;
-          setShareAdUnavailable(false);
-          setShareGate(true);
-        }
-      }
-      return;
-    }
-
-    const payload = buildNativeShareText({
-      story,
-      variant,
-      lang,
-      categoryLabel: displayCat,
-    });
-
+  const handleShare = useCallback(async () => {
+    if (!activeText) return;
     setBadgePresentationBlocked('conversation_native_share', true);
     try {
-      const result = await Share.share({
-        message: payload,
-        title: story?.title || t('mv_screen_title', lang),
-      });
+      const result = await Share.share({ message: activeText, title: story?.title || t('mv_appbar_title', lang) });
       trackEvent(ANALYTICS_EVENTS.SOCIAL_SHARE_PLATFORM, {
         platform: 'native',
         storyId: story?.story_id,
-        variantType: variant.type,
+        variantType: activeVariant.type,
         lang,
       });
-      const wasDismissed = Share.dismissedAction && result?.action === Share.dismissedAction;
-      if (!wasDismissed) incrementShareCount?.();
+      const dismissed = Share.dismissedAction && result?.action === Share.dismissedAction;
+      if (!dismissed) {
+        reportConfirmedShare(story?.story_id);
+        incrementShareCount?.();
+        recordVariantUsage({
+          storyId: story?.story_id,
+          storyTitle: story?.title,
+          storyCategory: story?.parent_cat || story?.cat || null,
+          variantType: activeVariant.type,
+          variantId: activeVariant.id,
+          action: 'share_native',
+        });
+      }
     } catch (error) {
-      if (error?.message && /cancel|dismiss/i.test(error.message)) return;
-      console.warn('Native share failed', error);
+      if (!(error?.message && /cancel|dismiss/i.test(error.message))) console.warn('Native share failed', error);
     } finally {
       setTimeout(() => setBadgePresentationBlocked('conversation_native_share', false), 450);
     }
+  }, [activeText, activeVariant.id, activeVariant.type, story, lang, incrementShareCount, recordVariantUsage, setBadgePresentationBlocked]);
 
-    recordVariantUsage({
-      storyId: story?.story_id,
-      storyTitle: story?.title,
-      storyCategory: story?.parent_cat || story?.cat || null,
-      variantType: variant.type,
-      variantId: variant.id,
-      action: 'share_native',
-    });
-  }, [selected, story, displayCat, lang, navigation, recordVariantUsage, incrementShareCount, isPremium, setBadgePresentationBlocked]);
+  // ── "I used it": one flag per user and story ──
+  const usedEntries = useMemo(() => {
+    const id = String(story?.story_id);
+    return (variantUsage || []).filter(item => String(item.storyId) === id && item.action === 'mark_used');
+  }, [variantUsage, story?.story_id]);
+  const isUsed = usedEntries.length > 0;
+  const [usedSheet, setUsedSheet] = useState(false);
+  const usedBusy = useRef(false);
 
-  /**
-   * Share-sheet rows run their action only after the sheet Modal has closed —
-   * presenting the native share sheet, the ad sheet or the card modal while
-   * another Modal is still up freezes Android and throws on iOS.
-   */
-  const handleShareSheetAction = useCallback((action) => {
-    setShareSheetVisible(false);
-    setTimeout(() => {
-      if (action === 'copy') handleCopy();
-      else handleSharePlatform(action);
-    }, 320);
-  }, [handleCopy, handleSharePlatform]);
+  useEffect(() => {
+    setBadgePresentationBlocked('conversation_overlay', usedSheet);
+    return () => setBadgePresentationBlocked('conversation_overlay', false);
+  }, [usedSheet, setBadgePresentationBlocked]);
 
-  const handleToggleUsed = useCallback(async () => {
-    if (!selected) return;
+  // The sheet offers Geri al: a Kullandım award waits until it closes. No
+  // release between renders, only when the sheet closes or the screen leaves.
+  useEffect(() => { holdAchievements('conversation_used', usedSheet); }, [usedSheet]);
+  useEffect(() => () => holdAchievements('conversation_used', false), []);
+
+  const handleUsed = useCallback(async () => {
     if (!storyCompleted) {
       showToast(t('career.application.completeFirst', lang));
       return;
     }
-    const variantKey = getUsageVariantKey(story?.story_id, selected.id);
-    const wasMarked = markedUsedIds.has(variantKey);
-
-    if (!wasMarked) {
-      setMarkedUsedIds(prev => new Set([...prev, variantKey]));
-      const result = await recordVariantUsage({
-        storyId: story?.story_id,
-        storyTitle: story?.title,
-        storyCategory: story?.parent_cat || story?.cat || null,
-        categoryId: story?.parent_cat_id ?? null,
-        variantType: selected.type,
-        variantId: selected.id,
-        variantKey,
-        action: 'mark_used',
-        context: selectedContext,
-      });
-      if (!result?.saved) {
-        setMarkedUsedIds(prev => {
-          const next = new Set(prev);
-          next.delete(variantKey);
-          return next;
-        });
-        showToast(t(result?.reason === 'quota_exceeded' ? 'career.application.limitReached' : 'career.application.syncFailed', lang));
-      }
-    } else {
-      setMarkedUsedIds(prev => {
-        const next = new Set(prev);
-        next.delete(variantKey);
-        return next;
-      });
-      await removeVariantUsage({
-        storyId: story?.story_id,
-        variantId: selected.id,
-        variantKey,
-      });
-    }
-  }, [markedUsedIds, selected, selectedContext, story, storyCompleted, recordVariantUsage, removeVariantUsage, showToast, lang]);
-
-  const handleStorytellerOpen = useCallback(() => {
-    if (!selected) return;
-    setShowStorytellerFor(selected);
-    trackEvent(ANALYTICS_EVENTS.STORYTELLER_MODE_OPENED, {
-      storyId: story?.story_id,
-      variantType: selected?.type,
-      lang,
-    });
-  }, [selected, story?.story_id, lang]);
-
-  const handleStorytellerDone = useCallback(async () => {
-    if (!showStorytellerFor) return;
-    if (!isStoryCompleted(story?.story_id)) {
-      setShowStorytellerFor(null);
-      showToast(t('career.application.completeFirst', lang));
+    if (isUsed) {
+      setUsedSheet(true);
       return;
     }
-    const variant = showStorytellerFor;
-    const variantKey = getUsageVariantKey(story?.story_id, variant.id);
-    setMarkedUsedIds(prev => new Set([...prev, variantKey]));
+    if (usedBusy.current || !line) return;
+    usedBusy.current = true;
+    // Hold before the mark exists, so no award is stored before Geri al is possible.
+    holdAchievements('conversation_used', true);
     const result = await recordVariantUsage({
       storyId: story?.story_id,
       storyTitle: story?.title,
       storyCategory: story?.parent_cat || story?.cat || null,
       categoryId: story?.parent_cat_id ?? null,
-      variantType: variant.type,
-      variantId: variant.id,
-      variantKey,
+      variantType: line.type,
+      variantId: line.id,
+      variantKey: `${String(story?.story_id)}:used`,
       action: 'mark_used',
-      careerEventSubtype: 'practice_completed',
-      context: selectedContext,
+      context: line.context,
     });
-    if (!result?.saved) {
-      setMarkedUsedIds(prev => {
-        const next = new Set(prev);
-        next.delete(variantKey);
-        return next;
+    usedBusy.current = false;
+    if (result?.saved) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      trackEvent(ANALYTICS_EVENTS.STORY_USED_IN_CONVERSATION, {
+        story_id: String(story?.story_id),
+        category_id: story?.parent_cat_id ?? null,
+        language: lang,
       });
-      showToast(t(result?.reason === 'quota_exceeded' ? 'career.application.limitReached' : 'career.application.syncFailed', lang));
-      setShowStorytellerFor(null);
-      return;
+      setUsedSheet(true);
     }
-    trackEvent(ANALYTICS_EVENTS.STORYTELLER_PRACTICE_COMPLETED, {
+    else {
+      holdAchievements('conversation_used', false);
+      showToast(t(result?.reason === 'quota_exceeded' ? 'career.application.limitReached' : 'career.application.syncFailed', lang));
+    }
+  }, [storyCompleted, isUsed, line, story, recordVariantUsage, showToast, lang]);
+
+  const handleUndoUsed = useCallback(async () => {
+    setUsedSheet(false);
+    await Promise.all(usedEntries.map(item => removeVariantUsage({
       storyId: story?.story_id,
-      variantType: variant.type,
-      lang,
+      variantId: item.variantId,
+      variantKey: item.variantKey || null,
+    })));
+    trackEvent(ANALYTICS_EVENTS.STORY_CONVERSATION_USE_UNDONE, {
+      story_id: String(story?.story_id),
+      category_id: story?.parent_cat_id ?? null,
+      language: lang,
     });
-    setShowStorytellerFor(null);
-  }, [showStorytellerFor, selectedContext, story, isStoryCompleted, recordVariantUsage, lang, showToast]);
+    showToast(t('convo_used_undone', lang));
+  }, [usedEntries, removeVariantUsage, story?.story_id, story?.parent_cat_id, showToast, lang]);
 
-  const styles = buildStyles(colors, isDark, insets);
+  // Deleting the practice recording cannot be undone, so it asks first.
+  const confirmDiscard = useCallback(() => {
+    Alert.alert(t('convo_delete_title', lang), t('convo_delete_body', lang), [
+      { text: t('convo_delete_cancel', lang), style: 'cancel' },
+      { text: t('convo_delete_confirm', lang), style: 'destructive', onPress: () => practice.discard() },
+    ]);
+  }, [practice, lang]);
 
-  const isUsed = selected
-    ? markedUsedIds.has(getUsageVariantKey(story?.story_id, selected.id))
-    : false;
+  const handleFinish = useCallback(() => {
+    setUsedSheet(false);
+    navigation.goBack();
+  }, [navigation]);
 
-  const bodyText = selected?.body || '';
-  const isLong = bodyText.length > 150;
-  const speakLine = t('mv_speak_time', lang, { sec: estimateSpeakSeconds(bodyText) });
-  const showEssence = Boolean(selected?.situation);
+  // ── pieces ──
+  const title = view === 'home' ? t('mv_appbar_title', lang) : view === 'short' ? t('convo_short_title', lang) : t('convo_rehearse_title', lang);
+  const eyebrow = (text) => toUpperFor(text, lang);
 
-  const shareRows = [
-    {
-      key: 'instagram',
-      icon: 'logo-instagram',
-      title: t('mv_share_ig_card', lang),
-      sub: t('mv_share_ig_card_sub', lang),
-      premium: !isPremium,
-    },
-    {
-      key: 'native',
-      icon: 'share-outline',
-      title: t('mv_share_other_apps', lang),
-      sub: t('mv_share_other_sub', lang),
-    },
-    {
-      key: 'copy',
-      icon: 'copy-outline',
-      title: t('mv_copy', lang),
-      sub: t('mv_copy_sub', lang),
-    },
-  ];
+  const ui = { styles, P, largeText, lang, onCopy: handleCopy };
+
+  const heroText = (
+    <>
+      <Text style={styles.heroMeta} numberOfLines={1}>
+        <Text style={styles.eyebrow}>{displayCat ? eyebrow(displayCat) : ''}</Text>
+        {story.min ? `   ·  ${story.min} ${t('minLabel', lang)}` : ''}
+      </Text>
+      <Text style={styles.heroTitle} accessibilityRole="header">{story.title}</Text>
+    </>
+  );
+
+  const renderHome = () => (
+    <>
+      {heroArt ? (
+        <View style={[styles.hero, { width, height: width / HERO_RATIO, marginLeft: -gutter }]}>
+          <Image source={heroArt} resizeMode="cover" style={StyleSheet.absoluteFill} accessible={false} />
+          {!titleBelowHero ? <LinearGradient
+            colors={[P.page, `${P.page}E6`, `${P.page}00`]}
+            locations={[0, 0.4, 0.75]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          /> : null}
+          <LinearGradient colors={[`${P.page}00`, P.page]} locations={[0.6, 1]} style={StyleSheet.absoluteFill} />
+          {!titleBelowHero ? <View style={[styles.heroInner, { paddingHorizontal: gutter }]}>{heroText}</View> : null}
+        </View>
+      ) : null}
+      {titleBelowHero ? <View style={styles.heroBelow}>{heroText}</View> : null}
+
+      {lines.length > 1 ? (
+        <>
+          <Text style={styles.section} accessibilityRole="header">{t('mv_where_label', lang)}</Text>
+          <View style={[styles.tabs, largeText && styles.tabsStacked]} accessibilityRole="tablist">
+            {lines.map((l, i) => {
+              const active = i === lineIndex;
+              return (
+                <Pressable
+                  key={l.id}
+                  onPress={() => setLineIndex(i)}
+                  style={[styles.tab, active && styles.tabActive]}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={contextLabel(l.context, lang)}
+                >
+                  <Ionicons name={CONTEXT_ICONS[l.context] || 'chatbubble-outline'} size={21} color={active ? P.onPrimary : P.title} />
+                  <Text style={[styles.tabText, active && { color: P.onPrimary }]} numberOfLines={1}>{contextLabel(l.context, lang)}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
+
+      {line?.situation ? <Text style={styles.situation}>{line.situation}</Text> : null}
+
+      {line ? (
+        <View style={styles.card}>
+          <View style={styles.quoteRow}>
+            <View style={styles.quoteBar} />
+            <Text selectable style={styles.quote}>{`“${line.body}”`}</Text>
+          </View>
+          <MetaRow ui={ui} text={line.body} />
+        </View>
+      ) : null}
+
+      {shortText ? (
+        <Pressable
+          onPress={() => setView('short')}
+          style={({ pressed }) => [styles.moreRow, pressed && { opacity: 0.7 }]}
+          accessibilityRole="button"
+          accessibilityLabel={t('convo_short_title', lang)}
+          accessibilityHint={t('convo_short_sub', lang)}
+        >
+          <Albi pose="sohbet" size={62} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.moreTitle}>{t('convo_short_title', lang)}</Text>
+            <Text style={styles.metaText}>{t('convo_short_sub', lang)}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={21} color={P.accent} />
+        </Pressable>
+      ) : null}
+
+      <Pressable
+        onPress={() => setVoiceSheetVisible(true)}
+        style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.7 }]}
+        accessibilityRole="button"
+      >
+        <Ionicons name="headset-outline" size={18} color={P.accent} />
+        <Text style={styles.btnAccentText}>{t('readerRecord', lang)}</Text>
+      </Pressable>
+    </>
+  );
+
+  const renderShort = () => (
+    <View style={styles.center}>
+      <Albi pose="sohbet" size={116} />
+      <Text style={[styles.centerTitle, { marginTop: 22 }]} accessibilityRole="header">{story.title}</Text>
+      <Text style={[styles.eyebrow, styles.centerEyebrow]}>{eyebrow(t('convo_short_eyebrow', lang))}</Text>
+      <Text selectable style={styles.storyText}>{shortText}</Text>
+      <MetaRow ui={ui} text={shortText} style={styles.shortMeta} />
+    </View>
+  );
+
+  const renderRehearse = () => {
+    const { phase } = practice;
+    const status = phase === 'record' ? t('convo_recording', lang) : t('convo_record_ready', lang);
+    const ms = phase === 'record' ? practice.liveMs : practice.durationMs;
+    return (
+      <View style={styles.center}>
+        <Albi pose="ses_kaydi" size={115} />
+        <Text style={[styles.centerTitle, { marginTop: 22 }]} accessibilityRole="header">{story.title}</Text>
+        <Text style={[styles.eyebrow, styles.centerEyebrow]}>
+          {eyebrow(practiceFrom === 'short' ? t('convo_short_eyebrow', lang) : (line?.context ? contextLabel(line.context, lang) : t('mv_appbar_title', lang)))}
+        </Text>
+        <Text style={[styles.practiceText, practiceFrom === 'short' && styles.practiceTextLong]}>
+          {practiceFrom === 'short' ? practiceText : `“${practiceText}”`}
+        </Text>
+        {phase === 'ready' || phase === 'denied' ? (
+          <Text style={styles.practiceHint}>
+            {t(phase === 'denied' ? 'convo_mic_denied' : practiceFrom === 'short' ? 'convo_rehearse_hint_short' : 'convo_rehearse_hint', lang)}
+          </Text>
+        ) : (
+          <View style={styles.recordBlock}>
+            <View style={styles.wave} accessible={false} importantForAccessibility="no-hide-descendants">
+              {WAVE.map((h, i) => <View key={i} style={[styles.waveBar, { height: h }]} />)}
+            </View>
+            <Text style={styles.timer} accessibilityLabel={`${formatClock(ms)}, ${status}`}>{formatClock(ms)}</Text>
+            <Text style={styles.metaText} accessibilityLiveRegion="polite">{status}</Text>
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  const renderFooter = () => {
+    if (view === 'home') {
+      return (
+        <View style={styles.footer}>
+          {!storyCompleted ? (
+            <View style={styles.lockedRow}>
+              <Ionicons name="lock-closed-outline" size={12} color={P.muted} />
+              <Text style={styles.lockedText}>{t('mv_used_locked_hint', lang)}</Text>
+            </View>
+          ) : null}
+          <View style={[styles.footerRow, largeText && styles.footerColumn]}>
+            <ConvoButton
+              ui={ui}
+              icon="mic-outline"
+              label={t('mv_practice_cta', lang)}
+              onPress={() => openPractice('home')}
+              style={!largeText && { flex: 1.14 }}
+              badge={!isPremium ? <Ionicons name="star" size={12} color={P.onPrimary} /> : null}
+            />
+            <ConvoButton
+              ui={ui}
+              kind="outline"
+              icon={isUsed ? 'checkmark-circle' : 'checkmark-circle-outline'}
+              label={t('mv_used_cta', lang)}
+              onPress={handleUsed}
+              selected={isUsed}
+              style={[!largeText && { flex: 1 }, !storyCompleted && { opacity: 0.55 }]}
+            />
+          </View>
+        </View>
+      );
+    }
+    if (view === 'short') {
+      return (
+        <View style={[styles.footer, styles.footerPlain]}>
+          <ConvoButton ui={ui} icon="mic-outline" label={t('convo_short_practice', lang)} onPress={() => openPractice('short')} />
+        </View>
+      );
+    }
+    const { phase } = practice;
+    return (
+      <View style={[styles.footer, styles.footerPlain]}>
+        {phase === 'ready' ? <Text style={styles.note}>{t('convo_rehearse_note', lang)}</Text> : null}
+        {phase === 'ready' ? <ConvoButton ui={ui} icon="mic-outline" label={t('convo_record_start', lang)} onPress={practice.start} /> : null}
+        {phase === 'denied' ? <ConvoButton ui={ui} icon="mic-outline" label={t('convo_record_start', lang)} onPress={practice.start} /> : null}
+        {phase === 'record' ? (
+          <>
+            <ConvoButton ui={ui} icon="square-outline" label={t('convo_record_stop', lang)} onPress={practice.stop} />
+            <ConvoButton ui={ui} kind="link" label={t('convo_record_delete', lang)} onPress={confirmDiscard} />
+          </>
+        ) : null}
+        {phase === 'review' ? (
+          <>
+            <ConvoButton
+              ui={ui}
+              icon={practice.playing ? 'pause-outline' : 'play-outline'}
+              label={t(practice.playing ? 'convo_record_pause' : 'convo_record_play', lang)}
+              onPress={practice.togglePlay}
+            />
+            <ConvoButton ui={ui} kind="link" label={t('convo_record_retry', lang)} onPress={confirmDiscard} />
+          </>
+        ) : null}
+      </View>
+    );
+  };
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
-      <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={colors.background}
-      />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={P.page} />
 
-      {/* ── AppBar: back · title · share ─────────────────────────────────── */}
-      <View style={styles.appBar}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
+      <View style={styles.header}>
+        <Pressable
+          onPress={handleBack}
           style={styles.iconBtn}
-          accessibilityLabel={entrySource === 'story_use_case' ? t('convoBackToStory', lang) : t('backBtn', lang)}
           accessibilityRole="button"
+          accessibilityLabel={view === 'home' && entrySource === 'story_use_case' ? t('convoBackToStory', lang) : t('backBtn', lang)}
         >
-          <Ionicons name="chevron-back" size={22} color={colors.text} />
-        </TouchableOpacity>
-
-        <Text style={styles.appBarTitle} numberOfLines={1}>
-          {t('mv_appbar_title', lang)}
-        </Text>
-
-        <TouchableOpacity
-          onPress={() => setShareSheetVisible(true)}
-          style={styles.iconBtn}
-          accessibilityLabel={t('mv_share_sheet_title', lang)}
-          accessibilityRole="button"
-        >
-          <Ionicons name="share-outline" size={21} color={colors.text} />
-        </TouchableOpacity>
+          <Ionicons name="arrow-back" size={24} color={P.title} />
+        </Pressable>
+        <Text style={styles.headerTitle} numberOfLines={1} accessibilityRole="header">{title}</Text>
+        {view !== 'rehearse' ? (
+          <Pressable onPress={handleShare} style={styles.iconBtn} accessibilityRole="button" accessibilityLabel={t('mv_share_sheet_title', lang)}>
+            <Ionicons name="share-social-outline" size={23} color={P.title} />
+          </Pressable>
+        ) : <View style={styles.iconBtn} />}
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        key={view}
+        style={{ flex: 1 }}
+        contentContainerStyle={[styles.scroll, view !== 'home' && styles.scrollCenter]}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
       >
-        {/* ── Story header (compact) ───────────────────────────────────── */}
-        <View style={styles.storyHeader}>
-          <Text style={[styles.categoryLabel, { color: colors.textSecondary }]} numberOfLines={1}>
-            <Text style={{ color: categoryTheme.accent }}>{displayCat ? toUpperFor(displayCat, lang) : ''}</Text>
-            {story.min ? `  ·  ${story.min} ${t('minLabel', lang)}` : ''}
-          </Text>
-          <Text style={styles.storyTitle} numberOfLines={2}>
-            {story.title}
-          </Text>
-        </View>
-
-        {/* ── 1. Where? — context chips ────────────────────────────────── */}
-        <Text style={styles.sectionLabel}>{t('mv_where_label', lang)}</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.chipScroll}
-          contentContainerStyle={styles.chipRow}
-        >
-          {chipContexts.map(ctx => {
-            // The 30-second retelling is context-free: no chip stays lit while it shows.
-            const active = selectedContext === ctx && !(activeCard && selected?.id === retell?.id);
-            return (
-              <TouchableOpacity
-                key={ctx}
-                onPress={() => handleSelectContext(ctx)}
-                activeOpacity={0.85}
-                style={[styles.chip, active && styles.chipActive]}
-                accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]} numberOfLines={1}>
-                  {contextLabel(ctx, lang)}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
-
-        {/* ── 2. Length — segmented control ────────────────────────────── */}
-        {!activeCard ? (
-        <View style={styles.segment} accessibilityRole="tablist">
-          {variants.map(v => {
-            const active = v.id === selected?.id;
-            return (
-              <TouchableOpacity
-                key={v.id}
-                style={[styles.segmentItem, active && styles.segmentItemActive]}
-                onPress={() => handleSelect(v.id)}
-                activeOpacity={0.85}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={v.title}
-              >
-                <Text
-                  style={[styles.segmentText, active && styles.segmentTextActive]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.85}
-                >
-                  {v.title}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-        ) : null}
-        {selected && !activeCard ? <Text style={styles.hint}>{selected.hint}</Text> : null}
-
-        {/* ── 3. Preview card ──────────────────────────────────────────── */}
-        {selected && (
-          <View style={styles.previewCard}>
-            {showEssence ? (
-              <View style={styles.essenceRow}>
-                <Text style={styles.essenceLabel}>{toUpperFor(t('mv_situation_label', lang), lang)}</Text>
-                <Text style={styles.essenceText}>{selected.situation}</Text>
-              </View>
-            ) : null}
-
-            <View style={styles.quoteRow}>
-              <View style={styles.quoteBar} />
-              <Text selectable style={[styles.quoteText, isLong && styles.quoteTextLong]}>
-                {bodyText}
-              </Text>
-            </View>
-
-            <View style={styles.previewFooter}>
-              <View style={styles.speakRow}>
-                <Ionicons name="time-outline" size={13} color={colors.textSecondary} />
-                <Text style={styles.speakText}>{speakLine}</Text>
-              </View>
-              <TouchableOpacity
-                onPress={handleCopy}
-                style={styles.copyIconBtn}
-                accessibilityRole="button"
-                accessibilityLabel={t('mv_copy', lang)}
-              >
-                <Ionicons name="copy-outline" size={16} color={colors.primaryText} />
-                <Text style={styles.copyIconText}>{t('mv_copy', lang)}</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
-
-        {activeCard && retell ? (
-          <TouchableOpacity
-            onPress={() => handleSelect(selected?.id === retell.id ? activeCard.id : retell.id)}
-            style={styles.retellLink}
-            accessibilityRole="button"
-            activeOpacity={0.8}
-          >
-            <Ionicons
-              name={selected?.id === retell.id ? 'arrow-back' : 'chatbubble-outline'}
-              size={15}
-              color={colors.primaryText}
-            />
-            <Text style={styles.retellLinkText}>
-              {t(selected?.id === retell.id ? 'mv_back_to_situation' : 'mv_retell_story', lang)}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
-
-        <TouchableOpacity
-          onPress={() => setVoiceSheetVisible(true)}
-          style={styles.retellLink}
-          accessibilityRole="button"
-          activeOpacity={0.8}
-        >
-          <Ionicons name="mic-outline" size={15} color={colors.primaryText} />
-          <Text style={styles.retellLinkText}>{t('readerRecord', lang)}</Text>
-        </TouchableOpacity>
+        {view === 'home' ? renderHome() : view === 'short' ? renderShort() : renderRehearse()}
       </ScrollView>
+
+      {renderFooter()}
+
+      {toastMsg ? (
+        <Animated.View
+          pointerEvents="none"
+          accessibilityLiveRegion="polite"
+          style={[styles.toast, { opacity: toastAnim, transform: [{ translateY: toastAnim.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }]}
+        >
+          <Text style={styles.toastText}>{toastMsg}</Text>
+        </Animated.View>
+      ) : null}
 
       <VoiceRecorderSheet
         visible={voiceSheetVisible}
@@ -832,613 +786,100 @@ const UseInConversationScreen = ({ route, navigation }) => {
         lang={lang}
       />
 
-      {/* ── 4. Bottom dock: Practice (primary) + I used it ──────────────── */}
-      <View style={styles.dock}>
-        {!storyCompleted ? (
-          <View style={styles.lockedHintRow}>
-            <Ionicons name="lock-closed-outline" size={12} color={colors.textSecondary} />
-            <Text style={styles.lockedHint}>{t('mv_used_locked_hint', lang)}</Text>
-          </View>
-        ) : null}
-        <View style={styles.dockRow}>
-          <TouchableOpacity
-            onPress={handleStorytellerOpen}
-            activeOpacity={0.9}
-            style={styles.dockPrimaryWrap}
-            accessibilityRole="button"
-            accessibilityLabel={t('mv_practice_cta', lang)}
-          >
-            <LinearGradient
-              colors={[colors.ctaGradientEnd, colors.ctaGradientStart]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.dockPrimary}
-            >
-              <Ionicons name="mic-outline" size={18} color={colors.onPrimary} />
-              <Text style={styles.dockPrimaryText} numberOfLines={1}>{t('mv_practice_cta', lang)}</Text>
-              {!isPremium ? (
-                <View style={styles.premiumDot}>
-                  <Ionicons name="star" size={8} color={colors.primary} />
-                </View>
-              ) : null}
-            </LinearGradient>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.dockSecondary,
-              isUsed && styles.dockSecondaryActive,
-              !storyCompleted && styles.dockSecondaryLocked,
-            ]}
-            onPress={handleToggleUsed}
-            activeOpacity={0.85}
-            accessibilityRole="button"
-            accessibilityState={{ selected: isUsed }}
-            accessibilityLabel={t('mv_mark_used', lang)}
-          >
-            <Ionicons
-              name={isUsed ? 'checkmark-circle' : 'checkmark-circle-outline'}
-              size={18}
-              color={isUsed ? colors.success : colors.text}
-            />
-            <Text
-              style={[styles.dockSecondaryText, isUsed && { color: colors.success }]}
-              numberOfLines={1}
-            >
-              {t('mv_used_cta', lang)}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* ── Toast (top, so it never covers the dock) ────────────────────── */}
-      {copyToastVisible && (
-        <Animated.View
-          style={[
-            styles.copyToast,
-            {
-              opacity: toastAnim,
-              transform: [{ translateY: toastAnim.interpolate({ inputRange: [0, 1], outputRange: [-10, 0] }) }],
-            },
-          ]}
-          pointerEvents="none"
-        >
-          <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-          <Text style={styles.copyToastText}>{toastMsg}</Text>
-        </Animated.View>
-      )}
-
-      {/* ── Share sheet ─────────────────────────────────────────────────── */}
-      <Modal
-        visible={shareSheetVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShareSheetVisible(false)}
-        accessibilityViewIsModal
-      >
-        <Pressable style={styles.sheetBackdrop} onPress={() => setShareSheetVisible(false)}>
-          <Pressable style={styles.sheet} onPress={() => {}}>
+      <Modal visible={usedSheet} transparent animationType="fade" onRequestClose={() => setUsedSheet(false)}>
+        <Pressable style={styles.sheetBackdrop} onPress={() => setUsedSheet(false)} accessibilityLabel={t('career.close', lang)}>
+          <Pressable style={styles.sheet} onPress={() => {}} accessibilityViewIsModal>
             <View style={styles.sheetHandle} />
-            <Text style={styles.sheetTitle}>{t('mv_share_sheet_title', lang)}</Text>
-            {shareRows.map(row => (
-              <TouchableOpacity
-                key={row.key}
-                style={styles.sheetRow}
-                onPress={() => handleShareSheetAction(row.key)}
-                activeOpacity={0.85}
-                accessibilityRole="button"
-                accessibilityLabel={row.title}
-              >
-                <View style={styles.sheetIcon}>
-                  <Ionicons name={row.icon} size={20} color={colors.text} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.sheetRowTitle}>{row.title}</Text>
-                  <Text style={styles.sheetRowSub}>{row.sub}</Text>
-                </View>
-                {row.premium ? (
-                  <View style={styles.sheetPremium}>
-                    <Ionicons name="star" size={10} color={colors.onPrimary} />
-                  </View>
-                ) : (
-                  <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
-                )}
-              </TouchableOpacity>
-            ))}
+            <Ionicons name="checkmark-circle-outline" size={44} color={P.accent} style={{ alignSelf: 'center' }} />
+            <Text style={styles.sheetTitle} accessibilityRole="header">{t('convo_used_title', lang)}</Text>
+            <Text style={styles.sheetSub}>{story.title}</Text>
+            <ConvoButton ui={ui} label={t('convoBackToStory', lang)} onPress={handleFinish} />
+            <ConvoButton ui={ui} kind="link" label={t('convo_used_undo', lang)} onPress={handleUndoUsed} />
           </Pressable>
         </Pressable>
       </Modal>
-
-      {/* ── Storyteller Overlay ──────────────────────────────────────────── */}
-      <StorytellerOverlay
-        visible={!!showStorytellerFor}
-        story={story}
-        variant={showStorytellerFor}
-        isPremium={isPremium}
-        onClose={() => setShowStorytellerFor(null)}
-        onDone={handleStorytellerDone}
-        onPremiumTap={handlePremiumTap}
-        colors={colors}
-        layout={layout}
-        isDark={isDark}
-        lang={lang}
-      />
-
-      {/* Ad or Premium Sheet */}
-      <AdOrPremiumSheet
-        visible={adSheet}
-        onClose={() => {
-          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation', choice: 'dismiss' });
-          setAdUnavailable(false);
-          setAdSheet(false);
-        }}
-        onDismiss={flushPendingRewarded}
-        onWatchAd={handleWatchAdUIC}
-        onGoPremium={() => {
-          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation', choice: 'premium' });
-          setAdUnavailable(false);
-          setAdSheet(false);
-          // Let the native sheet Modal finish dismissing before presenting the
-          // Paywall; navigating mid-dismiss leaves the Paywall untappable on iOS.
-          setTimeout(() => {
-            navigation.navigate('Paywall', { source: 'use_in_conversation', reason: 'storyteller_mode' });
-          }, 350);
-        }}
-        adUnavailable={adUnavailable}
-        isAdLoading={isAdLoading}
-        lang={lang}
-      />
-
-      {/* Ad or Premium Sheet — social share (Instagram) gate */}
-      <AdOrPremiumSheet
-        visible={shareGate}
-        onClose={() => {
-          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation_share', choice: 'dismiss' });
-          setShareAdUnavailable(false);
-          setShareGate(false);
-          pendingShareVariantRef.current = null;
-        }}
-        onDismiss={flushPendingRewarded}
-        onWatchAd={handleWatchAdForShare}
-        onGoPremium={() => {
-          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation_share', choice: 'premium' });
-          setShareAdUnavailable(false);
-          setShareGate(false);
-          pendingShareVariantRef.current = null;
-          setTimeout(() => {
-            navigation.navigate('Paywall', { source: 'use_in_conversation', reason: 'image_card' });
-          }, 350);
-        }}
-        adUnavailable={shareAdUnavailable}
-        isAdLoading={shareAdLoading}
-        lang={lang}
-      />
-
-      {/* Create-card modal — overlays this screen, no navigation */}
-      <ShareCardModal
-        visible={shareCardVisible}
-        onClose={() => setShareCardVisible(false)}
-        story={story}
-        lang={lang}
-        localLang={lang}
-        initialContent={shareCardContent}
-        initialFormat="post"
-        initialOverrideText={shareCardOverride}
-        shareSource="use_in_conversation"
-      />
     </SafeAreaView>
   );
 };
 
-// ─── styles ─────────────────────────────────────────────────────────────────
+// ─── styles (tokens: codex/Sohbet/tokens.json) ──────────────────────────────
 
-const buildStyles = (colors, isDark, insets) => {
-  const HPAD = 20;
-  return StyleSheet.create({
-    safe: {
-      flex: 1,
-      backgroundColor: colors.background,
-    },
+const buildStyles = (P, gutter, insets) => StyleSheet.create({
+  safe: { flex: 1, backgroundColor: P.page },
 
-    // AppBar
-    appBar: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingHorizontal: 8,
-      height: 52,
-    },
-    iconBtn: {
-      width: 44,
-      height: 44,
-      borderRadius: 22,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    appBarTitle: {
-      flex: 1,
-      textAlign: 'center',
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 16,
-      color: colors.text,
-    },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10, minHeight: 56 },
+  iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  headerTitle: { flex: 1, textAlign: 'center', fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 22, color: P.title },
 
-    // Scroll
-    scrollContent: {
-      paddingHorizontal: HPAD,
-      paddingBottom: 20,
-    },
+  scroll: { paddingHorizontal: gutter, paddingBottom: 18 },
+  scrollCenter: { flexGrow: 1 },
 
-    // Story header
-    storyHeader: {
-      paddingTop: 4,
-      paddingBottom: 18,
-    },
-    categoryLabel: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 11,
-      letterSpacing: 1.4,
-      marginBottom: 6,
-    },
-    storyTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 20,
-      lineHeight: 26,
-      color: colors.text,
-    },
+  hero: { marginBottom: 22, overflow: 'hidden', backgroundColor: P.page },
+  heroInner: { flex: 1, justifyContent: 'center', maxWidth: '62%' },
+  heroBelow: { paddingTop: 12, marginBottom: 22 },
+  heroMeta: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, color: P.muted },
+  heroTitle: { fontFamily: 'Lora_700Bold', fontSize: 27, lineHeight: 31, letterSpacing: -0.75, color: P.title, marginTop: 8 },
+  eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 11, lineHeight: 15, letterSpacing: 1.5, color: P.accent },
 
-    // Section label
-    sectionLabel: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 13,
-      color: colors.textSecondary,
-      marginBottom: 10,
-    },
+  section: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24, color: P.title },
+  tabs: { flexDirection: 'row', marginTop: 14, marginBottom: 17, padding: 3, borderRadius: 16, backgroundColor: P.surface },
+  tabsStacked: { flexDirection: 'column' },
+  tab: { flex: 1, minHeight: 44, borderRadius: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 8, paddingVertical: 8 },
+  tabActive: { backgroundColor: P.primary },
+  tabText: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 20, color: P.title, flexShrink: 1 },
 
-    // Context chips
-    chipScroll: {
-      marginHorizontal: -HPAD,
-      flexGrow: 0,
-    },
-    chipRow: {
-      paddingHorizontal: HPAD,
-      gap: 6,
-    },
-    chip: {
-      height: 36,
-      paddingHorizontal: 11,
-      borderRadius: 18,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.surfaceContainerLowest,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    chipActive: {
-      borderColor: colors.primary,
-      backgroundColor: colors.primaryContainer,
-    },
-    chipText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 13,
-      color: colors.text,
-    },
-    chipTextActive: {
-      fontFamily: 'Inter_600SemiBold',
-      color: colors.primaryText,
-    },
+  situation: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22, color: P.body },
 
-    // Segmented control
-    segment: {
-      flexDirection: 'row',
-      marginTop: 18,
-      padding: 3,
-      borderRadius: 12,
-      backgroundColor: colors.backgroundDark,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    segmentItem: {
-      flex: 1,
-      height: 36,
-      borderRadius: 9,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 4,
-    },
-    segmentItemActive: {
-      backgroundColor: isDark ? colors.primaryContainer : colors.surfaceContainerLowest,
-      shadowColor: '#000',
-      shadowOpacity: isDark ? 0 : 0.08,
-      shadowRadius: 4,
-      shadowOffset: { width: 0, height: 1 },
-      elevation: isDark ? 0 : 1,
-    },
-    segmentText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 13.5,
-      color: colors.textSecondary,
-    },
-    segmentTextActive: {
-      fontFamily: 'Inter_600SemiBold',
-      color: isDark ? colors.primaryText : colors.text,
-    },
-    retellLink: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      alignSelf: 'flex-start',
-      gap: 6,
-      minHeight: 44,
-      marginTop: 8,
-    },
-    retellLinkText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 14,
-      color: colors.primaryText,
-    },
-    hint: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12.5,
-      lineHeight: 18,
-      color: colors.textSecondary,
-      marginTop: 8,
-      marginBottom: 14,
-      paddingHorizontal: 2,
-    },
+  card: { backgroundColor: P.surface, borderRadius: 19, paddingTop: 22, paddingHorizontal: 18, paddingBottom: 2, marginTop: 22, marginBottom: 15 },
+  quoteRow: { flexDirection: 'row', gap: 12, marginBottom: 16, minHeight: 80 },
+  quoteBar: { width: 3, borderRadius: 2, backgroundColor: P.accent },
+  quote: { flex: 1, alignSelf: 'center', fontFamily: 'Lora_700Bold', fontSize: 19, lineHeight: 25.5, color: P.title },
 
-    // Preview card
-    previewCard: {
-      borderRadius: 18,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.surfaceContainerLowest,
-      paddingTop: 18,
-      paddingHorizontal: 18,
-      paddingBottom: 8,
-      shadowColor: '#000',
-      shadowOpacity: isDark ? 0 : 0.05,
-      shadowRadius: 10,
-      shadowOffset: { width: 0, height: 4 },
-      elevation: 2,
-    },
-    quoteRow: {
-      flexDirection: 'row',
-      gap: 12,
-    },
-    quoteBar: {
-      width: 3.5,
-      borderRadius: 2,
-      backgroundColor: colors.primary,
-    },
-    quoteText: {
-      flex: 1,
-      fontFamily: 'PlayfairDisplay_600SemiBold',
-      fontSize: 20,
-      lineHeight: 29,
-      color: colors.text,
-    },
-    quoteTextLong: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 16,
-      lineHeight: 26,
-    },
-    essenceRow: {
-      marginBottom: 14,
-      paddingBottom: 12,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
-      gap: 4,
-    },
-    essenceLabel: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 10.5,
-      letterSpacing: 1.2,
-      color: colors.primaryText,
-    },
-    essenceText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 14,
-      lineHeight: 20,
-      color: colors.text,
-    },
-    previewFooter: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      marginTop: 10,
-    },
-    speakRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 5,
-      flexShrink: 1,
-    },
-    speakText: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12,
-      color: colors.textSecondary,
-    },
-    copyIconBtn: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      minHeight: 44,
-      paddingHorizontal: 8,
-      marginRight: -8,
-    },
-    copyIconText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 13,
-      color: colors.primaryText,
-    },
+  metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', borderTopWidth: 1, borderTopColor: P.divider, minHeight: 52 },
+  metaLeft: { flexDirection: 'row', alignItems: 'center', gap: 7, flexShrink: 1 },
+  metaText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, color: P.muted },
+  copyBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, minWidth: 44, paddingHorizontal: 6, marginRight: -6 },
 
-    // Dock
-    dock: {
-      paddingHorizontal: HPAD,
-      paddingTop: 10,
-      paddingBottom: Math.max(insets.bottom, 12) + 2,
-      backgroundColor: colors.background,
-      borderTopWidth: 1,
-      borderTopColor: colors.border,
-    },
-    lockedHintRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 5,
-      marginBottom: 8,
-    },
-    lockedHint: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12,
-      color: colors.textSecondary,
-    },
-    dockRow: {
-      flexDirection: 'row',
-      gap: 10,
-    },
-    dockPrimaryWrap: {
-      flex: 1.35,
-    },
-    dockPrimary: {
-      height: 52,
-      borderRadius: 16,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 8,
-      paddingHorizontal: 12,
-    },
-    dockPrimaryText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 16,
-      color: colors.onPrimary,
-      flexShrink: 1,
-    },
-    premiumDot: {
-      width: 16,
-      height: 16,
-      borderRadius: 8,
-      backgroundColor: colors.onPrimary,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    dockSecondary: {
-      flex: 1,
-      height: 52,
-      borderRadius: 16,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 7,
-      paddingHorizontal: 10,
-      backgroundColor: colors.surfaceContainerLowest,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    dockSecondaryActive: {
-      borderColor: colors.success,
-      backgroundColor: isDark ? `${colors.success}1A` : '#EAF4EB',
-    },
-    dockSecondaryLocked: {
-      opacity: 0.55,
-    },
-    dockSecondaryText: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 15,
-      color: colors.text,
-      flexShrink: 1,
-    },
+  moreRow: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 6 },
+  moreTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24, color: P.title, marginBottom: 3 },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, alignSelf: 'flex-start', marginTop: 4 },
 
-    // Share sheet
-    sheetBackdrop: {
-      flex: 1,
-      justifyContent: 'flex-end',
-      backgroundColor: 'rgba(0,0,0,0.46)',
-    },
-    sheet: {
-      backgroundColor: colors.background,
-      borderTopLeftRadius: 24,
-      borderTopRightRadius: 24,
-      paddingHorizontal: 16,
-      paddingTop: 10,
-      paddingBottom: Math.max(insets.bottom + 12, 24),
-    },
-    sheetHandle: {
-      alignSelf: 'center',
-      width: 36,
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: colors.border,
-      marginBottom: 12,
-    },
-    sheetTitle: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 16,
-      color: colors.text,
-      paddingHorizontal: 4,
-      marginBottom: 8,
-    },
-    sheetRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-      minHeight: 60,
-      paddingHorizontal: 4,
-    },
-    sheetIcon: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.backgroundDark,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    sheetRowTitle: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: 15,
-      color: colors.text,
-    },
-    sheetRowSub: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12.5,
-      color: colors.textSecondary,
-      marginTop: 1,
-    },
-    sheetPremium: {
-      width: 20,
-      height: 20,
-      borderRadius: 10,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
+  center: { flexGrow: 1, alignItems: 'center', paddingTop: 12 },
+  centerTitle: { fontFamily: 'Lora_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.5, color: P.title, textAlign: 'center' },
+  centerEyebrow: { marginTop: 14, textAlign: 'center' },
+  storyText: { alignSelf: 'stretch', fontFamily: 'Lora_400Regular', fontSize: 18, lineHeight: 27, color: P.title, marginTop: 30 },
+  shortMeta: { alignSelf: 'stretch', marginTop: 30, borderTopWidth: 1 },
+  practiceText: { fontFamily: 'Lora_400Regular', fontSize: 21, lineHeight: 30, color: P.title, textAlign: 'center', marginTop: 30 },
+  practiceTextLong: { fontSize: 18, lineHeight: 27, textAlign: 'left', alignSelf: 'stretch' },
+  practiceHint: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 25, color: P.body, textAlign: 'center', marginTop: 'auto', paddingTop: 40, paddingBottom: 12 },
+  recordBlock: { alignItems: 'center', marginTop: 'auto', paddingTop: 40, paddingBottom: 8 },
+  wave: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, height: 56 },
+  waveBar: { width: 3, borderRadius: 3, backgroundColor: P.accent },
+  timer: { fontFamily: 'Lora_700Bold', fontSize: 30, lineHeight: 38, color: P.title, marginTop: 30, marginBottom: 4 },
 
-    // Toast
-    copyToast: {
-      position: 'absolute',
-      left: HPAD,
-      right: HPAD,
-      top: insets.top + 56,
-      borderRadius: 12,
-      paddingHorizontal: 14,
-      paddingVertical: 11,
-      backgroundColor: isDark ? '#2B2A24' : '#EAF6EC',
-      borderWidth: 1,
-      borderColor: isDark ? colors.border : '#CDE6D1',
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-    },
-    copyToastText: {
-      flex: 1,
-      fontFamily: 'Inter_500Medium',
-      fontSize: 12,
-      color: isDark ? colors.text : '#2E5F37',
-    },
-  });
-};
+  footer: { borderTopWidth: 1, borderTopColor: P.divider, paddingHorizontal: gutter, paddingTop: 24, paddingBottom: Math.max(insets.bottom, 16) + 8, backgroundColor: P.page },
+  footerPlain: { borderTopWidth: 0, paddingTop: 8, gap: 6 },
+  footerRow: { flexDirection: 'row', gap: 12 },
+  footerColumn: { flexDirection: 'column' },
+  lockedRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, marginTop: -12, marginBottom: 10 },
+  lockedText: { fontFamily: 'Inter_400Regular', fontSize: 12, color: P.muted },
+  note: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, color: P.muted, textAlign: 'center', marginBottom: 14 },
+
+  btnPrimary: { minHeight: 54, borderRadius: 15, backgroundColor: P.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 14 },
+  btnOutline: { minHeight: 54, borderRadius: 15, borderWidth: 1, borderColor: P.divider, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 14 },
+  btnLink: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  btnStacked: { paddingVertical: 12 },
+  btnPrimaryText: { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 22, color: P.onPrimary, flexShrink: 1, textAlign: 'center' },
+  btnAccentText: { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 22, color: P.accent, flexShrink: 1, textAlign: 'center' },
+
+  toast: { position: 'absolute', alignSelf: 'center', bottom: Math.max(insets.bottom, 16) + 108, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, backgroundColor: P.primary, maxWidth: '86%' },
+  toastText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, color: P.onPrimary, textAlign: 'center' },
+
+  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(7,21,41,0.58)' },
+  sheet: { backgroundColor: P.page, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: gutter, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 16) + 12, gap: 4 },
+  sheetHandle: { alignSelf: 'center', width: 48, height: 4, borderRadius: 2, backgroundColor: P.divider, marginBottom: 32 },
+  sheetTitle: { fontFamily: 'Lora_700Bold', fontSize: 25, lineHeight: 31, color: P.title, textAlign: 'center', marginTop: 18 },
+  sheetSub: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 21, color: P.body, textAlign: 'center', marginTop: 10, marginBottom: 24 },
+});
 
 export default UseInConversationScreen;

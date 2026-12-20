@@ -1,6 +1,8 @@
 // Story artwork lives in the public R2 bucket `albor-images`, served via img.alborapp.com
 // (upload with scripts/upload-story-images.sh). Only stories listed here have artwork;
-// add a story's id after uploading its three crops, or the app keeps the category image.
+// add a story's id after uploading its three crops, or the app shows a category cover.
+import { getCategoryCover } from './categoryImages';
+
 const STORY_IMAGE_BASE_URL = 'https://img.alborapp.com/stories';
 
 const STORY_IMAGE_IDS = new Set([
@@ -23,10 +25,20 @@ const STORY_IMAGE_IDS = new Set([
   2351, 2361, 2362, 2363, 2365, 2367, 2381, 2386, 2395,
 ]);
 
-/** Remote artwork whose crop is closest to the box's width / height ratio, or null. */
-export const getStoryImage = (storyId, ratio) => {
+/** URL of the story's own artwork, cropped closest to the box's width / height ratio; null when it has none. */
+export const getStoryArtworkUri = (storyId, ratio) => {
   const id = Number(storyId);
   if (!STORY_IMAGE_IDS.has(id)) return null;
   const crop = ratio < 1.17 ? '1x1' : ratio < 1.55 ? '4x3' : '16x9';
-  return { uri: `${STORY_IMAGE_BASE_URL}/${id}/${id}-${crop}.webp` };
+  return `${STORY_IMAGE_BASE_URL}/${id}/${id}-${crop}.webp`;
+};
+
+/**
+ * Remote artwork whose crop is closest to the box's width / height ratio.
+ * Without artwork: the category cover when catName is given, else null.
+ */
+export const getStoryImage = (storyId, ratio, catName) => {
+  const uri = getStoryArtworkUri(storyId, ratio);
+  if (uri) return { uri };
+  return catName ? getCategoryCover(catName) : null;
 };

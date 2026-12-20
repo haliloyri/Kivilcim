@@ -162,7 +162,7 @@ export const HomePathStepCard = ({ homePath, nextRankTitle, loading = false, onS
   const summary = story ? null : stepBody(step, lang);
   const bookInfo = [story?.source_book, story?.author].filter(Boolean).join(' · ');
   const artwork = story
-    ? getStoryImage(story.story_id, 1) || getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark).source
+    ? getStoryImage(story.story_id, 1, story.parent_cat_raw || story.parent_cat || story.cat) || getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark).source
     : null;
   const cardWidth = width - layout.padding.horizontal * 2;
   const artWidth = artwork ? cardWidth / 2 : 0;

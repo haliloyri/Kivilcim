@@ -82,3 +82,8 @@ test('skips the streak reminder when streak is below 2', async () => {
   await run({ streak: 1 });
   expect(getNotificationAttachments.mock.calls.map(([pose]) => pose)).not.toContain('dark_mode');
 });
+
+test('a picked reminder time schedules one daily reminder in place of the windows', async () => {
+  await run({ reminderTime: { hour: 20, minute: 0 }, streak: 0, totalReads: 0 });
+  expect(scheduled().map((request) => request.trigger)).toEqual([{ type: 'daily', hour: 20, minute: 0 }]);
+});

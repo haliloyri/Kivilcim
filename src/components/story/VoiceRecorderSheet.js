@@ -18,6 +18,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useUserData } from '../../context/UserDataContext';
 import { t } from '../../locales/i18n';
 import { intlLocaleFor } from '../../utils/locale';
+import Albi from '../Albi';
 
 export const MAX_RECORDINGS = 3;
 // Recording stops by itself after 90 seconds.
@@ -198,6 +199,7 @@ export default function VoiceRecorderSheet({ visible, onClose, recorder, categor
           accessibilityLabel={t('career.close', lang)}
         />
         <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+          <Albi pose="ses_kaydi" size={72} style={{ alignSelf: 'center', marginBottom: 8 }} />
           <View style={styles.headRow}>
             <Text style={styles.title}>{t('voiceRecordingPanelTitle', lang)}</Text>
             <View style={styles.headRight}>

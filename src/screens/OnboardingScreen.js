@@ -1,1065 +1,425 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  StatusBar, Animated, Platform, Image, TextInput, useWindowDimensions,
+  ActivityIndicator, Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../context/ThemeContext';
 import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
+import { DAILY_PALETTE, DAILY_TYPE } from '../theme/theme';
 import { t } from '../locales/i18n';
-import { getCategoryImage } from '../utils/categoryImages';
-import { ensureNotificationPermission, registerAndSavePushToken } from '../utils/notifications';
-import { getCachedDeviceUserId } from '../services/supabase';
+import { toUpperFor } from '../utils/locale';
+import { toLocalDay } from '../utils/localDate';
+import { topicIconFor } from '../utils/libraryData';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
-import useReducedMotion from '../hooks/useReducedMotion';
-import { getStoryByLang } from '../db/db';
-import { SUPPORTED_LANGS, toUpperFor } from '../utils/locale';
-import { getLogo } from '../constants/logos';
-import Albi from '../components/Albi';
+import LucideIcon from '../components/icons/LucideIcon';
+import { getDailyArt } from '../components/home/HomeDaily';
+import { REMINDER_OFFER_KEY } from './ReadingReminderScreen';
+
+// First run only (Albor flow kit, screens 01-03): one short sample story, then
+// an optional topic choice. The name and the reading reminder are not asked
+// here; both live in Profile.
 
 const PROFILE_INFO_PROMPT_SEEN_KEY = '@albor_profile_info_prompt_seen';
 // Read and cleared once by AppNavigator, after the reader finishes their first
 // story (not when the main stack mounts).
 export const PENDING_ONBOARDING_PAYWALL_KEY = '@albor_pending_onboarding_paywall';
+// { storyId, day }: Home does not offer the sample again as that day's story.
+export const ONBOARDING_SAMPLE_KEY = '@albor_onboarding_sample';
+// The Polaroid story the sample text and picture were written for.
+const SAMPLE_STORY_ID = '1321';
 
-// Readable names in the funnel, so a step index change doesn't silently
-// reinterpret historical events.
-const STEP_NAMES = ['welcome', 'categories', 'plan'];
+// Readable names in the funnel, so a step change doesn't silently reinterpret
+// historical events.
+const STEP_NAMES = { first: 'welcome', topics: 'categories' };
 const LANGUAGE_OPTIONS = [
   { code: 'tr', label: 'Türkçe' },
   { code: 'en', label: 'English' },
   { code: 'es', label: 'Español' },
   { code: 'de', label: 'Deutsch' },
 ];
+const COMPASS = {
+  light: require('../../assets/onboarding/compass-light.webp'),
+  dark: require('../../assets/onboarding/compass-dark.webp'),
+};
+const COMPASS_RATIO = 1170 / 447;
+const HERO_ASPECT = 1.3;
+const HERO_FADE = 80;
+const HEADER_HEIGHT = 50;
+const TOPIC_GAP = 10;
+const SELECTED_TOPIC = { light: '#FFE8D6', dark: '#3A2F2D' };
 
-const OnboardingScreen = ({ navigation }) => {
-  const { colors, typography, layout, isDark, lang, setLang } = useTheme();
-  const { saveOnboarding, updateUserProfile, userProfile } = useUserData();
-  const { stories, storiesLoading, categories, parentCategories, errorMsg, contentLang } = useStories();
+const hidden = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
+const pressed = ({ pressed: isPressed }) => (isPressed ? { opacity: 0.7 } : null);
+const type = (role) => {
+  const [fontFamily, fontSize, lineHeight] = DAILY_TYPE[role];
+  return { fontFamily, fontSize, lineHeight };
+};
+
+/** The horizontal Albor logo from the kit (albor-light.svg / albor-dark.svg). */
+const Wordmark = ({ height, ink }) => (
+  <Svg width={(height * 1980) / 550} height={height} viewBox="0 0 1980 550" {...hidden}>
+    <Path fill="#FFA447" d="M63 2H415Q477 2 477 64V520Q477 560 439 545L249 432Q239 426 229 432L39 545Q1 560 1 520V64Q1 2 63 2Z" />
+    <Path fill="#172B44" d="M156 285a83 83 0 0 1 166 0Z" />
+    <Path fill="none" stroke="#172B44" strokeWidth={35} strokeLinecap="round" d="M239 89V152M128 141L162 178M350 141L316 178M71 233L117 242M407 233L361 242M94 315H384" />
+    <Path
+      fill={ink}
+      fillRule="evenodd"
+      transform="translate(-112 -88)"
+      d="M635 547V522Q668 518 678 489L815 145H873L1015 488Q1026 518 1056 522V547H872V522Q922 517 907 486L882 425H753L730 486Q717 519 771 522V547Z M768 386H867L816 254Z M1050 168V145L1161 115L1178 119V490Q1178 517 1215 522V547H1061V522Q1081 516 1081 493V192Q1081 172 1050 168Z M1206 168V145L1317 115L1335 119V300C1392 231 1529 259 1529 404C1529 549 1380 589 1284 527L1258 549H1237V192Q1237 171 1206 168Z M1335 335V487C1367 548 1431 530 1431 419C1431 325 1378 300 1335 335Z M1537 410C1537 319 1602 264 1687 264C1775 264 1837 319 1837 410C1837 502 1775 555 1687 555C1602 555 1537 502 1537 410Z M1633 410C1633 477 1651 521 1687 521C1722 521 1740 477 1740 410C1740 343 1722 298 1687 298C1651 298 1633 343 1633 410Z M1842 314V292L1951 264L1968 268V316C1986 283 2009 264 2039 264C2107 264 2106 363 2046 363C2013 363 2016 329 1996 329Q1981 329 1969 363V490Q1969 517 2015 522V547H1842V522Q1876 517 1876 490V342Q1876 320 1842 314Z"
+    />
+  </Svg>
+);
+
+const PrimaryButton = ({ label, onPress, busy, c, testID }) => (
+  <Pressable
+    testID={testID}
+    accessibilityRole="button"
+    accessibilityLabel={label}
+    accessibilityState={{ disabled: busy, busy }}
+    disabled={busy}
+    onPress={onPress}
+    style={(state) => [styles.primary, { backgroundColor: c.primary }, pressed(state)]}
+  >
+    {busy
+      ? <ActivityIndicator color={c.onPrimary} />
+      : <Text style={[type('button'), styles.center, { color: c.onPrimary }]}>{label}</Text>}
+  </Pressable>
+);
+
+const OnboardingScreen = () => {
+  const { isDark, lang, setLang } = useTheme();
+  const { saveOnboarding, preferences } = useUserData();
+  const { parentCategories, storiesLoading, contentLang } = useStories();
   const insets = useSafeAreaInsets();
-  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
-  const reduceMotion = useReducedMotion();
-  const [step, setStep] = useState(0);
-  const [selectedCats, setSelectedCats] = useState([]);
-  const [selectedReminders, setSelectedReminders] = useState(['evening']);
-  const [name, setName] = useState(userProfile?.displayName || '');
-  const [showLanguageMenu, setShowLanguageMenu] = useState(false);
-  const [languageChangePending, setLanguageChangePending] = useState(false);
-  const [storyVariants, setStoryVariants] = useState({});
-  const [storyVariantsLoading, setStoryVariantsLoading] = useState(false);
-  // Set when the reader taps a CTA that can't advance yet, so the requirement
-  // hint can answer the tap instead of the screen looking broken.
-  const [hintAlert, setHintAlert] = useState(false);
-  const hintTimerRef = useRef(null);
-  const firstValueStoryIdRef = useRef(null);
-  const fadeAnim = useRef(new Animated.Value(1)).current;
-  const slideAnim = useRef(new Animated.Value(0)).current;
-  const breatheAnim = useRef(new Animated.Value(1.0)).current;
+  const { width, height, fontScale = 1 } = useWindowDimensions();
+  const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
+  const gutter = width < 360 ? 16 : 22;
 
-  // Logo breathe animation, welcome step only: it used to keep looping behind
-  // every other step, and ignored the system "reduce motion" preference.
-  useEffect(() => {
-    if (reduceMotion || step !== 0) {
-      breatheAnim.setValue(1);
-      return undefined;
-    }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(breatheAnim, { toValue: 1.04, duration: 1300, useNativeDriver: true }),
-        Animated.timing(breatheAnim, { toValue: 1.0, duration: 1300, useNativeDriver: true }),
-      ])
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [reduceMotion, step, breatheAnim]);
+  const [step, setStep] = useState('first');
+  // Topic ids as strings. Choices saved before (a restored profile) stay selected.
+  const [selected, setSelected] = useState(() => (preferences?.categories || []).map(String));
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
-  // Step-level funnel + the hint timer's cleanup.
   useEffect(() => {
-    trackEvent(ANALYTICS_EVENTS.ONBOARDING_STEP_VIEWED, {
-      step,
-      stepName: STEP_NAMES[step] || String(step),
-      lang,
-    });
+    trackEvent(ANALYTICS_EVENTS.ONBOARDING_STEP_VIEWED, { step: step === 'first' ? 0 : 1, stepName: STEP_NAMES[step], lang });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
-  useEffect(() => () => clearTimeout(hintTimerRef.current), []);
-
+  // Showing the sample is not a read: nothing is written to the reading history.
   useEffect(() => {
-    if (!name && userProfile?.displayName) setName(userProfile.displayName);
-  }, [name, userProfile?.displayName]);
-
-  useEffect(() => {
-    if (contentLang === lang) setLanguageChangePending(false);
-  }, [contentLang, lang]);
-
-  const allCats = parentCategories.map((p) => Number(p.id));
-  const reminderOptions = [
-    { label: t('reminder_morning', lang), sub: t('reminder_morning_sub', lang), iconName: 'sunny', iconColor: '#E9A94B', icon: '\uD83C\uDF05', reminderWindow: 'morning', reminderHour: 8 },
-    { label: t('reminder_noon', lang), sub: t('reminder_noon_sub', lang), iconName: 'partly-sunny', iconColor: '#E0823D', icon: '\u2600\uFE0F', reminderWindow: 'noon', reminderHour: 13 },
-    { label: t('reminder_evening', lang), sub: t('reminder_evening_sub', lang), iconName: 'moon', iconColor: '#5B63B7', icon: '\uD83C\uDF19', reminderWindow: 'evening', reminderHour: 21 },
-  ];
-  // Step 0: Welcome + one real story, 1: Categories, 2: Daily plan (time budget
-  // + reminder window).
-  //
-  // Down from 8. The separate "how it works" step described what the welcome
-  // card now simply shows; the name was never needed to read anything (Profile
-  // still takes it); and the summary only restated two choices the reader had
-  // made one screen earlier. Ten screens before the first story is a funnel, not
-  // a setup.
-  const TOTAL_STEPS = 3;
-  const isPhone = screenWidth < 768;
-  const isSmallPhone = screenWidth < 390;
-  const isCompactPhone = isSmallPhone || screenHeight < 740;
-  const catGridGap = isPhone ? 8 : 10;
-  const catTileWidth = (screenWidth - (isCompactPhone ? 40 : 64) - catGridGap) / 2;
-  // Category step header: Albi and the two-line title sit side by side and
-  // scale together with the screen width (402 pt = iPhone 17 Pro baseline).
-  const catHeadScale = Math.min(Math.max(screenWidth / 402, 0.78), 1.2);
-  const catTileHeight = isSmallPhone ? 56 : 60;
-  const catTileInset = 4;
-
-  const animateStep = (direction, cb) => {
-    if (reduceMotion) {
-      cb();
-      return;
-    }
-    const outOffset = direction === 'forward' ? -30 : 30;
-    const inOffset = direction === 'forward' ? 30 : -30;
-    Animated.parallel([
-      Animated.timing(fadeAnim, { toValue: 0, duration: 180, useNativeDriver: true }),
-      Animated.timing(slideAnim, { toValue: outOffset, duration: 180, useNativeDriver: true }),
-    ]).start(() => {
-      cb();
-      slideAnim.setValue(inOffset);
-      Animated.parallel([
-        Animated.timing(fadeAnim, { toValue: 1, duration: 250, useNativeDriver: true }),
-        Animated.timing(slideAnim, { toValue: 0, duration: 250, useNativeDriver: true }),
-      ]).start();
-    });
-  };
-
-  const next = async () => {
-    Haptics.selectionAsync().catch(() => {});
-    // A language change causes StoriesContext to reload categories and the
-    // following setup screen. Keep the transition behind that reload so the
-    // reader never sees the previous language's category labels.
-    if (step === 0 && (languageChangePending || storiesLoading || (contentLang && contentLang !== lang))) {
-      setHintAlert(true);
-      clearTimeout(hintTimerRef.current);
-      hintTimerRef.current = setTimeout(() => setHintAlert(false), 1800);
-      return;
-    }
-    if (step < TOTAL_STEPS - 1) {
-      animateStep('forward', () => setStep(s => s + 1));
-      return;
-    }
-    // The last step is the plan step, so this tap is the in-context moment for
-    // the OS notification prompt: the reader has just said when to nudge them.
-    // Awaited, so saveOnboarding below schedules the reminders with permission
-    // already decided instead of racing it. Skipped entirely when every window
-    // is off — there is nothing to deliver, so there is nothing to ask for.
-    if (selectedReminders.length) {
-      const granted = await ensureNotificationPermission().catch(() => false);
-      trackEvent(ANALYTICS_EVENTS.NOTIFICATION_PERMISSION_RESULT, {
-        granted,
-        source: 'onboarding_plan_step',
-        lang,
-      });
-      if (granted) {
-        // Startup only registers a device that already had permission, so the
-        // token has to be claimed here — otherwise this install gets no
-        // server-side push until the next cold start.
-        registerAndSavePushToken(getCachedDeviceUserId()).catch(() => {});
-      }
-    }
-    await handleFinish();
-  };
-
-  const goBack = () => {
-    if (step === 0) return;
-    Haptics.selectionAsync().catch(() => {});
-    animateStep('back', () => setStep(s => s - 1));
-  };
-
-  const toggleCat = (cat) => {
-    Haptics.selectionAsync().catch(() => {});
-    setSelectedCats(prev => {
-      if (prev.includes(cat)) return prev.filter(c => c !== cat);
-      return [...prev, cat];
-    });
-  };
-
-  const toggleReminder = (windowValue) => {
-    Haptics.selectionAsync().catch(() => {});
-    // Deselecting the last window used to be silently ignored, which left no way
-    // to say "don't remind me" — the reader had to accept a reminder to finish
-    // setup. An empty selection is a valid answer; saveOnboarding turns reminders
-    // off for it.
-    setSelectedReminders(prev => (
-      prev.includes(windowValue)
-        ? prev.filter(w => w !== windowValue)
-        : [...prev, windowValue]
-    ));
-  };
-
-  const handleFinish = async () => {
-    // Arm the Premium offer before completing onboarding.
-    //
-    // It can't be pushed from here: `saveOnboarding` flips `isOnboarded`, which
-    // swaps the navigator's screen set and unmounts this component. AppNavigator
-    // picks the flag up as soon as the reader lands on a tab.
-    await AsyncStorage.setItem(PENDING_ONBOARDING_PAYWALL_KEY, 'true').catch(() => {});
-    await updateUserProfile({ displayName: name.trim() || null });
-    // Mark the profile prompt seen BEFORE saveOnboarding: that call flips
-    // `isOnboarded`, unmounts this screen and mounts Home, which reads this flag
-    // on mount. Writing it afterwards races Home and the name modal reappears.
-    await AsyncStorage.setItem(PROFILE_INFO_PROMPT_SEEN_KEY, 'true').catch(() => {});
-    await saveOnboarding(selectedCats, null, selectedReminders);
-    trackEvent(ANALYTICS_EVENTS.ONBOARDING_COMPLETED, {
-      categoryCount: selectedCats.length,
-      reminderWindows: selectedReminders,
-      lang,
-    });
-  };
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ STYLES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  const cardBg = isDark
-    ? (colors.surfaceContainerHigh || colors.backgroundDark)
-    : (colors.cardBackground || '#FFFDF9');
-
-  // CTA contrast & elevation: primary is now Albor Navy (#142A4A), dark enough in
-  // both modes that white onPrimary text clears WCAG AA — no per-mode override needed.
-  const ctaTextColor = colors.onPrimary;
-  const ctaShadowColor = colors.primary;
-  const ctaShadowOpacity = isDark ? 0.25 : 0.12;
-  // Navy has plenty of contrast as small accent text on light surfaces too, unlike
-  // the old gold (#C89B3C → 2.31:1), so no bronze fallback is needed anymore.
-  const primaryText = colors.primary;
-
-  const s = StyleSheet.create({
-    safe: {
-      flex: 1,
-      backgroundColor: colors.background,
-    },
-
-    /* -- Progress: one segment per step -- */
-    progressRow: {
-      flexDirection: 'row',
-      gap: 6,
-      paddingHorizontal: 32,
-      paddingTop: 10,
-    },
-    progressSegment: {
-      flex: 1,
-      height: 3,
-      borderRadius: 2,
-      backgroundColor: colors.border,
-    },
-    progressSegmentDone: {
-      backgroundColor: colors.primary,
-    },
-
-    /* â”€â”€ Header â”€â”€ */
-    header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingHorizontal: 24,
-      height: 56,
-    },
-    headerSide: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-    },
-    headerBackBtn: {
-      padding: 4,
-    },
-    headerLogoRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-    },
-    headerLogoImg: {
-      width: isSmallPhone ? 28 : 32,
-      height: isSmallPhone ? 28 : 32,
-    },
-    headerBrand: {
-      fontFamily: 'PlayfairDisplay_400Regular_Italic',
-      fontSize: 22,
-      color: colors.primaryText,
-      letterSpacing: -0.5,
-    },
-    headerAction: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 14,
-      color: colors.textSecondary,
-    },
-    headerRight: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 12,
-    },
-    languageButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-      paddingVertical: 7,
-      paddingHorizontal: 9,
-      borderRadius: 999,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: cardBg,
-    },
-    languageButtonText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 12,
-      color: colors.text,
-    },
-    languageMenu: {
-      position: 'absolute',
-      top: 66,
-      right: 24,
-      zIndex: 30,
-      minWidth: 150,
-      paddingVertical: 6,
-      borderRadius: 14,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.modalSurface || cardBg,
-      shadowColor: colors.text,
-      shadowOffset: { width: 0, height: 5 },
-      shadowOpacity: 0.12,
-      shadowRadius: 12,
-      elevation: 5,
-    },
-    languageMenuRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingVertical: 11,
-      paddingHorizontal: 14,
-    },
-    nameBlock: {
-      marginTop: isCompactPhone ? 10 : 20,
-      gap: isCompactPhone ? 4 : 7,
-    },
-    nameLabel: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: isCompactPhone ? 12 : 13,
-      color: colors.text,
-    },
-    nameHint: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: isCompactPhone ? 10 : 12,
-      color: colors.textSecondary,
-    },
-    nameInput: {
-      minHeight: isCompactPhone ? 46 : 54,
-      borderRadius: 14,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: cardBg,
-      color: colors.text,
-      paddingHorizontal: isCompactPhone ? 13 : 16,
-      paddingVertical: isCompactPhone ? 8 : 12,
-      fontFamily: 'Inter_400Regular',
-      fontSize: isCompactPhone ? 15 : 16,
-    },
-
-    /* â”€â”€ Content area â”€â”€ */
-    contentScroll: {
-      flexGrow: 1,
-      paddingHorizontal: isCompactPhone ? 20 : 32,
-      justifyContent: 'center',
-    },
-    welcomeStep: {
-      flex: 1,
-      justifyContent: 'flex-start',
-      paddingTop: isCompactPhone ? 4 : 8,
-    },
-
-    /* â”€â”€ Step 0: Welcome hero â”€â”€ */
-    heroContainer: {
-      // The logo is a compact brand mark on the welcome step. The story card,
-      // name field, and CTA are the content that must remain visible on small
-      // phones, so the old full-width hero ring no longer owns the screen.
-      width: isCompactPhone ? 68 : 78,
-      height: isCompactPhone ? 68 : 78,
-      alignSelf: 'center',
-      marginBottom: isCompactPhone ? 10 : 14,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    heroOuterRing: {
-      position: 'absolute',
-      width: '92%',
-      height: '92%',
-      borderRadius: 999,
-      borderWidth: 1,
-      borderColor: `${colors.primary}14`,
-    },
-    heroInnerRing: {
-      position: 'absolute',
-      width: '76%',
-      height: '76%',
-      borderRadius: 999,
-      borderWidth: 1,
-      borderColor: `${colors.primary}22`,
-    },
-    heroGlowBlob: {
-      position: 'absolute',
-      width: '52%',
-      height: '52%',
-      borderRadius: 999,
-      backgroundColor: colors.primary,
-      opacity: 0.07,
-    },
-    welcomeTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: isCompactPhone ? 27 : 32,
-      color: colors.text,
-      textAlign: 'center',
-      height: isCompactPhone ? 66 : 80,
-      lineHeight: isCompactPhone ? 33 : 40,
-      letterSpacing: -0.5,
-      marginBottom: isCompactPhone ? 8 : 14,
-    },
-    welcomeSubtitle: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: isCompactPhone ? 14 : 16,
-      color: colors.textSecondary,
-      textAlign: 'center',
-      lineHeight: isCompactPhone ? 20 : 24,
-      maxWidth: 320,
-      alignSelf: 'center',
-    },
-
-    /* â”€â”€ Section titles (steps 1+) â”€â”€ */
-    sectionTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
-      fontSize: 30,
-      color: colors.text,
-      lineHeight: 38,
-      marginBottom: 8,
-      letterSpacing: -0.3,
-    },
-    sectionSubtitle: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 16,
-      color: colors.textSecondary,
-      lineHeight: 24,
-      marginBottom: 28,
-    },
-
-    /* -- Step 0: the welcome step's story card -- */
-    firstValueCard: {
-      padding: isCompactPhone ? 13 : 20,
-      borderRadius: 16,
-      backgroundColor: cardBg,
-      borderWidth: 1,
-      borderColor: colors.border,
-      shadowColor: colors.text,
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.04,
-      shadowRadius: 8,
-      elevation: 1,
-    },
-    firstValueCategory: {
-      fontFamily: 'Inter_600SemiBold',
-      fontSize: isCompactPhone ? 10 : 12,
-      color: colors.primaryText,
-      textTransform: 'uppercase',
-      letterSpacing: 0.4,
-      marginBottom: isCompactPhone ? 5 : 8,
-    },
-    firstValueTitle: {
-      fontFamily: 'PlayfairDisplay_600SemiBold',
-      fontSize: isCompactPhone ? 16 : 19,
-      color: colors.text,
-      lineHeight: isCompactPhone ? 21 : 26,
-      marginBottom: isCompactPhone ? 6 : 10,
-    },
-    firstValuePunchline: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: isCompactPhone ? 13 : 15,
-      color: colors.textSecondary,
-      lineHeight: isCompactPhone ? 18 : 22,
-    },
-
-    /* -- Step 1: Category selection -- */
-    catGrid: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      gap: catGridGap,
-      marginBottom: 16,
-    },
-    catTile: {
-      width: catTileWidth,
-      minHeight: catTileHeight,
-      // The category image nearly fills the tile: only a thin inset on its side.
-      paddingVertical: catTileInset,
-      paddingLeft: catTileInset,
-      paddingRight: isSmallPhone ? 10 : isPhone ? 12 : 16,
-      borderRadius: 16,
-      backgroundColor: cardBg,
-      borderWidth: 1,
-      borderColor: colors.border,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    catTileSelected: {
-      backgroundColor: `${colors.primary}1F`,
-      borderColor: colors.primary,
-    },
-    catTileText: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: isSmallPhone ? 12 : isPhone ? 13 : 14,
-      color: colors.text,
-    },
-    catTileTextSelected: {
-      fontFamily: 'Inter_500Medium',
-      color: primaryText,
-    },
-    catCheckCircle: {
-      width: isSmallPhone ? 20 : 22,
-      height: isSmallPhone ? 20 : 22,
-      borderRadius: isSmallPhone ? 10 : 11,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    catCheckSlot: {
-      width: isSmallPhone ? 20 : 22,
-      height: isSmallPhone ? 20 : 22,
-      marginLeft: isSmallPhone ? 6 : 8,
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexShrink: 0,
-    },
-    catHint: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 13,
-      color: colors.textSecondary,
-      textAlign: 'center',
-      marginTop: 8,
-    },
-    catHintAlert: {
-      fontFamily: 'Inter_500Medium',
-      color: colors.primary,
-    },
-
-    /* -- Step 2: Plan tiles (time budget + reminder window) -- */
-    timeTile: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      // Tighter than before: the time budget and the reminder window are six
-      // tiles on one screen now, not three on each of two.
-      paddingVertical: 14,
-      paddingHorizontal: 18,
-      borderRadius: 16,
-      backgroundColor: cardBg,
-      borderWidth: 1,
-      borderColor: colors.border,
-      marginBottom: 8,
-    },
-    timeTileSelected: {
-      backgroundColor: `${colors.primary}1F`,
-      borderColor: colors.primary,
-    },
-    timeTileIcon: {
-      marginRight: 14,
-      width: 40,
-      height: 40,
-      borderRadius: 12,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    timeTileName: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 15,
-      color: colors.text,
-    },
-    timeTileSub: {
-      fontFamily: 'Inter_400Regular',
-      fontSize: 12,
-      color: colors.textSecondary,
-      marginTop: 2,
-    },
-    timeRadio: {
-      width: 22,
-      height: 22,
-      borderRadius: 11,
-      borderWidth: 2,
-      borderColor: colors.border,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    timeRadioSelected: {
-      borderColor: colors.primary,
-    },
-    timeRadioInner: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      backgroundColor: colors.primary,
-    },
-    // Square + tick for the reminder rows: they are multi-select and now share a
-    // screen with the single-select time rows, so they must not look identical.
-    timeCheck: {
-      width: 22,
-      height: 22,
-      borderRadius: 6,
-      borderWidth: 2,
-      borderColor: colors.border,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    timeCheckSelected: {
-      borderColor: colors.primary,
-      backgroundColor: colors.primary,
-    },
-
-    groupLabel: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 11,
-      color: colors.textSecondary,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
-      marginBottom: 10,
-    },
-
-    /* â”€â”€ Footer â”€â”€ */
-    footer: {
-      paddingHorizontal: 32,
-      paddingBottom: Math.max(insets.bottom + 16, Platform.OS === 'android' ? 32 : 24),
-      paddingTop: 16,
-      alignItems: 'center',
-      gap: 20,
-    },
-
-    /* â”€â”€ Primary Button â”€â”€ */
-    btnPrimary: {
-      width: '100%',
-      height: 60,
-      borderRadius: 999,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexDirection: 'row',
-      gap: 8,
-      shadowColor: ctaShadowColor,
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: ctaShadowOpacity,
-      shadowRadius: 24,
-      elevation: 4,
-    },
-    btnPrimaryText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 17,
-      color: ctaTextColor,
-      letterSpacing: 0.3,
-    },
-    btnPrimaryArrow: {
-      fontSize: 18,
-      color: ctaTextColor,
-    },
-    btnDisabled: {
-      opacity: 0.45,
-    },
-  });
-
-  // First-value moment, now on the welcome step (0): one real story, punchline
-  // first — value before we ask for anything. It can't be personalized there
-  // (nothing is picked yet), and depending on `stories` alone also keeps the
-  // card from reshuffling every time the reader steps back to the welcome.
-  const firstValueStory = React.useMemo(() => {
-    if (!Array.isArray(stories) || !stories.length) return null;
-    // A punchline the DB filled in from the Turkish fallback is worse than no
-    // punchline: 163 of 318 have no es/de copy yet, and this card is the first
-    // real content a new reader sees. `!== false` keeps the Supabase path (which
-    // has no such flag) working.
-    const hasPunchline = (st) => !!st.conversation_punchline && st.conversation_punchline_localized !== false;
-    const withPunchline = stories.filter(hasPunchline);
-    // OH-only stories are intentionally Turkish-only in the data layer, so do
-    // not choose one for a card that promises a four-language preview.
-    const crossLanguageStories = stories.filter((story) => String(story.version) !== 'OH');
-    const eligibleStories = crossLanguageStories.length ? crossLanguageStories : stories;
-    const localizedPool = eligibleStories.filter(hasPunchline);
-    const pool = localizedPool.length ? localizedPool : eligibleStories;
-    const preferredId = firstValueStoryIdRef.current;
-    const existing = preferredId && stories.find((story) => String(story.story_id) === String(preferredId));
-    if (existing) return existing;
-    const selected = pool[Math.floor(Math.random() * pool.length)] || null;
-    firstValueStoryIdRef.current = selected?.story_id || null;
-    return selected;
-  }, [stories]);
-
-  // The welcome card is deliberately independent from StoriesContext's active
-  // language reload. We prepare the same story in every supported language once,
-  // then render only the selected language's ready variant.
-  useEffect(() => {
-    const storyId = firstValueStory?.story_id;
-    if (!storyId) return undefined;
-    let active = true;
-    setStoryVariantsLoading(true);
-    Promise.all(SUPPORTED_LANGS.map(async (language) => {
-      try {
-        return [language, await getStoryByLang(storyId, language)];
-      } catch (error) {
-        return [language, null];
-      }
-    })).then((entries) => {
-      if (!active) return;
-      setStoryVariants(Object.fromEntries(entries));
-    }).finally(() => {
-      if (active) setStoryVariantsLoading(false);
-    });
-    return () => { active = false; };
-  }, [firstValueStory?.story_id]);
-
-  // The fallback pool above can still hand back a story whose punchline only
-  // exists in Turkish; fall through to the localized hook/description then.
-  const localizedFirstValueStory = storyVariants[lang];
-  const hasLocalizedFirstValue = Boolean(
-    localizedFirstValueStory?.title_localized
-      && (localizedFirstValueStory?.conversation_punchline_localized
-        || localizedFirstValueStory?.hook_localized
-        || localizedFirstValueStory?.description_localized
-        || localizedFirstValueStory?.body_localized)
-  );
-  const firstValueText = hasLocalizedFirstValue
-    ? (localizedFirstValueStory.conversation_punchline
-      || localizedFirstValueStory.hook
-      || localizedFirstValueStory.description
-      || localizedFirstValueStory.body
-      || '')
-    : '';
-
-  useEffect(() => {
-    if (step !== 0 || !firstValueStory) return;
-    trackEvent(ANALYTICS_EVENTS.ONBOARDING_FIRST_STORY_SHOWN, {
-      storyId: firstValueStory.story_id,
-      lang,
-    });
+    trackEvent(ANALYTICS_EVENTS.ONBOARDING_FIRST_STORY_SHOWN, { storyId: SAMPLE_STORY_ID, lang });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, firstValueStory?.story_id]);
+  }, []);
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ STEP CONTENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  const steps = [
-    /* -- Step 0: Welcome + one real story as proof of value -- */
-    <View style={s.welcomeStep} key="step0">
-      <Animated.View style={[s.heroContainer, { transform: [{ scale: breatheAnim }] }]}>
-        <View style={s.heroOuterRing} />
-        <View style={s.heroInnerRing} />
-        <View style={s.heroGlowBlob} />
-        <Albi pose="selamlama" size={isCompactPhone ? 68 : 78} disc={isDark} />
-      </Animated.View>
-      <Text style={s.welcomeTitle}>{t('onboarding_welcome', lang)}</Text>
-      <Text style={s.welcomeSubtitle}>{t('onboarding_welcome_sub', lang)}</Text>
-      {/* This card is what the separate "how it works" step used to claim in
-          words: a real story, in the reader's language, before we ask for
-          anything. */}
-      <View style={s.nameBlock}>
-        <Text style={s.nameLabel}>{t('onboarding_name_label', lang)}</Text>
-        <TextInput
-          value={name}
-          onChangeText={setName}
-          placeholder={t('onboarding_name_placeholder', lang)}
-          placeholderTextColor={colors.textSecondary}
-          style={s.nameInput}
-          maxLength={40}
-          returnKeyType="done"
-          accessibilityLabel={t('onboarding_name_label', lang)}
-        />
-        <Text style={s.nameHint}>{t('onboarding_name_hint', lang)}</Text>
-      </View>
-      <View style={[s.firstValueCard, { marginTop: isCompactPhone ? 12 : 28 }]}>
-          <Text style={s.firstValueCategory} numberOfLines={1}>
-            {toUpperFor(t('onboarding_first_value_title', lang), lang)}
-          </Text>
-          {firstValueStory && hasLocalizedFirstValue ? (
-            <>
-              <Text style={s.firstValueTitle} numberOfLines={2}>{localizedFirstValueStory.title}</Text>
-              <Text style={s.firstValuePunchline} numberOfLines={isCompactPhone ? 3 : 4}>{firstValueText}</Text>
-            </>
-          ) : (
-            <Text style={s.firstValuePunchline}>
-              {!firstValueStory || storyVariantsLoading || storiesLoading
-                ? t('onboarding_story_loading', lang)
-                : t('onboarding_story_unavailable', lang)}
-            </Text>
-          )}
-      </View>
-    </View>,
+  const goTo = (next) => {
+    Haptics.selectionAsync().catch(() => {});
+    setLanguageOpen(false);
+    setStep(next);
+  };
 
-    /* -- Step 1: Category selection (min. 2) -- */
-    <View style={{ flex: 1, justifyContent: 'flex-start', paddingTop: 8 }} key="step1">
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Math.round(12 * catHeadScale), marginBottom: 8 }}>
-        <Albi pose="bos_kutuphane" size={Math.round(76 * catHeadScale)} disc={isDark} />
-        <Text
-          style={[s.sectionTitle, { flexShrink: 1, marginBottom: 0, fontSize: Math.round(30 * catHeadScale), lineHeight: Math.round(38 * catHeadScale) }]}
-          numberOfLines={2}
-          adjustsFontSizeToFit
-        >
-          {t('onboarding_why', lang)}
-        </Text>
-      </View>
-      <Text style={[s.sectionSubtitle, { textAlign: 'center', marginBottom: 20 }]}>{t('onboarding_why_sub', lang)}</Text>
-      <View style={s.catGrid}>
-        {allCats.map(cat => {
-          const category = parentCategories.find((p) => Number(p.id) === Number(cat));
-          const imgSource = getCategoryImage(category?.raw_name || '', isDark).source;
-          const imageSize = catTileHeight - 2 * catTileInset - 2;
-          const catLabel = String(category?.name || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
-          const sel = selectedCats.includes(cat);
-          return (
-            <TouchableOpacity
-              key={cat}
-              style={[s.catTile, sel && s.catTileSelected]}
-              onPress={() => toggleCat(cat)}
-              activeOpacity={0.7}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: sel }}
-              accessibilityLabel={catLabel}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: isSmallPhone ? 6 : 8, flex: 1 }}>
-                {imgSource ? (
-                  <View style={{
-                    width: imageSize,
-                    height: imageSize,
-                    borderRadius: 12,
-                    backgroundColor: sel ? `${colors.primary}16` : `${colors.primary}08`,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    overflow: 'hidden',
-                    flexShrink: 0,
-                  }}>
-                    <Image
-                      source={imgSource}
-                      style={{ width: '100%', height: '100%' }}
-                      resizeMode="cover"
-                    />
-                  </View>
-                ) : null}
-                <Text
-                  style={[s.catTileText, sel && s.catTileTextSelected, { flex: 1 }]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.85}
-                >
-                  {catLabel}
-                </Text>
-              </View>
-              <View style={s.catCheckSlot}>
-                {sel && (
-                  <View style={s.catCheckCircle}>
-                    <Ionicons name="checkmark" size={isSmallPhone ? 12 : 14} color={colors.onPrimary} />
-                  </View>
-                )}
-              </View>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-      <Text style={[s.catHint, hintAlert && s.catHintAlert]}>
-        {selectedCats.length >= 2
-          ? `${selectedCats.length} ${t('onboarding_cat_selected', lang)}`
-          : t('onboarding_cat_more', lang).replace('{{count}}', 2 - selectedCats.length)}
-      </Text>
-    </View>,
+  const toggleTopic = (id) => {
+    Haptics.selectionAsync().catch(() => {});
+    setSelected((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  };
 
-    /* -- Step 2: Daily plan - time budget and reminder window on one screen.
-       Two taps that used to be two screens; neither needs a screen of its own,
-       and the summary step that restated them is gone. -- */
-    <View style={{ flex: 1, justifyContent: 'flex-start', paddingTop: 8 }} key="step2">
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Math.round(12 * catHeadScale), marginBottom: 8 }}>
-        <Albi pose="okuma" size={Math.round(76 * catHeadScale)} disc={isDark} />
-        <Text
-          style={[s.sectionTitle, { flexShrink: 1, marginBottom: 0, fontSize: Math.round(30 * catHeadScale), lineHeight: Math.round(38 * catHeadScale) }]}
-          numberOfLines={2}
-          adjustsFontSizeToFit
-        >
-          {t('onboarding_plan_title', lang)}
-        </Text>
-      </View>
-      <Text style={[s.sectionSubtitle, { textAlign: 'center', marginBottom: 20 }]}>{t('onboarding_how_long_sub', lang)}</Text>
+  // `skipped` leaves the stored topics as they are and asks for nothing.
+  const finish = async (skipped) => {
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    Haptics.selectionAsync().catch(() => {});
+    const categoryIds = skipped ? preferences?.categories || [] : selected;
+    // These are read by AppNavigator and Home, which mount as soon as
+    // saveOnboarding flips `isOnboarded` and this screen unmounts.
+    await AsyncStorage.setItem(PENDING_ONBOARDING_PAYWALL_KEY, 'true').catch(() => {});
+    await AsyncStorage.setItem(PROFILE_INFO_PROMPT_SEEN_KEY, 'true').catch(() => {});
+    await AsyncStorage.setItem(
+      ONBOARDING_SAMPLE_KEY,
+      JSON.stringify({ storyId: SAMPLE_STORY_ID, day: toLocalDay(new Date()) }),
+    ).catch(() => {});
+    // No reminder window: nothing is scheduled and no permission is requested.
+    // Home offers the reminder once, after the first finished story.
+    await AsyncStorage.setItem(REMINDER_OFFER_KEY, 'pending').catch(() => {});
+    await saveOnboarding(categoryIds, null, []);
+    if (skipped) trackEvent(ANALYTICS_EVENTS.ONBOARDING_SKIPPED, { stepName: STEP_NAMES.first, lang });
+    trackEvent(ANALYTICS_EVENTS.ONBOARDING_COMPLETED, {
+      categoryCount: categoryIds.length, reminderWindows: [], skipped, lang,
+    });
+  };
 
-      <Text style={s.groupLabel}>{toUpperFor(t('reminderTime', lang), lang)}</Text>
-      {reminderOptions.map((option, i) => {
-        const isSelected = selectedReminders.includes(option.reminderWindow);
-        return (
-          <TouchableOpacity
-            key={i}
-            style={[s.timeTile, isSelected && s.timeTileSelected]}
-            onPress={() => toggleReminder(option.reminderWindow)}
-            activeOpacity={0.7}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: isSelected }}
-            accessibilityLabel={`${option.label} — ${option.sub}`}
+  const languageLabel = LANGUAGE_OPTIONS.find((option) => option.code === lang)?.label || 'English';
+  const bottomSpace = Math.max(insets.bottom, 12) + 12;
+
+  /* ── 01: sample story ── */
+  const renderFirst = () => {
+    // The picture gives way first on short screens and at large text sizes.
+    const heroHeight = Math.round(Math.min(width / HERO_ASPECT, height * 0.36) / Math.max(1, fontScale));
+    return (
+      <>
+        <View style={[styles.header, { paddingHorizontal: gutter }]}>
+          <View accessible accessibilityRole="header" accessibilityLabel="Albor">
+            <Wordmark height={28} ink={isDark ? '#FFF9EF' : '#172B44'} />
+          </View>
+          <Pressable
+            testID="onboarding-language"
+            accessibilityRole="button"
+            accessibilityLabel={`${t('languageLabel', lang)}: ${languageLabel}`}
+            accessibilityState={{ expanded: languageOpen }}
+            onPress={() => setLanguageOpen((open) => !open)}
+            hitSlop={8}
+            style={(state) => [styles.language, pressed(state)]}
           >
-            <View style={[s.timeTileIcon, { backgroundColor: `${option.iconColor}${isDark ? '33' : '22'}` }]}>
-              <Ionicons name={option.iconName} size={22} color={option.iconColor} />
+            <LucideIcon name="Globe" size={17} color={c.muted} />
+            <Text style={[styles.languageText, { color: c.title }]}>{languageLabel}</Text>
+            <LucideIcon name="ChevronDown" size={16} color={c.muted} />
+          </Pressable>
+        </View>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+          <View style={{ height: heroHeight, backgroundColor: c.surface }}>
+            <Image
+              source={getDailyArt(SAMPLE_STORY_ID, HERO_ASPECT, isDark)}
+              resizeMode="cover"
+              {...hidden}
+              style={{ width, height: heroHeight }}
+            />
+            <LinearGradient
+              pointerEvents="none"
+              colors={[`${c.page}00`, c.page]}
+              style={[styles.fade, { height: Math.min(HERO_FADE, heroHeight) }]}
+            />
+          </View>
+          <View style={{ paddingHorizontal: gutter, paddingBottom: bottomSpace }}>
+            <Text style={[type('eyebrow'), styles.eyebrow, { color: c.accent }]}>
+              {toUpperFor(t('onboarding_first_eyebrow', lang), lang)}
+            </Text>
+            <Text accessibilityRole="header" style={[type('hero'), styles.firstTitle, { color: c.title }]}>
+              {t('onboarding_first_title', lang)}
+            </Text>
+            <Text style={[styles.firstBody, { color: c.body }]}>
+              {`${t('onboarding_first_body', lang)}\n${t('onboarding_first_result', lang)}`}
+            </Text>
+            <View style={[styles.quote, { borderLeftColor: c.accent }]}>
+              <Text style={[type('quote'), { color: c.title }]}>{t('onboarding_first_question', lang)}</Text>
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={s.timeTileName}>{option.label}</Text>
-              <Text style={s.timeTileSub}>{option.sub}</Text>
+            <PrimaryButton
+              testID="onboarding-choose"
+              label={t('onboarding_choose_topics', lang)}
+              onPress={() => goTo('topics')}
+              busy={saving}
+              c={c}
+            />
+            <Pressable
+              testID="onboarding-skip"
+              accessibilityRole="button"
+              accessibilityLabel={t('onboarding_go_home', lang)}
+              disabled={saving}
+              onPress={() => finish(true)}
+              style={(state) => [styles.skip, pressed(state)]}
+            >
+              <Text style={[styles.skipText, { color: c.accent }]}>{t('onboarding_go_home', lang)}</Text>
+            </Pressable>
+          </View>
+        </ScrollView>
+        {languageOpen ? (
+          <>
+            <Pressable {...hidden} style={styles.fill} onPress={() => setLanguageOpen(false)} />
+            <View
+              accessibilityRole="radiogroup"
+              style={[styles.menu, { top: insets.top + HEADER_HEIGHT, right: gutter, backgroundColor: c.page, borderColor: c.divider }]}
+            >
+              {LANGUAGE_OPTIONS.map((option) => {
+                const active = option.code === lang;
+                return (
+                  <Pressable
+                    key={option.code}
+                    testID={`onboarding-language-${option.code}`}
+                    accessibilityRole="radio"
+                    accessibilityLabel={option.label}
+                    accessibilityState={{ selected: active }}
+                    onPress={() => {
+                      setLang(option.code);
+                      setLanguageOpen(false);
+                    }}
+                    style={(state) => [styles.menuRow, pressed(state)]}
+                  >
+                    <Text style={[styles.menuText, { color: active ? c.accent : c.title, fontFamily: active ? 'Inter_700Bold' : 'Inter_400Regular' }]}>
+                      {option.label}
+                    </Text>
+                    {active ? <LucideIcon name="Check" size={18} color={c.accent} /> : null}
+                  </Pressable>
+                );
+              })}
             </View>
-            <View style={[s.timeCheck, isSelected && s.timeCheckSelected]}>
-              {isSelected && <Ionicons name="checkmark" size={14} color={colors.onPrimary} />}
-            </View>
-          </TouchableOpacity>
-        );
-      })}
-      <Text style={s.catHint}>
-        {selectedReminders.length
-          ? t('onboarding_reminder_permission_note', lang)
-          : t('profileRemindersDisabledSub', lang)}
-      </Text>
-    </View>,
-  ];
+          </>
+        ) : null}
+      </>
+    );
+  };
 
-  const contentReady = !(step === 0 && (languageChangePending || storiesLoading || (contentLang && contentLang !== lang)));
-  const canNext = contentReady && (step === 1 ? selectedCats.length >= 2 : true);
-
-  // A CTA that does nothing on press reads as a broken screen, so an unmet
-  // requirement gets a warning tap and pushes the hint below the grid.
-  const onPrimaryPress = () => {
-    if (canNext) {
-      next();
-      return;
-    }
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
-    setHintAlert(true);
-    clearTimeout(hintTimerRef.current);
-    hintTimerRef.current = setTimeout(() => setHintAlert(false), 1800);
+  /* ── 02-03: topics, nothing selected / some selected ── */
+  const renderTopics = () => {
+    // After a language change the topic names reload; wait rather than show the old language.
+    const topicsLoading = storiesLoading || Boolean(contentLang && contentLang !== lang);
+    const columns = fontScale >= 1.6 || width < 340 ? 1 : 2;
+    const tileWidth = (width - gutter * 2 - TOPIC_GAP * (columns - 1)) / columns;
+    const bandHeight = Math.round((width / COMPASS_RATIO) / Math.min(Math.max(1, fontScale), 1.5));
+    const count = selected.length;
+    const hint = count
+      ? t(count === 1 ? 'onboarding_topics_one' : 'onboarding_topics_many', lang).replace('{{count}}', count)
+      : t('onboarding_topics_optional', lang);
+    return (
+      <>
+        <View style={[styles.header, { paddingHorizontal: gutter - 12 }]}>
+          <Pressable
+            testID="onboarding-back"
+            accessibilityRole="button"
+            accessibilityLabel={t('back', lang)}
+            onPress={() => goTo('first')}
+            style={(state) => [styles.back, pressed(state)]}
+          >
+            <LucideIcon name="ArrowLeft" size={24} color={c.title} />
+          </Pressable>
+          <Text accessibilityRole="header" numberOfLines={1} style={[styles.headerTitle, { color: c.title }]}>
+            {t('onboarding_topics_header', lang)}
+          </Text>
+          <View style={styles.back} />
+        </View>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+          <View style={[styles.band, { minHeight: bandHeight, paddingHorizontal: gutter }]}>
+            <Image
+              source={COMPASS[isDark ? 'dark' : 'light']}
+              {...hidden}
+              style={[styles.bandArt, { width: bandHeight * COMPASS_RATIO, height: bandHeight }]}
+            />
+            <LinearGradient pointerEvents="none" colors={[`${c.page}00`, c.page]} style={[styles.fade, { height: 28 }]} />
+            <Text accessibilityRole="header" style={[styles.bandTitle, { color: c.title }]}>
+              {t('onboarding_why', lang)}
+            </Text>
+          </View>
+          <View style={{ paddingHorizontal: gutter }}>
+            <Text style={[styles.topicsSub, { color: c.body }]}>{t('onboarding_topics_sub', lang)}</Text>
+            {topicsLoading ? <ActivityIndicator color={c.accent} style={styles.loading} /> : (
+              <View style={styles.grid}>
+                {parentCategories.map((category) => {
+                  const id = String(category.id);
+                  const active = selected.includes(id);
+                  return (
+                    <Pressable
+                      key={id}
+                      accessibilityRole="checkbox"
+                      accessibilityLabel={category.name}
+                      accessibilityState={{ checked: active }}
+                      onPress={() => toggleTopic(id)}
+                      style={(state) => [
+                        styles.topic,
+                        { width: tileWidth, backgroundColor: c.surface, borderColor: c.divider },
+                        active && { backgroundColor: SELECTED_TOPIC[isDark ? 'dark' : 'light'], borderColor: c.accent },
+                        pressed(state),
+                      ]}
+                    >
+                      <LucideIcon name={topicIconFor(category.raw_name)} size={20} color={c.accent} />
+                      <Text style={[styles.topicName, { color: c.title, fontFamily: active ? 'Inter_700Bold' : 'Inter_400Regular' }]}>
+                        {category.name}
+                      </Text>
+                      {active ? (
+                        <View style={[styles.check, { backgroundColor: c.accent }]}>
+                          <LucideIcon name="Check" size={13} color={c.page} strokeWidth={2.75} />
+                        </View>
+                      ) : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+            <Text
+              accessibilityLiveRegion="polite"
+              style={[styles.hint, count ? { color: c.accent, fontFamily: 'Inter_700Bold' } : { color: c.muted }]}
+            >
+              {hint}
+            </Text>
+          </View>
+        </ScrollView>
+        <View style={{ paddingHorizontal: gutter, paddingBottom: bottomSpace }}>
+          <PrimaryButton
+            testID="onboarding-save"
+            label={t(count ? 'onboarding_save_topics' : 'onboarding_continue_without', lang)}
+            onPress={() => finish(false)}
+            busy={saving}
+            c={c}
+          />
+          <Text style={[type('meta'), styles.footnote, { color: c.muted }]}>{t('onboarding_topics_footnote', lang)}</Text>
+        </View>
+      </>
+    );
   };
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={s.safe}>
-      <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={colors.background}
-      />
-
-      {/* One segment per step. The footer dots are gone: two progress
-          indicators for three steps was one indicator too many. */}
-      <View
-        style={s.progressRow}
-        accessibilityRole="progressbar"
-        accessibilityValue={{ min: 1, max: TOTAL_STEPS, now: step + 1 }}
-      >
-        {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-          <View key={i} style={[s.progressSegment, i <= step && s.progressSegmentDone]} />
-        ))}
-      </View>
-
-      {/* Header: Back stays on the left; language selection stays on the right. */}
-      <View style={s.header}>
-        <View style={s.headerSide}>
-          {step > 0 ? (
-            <>
-              <TouchableOpacity
-                onPress={goBack}
-                activeOpacity={0.7}
-                style={s.headerBackBtn}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityRole="button"
-                accessibilityLabel={t('back', lang)}
-              >
-                <Ionicons name="chevron-back" size={22} color={colors.textSecondary} />
-              </TouchableOpacity>
-              {/* Only after the welcome step: there the hero already carries the
-                  mark, and showing it twice on one screen just read as clutter. */}
-              <View style={s.headerLogoRow}>
-                <Image
-                  source={getLogo(isDark)}
-                  style={s.headerLogoImg}
-                  resizeMode="contain"
-                />
-                <Text style={s.headerBrand}>Albor</Text>
-              </View>
-            </>
-          ) : null}
-        </View>
-
-        <View style={s.headerRight}>
-          <TouchableOpacity
-            onPress={() => setShowLanguageMenu((visible) => !visible)}
-            activeOpacity={0.7}
-            accessibilityRole="button"
-            accessibilityLabel={t('languageLabel', lang)}
-            style={s.languageButton}
-          >
-            <Ionicons name="globe-outline" size={15} color={colors.textSecondary} />
-            <Text style={s.languageButtonText}>
-              {LANGUAGE_OPTIONS.find((option) => option.code === lang)?.label || 'English'}
-            </Text>
-            <Ionicons name={showLanguageMenu ? 'chevron-up' : 'chevron-down'} size={13} color={colors.textSecondary} />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {showLanguageMenu ? (
-        <View style={s.languageMenu}>
-          {LANGUAGE_OPTIONS.map((option) => (
-            <TouchableOpacity
-              key={option.code}
-              style={s.languageMenuRow}
-              onPress={() => {
-                if (option.code !== lang) setLanguageChangePending(true);
-                setLang(option.code);
-                setShowLanguageMenu(false);
-              }}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: lang === option.code }}
-            >
-              <Text style={[s.languageButtonText, lang === option.code && { color: colors.primaryText }]}>
-                {option.label}
-              </Text>
-              {lang === option.code ? <Ionicons name="checkmark" size={18} color={colors.primaryText} /> : null}
-            </TouchableOpacity>
-          ))}
-        </View>
-      ) : null}
-
-      {/* â”€â”€ Animated Content â”€â”€ */}
-      <Animated.View style={{ flex: 1, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
-        <ScrollView
-          contentContainerStyle={s.contentScroll}
-          showsVerticalScrollIndicator={false}
-          bounces={false}
-          scrollEnabled={step !== 0}
-        >
-          {steps[step]}
-        </ScrollView>
-      </Animated.View>
-
-      {/* â”€â”€ Footer â”€â”€ */}
-      <View style={s.footer}>
-        <TouchableOpacity
-          style={[s.btnPrimary, !canNext && s.btnDisabled]}
-          onPress={onPrimaryPress}
-          activeOpacity={0.85}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !canNext }}
-        >
-          <Text style={s.btnPrimaryText}>
-            {step < TOTAL_STEPS - 1
-              ? t('next', lang)
-              : t('onboarding_start_journey', lang)}
-          </Text>
-          <Ionicons name="arrow-forward" size={18} color={ctaTextColor} />
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <View style={[styles.root, { backgroundColor: c.page, paddingTop: insets.top }]}>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={c.page} />
+      {step === 'first' ? renderFirst() : renderTopics()}
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  fill: StyleSheet.absoluteFillObject,
+  center: { textAlign: 'center' },
+  scroll: { flexGrow: 1 },
+  header: { minHeight: HEADER_HEIGHT, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  headerTitle: { flex: 1, textAlign: 'center', fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 22 },
+  back: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  language: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  languageText: { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 21 },
+  menu: {
+    position: 'absolute',
+    minWidth: 168,
+    paddingVertical: 4,
+    borderRadius: 14,
+    borderWidth: 1,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.14,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+  menuRow: { minHeight: 48, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  menuText: { fontSize: 15, lineHeight: 21 },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  eyebrow: { letterSpacing: 1.5, marginTop: 8 },
+  firstTitle: { marginTop: 8 },
+  firstBody: { fontFamily: 'Lora_400Regular', fontSize: 16.5, lineHeight: 22, marginTop: 10 },
+  quote: { borderLeftWidth: 2, paddingLeft: 12, marginTop: 16, marginBottom: 24 },
+  primary: { minHeight: 54, borderRadius: 15, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  skip: { minHeight: 48, marginTop: 8, alignItems: 'center', justifyContent: 'center' },
+  skipText: { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 21, textAlign: 'center' },
+  band: { justifyContent: 'center', overflow: 'hidden' },
+  bandArt: { position: 'absolute', right: 0, bottom: 0 },
+  bandTitle: { fontFamily: 'Lora_700Bold', fontSize: 26, lineHeight: 31, maxWidth: '58%', paddingVertical: 12 },
+  topicsSub: { fontFamily: 'Inter_400Regular', fontSize: 16, lineHeight: 22, marginTop: 16, marginBottom: 20 },
+  loading: { marginVertical: 32 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: TOPIC_GAP },
+  topic: {
+    minHeight: 52,
+    borderRadius: 14,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  topicName: { flex: 1, fontSize: 14.5, lineHeight: 20 },
+  check: { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  hint: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, textAlign: 'center', marginTop: 24, marginBottom: 16 },
+  footnote: { textAlign: 'center', marginTop: 14 },
+});
 
 export default OnboardingScreen;

@@ -1,0 +1,55 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albor · Profil</title>
+<style>
+@font-face{font-family:Lora;src:url(assets/fonts/lora/Lora_700Bold.ttf);font-weight:700}
+@font-face{font-family:Lora;src:url(assets/fonts/lora/Lora_400Regular.ttf)}
+@font-face{font-family:Inter;src:url(assets/fonts/inter/Inter_400Regular.ttf)}
+@font-face{font-family:Inter;src:url(assets/fonts/inter/Inter_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#cfc8be;font:15.2px Inter;color:var(--title)}main{max-width:430px;margin:auto;background:var(--page);height:100dvh;display:flex;flex-direction:column}article{flex:1;overflow:auto;scrollbar-width:none;padding-bottom:25px}header{background:var(--hero) top center/100% auto no-repeat;min-height:min(56.154vw,241px);padding:30px 0 0 22px}h1,h2,p{margin:0}h1{font:700 34px/42px Lora;letter-spacing:-1.1px}h2{font:700 23px/30px Lora;letter-spacing:-.3px}header h2{margin-top:30px;width:44%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+button,input{color:inherit;font:inherit;border:0;background:none;padding:0}button{display:flex;align-items:center;text-align:left;cursor:pointer;min-height:48px;gap:8px}button:active{opacity:.65}header button{color:var(--accent);font:bold 13px Inter;max-width:45%}header svg{width:16px}
+section{margin:0 22px}h3{margin:0;padding:20px 0 6px;color:var(--accent);font:700 10.6px/15px Inter;letter-spacing:1.35px;text-transform:uppercase}section+section{border-top:1px solid var(--divider);margin-top:10px;padding-top:4px}
+.row{width:100%;gap:0;min-height:51px}svg{flex:none}.row svg:first-child{width:21px;color:var(--accent);margin:0 15px 0 2px}.row svg:last-child{width:16px;color:var(--muted);margin-left:12px}.row span{flex:1;padding:8px 0;overflow-wrap:anywhere}.row small{font-size:13.5px;color:var(--muted);margin-left:7px}.row+.row{position:relative}.row+.row:before{content:"";position:absolute;top:0;left:38px;right:0;border-top:1px solid var(--divider)}
+footer{display:flex;padding:14px 7px 29px;border-top:1px solid var(--divider);min-height:87px}footer div{width:25%;display:grid;justify-items:center;gap:4px;color:var(--muted);font-size:11.5px}footer div:last-child{font-weight:700;color:var(--accent)}footer svg{width:23px}
+dialog{color:inherit;background:var(--page);border:none;border-radius:26px 26px 0 0;padding:24px 22px 30px;margin:auto auto 0;width:min(100%,430px);max-width:100%;max-height:94dvh;overflow:auto}dialog::backdrop{background:#08132270}dialog h2{margin-bottom:16px}label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--divider);cursor:pointer}input{accent-color:var(--accent);min-width:0}input:is([type=text],[type=time]),p{padding:14px;background:var(--surface);border-radius:12px;width:100%;margin:12px 0}input[type=time]{width:48%;margin-left:auto}dialog button{justify-content:center;width:100%;font-weight:700;color:var(--accent)}button[type=submit]{background:var(--primary);color:var(--onPrimary);border-radius:15px;margin-top:18px;min-height:54px}button:disabled{opacity:.4}p{line-height:1.55}
+@media(max-width:370px){header{padding:16px 0 0 16px}header h2{margin-top:14px;font-size:20px}header button{font-size:12px}section{margin:0 16px}footer div{font-size:10px}.row{font-size:14px}}
+</style>
+<main><article></article><footer></footer></main><dialog aria-labelledby="heading"><form><h2 id="heading"></h2><div id="fields"></div><button type="submit"></button><button type="button"></button></form></dialog>
+<script src="data.js"></script><script>
+const $=q=>document.querySelector(q),d=$('dialog'),f=$('form'),a=$('article'),s=DATA.state,langs=DATA.spec.languages,sys=matchMedia('(prefers-color-scheme: dark)')
+let t,key,origin
+function draw(){
+ t=DATA.locales[s.lang]; document.documentElement.lang=s.lang
+ const theme=s.theme==='system'?(sys.matches?'dark':'light'):s.theme
+ for(let [k,v] of Object.entries(DATA.colors[theme]))document.body.style.setProperty('--'+k,v)
+ document.body.style.setProperty('--hero','url('+DATA.spec.hero[theme]+')')
+ let n=s.topics.length,vals={topics:n===1?t.one:t.many.replace('{n}',n),lang:langs[s.lang],theme:t[s.theme],size:t[s.size],audio:s.audio,bell:t[s.bell]||s.bell}
+ a.innerHTML='<header><h1>'+t.title+'</h1><h2></h2><button data-id="edit">'+DATA.svg.PenLine+t.edit+'</button></header>'+['prefs','support'].map(g=>'<section><h3>'+t[g]+'</h3>'+DATA.spec.rows.filter(r=>r.group===g).map(r=>'<button class="row" data-id="'+r.id+'">'+DATA.svg[r.icon]+'<span>'+t[r.id]+'</span><small>'+(vals[r.id]||'')+'</small>'+DATA.svg.ChevronRight+'</button>').join('')+'</section>').join('')
+ $('header h2').textContent=s.edit
+ $('footer').innerHTML=DATA.tabs.map(x=>'<div>'+DATA.svg[x.lucide]+x.label[s.lang]+'</div>').join('')
+}
+function openPanel(k){
+ key=k;origin=$('[data-id='+k+']');$('#heading').textContent=t[k]
+ let save=$('[type=submit]');save.hidden=false;save.style.display='flex';save.disabled=false;save.textContent=t.save
+ $('[type=button]').textContent=t.cancel
+ let options={topics:t.categories,lang:Object.keys(langs),theme:['light','dark','system'],size:['small','medium','large'],audio:['0.75×','1×','1.25×','1.5×','2×'],bell:['off','time']}[k]
+ let fields=$('#fields')
+ if(k==='edit'){fields.innerHTML='<label>'+t.name+'<input type="text" name="value" required></label>'; $('input').value=s.edit}
+ else if(options){fields.innerHTML=options.map((v,i)=>{
+ let multi=k==='topics',active=multi?s.topics.includes(i):v===s[k]||(v==='time'&&s.bell!=='off')
+ return '<label><input name="value" type="'+(multi?'checkbox':'radio')+'" value="'+(multi?i:v)+'" '+(active?'checked':'')+'>'+(langs[v]||t[v]||v)+'</label>'}).join('')
+ if(k==='size')fields.insertAdjacentHTML('beforeend','<p>'+t.sample+'</p>')
+ if(k==='bell')fields.insertAdjacentHTML('beforeend','<input aria-label="'+t.time+'" type="time" required value="'+(s.bell==='off'?'20:00':s.bell)+'">')
+ }else{fields.innerHTML='<p>'+t.demo+'</p>';save.style.display='none'}
+ f.oninput=()=>{let v=new FormData(f).get('value')
+ if(k==='size')$('p').style.font=({small:16,medium:18,large:22}[v])+'px/1.55 Lora'
+ if(k==='edit')save.disabled=!v.trim()
+ if(k==='bell')$('[type=time]').disabled=v==='off'}
+ f.oninput();d.showModal();d.scrollTop=0
+}
+a.onclick=e=>{let b=e.target.closest('button');if(b)openPanel(b.dataset.id)}
+$('[type=button]').onclick=()=>d.close()
+f.onsubmit=e=>{e.preventDefault();let arr=new FormData(f).getAll('value')
+ if(['account','help'].includes(key))return
+ s[key]=key==='topics'?arr.map(Number):key==='bell'&&arr[0]==='time'?$('[type=time]').value:arr[0].trim()
+ d.close();draw();$('[data-id='+key+']').focus({preventScroll:true})}
+sys.onchange=draw;draw()
+</script></html>

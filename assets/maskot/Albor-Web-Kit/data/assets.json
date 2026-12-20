@@ -1,0 +1,286 @@
+{
+  "brand": "assets/brand",
+  "favicon": "favicon.svg",
+  "preview": [
+    "references/desktop.png",
+    "references/mobile.png"
+  ],
+  "files": [
+    {
+      "path": "assets/albi/01-albi-ayrac-karsilama.png",
+      "bytes": 214120
+    },
+    {
+      "path": "assets/albi/01-albi-ayrac-karsilama.webp",
+      "bytes": 57848
+    },
+    {
+      "path": "assets/albi/05-albi-ayrac-paylasma.png",
+      "bytes": 231139
+    },
+    {
+      "path": "assets/albi/05-albi-ayrac-paylasma.webp",
+      "bytes": 62142
+    },
+    {
+      "path": "assets/albi/09-albi-ayrac-dusunme.png",
+      "bytes": 203950
+    },
+    {
+      "path": "assets/albi/09-albi-ayrac-dusunme.webp",
+      "bytes": 47590
+    },
+    {
+      "path": "assets/albi/10-albi-ayrac-sohbet.png",
+      "bytes": 234541
+    },
+    {
+      "path": "assets/albi/10-albi-ayrac-sohbet.webp",
+      "bytes": 54236
+    },
+    {
+      "path": "assets/brand/albor-dark-full.png",
+      "bytes": 56773
+    },
+    {
+      "path": "assets/brand/albor-dark.png",
+      "bytes": 1984
+    },
+    {
+      "path": "assets/brand/albor-dark.svg",
+      "bytes": 1433
+    },
+    {
+      "path": "assets/brand/albor-dark@2x.png",
+      "bytes": 3925
+    },
+    {
+      "path": "assets/brand/albor-dark@3x.png",
+      "bytes": 6047
+    },
+    {
+      "path": "assets/brand/albor-dark@4x.png",
+      "bytes": 8425
+    },
+    {
+      "path": "assets/brand/albor-light-full.png",
+      "bytes": 58699
+    },
+    {
+      "path": "assets/brand/albor-light.png",
+      "bytes": 2084
+    },
+    {
+      "path": "assets/brand/albor-light.svg",
+      "bytes": 1433
+    },
+    {
+      "path": "assets/brand/albor-light@2x.png",
+      "bytes": 4051
+    },
+    {
+      "path": "assets/brand/albor-light@3x.png",
+      "bytes": 6260
+    },
+    {
+      "path": "assets/brand/albor-light@4x.png",
+      "bytes": 8650
+    },
+    {
+      "path": "assets/brand/albor-mark-full.png",
+      "bytes": 15660
+    },
+    {
+      "path": "assets/brand/albor-mark.png",
+      "bytes": 655
+    },
+    {
+      "path": "assets/brand/albor-mark.svg",
+      "bytes": 441
+    },
+    {
+      "path": "assets/brand/albor-mark@2x.png",
+      "bytes": 1226
+    },
+    {
+      "path": "assets/brand/albor-mark@3x.png",
+      "bytes": 1813
+    },
+    {
+      "path": "assets/brand/albor-mark@4x.png",
+      "bytes": 2498
+    },
+    {
+      "path": "assets/brand/apple-touch-icon.png",
+      "bytes": 3219
+    },
+    {
+      "path": "assets/brand/icon-16.png",
+      "bytes": 389
+    },
+    {
+      "path": "assets/brand/icon-192.png",
+      "bytes": 4587
+    },
+    {
+      "path": "assets/brand/icon-32.png",
+      "bytes": 672
+    },
+    {
+      "path": "assets/brand/icon-48.png",
+      "bytes": 1060
+    },
+    {
+      "path": "assets/brand/icon-512.png",
+      "bytes": 17445
+    },
+    {
+      "path": "assets/fonts/inter/Inter_400Regular.ttf",
+      "bytes": 342408
+    },
+    {
+      "path": "assets/fonts/inter/Inter_700Bold.ttf",
+      "bytes": 344072
+    },
+    {
+      "path": "assets/fonts/inter/OFL.txt",
+      "bytes": 4377
+    },
+    {
+      "path": "assets/fonts/lora/Lora_400Regular.ttf",
+      "bytes": 133888
+    },
+    {
+      "path": "assets/fonts/lora/Lora_400Regular_Italic.ttf",
+      "bytes": 139328
+    },
+    {
+      "path": "assets/fonts/lora/Lora_700Bold.ttf",
+      "bytes": 133828
+    },
+    {
+      "path": "assets/fonts/lora/Lora_700Bold_Italic.ttf",
+      "bytes": 140332
+    },
+    {
+      "path": "assets/fonts/lora/OFL.txt",
+      "bytes": 4423
+    },
+    {
+      "path": "assets/icons/ArrowRight.svg",
+      "bytes": 234
+    },
+    {
+      "path": "assets/icons/ArrowUpRight.svg",
+      "bytes": 233
+    },
+    {
+      "path": "assets/icons/BookOpen.svg",
+      "bytes": 351
+    },
+    {
+      "path": "assets/icons/ChevronDown.svg",
+      "bytes": 213
+    },
+    {
+      "path": "assets/icons/Globe.svg",
+      "bytes": 300
+    },
+    {
+      "path": "assets/icons/Headphones.svg",
+      "bytes": 324
+    },
+    {
+      "path": "assets/icons/LICENSE.txt",
+      "bytes": 3208
+    },
+    {
+      "path": "assets/icons/Menu.svg",
+      "bytes": 248
+    },
+    {
+      "path": "assets/icons/Minus.svg",
+      "bytes": 209
+    },
+    {
+      "path": "assets/icons/Plus.svg",
+      "bytes": 229
+    },
+    {
+      "path": "assets/icons/Route.svg",
+      "bytes": 313
+    },
+    {
+      "path": "assets/icons/X.svg",
+      "bytes": 233
+    },
+    {
+      "path": "assets/landscape.png",
+      "bytes": 2336718
+    },
+    {
+      "path": "assets/landscape.webp",
+      "bytes": 196532
+    },
+    {
+      "path": "assets/screens/home.png",
+      "bytes": 891226
+    },
+    {
+      "path": "assets/screens/home.webp",
+      "bytes": 228354
+    },
+    {
+      "path": "assets/screens/library.png",
+      "bytes": 646682
+    },
+    {
+      "path": "assets/screens/library.webp",
+      "bytes": 166318
+    },
+    {
+      "path": "assets/screens/path.png",
+      "bytes": 686919
+    },
+    {
+      "path": "assets/screens/path.webp",
+      "bytes": 177294
+    },
+    {
+      "path": "assets/share.png",
+      "bytes": 1644434
+    },
+    {
+      "path": "assets/stories/Kodak.png",
+      "bytes": 366781
+    },
+    {
+      "path": "assets/stories/Kodak.webp",
+      "bytes": 40438
+    },
+    {
+      "path": "assets/stories/Polaroid-Acik.png",
+      "bytes": 1265708
+    },
+    {
+      "path": "assets/stories/Polaroid-Acik.webp",
+      "bytes": 166442
+    },
+    {
+      "path": "assets/stories/Psikoloji.png",
+      "bytes": 386497
+    },
+    {
+      "path": "assets/stories/Psikoloji.webp",
+      "bytes": 42486
+    },
+    {
+      "path": "assets/stories/Son-Yaklasma.png",
+      "bytes": 391854
+    },
+    {
+      "path": "assets/stories/Son-Yaklasma.webp",
+      "bytes": 46232
+    }
+  ]
+}

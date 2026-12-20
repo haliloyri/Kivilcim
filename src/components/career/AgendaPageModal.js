@@ -60,7 +60,7 @@ const pickTakeaway = (path, careerTakeaways) => {
 };
 
 const AgendaPageModal = () => {
-  const { colors, isDark, lang } = useTheme();
+  const { colors, lang } = useTheme();
   const { unseenPromotions, milestoneVisible } = useCareerPath();
   const { isLoadingUserData, activeBadgeModal, setBadgePresentationBlocked, badgePresentationBlockers, userProfile, careerTakeaways } = useUserData();
   const [page, clearPage] = useEarnedAgendaPage();
@@ -95,7 +95,7 @@ const AgendaPageModal = () => {
   return (
     <>
       {page ? <Modal visible={visible} transparent animationType="fade" onRequestClose={clearPage} accessibilityViewIsModal>
-        <View style={celebrationBackdrop(isDark)}>
+        <View style={celebrationBackdrop()}>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
             <View style={[styles.card, { backgroundColor: colors.modalSurface, borderColor: colors.border }]}>
               <Text accessibilityRole="header" style={[styles.kicker, { color: colors.dawnText }]}>{t('agenda.page.title', lang)}</Text>

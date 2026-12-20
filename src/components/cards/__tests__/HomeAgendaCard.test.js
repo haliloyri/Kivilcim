@@ -1,6 +1,8 @@
 jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../../../utils/categoryImages', () => ({
-  getCategoryEmblem: () => ({ source: 17 }),
+  getCategoryCoverId: () => 'general',
+  getCategoryCoverColor: () => '#A4431E',
+  getCategoryCover: () => null,
 }));
 jest.mock('../../../context/ThemeContext', () => {
   const theme = require('../../../theme/theme');

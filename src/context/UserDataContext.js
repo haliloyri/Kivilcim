@@ -1,11 +1,14 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DAILY_STORY_PIN_KEY } from '../utils/dailyHome';
 import { useTheme } from './ThemeContext';
 import { recordRead, getTotalReads, getStreak, getLongestStreak, getReadsPerCategory, getReadCountsByStory, recordStreakFreeze, getStreakFreezes, clearStreakFreezes, clearUserReads } from '../db/db';
 import { checkBadges } from '../utils/badges';
+import { reportAchievementEvent, resetAchievements } from '../features/achievements/events';
 import { FREE_NARRATIONS_STORAGE_KEY } from '../utils/narrationQuota';
 import { wipeLocalData } from '../utils/wipeLocalData';
-import { scheduleDailyNotifications } from '../utils/notifications';
+import { scheduleDailyNotifications, normalizeReminderTime } from '../utils/notifications';
 import { ANALYTICS_EVENTS, trackEvent, setAnalyticsContext } from '../utils/analytics';
 import { maybeRequestReview } from '../utils/review';
 import {
@@ -183,6 +186,8 @@ const normalizePreferences = (storedPreferences) => {
     reminderWindow: primary.reminderWindow,
     reminderHour: primary.reminderHour,
     reminderWindows,
+    // One daily reminder time (Profile). null = the windows above still apply.
+    reminderTime: normalizeReminderTime(storedPreferences.reminderTime),
     storyVersion: 2,
     storyCollections: selectedStoryCollections,
     // Collections this choice has already been offered; see withLaterStoryCollections.
@@ -643,6 +648,7 @@ export const UserDataProvider = ({ children }) => {
       setFavorites((prev) => {
         const strId = String(storyId);
         const wasFavorite = prev.some(id => String(id) === strId);
+        if (!wasFavorite) reportAchievementEvent('saved');
         const newFavs = wasFavorite
           ? prev.filter(id => String(id) !== strId)
           : [...prev, strId];
@@ -719,6 +725,8 @@ export const UserDataProvider = ({ children }) => {
       // writes so the next screen sees it immediately — previously only the
       // premium-only paths wrote this list, so free readers stayed "unfinished".
       if (storyId != null) markStoryCompleted(storyId);
+      // The records written below may complete an achievement: announce it.
+      reportAchievementEvent('read');
       // SQLite'a okuma kaydı ekle
       await recordRead(storyId);
       await recordCareerStoryCompletion({
@@ -793,15 +801,19 @@ export const UserDataProvider = ({ children }) => {
   // Library "Kaldığın yerden": remember how far the reader got in a story they
   // haven't finished. Only ever moves forward; a finished read (addToHistory)
   // clears the entry.
-  const updateStoryProgress = useCallback((storyId, progress) => {
+  // `place` is optional: { chapter, chapters } of a card-based (P1) story, so
+  // the reader can reopen at that chapter and Home can show "5 / 9".
+  const updateStoryProgress = useCallback((storyId, progress, place = null) => {
     const strId = String(storyId || '');
     if (!strId) return;
     const ratio = Math.max(0, Math.min(1, Number(progress) || 0));
+    const chapter = Number(place?.chapter) > 0 ? Number(place.chapter) : null;
+    const chapters = Number(place?.chapters) > 0 ? Number(place.chapters) : null;
     setInProgressStories((prev) => {
       const existing = prev.find((e) => e.id === strId);
       if (existing && existing.progress >= ratio) return prev;
       const next = [
-        { id: strId, progress: ratio, updatedAt: new Date().toISOString() },
+        { id: strId, progress: ratio, ...(chapter && chapters ? { chapter, chapters } : {}), updatedAt: new Date().toISOString() },
         ...prev.filter((e) => e.id !== strId),
       ].slice(0, IN_PROGRESS_MAX);
       AsyncStorage.setItem(IN_PROGRESS_STORAGE_KEY, JSON.stringify(next)).catch(() => {});
@@ -893,6 +905,7 @@ export const UserDataProvider = ({ children }) => {
       const reminderChanged = Object.prototype.hasOwnProperty.call(partialPrefs, 'reminderWindows')
         || Object.prototype.hasOwnProperty.call(partialPrefs, 'reminderWindow')
         || Object.prototype.hasOwnProperty.call(partialPrefs, 'reminderHour')
+        || Object.prototype.hasOwnProperty.call(partialPrefs, 'reminderTime')
         || Object.prototype.hasOwnProperty.call(partialPrefs, 'remindersEnabled');
       const candidate = {
         categories: partialPrefs.categories ?? preferences.categories,
@@ -900,6 +913,7 @@ export const UserDataProvider = ({ children }) => {
         reminderWindows: partialPrefs.reminderWindows ?? preferences.reminderWindows ?? [preferences.reminderWindow || 'evening'],
         reminderWindow: partialPrefs.reminderWindow ?? preferences.reminderWindow,
         reminderHour: partialPrefs.reminderHour ?? preferences.reminderHour,
+        reminderTime: partialPrefs.reminderTime ?? preferences.reminderTime,
         storyVersion: partialPrefs.storyVersion ?? preferences.storyVersion ?? 1,
         storyCollections: partialPrefs.storyCollections ?? preferences.storyCollections ?? DEFAULT_STORY_COLLECTIONS,
         offeredStoryCollections: preferences.offeredStoryCollections,
@@ -916,6 +930,7 @@ export const UserDataProvider = ({ children }) => {
         reminderWindows: nextPrefs.reminderWindows,
         reminderWindow: nextPrefs.reminderWindow,
         reminderHour: nextPrefs.reminderHour,
+        reminderTime: nextPrefs.reminderTime,
         remindersEnabled: nextPrefs.remindersEnabled,
         dailyStoryTarget: nextPrefs.time?.dailyStoryTarget || DEFAULT_DAILY_STORY_TARGET,
         totalReads,
@@ -929,6 +944,7 @@ export const UserDataProvider = ({ children }) => {
           reminderWindows: nextPrefs.reminderWindows,
           reminderWindow: nextPrefs.reminderWindow,
           reminderHour: nextPrefs.reminderHour,
+          reminderTime: nextPrefs.reminderTime,
           previousReminderWindows: preferences.reminderWindows,
           previousReminderWindow: preferences.reminderWindow,
           previousReminderHour: preferences.reminderHour,
@@ -954,6 +970,17 @@ export const UserDataProvider = ({ children }) => {
     fallback: new Date().toISOString().split('T')[0],
   });
 
+  // Free reads reset on the local day. Re-read the day when the app comes back
+  // to the foreground, so yesterday's spent quota never keeps a screen locked.
+  const [quotaDay, setQuotaDay] = useState(todayKey);
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') setQuotaDay(todayKey());
+    });
+    return () => subscription.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const freeQuotaUsed = isPremium ? 0 : freeQuotaUsedFor(freeReadsToday, todayKey());
   const freeQuotaRemaining = isPremium
     ? Infinity
@@ -967,7 +994,7 @@ export const UserDataProvider = ({ children }) => {
       history: history || [],
       storyId,
     });
-  }, [isPremium, freeReadsToday, history]);
+  }, [isPremium, freeReadsToday, history, quotaDay]);
 
   /** True when the story can be opened right now without hitting the paywall. */
   const canOpenStoryFree = useCallback((storyId) => {
@@ -1184,6 +1211,7 @@ export const UserDataProvider = ({ children }) => {
       reminderWindows: preferences.reminderWindows,
       reminderWindow: preferences.reminderWindow,
       reminderHour: preferences.reminderHour,
+      reminderTime: preferences.reminderTime,
       remindersEnabled: preferences.remindersEnabled,
       dailyStoryTarget: preferences.time.dailyStoryTarget,
       isPremium,
@@ -1197,6 +1225,7 @@ export const UserDataProvider = ({ children }) => {
       reminderWindows: preferences.reminderWindows,
       reminderWindow: preferences.reminderWindow,
       reminderHour: preferences.reminderHour,
+      reminderTime: preferences.reminderTime,
       remindersEnabled: preferences.remindersEnabled,
       dailyStoryTarget: preferences.time.dailyStoryTarget,
       totalReads,
@@ -1300,6 +1329,7 @@ export const UserDataProvider = ({ children }) => {
         return next;
       });
       if (action === 'mark_used') {
+        reportAchievementEvent('used');
         recordCareerApplication({
           storyId,
           categoryId,
@@ -1407,6 +1437,7 @@ export const UserDataProvider = ({ children }) => {
         CAREER_TAKEAWAYS_STORAGE_KEY,
         CAREER_IDEA_PACKAGE_STORAGE_KEY,
         STREAK_FREEZE_CREDITS_STORAGE_KEY,
+        DAILY_STORY_PIN_KEY,
         ENTITLEMENT_STORAGE_KEY,
         FREE_READS_STORAGE_KEY,
         FREE_NARRATIONS_STORAGE_KEY,
@@ -1440,6 +1471,7 @@ export const UserDataProvider = ({ children }) => {
       // explicitly instead of relying on the content DB reset mechanism.
       await clearCareerData('default');
       notifyCareerDataChanged();
+      resetAchievements();
       enqueueAndSync('reset_user_data', {});
       setTotalReads(0);
       setStreak(0);

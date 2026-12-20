@@ -1,97 +1,108 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import Svg, { Circle, Line } from 'react-native-svg';
+import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
 import { toUpperFor } from '../../utils/locale';
+import { DAILY_PALETTE } from '../../theme/theme';
+import { ALBI_CANVAS, MEDAL_IN_ALBI, albiFor } from '../../features/achievements/visuals';
 
-// DESIGN.md: petrol band + dawn sun on top, paper body below. Gold only for light/reward.
-const ON_DAWN = '#2A1E08';
-const BAND_H = 142;
-const EMBLEM = 116;
-const DOTS = [[34, 30, 7], [74, 18, 5], [112, 46, 7], [20, 78, 5], [150, 26, 7], [62, 64, 5]];
+// Celebration window (Yolum design kit, prompts/02-Modal-UX.md): a category
+// scene on top, Albi holding the emblem in the medal disk, paper body below.
+const SURFACE = { light: '#FFF9EF', dark: '#1E3046' };
+const SCENE_TINT = { light: 'rgba(16, 30, 48, 0.06)', dark: 'rgba(16, 30, 48, 0.54)' };
+const HERO = { width: 346, height: 224 };
+const ALBI_SIZE = 204;
+const hidden = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
 
-const Sun = ({ color }) => (
-  <Svg width={168} height={130} viewBox="0 0 168 130" style={styles.sun} pointerEvents="none">
-    <Circle cx={96} cy={26} r={84} fill={color} opacity={0.08} />
-    <Circle cx={96} cy={26} r={62} fill={color} opacity={0.14} />
-    <Circle cx={96} cy={26} r={40} fill={color} opacity={0.95} />
-    {[[96, 90, 96, 108], [60, 78, 50, 90], [132, 78, 142, 90], [40, 52, 24, 58], [152, 52, 168, 58]].map(([x1, y1, x2, y2], i) => (
-      <Line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    ))}
-  </Svg>
-);
+const paletteOf = (isDark) => DAILY_PALETTE[isDark ? 'dark' : 'light'];
+
+/** Scene, tint, fade to the card surface, and Albi with the emblem in the medal disk. */
+const CelebrationHero = ({ scene, pose, emblem, width, height, surface, isDark }) => {
+  const albi = albiFor(pose);
+  const albiSize = Math.min(ALBI_SIZE, height - 10);
+  const scale = albiSize / ALBI_CANVAS;
+  const [cx, cy, diameter] = MEDAL_IN_ALBI[pose] || MEDAL_IN_ALBI.hold;
+  const disk = diameter * scale;
+  return (
+    <View {...hidden} style={{ width, height, overflow: 'hidden' }}>
+      {scene ? <Image source={scene} resizeMode="cover" style={StyleSheet.absoluteFill} /> : null}
+      {scene ? <View style={[StyleSheet.absoluteFill, { backgroundColor: SCENE_TINT[isDark ? 'dark' : 'light'] }]} /> : null}
+      {scene ? (
+        <LinearGradient pointerEvents="none" colors={[`${surface}00`, surface]} locations={[0.53, 1]} style={StyleSheet.absoluteFill} />
+      ) : null}
+      {albi ? (
+        <View style={[styles.albi, { width: albiSize, height: albiSize, marginLeft: -albiSize / 2 }]}>
+          <Image source={albi} resizeMode="contain" style={{ width: albiSize, height: albiSize }} />
+          {emblem ? (
+            <View
+              style={[styles.disk, {
+                left: (cx - diameter / 2) * scale, top: (cy - diameter / 2) * scale, width: disk, height: disk, borderRadius: disk / 2,
+              }]}
+            >
+              {emblem}
+            </View>
+          ) : null}
+        </View>
+      ) : (
+        // No Albi: the emblem alone, centred.
+        <View style={[styles.disk, styles.diskAlone, { width: albiSize * 0.6, height: albiSize * 0.6, borderRadius: albiSize * 0.3, marginLeft: -albiSize * 0.3 }]}>
+          {emblem}
+        </View>
+      )}
+    </View>
+  );
+};
 
 /**
- * Shared celebration modal card (badge earned, title promotion, milestones).
+ * Shared celebration card (learning milestones and other career moments).
  *
- * `emblem` is rendered inside a 116 pt paper-ringed circle that overlaps the band.
- * `locked` swaps the petrol band for a neutral one with no sun.
- * `bandChildren` lets a caller animate its own confetti inside the band.
+ * `scene`  image source for the top area; null leaves a plain surface.
+ * `pose`   Albi pose: "hold" | "raise" | "jump".
+ * `emblem` node drawn inside Albi's medal disk (an image or an icon disc).
  */
 export const CelebrationCard = ({
-  locked = false,
+  scene,
+  pose = 'hold',
   emblem,
-  emblemStyle,
   kicker,
   title,
   subtitle,
   description,
   onClose,
   closeLabel,
-  bandChildren,
   stats,
   children,
   actions,
 }) => {
-  const { colors, lang } = useTheme();
-  const bandBg = locked ? colors.surfaceContainerHigh : colors.heroSurface;
+  const { isDark, lang } = useTheme();
+  const { width: screenWidth, fontScale } = useWindowDimensions();
+  const p = paletteOf(isDark);
+  const surface = SURFACE[isDark ? 'dark' : 'light'];
+  const width = Math.min(screenWidth - 44, 390);
+  // Large text: a smaller scene leaves room for the words.
+  const heroHeight = Math.round(width * (HERO.height / HERO.width) * ((fontScale || 1) >= 1.3 ? 0.7 : 1));
   return (
-    <View style={[styles.card, { backgroundColor: colors.modalSurface, borderColor: colors.border }]}>
-      <View style={[styles.band, { backgroundColor: bandBg }]}>
-        {locked ? null : <Sun color={colors.dawn} />}
-        {locked ? null : bandChildren || DOTS.map(([left, top, size], i) => (
-          <View
-            key={i}
-            style={{
-              position: 'absolute', left, top, width: size, height: size,
-              borderRadius: i % 2 ? size / 2 : 2,
-              backgroundColor: i % 2 ? '#F5F1E8' : colors.dawn,
-              opacity: i % 2 ? 0.55 : 0.8,
-            }}
-          />
-        ))}
-      </View>
+    <View style={[styles.card, { width, backgroundColor: surface }]}>
+      <CelebrationHero scene={scene} pose={pose} emblem={emblem} width={width} height={heroHeight} surface={surface} isDark={isDark} />
       {onClose ? (
         <TouchableOpacity
           accessibilityRole="button"
           accessibilityLabel={closeLabel || t('career.close', lang)}
           onPress={onClose}
-          style={[
-            styles.close,
-            locked
-              ? { backgroundColor: colors.cardBackground, borderColor: colors.border, borderWidth: StyleSheet.hairlineWidth }
-              : { backgroundColor: 'rgba(255,255,255,0.14)' },
-          ]}
+          style={styles.close}
         >
-          <Ionicons name="close" size={20} color={locked ? colors.text : '#F5F1E8'} />
+          <View style={styles.closeDisc}>
+            <Ionicons name="close" size={18} color="#FFFFFF" />
+          </View>
         </TouchableOpacity>
       ) : null}
-      <View
-        style={[
-          styles.emblem,
-          { backgroundColor: colors.modalSurface, borderColor: `${colors.dawn}8C` },
-          emblemStyle,
-        ]}
-      >
-        {emblem}
-      </View>
       <View style={styles.body}>
-        {kicker ? <Text style={[styles.kicker, { color: locked ? colors.textSecondary : colors.dawnText }]}>{toUpperFor(kicker, lang)}</Text> : null}
-        {title ? <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{title}</Text> : null}
-        {subtitle ? <Text style={[styles.subtitle, { color: colors.primaryText }]}>{subtitle}</Text> : null}
-        {description ? <Text style={[styles.desc, { color: colors.textSecondary }]}>{description}</Text> : null}
+        {kicker ? <Text style={[styles.kicker, { color: p.accent }]}>{toUpperFor(kicker, lang)}</Text> : null}
+        {title ? <Text accessibilityRole="header" style={[styles.title, { color: p.title }]}>{title}</Text> : null}
+        {subtitle ? <Text style={[styles.subtitle, { color: p.accent }]}>{subtitle}</Text> : null}
+        {description ? <Text style={[styles.desc, { color: p.body }]}>{description}</Text> : null}
         {stats ? <CelebrationStats items={stats} /> : null}
         {children}
         {actions ? <View style={styles.actions}>{actions}</View> : null}
@@ -133,13 +144,13 @@ export const CelebrationStats = ({ items }) => {
   );
 };
 
-/** Buttons. variant: "primary" (dawn fill, the single main action) | "secondary" (outlined) | "text". */
+/** Buttons. variant: "primary" (filled, the single main action) | "secondary" (outlined) | "text". */
 export const CelebrationButton = ({ variant = 'primary', icon, label, onPress, tone = 'neutral', disabled }) => {
-  const { colors } = useTheme();
+  const { isDark } = useTheme();
+  const p = paletteOf(isDark);
   const isPrimary = variant === 'primary';
   const isText = variant === 'text';
-  const accent = tone === 'primary' ? colors.primaryText : colors.text;
-  const fg = isPrimary ? ON_DAWN : isText ? colors.textSecondary : accent;
+  const fg = isPrimary ? p.onPrimary : isText ? p.muted : tone === 'primary' ? p.accent : p.title;
   return (
     <TouchableOpacity
       accessibilityRole="button"
@@ -150,14 +161,14 @@ export const CelebrationButton = ({ variant = 'primary', icon, label, onPress, t
       activeOpacity={0.85}
       style={[
         styles.btn,
-        isPrimary && { backgroundColor: colors.dawn, minHeight: 52 },
-        variant === 'secondary' && { borderWidth: 1, borderColor: tone === 'primary' ? colors.primary : colors.border },
-        isText && { minHeight: 44 },
+        isPrimary && { backgroundColor: p.primary, minHeight: 54 },
+        variant === 'secondary' && { borderWidth: 1, borderColor: tone === 'primary' ? p.accent : p.divider },
+        isText && { minHeight: 48 },
         disabled && { opacity: 0.6 },
       ]}
     >
       {icon ? <Ionicons name={icon} size={17} color={fg} /> : null}
-      <Text style={[styles.btnText, { color: fg }, !isPrimary && { fontFamily: 'Inter_600SemiBold', fontSize: 15 }]}>{label}</Text>
+      <Text style={[styles.btnText, { color: fg }, !isPrimary && { fontSize: 15 }]}>{label}</Text>
     </TouchableOpacity>
   );
 };
@@ -174,39 +185,35 @@ export const CelebrationQuote = ({ quote, author }) => {
 };
 
 /** Shared backdrop wrapper style for the modals that host a CelebrationCard. */
-export const celebrationBackdrop = (isDark) => ({
+export const celebrationBackdrop = () => ({
   flex: 1,
   justifyContent: 'center',
   alignItems: 'center',
   paddingHorizontal: 20,
   paddingVertical: 24,
-  backgroundColor: isDark ? 'rgba(0,0,0,0.66)' : 'rgba(36,33,30,0.56)',
+  backgroundColor: 'rgba(3, 13, 32, 0.67)',
 });
 
-export const CELEBRATION_EMBLEM = EMBLEM;
-
 const styles = StyleSheet.create({
-  card: { width: '100%', maxWidth: 380, borderRadius: 28, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  band: { height: BAND_H, overflow: 'hidden' },
-  sun: { position: 'absolute', right: -30, top: -34 },
-  close: { position: 'absolute', top: 10, right: 10, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
-  emblem: {
-    width: EMBLEM, height: EMBLEM, borderRadius: EMBLEM / 2, marginTop: -EMBLEM / 2, alignSelf: 'center',
-    borderWidth: 1, padding: 5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
-  },
-  body: { paddingHorizontal: 22, paddingTop: 16, paddingBottom: 22, alignItems: 'center' },
-  kicker: { fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', textAlign: 'center' },
-  title: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 30, lineHeight: 35, textAlign: 'center', marginTop: 8 },
-  subtitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, textAlign: 'center', marginTop: 6 },
-  desc: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, textAlign: 'center', marginTop: 10, maxWidth: 300 },
+  card: { borderRadius: 26, overflow: 'hidden' },
+  albi: { position: 'absolute', top: 10, left: '50%' },
+  disk: { position: 'absolute', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  diskAlone: { top: 24, left: '50%' },
+  close: { position: 'absolute', top: 12, right: 12, width: 48, height: 48, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
+  closeDisc: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#172B44', alignItems: 'center', justifyContent: 'center' },
+  body: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 20, alignItems: 'center' },
+  kicker: { fontFamily: 'Inter_700Bold', fontSize: 11.5, lineHeight: 16, letterSpacing: 1.2, textAlign: 'center' },
+  title: { fontFamily: 'Lora_700Bold', fontSize: 26, lineHeight: 33, textAlign: 'center', marginTop: 6 },
+  subtitle: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 19, textAlign: 'center', marginTop: 4 },
+  desc: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 21, textAlign: 'center', marginTop: 6 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, paddingHorizontal: 14, borderRadius: 16, marginTop: 14 },
   chipText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   stats: { flexDirection: 'row', alignSelf: 'stretch', marginTop: 16, paddingVertical: 12, borderRadius: 14 },
   stat: { flex: 1, alignItems: 'center' },
   statValue: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, lineHeight: 28, fontVariant: ['tabular-nums'] },
   statLabel: { fontFamily: 'Inter_500Medium', fontSize: 11, marginTop: 2 },
-  actions: { alignSelf: 'stretch', gap: 10, marginTop: 20 },
-  btn: { minHeight: 48, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  actions: { alignSelf: 'stretch', gap: 4, marginTop: 16 },
+  btn: { minHeight: 48, borderRadius: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   btnText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
   quote: { alignSelf: 'stretch', marginTop: 18, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, borderLeftWidth: 3 },
   quoteText: { fontFamily: 'PlayfairDisplay_400Regular_Italic', fontSize: 15, lineHeight: 22 },

@@ -69,17 +69,18 @@ it('starts on the first card with the title in the header and the cover shown', 
 
 it('moves the progress line with the scroll and names the lesson card', () => {
   scrollToY(968);
-  expect(text()).toContain('Bölüm 3 / 4 · Bu hikâyeden ne çıkarıyoruz?');
+  expect(text()).toContain('Bölüm 3 / 4');
+  expect(text()).toContain('Bu hikâyeden ne çıkarıyoruz?');
 });
 
 it('jumps to the personal section from the pill, then offers to finish on the last card', () => {
   expect(text()).toContain('Sana Özel');
-  expect(text()).not.toContain('Hikâyeyi Tamamla');
+  expect(text()).not.toContain('Hikâyeyi tamamla');
   const pill = button('Sana Özel');
   act(() => pill.props.onPress());
   expect(scrollTo).toHaveBeenLastCalledWith({ y: 1452, animated: true });
   scrollToY(1452);
-  expect(text()).toContain('Hikâyeyi Tamamla');
+  expect(text()).toContain('Hikâyeyi tamamla');
   expect(text()).not.toContain('Sana Özel');
 });
 
@@ -89,4 +90,20 @@ it('stays on the same card when the text size changes', () => {
   act(() => tree.update(<CardReader {...props} fontSize={22} />));
   layoutCards(800);
   expect(scrollTo).toHaveBeenLastCalledWith({ y: 816, animated: false });
+});
+
+it('closes with the question, the first step and one main action', () => {
+  const body = `${BODY}\n\n[[use]]\n%%context:self | Bir işte tıkandığında :: "Bu kez neyi farklı yapabilirim?"%%`;
+  act(() => tree.update(<CardReader {...props} segments={parseStoryMarkup(body).segments} />));
+  layoutCards(468);
+  scrollToY(1452);
+  expect(text()).toContain('Soru?');
+  expect(text()).toContain('İlk adımın');
+  expect(text()).toContain('“Bu kez neyi farklı yapabilirim?”');
+  // The conversation link lives in the card, not as a second filled button.
+  expect(text()).toContain('Sohbette kullan');
+  expect(button('Sohbette Kullan')).toBeUndefined();
+  act(() => tree.update(<CardReader {...props} segments={parseStoryMarkup(body).segments} finished />));
+  expect(text()).toContain('Ana sayfaya dön');
+  expect(text()).not.toContain('Hikâyeyi tamamla');
 });

@@ -1,58 +1,62 @@
 /**
  * AdOrPremiumSheet
  *
- * Bottom-sheet modal shown at every "gated content" point for free users.
- * Presents two choices:
- *   1. Watch a rewarded ad → unlock content
- *   2. Go Premium → navigate to PaywallScreen (unlimited, ad-free)
+ * Full-height screen shown at every "gated content" point for free users
+ * (AlborUX 2 · preview/state-1…4). Two ways on:
+ *   1. Go Premium → the parent opens the plan selection (no purchase here)
+ *   2. Watch a rewarded ad → the parent unlocks the one blocked action
  *
  * Props:
  *   visible        {boolean}
- *   onClose        {function}
- *   onWatchAd      {function}  — called when user taps "Watch Ad"; parent handles ad logic
- *   onGoPremium    {function}  — called when user taps "Go Premium"
- *   title          {string}    — e.g. t('adSheetTitle', lang)
- *   subtitle       {string}    — optional context line
- *   watchAdLabel   {string}    — override button label
- *   adUnavailable  {boolean}   — show not-ready fallback copy after a failed ad load
- *   isAdLoading    {boolean}   — show spinner on Watch Ad button while ad preloads
+ *   onClose        {function}  — Close, "Not now" and the system back all call it
+ *   onDismiss      {function}  — iOS: the Modal has fully closed
+ *   onWatchAd      {function}  — called when user taps "Watch ad" / "Try again"
+ *   onGoPremium    {function}  — called when user taps "See Premium plans"
+ *   title          {string}    — custom gate title; without it this is the daily-limit screen
+ *   subtitle       {string}    — optional line under a custom title
+ *   adHint         {string}    — what the ad unlocks, when it is not "this story"
+ *   adUnavailable  {boolean}   — the last ad failed to load: offer a retry
+ *   isAdLoading    {boolean}   — an ad is loading: the ad button is busy
  *   lang           {string}
  *
- * Layout follows design/limit-doldu-uzun.html: message, daily-quota strip,
- * Premium hero (the single primary action), then the ad option.
- * The quota strip only shows for the default "daily limit" title.
+ * The daily counter comes from UserDataContext, the same record the gate uses.
  */
 import React from 'react';
 import {
   Modal,
   View,
   Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
+  Image,
+  Pressable,
   ActivityIndicator,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
 } from 'react-native';
-import Svg, { Circle, Line } from 'react-native-svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
-import { HOME_PALETTE } from '../theme/theme';
-import Albi from './Albi';
+import { useUserData } from '../context/UserDataContext';
+import { DAILY_PALETTE, DAILY_TYPE } from '../theme/theme';
+import { LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK } from '../constants/logos';
 import { t } from '../locales/i18n';
-import { toUpperFor } from '../utils/locale';
 import { preloadRewarded } from '../utils/ads';
 import { FREE_DAILY_STORY_QUOTA } from '../utils/freeQuota';
+import useReducedMotion from '../hooks/useReducedMotion';
 
-const HeroSun = ({ color }) => (
-  <Svg width={168} height={130} viewBox="0 0 168 130" style={styles.sun} pointerEvents="none">
-    <Circle cx={96} cy={104} r={84} fill={color} opacity={0.08} />
-    <Circle cx={96} cy={104} r={62} fill={color} opacity={0.14} />
-    <Circle cx={96} cy={104} r={40} fill={color} opacity={0.95} />
-    {[[96, 40, 96, 22], [60, 52, 50, 40], [132, 52, 142, 40], [40, 78, 24, 72], [152, 78, 168, 72]].map(([x1, y1, x2, y2], i) => (
-      <Line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    ))}
-  </Svg>
-);
+const LIBRARY_LIGHT = require('../../assets/library/library-light.webp');
+const LIBRARY_DARK = require('../../assets/library/library-dark.webp');
+
+const GUTTER = 22;
+const COMPACT_GUTTER = 16;
+const HERO_RATIO = 390 / 144;
+
+const type = (role, overrides = {}) => {
+  const [fontFamily, fontSize, lineHeight] = DAILY_TYPE[role];
+  return { fontFamily, fontSize, lineHeight, ...overrides };
+};
+
+const pressed = ({ pressed: isPressed }) => (isPressed ? { opacity: 0.7 } : null);
 
 const AdOrPremiumSheet = ({
   visible,
@@ -62,303 +66,240 @@ const AdOrPremiumSheet = ({
   onGoPremium,
   title,
   subtitle,
-  watchAdLabel,
+  adHint,
   adUnavailable = false,
   isAdLoading = false,
   lang = 'tr',
 }) => {
-  const { colors, isDark } = useTheme();
-  // Cream paper + deep petrol (#134E5E) for cards, accents and titles, as on Home.
-  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
-  const cs = makeStyles(colors, palette);
+  const { isDark } = useTheme();
+  const { freeQuotaUsed } = useUserData();
+  const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
+  const insets = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
+  const reduceMotion = useReducedMotion();
+  const gutter = width < 360 ? COMPACT_GUTTER : GUTTER;
 
-  // Start fetching the ad as soon as the sheet appears, so it is usually ready
+  // Start fetching the ad as soon as the screen appears, so it is usually ready
   // by the time the user taps "Watch ad".
   React.useEffect(() => {
     if (visible) preloadRewarded();
   }, [visible]);
 
   const isLimit = !title;
-  const resolvedTitle    = title    || t('adSheetTitle', lang);
-  const resolvedSubtitle = subtitle || t('adSheetSubtitle', lang);
-  const resolvedWatchLabel = watchAdLabel || (adUnavailable ? t('adTryAgainLater', lang) : t('adWatchCta', lang));
-  const perks = ['adSheetPerk1', 'adSheetPerk2', 'adSheetPerk3'];
+  const resolvedTitle = title || t('limitTitle', lang);
+  const total = FREE_DAILY_STORY_QUOTA;
+  const used = Math.min(total, Math.max(0, Number(freeQuotaUsed) || 0));
+  const resetText = t('limitResetTomorrow', lang, { count: total });
+  // Large text, a narrow screen or a long translation: the title moves under the picture.
+  const titleBelow = (fontScale || 1) > 1.15 || width < 360 || resolvedTitle.length > 32;
+  const heroHeight = width / HERO_RATIO;
+
+  let adLabel = t('limitWatchAd', lang);
+  let adIcon = 'play-circle-outline';
+  let adNote = adHint || t('limitWatchAdHint', lang);
+  if (isAdLoading) {
+    adLabel = t('limitAdLoading', lang);
+  } else if (adUnavailable) {
+    adLabel = t('limitAdRetry', lang);
+    adIcon = 'refresh';
+    adNote = t('limitAdFailed', lang);
+  }
+
+  const titleText = (
+    <Text accessibilityRole="header" style={[styles.title, { color: c.title }]}>{resolvedTitle}</Text>
+  );
 
   return (
     <Modal
       visible={visible}
-      transparent
-      animationType="slide"
+      animationType={reduceMotion ? 'none' : 'slide'}
       statusBarTranslucent
       onRequestClose={onClose}
       onDismiss={onDismiss}
     >
-      <View style={cs.container}>
-        {/* Dimmed backdrop — tap to dismiss */}
-        <TouchableWithoutFeedback onPress={onClose}>
-          <View style={cs.backdrop} />
-        </TouchableWithoutFeedback>
-
-        <View style={cs.sheet}>
-          <View style={cs.handle} />
-          <TouchableOpacity
-            style={cs.closeBtn}
-            onPress={onClose}
+      <View style={[styles.root, { backgroundColor: c.page, paddingTop: insets.top }]}>
+        {/* Logo and Close stay on screen while the content scrolls. */}
+        <View style={[styles.header, { paddingHorizontal: gutter }]}>
+          <View accessibilityRole="header" accessibilityLabel="Albor">
+            <Image
+              source={isDark ? LOGO_HORIZONTAL_DARK : LOGO_HORIZONTAL}
+              style={isDark ? styles.logoDark : styles.logo}
+              resizeMode="contain"
+              accessible={false}
+            />
+          </View>
+          <Pressable
+            testID="limit-close"
             accessibilityRole="button"
-            hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}
+            accessibilityLabel={t('limitClose', lang)}
+            onPress={onClose}
+            hitSlop={8}
+            style={(state) => [styles.closeTouch, pressed(state)]}
           >
-            <Ionicons name="close" size={20} color={colors.textSecondary} />
-          </TouchableOpacity>
-
-          <ScrollView contentContainerStyle={cs.scroll} showsVerticalScrollIndicator={false} bounces={false}>
-            {/* 1 · Message */}
-            <View style={cs.msg}>
-              <Albi pose="kota_doldu" size={80} disc={isDark} />
-              {isLimit ? <Text style={cs.eyebrow}>{toUpperFor(t('adSheetEyebrow', lang), lang)}</Text> : null}
-              <Text style={cs.title}>{resolvedTitle}</Text>
-              {resolvedSubtitle ? <Text style={cs.subtitle}>{resolvedSubtitle}</Text> : null}
+            <View style={[styles.close, { backgroundColor: c.surface }]}>
+              <Ionicons name="close" size={22} color={c.title} />
             </View>
+          </Pressable>
+        </View>
 
-            {/* 2 · Daily quota strip */}
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={{ height: heroHeight }}>
+            <Image
+              source={isDark ? LIBRARY_DARK : LIBRARY_LIGHT}
+              resizeMode="cover"
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={StyleSheet.absoluteFill}
+            />
+            {titleBelow ? null : (
+              <View style={[styles.heroTitle, { left: gutter }]}>{titleText}</View>
+            )}
+          </View>
+
+          <View style={{ paddingHorizontal: gutter }}>
+            {titleBelow ? <View style={styles.titleBelow}>{titleText}</View> : null}
+            {subtitle ? <Text style={[type('body'), styles.subtitle, { color: c.body }]}>{subtitle}</Text> : null}
+
             {isLimit ? (
-              <View style={cs.strip}>
-                <View style={cs.stripRow}>
-                  <Text style={cs.stripText}>
-                    {t('adSheetQuota', lang, { used: FREE_DAILY_STORY_QUOTA, total: FREE_DAILY_STORY_QUOTA })}
+              <View
+                testID="limit-quota"
+                accessible
+                accessibilityLabel={`${t('limitUsedA11y', lang, { used, total })} ${resetText}`}
+                style={styles.quota}
+              >
+                <View style={styles.quotaRow}>
+                  <Text style={[type('body', { fontFamily: 'Inter_700Bold' }), { color: c.title, flexShrink: 1 }]}>
+                    {t('limitFreeStories', lang)}
                   </Text>
-                  <View style={cs.resetRow}>
-                    <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
-                    <Text style={cs.resetText}>{t('adSheetReset', lang)}</Text>
-                  </View>
+                  <Text style={[type('body', { fontFamily: 'Inter_700Bold' }), { color: c.accent }]}>{`${used} / ${total}`}</Text>
                 </View>
-                <View style={cs.segs}>
-                  {Array.from({ length: FREE_DAILY_STORY_QUOTA }).map((_, i) => (
-                    <View key={i} style={cs.seg} />
+                <View style={styles.segments}>
+                  {Array.from({ length: total }).map((_, i) => (
+                    <View key={i} style={[styles.segment, { backgroundColor: i < used ? c.accent : c.divider }]} />
                   ))}
+                </View>
+                <View style={styles.resetRow}>
+                  <Ionicons name="time-outline" size={18} color={c.muted} />
+                  <Text style={[type('body'), { color: c.muted, flexShrink: 1 }]}>{resetText}</Text>
                 </View>
               </View>
             ) : null}
 
-            {/* 3 · Premium hero — the single primary action */}
-            <View style={cs.hero}>
-              <HeroSun color={colors.dawn} />
-              <Text style={cs.heroEyebrow}>Albor Premium</Text>
-              <Text style={cs.heroTitle}>{t('adSheetPremiumTitle', lang)}</Text>
-              <Text style={cs.heroCopy}>{t('premiumUpgradeSubtitle', lang)}</Text>
-              <View style={cs.perks}>
-                {perks.map((k) => (
-                  <View key={k} style={cs.perk}>
-                    <Ionicons name="checkmark" size={16} color={palette.petrol} />
-                    <Text style={cs.perkText}>{t(k, lang)}</Text>
-                  </View>
-                ))}
-              </View>
-              <TouchableOpacity style={cs.cta} onPress={onGoPremium} activeOpacity={0.85} accessibilityRole="button">
-                <Ionicons name="star-outline" size={18} color={palette.onPetrol} style={cs.btnIcon} />
-                <Text style={cs.ctaLabel}>{t('premiumUpgradeCta', lang)}</Text>
-              </TouchableOpacity>
+            <View style={[styles.divider, { backgroundColor: c.divider }]} />
+
+            <Text style={[type('eyebrow'), styles.eyebrow, { color: c.accent }]}>
+              {/* Brand name: no locale casing, so Turkish keeps "PREMIUM" without a dotted İ. */}
+              {t('limitPremiumEyebrow', lang).toUpperCase()}
+            </Text>
+            <Text accessibilityRole="header" style={[styles.section, { color: c.title }]}>{t('limitPremiumTitle', lang)}</Text>
+            <Text style={[type('body'), { color: c.muted, marginTop: 6 }]}>{t('limitPremiumBody', lang)}</Text>
+            <Pressable
+              testID="limit-premium"
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isAdLoading }}
+              disabled={isAdLoading}
+              onPress={onGoPremium}
+              style={(state) => [styles.primary, { backgroundColor: c.primary }, isAdLoading && styles.dimmed, pressed(state)]}
+            >
+              <Text style={[type('button'), { color: c.onPrimary, textAlign: 'center' }]}>{t('limitPremiumCta', lang)}</Text>
+            </Pressable>
+
+            <View style={styles.orRow} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <View style={[styles.orLine, { backgroundColor: c.divider }]} />
+              <Text style={[type('meta', { fontSize: 14 }), { color: c.muted }]}>{t('adOrLabel', lang)}</Text>
+              <View style={[styles.orLine, { backgroundColor: c.divider }]} />
             </View>
 
-            {/* 4 · or */}
-            <View style={cs.orRow}>
-              <View style={cs.orLine} />
-              <Text style={cs.orText}>{t('adOrLabel', lang)}</Text>
-              <View style={cs.orLine} />
-            </View>
+            <Pressable
+              testID="limit-watch-ad"
+              accessibilityRole="button"
+              accessibilityLabel={adLabel}
+              accessibilityHint={adNote}
+              accessibilityState={{ disabled: isAdLoading, busy: isAdLoading }}
+              disabled={isAdLoading}
+              onPress={onWatchAd}
+              style={(state) => [styles.secondary, { borderColor: c.divider }, pressed(state)]}
+            >
+              {isAdLoading ? (
+                <ActivityIndicator size="small" color={c.title} />
+              ) : (
+                <Ionicons name={adIcon} size={24} color={c.title} />
+              )}
+              <Text style={[type('button'), { color: c.title, flexShrink: 1 }]}>{adLabel}</Text>
+            </Pressable>
+            <Text
+              testID="limit-ad-note"
+              accessibilityLiveRegion="polite"
+              style={[type('meta', { fontSize: 14, lineHeight: 20 }), styles.adNote, { color: c.muted }]}
+            >
+              {adNote}
+            </Text>
 
-            {/* 5 · Watch ad — secondary */}
-            <View style={cs.adCard}>
-              <TouchableOpacity
-                style={[cs.adBtn, adUnavailable && cs.adBtnOff, isAdLoading && cs.adBtnLoading]}
-                onPress={onWatchAd}
-                disabled={isAdLoading}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-              >
-                {isAdLoading ? (
-                  <ActivityIndicator size="small" color={palette.petrol} />
-                ) : (
-                  <Ionicons
-                    name="play-circle-outline"
-                    size={22}
-                    color={adUnavailable ? colors.mutedText : palette.petrol}
-                  />
-                )}
-                <Text style={[cs.adLabel, adUnavailable && cs.adLabelOff]}>{resolvedWatchLabel}</Text>
-              </TouchableOpacity>
-              <Text style={cs.adHint}>{adUnavailable ? t('adNotReady', lang) : t('adWatchSubtitle', lang)}</Text>
-            </View>
-
-            {/* 6 · Footer */}
-            <TouchableOpacity style={cs.later} onPress={onClose} accessibilityRole="button">
-              <Text style={cs.laterText}>{t('adSheetLater', lang)}</Text>
-            </TouchableOpacity>
-          </ScrollView>
-        </View>
+            <Pressable
+              testID="limit-later"
+              accessibilityRole="button"
+              onPress={onClose}
+              style={(state) => [styles.later, pressed(state)]}
+            >
+              <Text style={[type('button'), { color: c.accent }]}>{t('adSheetLater', lang)}</Text>
+            </Pressable>
+          </View>
+        </ScrollView>
       </View>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  sun: { position: 'absolute', right: -34, top: -30, transform: [{ scaleY: -1 }] },
-});
-
-const makeStyles = (colors, palette) => StyleSheet.create({
-  container: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: colors.modalOverlay },
-  sheet: {
-    maxHeight: '94%',
-    backgroundColor: palette.background,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    overflow: 'hidden',
-  },
-  handle: {
-    alignSelf: 'center',
-    width: 40,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: colors.border,
-    marginTop: 10,
-  },
-  closeBtn: {
-    position: 'absolute',
-    top: 8,
-    right: 16,
-    zIndex: 10,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.cardBackground,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-  },
-  scroll: { paddingHorizontal: 20, paddingTop: 36, paddingBottom: 28 },
-  msg: { alignItems: 'center' },
-  eyebrow: {
-    marginTop: 18,
-    fontSize: 12,
-    letterSpacing: 1,
-    fontFamily: 'Inter_600SemiBold',
-    textTransform: 'uppercase',
-    color: colors.dawnText,
-  },
-  title: {
-    marginTop: 8,
-    fontSize: 28,
-    lineHeight: 33,
-    fontFamily: 'PlayfairDisplay_700Bold',
-    color: palette.petrol,
-    textAlign: 'center',
-  },
-  subtitle: {
-    marginTop: 12,
-    maxWidth: 320,
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: 'Inter_400Regular',
-    color: colors.textSecondary,
-    textAlign: 'center',
-  },
-  strip: {
+  root: { flex: 1 },
+  header: { minHeight: 64, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  // Same lockup sizing as the home header: about 99 × 28 of visible logo.
+  logo: { width: 120, height: 40, marginLeft: -6 },
+  logoDark: { width: 108, height: 30 },
+  closeTouch: { minWidth: 48, minHeight: 48, alignItems: 'flex-end', justifyContent: 'center' },
+  close: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: 'Lora_700Bold', fontSize: 26, lineHeight: 31 },
+  heroTitle: { position: 'absolute', top: 0, bottom: 0, maxWidth: '52%', justifyContent: 'center' },
+  titleBelow: { marginTop: 16 },
+  subtitle: { marginTop: 8 },
+  quota: { marginTop: 24 },
+  quotaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  segments: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  segment: { flex: 1, height: 5, borderRadius: 3 },
+  resetRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 },
+  divider: { height: StyleSheet.hairlineWidth, marginTop: 24 },
+  eyebrow: { letterSpacing: 1.4, marginTop: 24 },
+  section: { fontFamily: 'Lora_700Bold', fontSize: 24, lineHeight: 30, marginTop: 8 },
+  primary: {
     marginTop: 24,
-    padding: 16,
-    borderRadius: 18,
-    backgroundColor: palette.card,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: palette.border,
+    minHeight: 54,
+    borderRadius: 15,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  stripRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  stripText: { fontSize: 14, fontFamily: 'Inter_600SemiBold', color: colors.text },
-  resetRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  resetText: { fontSize: 13, fontFamily: 'Inter_400Regular', color: colors.textSecondary },
-  segs: { flexDirection: 'row', gap: 6, marginTop: 12 },
-  seg: { flex: 1, height: 6, borderRadius: 3, backgroundColor: palette.petrol },
-  hero: {
-    marginTop: 20,
-    padding: 20,
-    paddingTop: 22,
-    borderRadius: 24,
-    backgroundColor: palette.card,
-    borderWidth: 1.5,
-    borderColor: palette.petrol,
-    overflow: 'hidden',
-  },
-  heroEyebrow: {
-    fontSize: 12,
-    letterSpacing: 1,
-    fontFamily: 'Inter_600SemiBold',
-    textTransform: 'uppercase',
-    color: colors.dawnText,
-  },
-  heroTitle: {
-    marginTop: 10,
-    marginBottom: 6,
-    maxWidth: '66%',
-    fontSize: 26,
-    lineHeight: 30,
-    fontFamily: 'PlayfairDisplay_700Bold',
-    color: palette.petrol,
-  },
-  heroCopy: {
-    maxWidth: '86%',
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: 'Inter_400Regular',
-    color: colors.textSecondary,
-  },
-  perks: { marginTop: 16, gap: 10 },
-  perk: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  perkText: { fontSize: 14, fontFamily: 'Inter_400Regular', color: colors.text },
-  cta: {
-    marginTop: 20,
-    minHeight: 52,
-    borderRadius: 26,
+  dimmed: { opacity: 0.5 },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 24 },
+  orLine: { flex: 1, height: StyleSheet.hairlineWidth },
+  secondary: {
+    marginTop: 24,
+    minHeight: 54,
+    borderRadius: 15,
+    borderWidth: 1,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: palette.petrol,
+    gap: 12,
   },
-  ctaLabel: { fontSize: 16, fontFamily: 'Inter_700Bold', color: palette.onPetrol },
-  btnIcon: { marginRight: 8 },
-  orRow: { flexDirection: 'row', alignItems: 'center', marginTop: 22, marginHorizontal: 20 },
-  orLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
-  orText: { marginHorizontal: 12, fontSize: 12, fontFamily: 'Inter_400Regular', color: colors.textSecondary },
-  adCard: {
-    marginTop: 18,
-    padding: 16,
-    borderRadius: 18,
-    backgroundColor: palette.card,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: palette.border,
-  },
-  adBtn: {
-    minHeight: 48,
-    borderRadius: 24,
-    borderWidth: 1.5,
-    borderColor: palette.petrol,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  adBtnOff: { borderColor: colors.border },
-  adBtnLoading: { opacity: 0.6 },
-  adLabel: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: palette.petrol },
-  adLabelOff: { color: colors.mutedText },
-  adHint: {
-    marginTop: 10,
-    fontSize: 12,
-    lineHeight: 17,
-    fontFamily: 'Inter_400Regular',
-    color: colors.textSecondary,
-    textAlign: 'center',
-  },
-  later: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', marginTop: 10 },
-  laterText: { fontSize: 14, fontFamily: 'Inter_500Medium', color: colors.textSecondary },
+  adNote: { marginTop: 12, textAlign: 'center' },
+  later: { alignSelf: 'center', minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, marginTop: 16 },
 });
 
 export default AdOrPremiumSheet;
