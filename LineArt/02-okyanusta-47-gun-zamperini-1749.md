@@ -18,7 +18,7 @@ Kaynak: Albor `story_id 1749`, viral puanı 89. Kitap *Unbroken* (Laura Hillenbr
 | Toprak | `#A5623A` | Yalnızca kicker "TARİH", kitap sırtı, 4 px şerit |
 | Altın | `#E9A94B` + `#2A1E08` | Yalnızca CTA |
 
-- Logo `assets/logo/albor_logo.png` sol üst x 80 / y 180, 56 px. Son kartta ortada 160 px.
+- Logo `assets/albi/01-albi-ayrac-karsilama.webp` sol üst x 80 / y 180, 56 px. Son kartta ortada 160 px.
 - Yasak: turuncu/kırmızı vurgu, emoji, sahte UI, uydurma sayı.
 
 ## 3. Tipografi

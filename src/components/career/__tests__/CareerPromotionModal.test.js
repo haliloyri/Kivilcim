@@ -8,6 +8,8 @@ jest.mock('../../../navigation/AppNavigator', () => ({ appNavigationRef: { curre
 jest.mock('../../../utils/analytics', () => ({ ANALYTICS_EVENTS: {}, trackEvent: jest.fn() }));
 jest.mock('../../BadgeShareSheet', () => 'BadgeShareSheet');
 jest.mock('../../../hooks/useReducedMotion', () => () => true);
+jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 47, bottom: 34 }) }));
 
 const mockMarkSeen = jest.fn(() => Promise.resolve());
 let mockRoute = 'StoryDetail';

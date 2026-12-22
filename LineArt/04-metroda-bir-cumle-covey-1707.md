@@ -18,7 +18,7 @@ Kaynak: Albor `story_id 1707`, viral puanı 87. Kitap *Etkili İnsanların 7 Al�
 | Yeşil | `#2F7D5B` | Yalnızca kicker "KİŞİSEL GELİŞİM", kitap sırtı, 4 px şerit |
 | Altın | `#E9A94B` + `#2A1E08` | Yalnızca CTA |
 
-- Logo `assets/logo/albor_logo.png` sol üst x 80 / y 180, 56 px. Son kartta ortada 160 px.
+- Logo `assets/albi/01-albi-ayrac-karsilama.webp` sol üst x 80 / y 180, 56 px. Son kartta ortada 160 px.
 - Yasak: turuncu/kırmızı vurgu, emoji, sahte UI, uydurma sayı.
 
 ## 3. Tipografi

@@ -42,7 +42,6 @@ import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import { getStoryCollectionId, DEFAULT_STORY_COLLECTIONS } from '../constants/storyCollections';
 import { getCategoryImage, getCategoryTheme, getCategoryBanner, getBadgeBanner, getCategoryPillImage } from '../utils/categoryImages';
 import { getStoryImage } from '../utils/storyImages';
-import { shouldShowAd, loadRewarded, showRewarded } from '../utils/ads';
 import BadgeIcon, { BADGE_MAP } from '../components/BadgeIcon';
 import { readableTextOn, colors as brandColors } from '../theme/theme';
 
@@ -302,7 +301,7 @@ const EMPTY_BADGE_PROGRESS = Object.freeze({ total: 0, earned: 0, completionRati
 
 const HomeScreen = ({ navigation }) => {
   const { colors, typography, layout, isDark, lang, setLang, selectedCategories, setSelectedCategories } = useTheme();
-  const { isPremium, isOnboarded, inProgressStories, history, readCountsByStory, totalReads, todayReadsCount, streak, categoryStats, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite, variantUsage, removeVariantUsage, isStorySavedForLater, toggleReadLater, favoriteCollections } = useUserData();
+  const { isPremium, inProgressStories, history, readCountsByStory, totalReads, todayReadsCount, streak, categoryStats, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite, variantUsage, removeVariantUsage, isStorySavedForLater, toggleReadLater, favoriteCollections } = useUserData();
   const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline, refreshStories } = useStories();
   const { career, careerEvents, requestConditions } = useCareerPath();
   const insets = useSafeAreaInsets();
@@ -775,72 +774,12 @@ const HomeScreen = ({ navigation }) => {
     await openStory(story, { source: 'home_for_you_locked' });
   };
 
-  // ─── Ad / Premium sheet state ──────────────────────────────────────────────
+  // ─── Premium sheet state ───────────────────────────────────────────────────
   const [adSheet, setAdSheet] = useState({ visible: false, source: null, storyId: null });
-  const [isAdLoading, setIsAdLoading] = useState(false);
-  const [adUnavailable, setAdUnavailable] = useState(false);
-  // Holds a loaded rewarded ad to show only after the sheet Modal is fully
-  // dismissed — showing it while the Modal is still presented makes iOS throw
-  // "already presenting another view controller" and Android freeze.
-  const pendingRewardedRef = useRef(null);
-  const flushPendingRewarded = () => {
-    const p = pendingRewardedRef.current;
-    if (!p) return;
-    pendingRewardedRef.current = null;
-    showRewarded(p.ad, { onEarned: p.onEarned, onClosed: p.onClosed });
-  };
 
   const openAdOrPremiumSheet = (source, storyId = null) => {
     trackEvent(ANALYTICS_EVENTS.FREE_LIMIT_TO_PAYWALL, { source, storyId, lang });
-    setAdUnavailable(false);
-    if (shouldShowAd({ isPremium, isOnboarded })) {
-      setAdSheet({ visible: true, source, storyId });
-    } else {
-      navigation.navigate('Paywall', { reason: 'free_limit_reached', source });
-    }
-  };
-
-  const handleWatchAd = async () => {
-    setIsAdLoading(true);
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: adSheet.source, choice: 'ad' });
-    const ad = await loadRewarded();
-    setIsAdLoading(false);
-    if (!ad) {
-      setAdUnavailable(true);
-      trackEvent(ANALYTICS_EVENTS.AD_FAILED_TO_LOAD, { source: adSheet.source, storyId: adSheet.storyId, lang });
-      return;
-    }
-    setAdUnavailable(false);
-    const source = adSheet.source;
-    const pendingStoryId = adSheet.storyId;
-    // Queue the ad and close the sheet. It is shown from the Modal's onDismiss
-    // (iOS) or a fallback timer (Android) — never while the Modal is presented.
-    // The story opens only for a finished ad (reward earned), once, and only
-    // while Home is still the screen the user is on.
-    let earned = false;
-    pendingRewardedRef.current = {
-      ad,
-      onEarned: () => {
-        earned = true;
-        trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source });
-      },
-      onClosed: () => {
-        if (!earned) return;
-        earned = false;
-        if (pendingStoryId && navigation.isFocused()) {
-          // Home sections also show stories outside the active category filter.
-          const story = (stories || []).find(s => String(s.story_id) === String(pendingStoryId));
-          if (story) {
-            trackEvent(ANALYTICS_EVENTS.PERSONALIZED_STORY_OPENED, { storyId: pendingStoryId, source: 'ad_unlocked', lang });
-            // The rewarded ad is the payment for this open, so it doesn't also
-            // spend a free-quota unit.
-            openStory(story, { source: 'ad_unlocked', bypassQuota: true });
-          }
-        }
-      },
-    };
-    setAdSheet({ visible: false, source: null, storyId: null });
-    setTimeout(flushPendingRewarded, 600);
+    setAdSheet({ visible: true, source, storyId });
   };
 
   const handleAdSheetGoPremium = () => {
@@ -3602,14 +3541,9 @@ const HomeScreen = ({ navigation }) => {
         visible={adSheet.visible}
         onClose={() => {
           trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: adSheet.source, choice: 'dismiss' });
-          setAdUnavailable(false);
           setAdSheet({ visible: false, source: null, storyId: null });
         }}
-        onDismiss={flushPendingRewarded}
-        onWatchAd={handleWatchAd}
         onGoPremium={handleAdSheetGoPremium}
-        adUnavailable={adUnavailable}
-        isAdLoading={isAdLoading}
         lang={lang}
       />
     </SafeAreaView>

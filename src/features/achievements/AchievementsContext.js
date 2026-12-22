@@ -79,6 +79,10 @@ export const AchievementsProvider = ({ children }) => {
   const holds = useRef(new Set());
   const holdStartedAt = useRef(0);
   const [holdCount, setHoldCount] = useState(0);
+  // Set by a data reset until the cleared records reach this provider. The
+  // career events reload asynchronously, so until then the counters still show
+  // the old reads and would grant every award back.
+  const awaitingReset = useRef(false);
 
   const commit = useCallback((next) => {
     if (next === ledgerRef.current) return;
@@ -187,17 +191,28 @@ export const AchievementsProvider = ({ children }) => {
         commit({ ...current, evidence: { ...current.evidence, shared: [...current.evidence.shared, signal.storyId] } });
       }
     } else if (signal.type === 'reset') {
+      // A reset is not an achievement: nothing earned right after it is announced.
+      lastEventAt.current = 0;
+      awaitingReset.current = true;
       ledgerRef.current = emptyLedger(ownerRef.current);
       setLedgerState(ledgerRef.current);
       clearLedger().catch(() => {});
+      // Deleting the account drops the session: later awards belong to the next owner.
+      ownerIdOf().then((ownerId) => {
+        ownerRef.current = ownerId;
+        if (ledgerRef.current && ledgerRef.current.ownerId !== ownerId) commit({ ...ledgerRef.current, ownerId });
+      });
     }
   }), [commit]);
+
+  // The reset is complete once no finished story is left in the records.
+  if (awaitingReset.current && readIds.size === 0) awaitingReset.current = false;
 
   // Saves and completed routes are kept as evidence: unsaving or a content
   // update never takes an award or its count back.
   useEffect(() => {
     const current = ledgerRef.current;
-    if (status !== 'ready' || !current) return;
+    if (status !== 'ready' || !current || awaitingReset.current) return;
     const saved = [...new Set([...current.evidence.saved, ...(favorites || []).map(String)])];
     const routes = [...new Set([...current.evidence.routes, ...completedRouteIds])];
     if (saved.length !== current.evidence.saved.length || routes.length !== current.evidence.routes.length) {
@@ -218,7 +233,7 @@ export const AchievementsProvider = ({ children }) => {
   // ── The one evaluation. Deferred while an undo window is open. ──
   useEffect(() => {
     const current = ledgerRef.current;
-    if (status !== 'ready' || !current || holdCount > 0) return;
+    if (status !== 'ready' || !current || holdCount > 0 || awaitingReset.current) return;
     const mode = Date.now() - lastEventAt.current <= EVENT_WINDOW_MS ? 'event' : 'silent';
     const { ledger: next, granted } = applyEvaluation(current, stats, { mode });
     if (granted.length) commit(next);

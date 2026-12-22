@@ -3,7 +3,7 @@ import { Asset } from 'expo-asset';
 import { Directory, File, Paths } from 'expo-file-system';
 
 // Albi thumbnails for iOS notifications (shown on the right of the banner).
-// Paper-backed 512 px PNGs, so Albi's petrol body stays readable on dark
+// Paper-backed 512 px PNGs, so orange Albi stays readable on dark
 // notification backgrounds. iOS only: Android has no per-notification image.
 const POSES = {
   okuma: require('../../assets/albi/bildirim/okuma.png'),

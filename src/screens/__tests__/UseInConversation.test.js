@@ -29,6 +29,10 @@ jest.mock('../../components/story/VoiceRecorderSheet', () => ({
   MAX_DURATION_MS: 90000,
 }));
 jest.mock('../../components/home/HomeDaily', () => ({ getDailyArt: () => null }));
+jest.mock('../../components/AdOrPremiumSheet', () => (props) => {
+  const { Text } = require('react-native');
+  return props.visible ? <Text accessibilityLabel={props.title} onPress={props.onGoPremium}>{props.title}</Text> : null;
+});
 jest.mock('../../utils/analytics', () => ({ ANALYTICS_EVENTS: {}, trackEvent: jest.fn() }));
 jest.mock('../../utils/categoryImages', () => ({ getCategoryTheme: () => ({ accent: '#000' }), getCategoryCover: () => null, getCategoryCoverId: () => 'general', getCategoryCoverColor: () => '#A4431E' }));
 jest.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ isDark: false, lang: 'tr' }) }));
@@ -116,9 +120,12 @@ test('"I used it" records once and undo removes it', async () => {
   expect(mockUser.removeVariantUsage).toHaveBeenCalledWith({ storyId: 7, variantId: 'use_meeting', variantKey: '7:used' });
 });
 
-test('practice opens the paywall for free users', async () => {
+test('practice shows the premium gate for free users', async () => {
   await mount({ isPremium: false });
   await press(t('mv_practice_cta', LANG));
+  expect(navigation.navigate).not.toHaveBeenCalled();
+  expect(hasText(t('practiceGateTitle', LANG))).toBe(true);
+  await press(t('practiceGateTitle', LANG));
   expect(navigation.navigate).toHaveBeenCalledWith('Paywall', { source: 'use_in_conversation', reason: 'storyteller_mode' });
 });
 

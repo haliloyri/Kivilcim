@@ -19,7 +19,7 @@ Kaynak: Albor `story_id 1882`, viral puanı 87, hassas (13 ölü). Kitap *Think 
 | Yeşil | `#2F7D5B` | Yalnızca kicker "KİŞİSEL GELİŞİM", kitap sırtı, 4 px ince şerit. Büyük yüzeyde asla |
 | Altın | `#E9A94B` + yazı `#2A1E08` | Yalnızca son kart CTA butonu |
 
-- Logo: `assets/logo/albor_logo.png`. Sahne 1'den itibaren sol üst, x 80 / y 180, yükseklik 56 px. Son kartta ortada 160 px.
+- Logo: `assets/albi/01-albi-ayrac-karsilama.webp`. Sahne 1'den itibaren sol üst, x 80 / y 180, yükseklik 56 px. Son kartta ortada 160 px.
 - Kategori görseli: `assets/categories/Growth.png` yalnızca son kartta kitap kartının yanında, 120 px.
 - Yasak: turuncu/kırmızı/mercan vurgu (yangın hikâyesi olmasına rağmen alev rengi yok; ateş mürekkep siyahı çizgi + petrol dolgu ile stilize edilir), emoji, sahte UI, uydurma sayı.
 

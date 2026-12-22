@@ -25,7 +25,7 @@ import { DAILY_PALETTE, readableTextOn } from '../theme/theme';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import { ShareCardCanvas, ShareCardPreview } from '../components/ShareCardCanvas';
-import { shouldShowAd, rewardedGate, loadRewarded, showRewarded, loadInterstitial, showInterstitial, recordStoryRead } from '../utils/ads';
+import { shouldShowAd, loadInterstitial, showInterstitial, recordStoryRead } from '../utils/ads';
 import { getShareLabel, getShareUrl } from '../utils/share';
 import { hasReachedReadingCompletion, isShortStoryFullyVisible, ONE_MINUTE_SUMMARY_DWELL_MS, SHORT_STORY_DWELL_MS } from '../utils/storyCompletion';
 import { getStoryAudioUrl } from '../utils/storyAudio';
@@ -126,24 +126,9 @@ const StoryDetailScreen = ({ route, navigation }) => {
     readerCard.current = { chapter: index + 1, chapters: total };
   }, []);
   const [adSheet, setAdSheet] = useState(false);
-  const [isAdLoading, setIsAdLoading] = useState(false);
-  const [adUnavailable, setAdUnavailable] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
   const [isSavingCarousel, setIsSavingCarousel] = useState(false);
-  const [cardUnlocked, setCardUnlocked] = useState(false);
   const [cardGate, setCardGate] = useState(false);
-  const [cardAdLoading, setCardAdLoading] = useState(false);
-  const [cardAdUnavailable, setCardAdUnavailable] = useState(false);
-  // Holds a loaded rewarded ad to show only after the gate Modal is fully
-  // dismissed — showing it while the Modal is still presented makes iOS throw
-  // "already presenting another view controller" and Android freeze.
-  const pendingRewardedRef = useRef(null);
-  const flushPendingRewarded = () => {
-    const p = pendingRewardedRef.current;
-    if (!p) return;
-    pendingRewardedRef.current = null;
-    showRewarded(p.ad, { onEarned: p.onEarned, onClosed: p.onClosed });
-  };
   // Full-screen interstitial gate: free users see an ad before the story.
   const [storyAdGate, setStoryAdGate] = useState(
     shouldShowAd({ isPremium, isOnboarded: true, kind: 'interstitial' })
@@ -234,51 +219,14 @@ const StoryDetailScreen = ({ route, navigation }) => {
   }, []);
 
   const handleNextWithAd = () => {
-    setAdUnavailable(false);
-    if (shouldShowAd({ isPremium, isOnboarded: true })) {
-      setAdSheet(true);
-    } else {
-      navigation.navigate('Paywall', { reason: 'free_limit_reached', source: 'story_detail_next' });
-    }
+    setAdSheet(true);
   };
 
-  const handleWatchAdNext = async () => {
-    setIsAdLoading(true);
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_next', choice: 'ad' });
-    const ad = await loadRewarded();
-    setIsAdLoading(false);
-    if (!ad) {
-      setAdUnavailable(true);
-      trackEvent(ANALYTICS_EVENTS.AD_FAILED_TO_LOAD, { source: 'story_detail_next', lang });
-      return;
-    }
-    setAdUnavailable(false);
-    // Queue the ad and close the sheet. Shown from the Modal's onDismiss (iOS)
-    // or a fallback timer (Android) — never while the Modal is presented.
-    // The reward is the next story: before, nothing listened for the ad to
-    // finish, so the user watched the whole ad and stayed on the same story.
-    let earned = false;
-    pendingRewardedRef.current = {
-      ad,
-      onEarned: () => {
-        earned = true;
-        trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'story_detail_next' });
-      },
-      onClosed: () => {
-        if (earned && navigation.isFocused()) goToNextStory();
-        earned = false;
-      },
-    };
-    setAdSheet(false);
-    setTimeout(flushPendingRewarded, 600);
-  };
-
-  // --- Visual card gate: premium-only, free users unlock via rewarded ad ---
+  // --- Visual card gate: premium-only ---
   const openShareModalGated = () => {
     setShareTextOverride('');
-    const gate = rewardedGate({ isPremium, alreadyUnlocked: cardUnlocked });
 
-    if (gate === 'allow') {
+    if (isPremium) {
       setShareModalVisible(true);
       return;
     }
@@ -289,47 +237,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
       lang,
     });
 
-    // No rewarded inventory in this region — Premium is the only way in. Never
-    // fall through to the share modal: that would give the paid card away.
-    if (gate === 'paywall') {
-      navigation.navigate('Paywall', { reason: 'image_card', source: 'story_detail_card' });
-      return;
-    }
-
-    setCardAdUnavailable(false);
     setCardGate(true);
-  };
-
-  const handleWatchAdForCard = async () => {
-    setCardAdLoading(true);
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_card', choice: 'ad' });
-    const ad = await loadRewarded();
-    setCardAdLoading(false);
-    if (!ad) {
-      setCardAdUnavailable(true);
-      trackEvent(ANALYTICS_EVENTS.AD_FAILED_TO_LOAD, { source: 'story_detail_card', lang });
-      return;
-    }
-    setCardAdUnavailable(false);
-    // Queue the ad and close the gate sheet. It is shown from the Modal's
-    // onDismiss (iOS) or a fallback timer (Android). We unlock + open the share
-    // modal only after the ad closes (another modal over the ad also conflicts).
-    let earned = false;
-    pendingRewardedRef.current = {
-      ad,
-      onEarned: () => {
-        earned = true;
-        trackEvent(ANALYTICS_EVENTS.REWARDED_AD_COMPLETED, { source: 'story_detail_card' });
-      },
-      onClosed: () => {
-        if (!earned || !navigation.isFocused()) return;
-        earned = false;
-        setCardUnlocked(true);
-        setShareModalVisible(true);
-      },
-    };
-    setCardGate(false);
-    setTimeout(flushPendingRewarded, 600);
   };
 
   React.useEffect(() => {
@@ -356,14 +264,10 @@ const StoryDetailScreen = ({ route, navigation }) => {
     setShareTextOverride(overrideText);
     setShareFormat('post');
 
-    // Same premium/ad gate as the top-menu share entry: free users who would
-    // otherwise see an ad must pass the card gate before the share modal opens.
+    // Same premium gate as the top-menu share entry: free users pass the card
+    // gate before the share modal opens.
     // If the caller already ran the gate (e.g. Use-in-Conversation), open directly.
-    const presetGate = route.params?.shareGatePassed
-      ? 'allow'
-      : rewardedGate({ isPremium, alreadyUnlocked: cardUnlocked });
-
-    if (presetGate === 'allow') {
+    if (route.params?.shareGatePassed || isPremium) {
       setShareModalVisible(true);
     } else {
       trackEvent(ANALYTICS_EVENTS.FREE_LIMIT_TO_PAYWALL, {
@@ -371,12 +275,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
         storyId: story?.story_id,
         lang,
       });
-      if (presetGate === 'paywall') {
-        navigation.navigate('Paywall', { reason: 'image_card', source: 'story_detail_card' });
-      } else {
-        setCardAdUnavailable(false);
-        setCardGate(true);
-      }
+      setCardGate(true);
     }
 
     navigation.setParams({
@@ -393,7 +292,6 @@ const StoryDetailScreen = ({ route, navigation }) => {
     route.params?.sharePreset,
     route.params?.shareOverrideText,
     isPremium,
-    cardUnlocked,
   ]);
 
   const closeShareModal = () => {
@@ -2267,31 +2165,23 @@ const StoryDetailScreen = ({ route, navigation }) => {
         visible={adSheet}
         onClose={() => {
           trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_next', choice: 'dismiss' });
-          setAdUnavailable(false);
           setAdSheet(false);
         }}
-        onDismiss={flushPendingRewarded}
-        onWatchAd={handleWatchAdNext}
         onGoPremium={() => {
           trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_next', choice: 'premium' });
           setAdSheet(false);
           navigation.navigate('Paywall', { reason: 'free_limit_reached', source: 'story_detail_next' });
         }}
-        adUnavailable={adUnavailable}
-        isAdLoading={isAdLoading}
         lang={lang}
       />
 
-      {/* Visual card gate — free users unlock by ad or go Premium */}
+      {/* Visual card gate — free users go Premium */}
       <AdOrPremiumSheet
         visible={cardGate}
         onClose={() => {
           trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_card', choice: 'dismiss' });
-          setCardAdUnavailable(false);
           setCardGate(false);
         }}
-        onDismiss={flushPendingRewarded}
-        onWatchAd={handleWatchAdForCard}
         onGoPremium={() => {
           trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'story_detail_card', choice: 'premium' });
           setCardGate(false);
@@ -2299,9 +2189,6 @@ const StoryDetailScreen = ({ route, navigation }) => {
         }}
         title={t('cardGateTitle', lang)}
         subtitle={t('cardGateSubtitle', lang)}
-        adHint={t('limitWatchAdHintCard', lang)}
-        adUnavailable={cardAdUnavailable}
-        isAdLoading={cardAdLoading}
         lang={lang}
       />
 

@@ -5,7 +5,6 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '../context/ThemeContext';
 import { useUserData } from '../context/UserDataContext';
 import { getLegalUrls } from '../constants/externalLinks';
@@ -25,25 +24,6 @@ const HERO_TEXT_SOFT = '#D5E4E0';
 const DAWN_CTA_INK = '#2A1E08';
 
 // Brand motif: sun rising over the hero card (same drawing as the home hero).
-const HeroSun = ({ color }) => (
-  <Svg
-    width={168}
-    height={130}
-    viewBox="0 0 168 130"
-    pointerEvents="none"
-    style={{ position: 'absolute', right: -34, top: -44, transform: [{ scaleY: -1 }] }}
-  >
-    <Circle cx={96} cy={104} r={84} fill={color} opacity={0.08} />
-    <Circle cx={96} cy={104} r={62} fill={color} opacity={0.14} />
-    <Circle cx={96} cy={104} r={40} fill={color} opacity={0.95} />
-    <Line x1={96} y1={40} x2={96} y2={22} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={60} y1={52} x2={50} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={132} y1={52} x2={142} y2={40} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={40} y1={78} x2={24} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-    <Line x1={152} y1={78} x2={168} y2={72} stroke={color} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-  </Svg>
-);
-
 // Prices come from the store, always — never from a constant in here.
 //
 // A hardcoded price is wrong in every market but the one it was written for,
@@ -242,7 +222,7 @@ const PaywallScreen = ({ navigation, route }) => {
   // Promise a trial only when the store has a free intro offer on this plan, the
   // user is still eligible for it, and its length matches the copy (7 days).
   const showsTrial = billingLive && trialPlans[selectedPlan?.id]?.days === TRIAL_COPY_DAYS;
-  const ctaKey = selectedPlan?.id === 'yearly' ? 'paywallTrialCta' : 'subscribe';
+  const ctaKey = showsTrial ? 'paywallTrialCta' : 'subscribe';
   const trialBadge = showsTrial
     ? t('paywallTrialBadge', lang).replace('{{price}}', selectedPlan?.price || priceUnavailable)
     : null;
@@ -652,14 +632,6 @@ const PaywallScreen = ({ navigation, route }) => {
       textAlign: 'center',
       marginTop: 8,
     },
-    trialInfoText: {
-      fontFamily: 'Inter_500Medium',
-      fontSize: 12,
-      lineHeight: 17,
-      color: colors.primaryText,
-      textAlign: 'center',
-      marginTop: 8,
-    },
     disclosureText: {
       fontFamily: 'Inter_400Regular',
       fontSize: 10.5,
@@ -749,17 +721,12 @@ const PaywallScreen = ({ navigation, route }) => {
         contentContainerStyle={styles.scrollContent}
       >
         <View style={styles.hero}>
-          {/* Albi replaces the sun at the two moments that are about the reader,
-              not the offer: first story finished, daily quota used up. */}
-          {isEarlyTrial || isFreeLimitReached ? (
-            <Albi
-              pose={isEarlyTrial ? 'tamamlama' : 'gece'}
-              size={64}
-              style={{ position: 'absolute', right: 0, top: 0 }}
-            />
-          ) : (
-            <HeroSun color={colors.dawn} />
-          )}
+          {/* Albi at the right of the hero; the pose follows the moment. */}
+          <Albi
+            pose={isEarlyTrial ? 'tamamlama' : isFreeLimitReached ? 'gece' : 'karsilama'}
+            size={64}
+            style={{ position: 'absolute', right: 0, top: 0 }}
+          />
           <Text style={styles.heroEyebrow}>{t('paywallEyebrow', lang)}</Text>
           <Text style={styles.heroTitle} accessibilityRole="header">{t(heroTitleKey, lang)}</Text>
           <Text style={styles.heroSub}>{t(heroSubKey, lang)}</Text>
@@ -838,9 +805,6 @@ const PaywallScreen = ({ navigation, route }) => {
 
           {trialBadge && !purchaseConfirmed && (
             <Text style={styles.trialBadgeText}>{trialBadge}</Text>
-          )}
-          {!trialBadge && billingLive && !purchaseConfirmed && (
-            <Text style={styles.trialInfoText}>{t('paywallTrialAvailability', lang)}</Text>
           )}
         </View>
 

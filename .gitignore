@@ -72,3 +72,6 @@ docs/app-store/build/
 
 arsiv-sil-hikaye/otomatize-batch/logs/
 arsiv-sil-hikaye/otomatize-batch/.pipeline.lock
+
+# Codex tasarım kitleri ve görsel çıktıları (büyük, repoya girmez)
+codex/

@@ -25,7 +25,7 @@ Psikoloji çivit `#5B5FB5` · Tarih toprak `#A5623A` · Bilim mor `#8650A8` · K
 Yasak: turuncu/kırmızı/mercan vurgu, emoji, sahte UI, uydurma sayı veya alıntı.
 
 ## Logo ve kategori görseli
-- Logo `assets/logo/albor_logo.png`: sahne 1'den itibaren sol üst, x 80 / y 180, yükseklik 56 px. Son kartta ortada 160 px.
+- Logo `assets/albi/01-albi-ayrac-karsilama.webp`: sahne 1'den itibaren sol üst, x 80 / y 180, yükseklik 56 px. Son kartta ortada 160 px.
 - Kategori kartı `assets/categories/<Kategori>.png`: yalnızca son kartta, kitap kartının yanında 120 px.
 
 ## Tipografi

@@ -52,6 +52,7 @@ import { DAILY_PALETTE } from '../theme/theme';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import Albi from '../components/Albi';
+import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import VoiceRecorderSheet, { useStoryVoiceRecorder, MAX_DURATION_MS } from '../components/story/VoiceRecorderSheet';
 import { getDailyArt } from '../components/home/HomeDaily';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
@@ -377,6 +378,9 @@ const UseInConversationScreen = ({ route, navigation }) => {
     else leaveView();
   }, [view, navigation, leaveView]);
 
+  // Free users: the AdOrPremiumSheet gate is open.
+  const [practiceGate, setPracticeGate] = useState(false);
+
   const openPractice = useCallback((from) => {
     trackEvent(ANALYTICS_EVENTS.STORYTELLER_MODE_OPENED, {
       storyId: story?.story_id,
@@ -384,12 +388,12 @@ const UseInConversationScreen = ({ route, navigation }) => {
       lang,
     });
     if (!isPremium) {
-      navigation.navigate('Paywall', { source: 'use_in_conversation', reason: 'storyteller_mode' });
+      setPracticeGate(true);
       return;
     }
     setPracticeFrom(from);
     setView('rehearse');
-  }, [isPremium, navigation, story?.story_id, line?.type, lang]);
+  }, [isPremium, story?.story_id, line?.type, lang]);
 
   // ── copy / share: always the active text ──
   const handleCopy = useCallback(async () => {
@@ -783,6 +787,22 @@ const UseInConversationScreen = ({ route, navigation }) => {
         onClose={() => setVoiceSheetVisible(false)}
         recorder={voiceRecorder}
         categoryTheme={categoryTheme}
+        lang={lang}
+      />
+
+      <AdOrPremiumSheet
+        visible={practiceGate}
+        onClose={() => {
+          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation', choice: 'dismiss' });
+          setPracticeGate(false);
+        }}
+        onGoPremium={() => {
+          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: 'use_in_conversation', choice: 'premium' });
+          setPracticeGate(false);
+          navigation.navigate('Paywall', { source: 'use_in_conversation', reason: 'storyteller_mode' });
+        }}
+        title={t('practiceGateTitle', lang)}
+        subtitle={t('practiceGateSubtitle', lang)}
         lang={lang}
       />
 
