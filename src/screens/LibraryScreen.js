@@ -1,15 +1,17 @@
+import TabHero from '../components/TabHero';
+import { useUserData } from '../context/UserDataContext';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Image, Pressable, StatusBar, StyleSheet, Text, View,
+  ActivityIndicator, FlatList, Pressable, StatusBar, StyleSheet, Text, View,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useScrollToTop } from '@react-navigation/native';
 import { t } from '../locales/i18n';
 import useLibraryData from '../hooks/useLibraryData';
 import LucideIcon from '../components/icons/LucideIcon';
 import {
   BookRow, BottomSheet, Chip, Divider, LinkButton, PrimaryButton, SectionHeader, StatusMessage,
-  StoryGridList, TopicTile, useLibraryTheme,
+  BookmarkButton, topicLabelOf, TopicTile, useLibraryTheme,
 } from '../components/library/LibraryParts';
 import {
   BOOK_SORTS, EMPTY_STORY_FILTER, READ_STATES, filterStories, sortBooks,
@@ -30,21 +32,12 @@ const HERO = {
   light: require('../../assets/library/library-light.webp'),
   dark: require('../../assets/library/library-dark.webp'),
 };
-const HERO_RATIO = 1170 / 432;
-// Where the drawing starts, as a share of the hero's width; the title column sits left of it.
-const HERO_ART_START = 0.46;
-// Status-bar height already drawn into the 144-unit reference header.
-const HERO_STATUS_SPACE = 22;
-
 const LibraryScreen = ({ navigation, route }) => {
   const { c, isDark, lang, gutter, columns, width } = useLibraryTheme();
   const data = useLibraryData(navigation);
-  const insets = useSafeAreaInsets();
-  // The drawing scrolls away with the list. On tall status bars it grows so the title clears the
-  // notch; the extra width is cropped on the right so the drawing never slides under the title.
-  const heroHeight = Math.round(width / HERO_RATIO) + Math.max(insets.top - HERO_STATUS_SPACE, 0);
-  const heroWidth = heroHeight * HERO_RATIO;
-  const heroLeft = HERO_ART_START * (width - heroWidth);
+  const { careerTakeaways, inProgressStories } = useUserData();
+  const [notesOnly, setNotesOnly] = useState(false);
+  const progress = useMemo(() => new Map((inProgressStories || []).map(item => [String(item.id), item.progress])), [inProgressStories]);
 
   const [tab, setTab] = useState(LIBRARY_TABS.includes(route?.params?.tab) ? route.params.tab : 'stories');
   const [filter, setFilter] = useState(EMPTY_STORY_FILTER);
@@ -72,8 +65,10 @@ const LibraryScreen = ({ navigation, route }) => {
   }, [navigation, requestedTab]);
 
   const filteredStories = useMemo(
-    () => filterStories(data.stories, filter, data.readIds),
-    [data.stories, filter, data.readIds],
+    () => {
+      const result = filterStories(data.stories, filter, data.readIds);
+      return notesOnly ? result.filter(item => careerTakeaways?.[item.story_id]) : result;
+    }, [data.stories, filter, data.readIds, notesOnly, careerTakeaways],
   );
   const sortedBooks = useMemo(() => sortBooks(data.books, bookSort, lang), [data.books, bookSort, lang]);
   const filterCount = (filter.readState !== 'all' ? 1 : 0) + filter.topicIds.length;
@@ -101,27 +96,7 @@ const LibraryScreen = ({ navigation, route }) => {
 
   const header = (
     <View>
-      <View style={[styles.hero, { minHeight: heroHeight }]}>
-        <Image
-          source={HERO[isDark ? 'dark' : 'light']}
-          accessible={false}
-          importantForAccessibility="no"
-          style={[styles.heroArt, { left: heroLeft, width: heroWidth, height: heroHeight }]}
-        />
-        <View style={{ paddingTop: Math.max(insets.top + 8, 30), paddingHorizontal: gutter }}>
-          <Text accessibilityRole="header" style={[styles.title, { color: c.title }]}>{t('libTitle', lang)}</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('libSaved', lang)}
-            onPress={() => navigation.navigate('LibrarySaved')}
-            hitSlop={8}
-            style={({ pressed }) => [styles.savedLink, pressed && styles.pressed]}
-          >
-            <LucideIcon name="Bookmark" size={20} color={c.accent} />
-            <Text style={[styles.savedText, { color: c.accent }]}>{t('libSaved', lang)}</Text>
-          </Pressable>
-        </View>
-      </View>
+      <TabHero title={t('libTitle', lang)} source={HERO[isDark ? 'dark' : 'light']} c={c} gutter={gutter} />
       <View style={{ paddingHorizontal: gutter }}>
         <Pressable
           accessibilityRole="search"
@@ -183,16 +158,30 @@ const LibraryScreen = ({ navigation, route }) => {
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
       <View testID="library-tab-stories" style={[styles.flex, tab !== 'stories' && styles.hiddenTab]}>
-        <StoryGridList
+        <FlatList
           ref={storiesRef}
-          stories={status ? [] : filteredStories}
-          header={(
+          data={status ? [] : filteredStories}
+          ListHeaderComponent={(
             <>
               {header}
               {status ? null : (
                 <View style={{ paddingHorizontal: gutter }}>
+                  <View style={[styles.shortcuts, { borderColor: c.divider }]}>
+                    {[
+                      ['libRead', 'CircleCheck', filter.readState === 'read', () => setFilter(prev => ({ ...prev, readState: prev.readState === 'read' ? 'all' : 'read' }))],
+                      ['libSaved', 'Bookmark', false, () => navigation.navigate('LibrarySaved')],
+                      ['libMyNotes', 'PenLine', notesOnly, () => setNotesOnly(prev => !prev)],
+                    ].map(([key, icon, active, onPress]) => (
+                      <Pressable key={key} accessibilityRole="button" accessibilityLabel={t(key, lang)}
+                        accessibilityState={{ selected: active }} onPress={onPress}
+                        style={({ pressed }) => [styles.shortcut, pressed && styles.pressed, active && { backgroundColor: c.surface }]}>
+                        <LucideIcon name={icon} size={18} color={c.accent} />
+                        <Text style={[styles.shortLabel, { color: active ? c.accent : c.title }]}>{t(key, lang)}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
                   <SectionHeader
-                    title={t('libAllStories', lang)}
+                    title={t(notesOnly ? 'libMyNotes' : filter.readState !== 'all' ? READ_LABELS[filter.readState] : 'libAllStories', lang)}
                     actionLabel={filterCount ? `${t('libFilter', lang)} (${filterCount})` : t('libFilter', lang)}
                     actionA11y={filterCount ? t('libFilterActive', lang, { count: filterCount }) : t('libFilter', lang)}
                     actionIcon="SlidersHorizontal"
@@ -202,20 +191,48 @@ const LibraryScreen = ({ navigation, route }) => {
               )}
             </>
           )}
-          empty={status || (
+          ListEmptyComponent={status || (
             <View style={{ paddingHorizontal: gutter }}>
               <StatusMessage
                 title={t('libFilterEmptyTitle', lang)}
                 body={t('libFilterEmptyBody', lang)}
                 linkLabel={t('libClear', lang)}
-                onLink={() => setFilter(EMPTY_STORY_FILTER)}
+                onLink={() => { setNotesOnly(false); setFilter(EMPTY_STORY_FILTER); }}
               />
             </View>
           )}
-          footer={footer}
-          isSaved={data.isSaved}
-          onOpen={openStory}
-          onToggleSave={data.toggleSave}
+          ListFooterComponent={footer}
+          keyExtractor={story => String(story.story_id)}
+          renderItem={({ item }) => {
+            const id = String(item.story_id);
+            const topic = topicLabelOf(item, lang);
+            const minutes = item.min || item.possible_read_minutes;
+            const read = data.readIds.has(id);
+            const percent = read ? 0 : Math.min(100, Math.round((progress.get(id) || 0) * 100));
+            const meta = [
+              minutes && `${minutes} ${t('minLabel', lang)}`,
+              read ? '✓ ' + t('homeStudioStatusRead', lang) : percent ? `${percent}%` : null,
+              careerTakeaways?.[id] && t('libNoteSaved', lang),
+            ].filter(Boolean).join(' · ');
+            return (
+              <View style={[styles.storyRow, { marginHorizontal: gutter, borderColor: c.divider }]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={[topic, item.title].filter(Boolean).join(', ')}
+                  accessibilityHint={meta} onPress={() => openStory(item)} style={({ pressed }) => [styles.flex, pressed && styles.pressed]}>
+                  <Text style={[styles.storyTitle, { color: c.title }]}>{item.title}</Text>
+                  <Text style={[styles.meta, { color: c.muted }]}>
+                    <Text style={{ color: c.accent, fontFamily: 'Inter_700Bold' }}>{topic}</Text>
+                    {topic && meta ? ' · ' : ''}{meta}
+                  </Text>
+                  {percent > 0 && (
+                    <View style={[styles.track, { backgroundColor: c.divider }]}>
+                      <View style={{ height: 3, borderRadius: 2, width: `${percent}%`, backgroundColor: c.accent }} />
+                    </View>
+                  )}
+                </Pressable>
+                <BookmarkButton story={item} saved={data.isSaved(item.story_id)} onToggle={data.toggleSave} size={20} />
+              </View>
+            );
+          }}
         />
       </View>
 
@@ -339,11 +356,13 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   hiddenTab: { display: 'none' },
   pressed: { opacity: 0.7 },
-  hero: { overflow: 'hidden' },
-  heroArt: { position: 'absolute', top: 0 },
-  title: { fontFamily: 'Lora_700Bold', fontSize: 34, lineHeight: 42 },
-  savedLink: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, minHeight: 48 },
-  savedText: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 19, flexShrink: 1 },
+  shortcuts: { flexDirection: 'row', borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 4 },
+  shortcut: { flexGrow: 1, flexShrink: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 10 },
+  shortLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, flexShrink: 1, textAlign: 'center' },
+  storyRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14, gap: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  storyTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24 },
+  meta: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, marginTop: 4 },
+  track: { marginTop: 8, width: '85%', borderRadius: 2 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 10, marginTop: 4 },
   searchText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 19 },
   tabs: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 4 },

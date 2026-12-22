@@ -36,6 +36,8 @@ jest.mock('../../context/UserDataContext', () => {
       }, []);
       return {
         history: [],
+        careerTakeaways: { 3: { reference: 'takeaway' } },
+        inProgressStories: [{ id: '3', progress: 0.65 }],
         readCountsByStory: { 2: 1 },
         completedStories: [],
         favoriteCollections: { saved_for_later: mockStore.saved },
@@ -93,6 +95,19 @@ beforeEach(() => {
 });
 
 describe('LibraryScreen', () => {
+  it('uses the three shortcuts without opening the filter sheet', async () => {
+    const navigation = makeNavigation();
+    const tree = render(<LibraryScreen navigation={navigation} route={{ params: {} }} />);
+    await press(control(tree, 'Okuduklarım', 'button'));
+    expect(visibleStoryTitles(tree)).toEqual(['Işık ve gölge']);
+    await press(control(tree, 'Okuduklarım', 'button'));
+    await press(control(tree, 'Notlarım', 'button'));
+    expect(visibleStoryTitles(tree)).toEqual(['Son yaklaşma']);
+    expect(control(tree, 'Psikoloji, Son yaklaşma', 'button').props.accessibilityHint).toContain('65% · 1 not');
+    await press(control(tree, 'Kaydettiklerim', 'button'));
+    expect(navigation.navigate).toHaveBeenCalledWith('LibrarySaved');
+  });
+
   it('switches tabs without losing the other lists', async () => {
     const tree = render(<LibraryScreen navigation={makeNavigation()} route={{ params: {} }} />);
     expect(isHidden(tree, 'library-tab-stories')).toBe(false);

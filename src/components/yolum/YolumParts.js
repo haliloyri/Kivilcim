@@ -2,8 +2,7 @@ import React from 'react';
 import {
   Image, Pressable, StyleSheet, Text, View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
+import TabHero from '../TabHero';
 import { t } from '../../locales/i18n';
 import LucideIcon from '../icons/LucideIcon';
 import { useLibraryTheme } from '../library/LibraryParts';
@@ -15,44 +14,22 @@ const HERO = {
   dark: require('../../../assets/yolum/path-dark.png'),
 };
 
-const HERO_RATIO = 16 / 9;
-const HERO_FADE = 47;
 const hidden = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
 const pressed = ({ pressed: isPressed }) => (isPressed ? { opacity: 0.7 } : null);
 
 /** "9 hikâye" style count; each language has its own singular. */
 export const countLabel = (key, count, lang) => t(count === 1 ? `${key}One` : key, lang, { count });
 
-/** Mountain path scene with the page title and the reader's totals over its sky. */
 export const YolumHero = ({ stats }) => {
-  const { c, isDark, lang, width, gutter } = useLibraryTheme();
-  const insets = useSafeAreaInsets();
-  const height = Math.round(width / HERO_RATIO);
-  const hasStats = Boolean(stats && stats.stories > 0);
+  const { c, isDark, lang, gutter } = useLibraryTheme();
   return (
-    <View style={{ minHeight: height }}>
-      <Image {...hidden} source={HERO[isDark ? 'dark' : 'light']} resizeMode="cover" style={[styles.heroImage, { width, height }]} />
-      <LinearGradient
-        pointerEvents="none"
-        colors={[`${c.page}00`, c.page]}
-        style={[styles.heroFade, { top: height - HERO_FADE, height: HERO_FADE }]}
-      />
-      {/* A light haze of the page colour keeps the title and totals readable over the scene. */}
-      <LinearGradient
-        pointerEvents="none"
-        colors={[`${c.page}B3`, `${c.page}00`]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0.55, y: 0.9 }}
-        style={[styles.heroImage, { width, height }]}
-      />
-      <View style={{ paddingHorizontal: gutter, paddingTop: Math.max(insets.top - 6, 24), paddingBottom: 24 }}>
-        <Text accessibilityRole="header" style={[styles.heroTitle, { color: c.title }]}>{t('yolumTitle', lang)}</Text>
-        {hasStats ? (
-          <Text style={[styles.heroStats, { color: c.title }]}>
-            {`${countLabel('yolumCountStories', stats.stories, lang)}  ·  ${countLabel('yolumCountTopics', stats.topics, lang)}`}
-          </Text>
-        ) : null}
-      </View>
+    <View>
+      <TabHero title={t('yolumTitle', lang)} source={HERO[isDark ? 'dark' : 'light']} c={c} gutter={gutter} />
+      {stats?.stories > 0 ? (
+        <Text style={[styles.heroStats, { color: c.title, paddingHorizontal: gutter }]}>
+          {`${countLabel('yolumCountStories', stats.stories, lang)}  ·  ${countLabel('yolumCountTopics', stats.topics, lang)}`}
+        </Text>
+      ) : null}
     </View>
   );
 };
@@ -129,9 +106,6 @@ export const CenterMessage = ({ image, icon, title, body, actionLabel, onAction,
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  heroImage: { position: 'absolute', top: 0, left: 0 },
-  heroFade: { position: 'absolute', left: 0, right: 0 },
-  heroTitle: { fontFamily: 'Lora_700Bold', fontSize: 33.5, lineHeight: 40 },
   heroStats: { fontFamily: 'Inter_400Regular', fontSize: 14.5, lineHeight: 20, marginTop: 2 },
   eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 11, lineHeight: 15, letterSpacing: 1.5 },
   quick: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 80, paddingVertical: 12 },

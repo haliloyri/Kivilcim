@@ -1,7 +1,8 @@
+import TabHero from '../components/TabHero';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View, Text, ScrollView, Pressable, StyleSheet, StatusBar, Platform, Switch, Alert,
-  Linking, Modal, TextInput, AppState, Image, KeyboardAvoidingView, useWindowDimensions,
+  Linking, Modal, TextInput, AppState, KeyboardAvoidingView, useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
@@ -30,9 +31,6 @@ const HERO = {
   light: require('../../assets/profile/profile-light.webp'),
   dark: require('../../assets/profile/profile-dark.webp'),
 };
-const HERO_RATIO = 1170 / 657;
-// Share of the hero's width taken by the drawing on its right side.
-const HERO_ART_SHARE = 0.48;
 const GUTTER = 22;
 const COMPACT_GUTTER = 16;
 const NAME_MAX_LENGTH = 40;
@@ -373,12 +371,8 @@ const ProfileScreen = ({ navigation }) => {
     testNotifIndex.current = (testNotifIndex.current + 1) % keys.length;
   };
 
-  // ── Header: the drawing fills the box from the top edge, Albi on the right ──
-  const heroHeight = Math.round(width / HERO_RATIO) + insets.top;
-  const heroWidth = heroHeight * HERO_RATIO;
-  const nameWidth = Math.max(width - gutter - heroWidth * HERO_ART_SHARE, 120);
   const identity = (
-    <View style={largeText ? { paddingHorizontal: gutter, paddingTop: 12 } : { maxWidth: nameWidth }}>
+    <View style={{ paddingHorizontal: gutter, flexDirection: stackValue ? 'column' : 'row', alignItems: stackValue ? 'flex-start' : 'center', gap: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.divider }}>
       <Text
         style={[styles.name, { color: c.title }]}
         numberOfLines={largeText ? undefined : 1}
@@ -525,21 +519,8 @@ const ProfileScreen = ({ navigation }) => {
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
-        <View style={{ height: heroHeight }}>
-          <Image
-            source={HERO[isDark ? 'dark' : 'light']}
-            accessible={false}
-            importantForAccessibility="no"
-            style={[styles.heroArt, { width: heroWidth, height: heroHeight }]}
-          />
-          <View style={{ paddingTop: insets.top + 30, paddingLeft: gutter }}>
-            <Text accessibilityRole="header" style={[styles.title, { color: c.title }]} numberOfLines={1}>
-              {t('navProfile', lang)}
-            </Text>
-            {largeText ? null : identity}
-          </View>
-        </View>
-        {largeText ? identity : null}
+        <TabHero title={t('navProfile', lang)} source={HERO[isDark ? 'dark' : 'light']} c={c} gutter={gutter} portraitArt />
+        {identity}
 
         <View style={{ paddingHorizontal: gutter }}>
           <SectionLabel c={c} lang={lang}>{t('profPrefs', lang)}</SectionLabel>
@@ -683,9 +664,7 @@ const styles = StyleSheet.create({
   scroll: { paddingBottom: 32 },
 
   // Header
-  heroArt: { position: 'absolute', top: 0, right: 0 },
-  title: { fontFamily: 'Lora_700Bold', fontSize: 34, lineHeight: 42, letterSpacing: -1.1 },
-  name: { fontFamily: 'Lora_700Bold', fontSize: 23, lineHeight: 29, marginTop: 30 },
+  name: { fontFamily: 'Lora_700Bold', fontSize: 20, lineHeight: 27, flexGrow: 1, flexShrink: 1 },
   editLink: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, minHeight: 48 },
   editText: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 18 },
 
