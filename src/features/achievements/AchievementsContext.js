@@ -107,8 +107,9 @@ export const AchievementsProvider = ({ children }) => {
   // ── First load: read or migrate the ledger, then merge the server copy. ──
   useEffect(() => {
     if (isLoadingUserData || status !== 'idle') return;
+    // No cancel flag in a cleanup here: setStatus re-runs this effect, so its
+    // cleanup would cancel the very load it just started.
     setStatus('loading');
-    let cancelled = false;
     (async () => {
       const ownerId = await ownerIdOf();
       ownerRef.current = ownerId;
@@ -117,7 +118,7 @@ export const AchievementsProvider = ({ children }) => {
         current = await loadLedger();
       } catch (error) {
         console.warn('[achievements] ledger unreadable, keeping legacy data:', error?.message);
-        if (!cancelled) setStatus('error');
+        setStatus('error');
         return;
       }
       // Another account on this device: never merge two people's awards.
@@ -134,20 +135,19 @@ export const AchievementsProvider = ({ children }) => {
         const { ledger: migrated, missing } = migrateLedger(null, legacy);
         if (missing.length) {
           console.warn('[achievements] migration check failed, legacy data kept:', missing);
-          if (!cancelled) setStatus('error');
+          setStatus('error');
           return;
         }
         const activated = await activateLedger(migrated, {
           ...legacy, shareCount, totalReads, longestStreak, favoritesCount: (favorites || []).length,
         });
         if (!activated) {
-          if (!cancelled) setStatus('error');
+          setStatus('error');
           return;
         }
         if (migrated.unmatched.length) console.warn('[achievements] unmatched legacy ids kept:', migrated.unmatched);
         current = migrated;
       }
-      if (cancelled) return;
       ledgerRef.current = { ...current, ownerId };
       setLedgerState(ledgerRef.current);
       setStatus('ready');
@@ -165,7 +165,6 @@ export const AchievementsProvider = ({ children }) => {
         }
       }
     })();
-    return () => { cancelled = true; };
     // Legacy counters are read once, at the moment of migration.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoadingUserData, status]);
