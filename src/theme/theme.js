@@ -1,8 +1,9 @@
 // ─── Colour system ──────────────────────────────────────────────────────────
 // Neutrals (paper, ink, surfaces) are shared by every accent. The accent is the
-// brand colour: Deep Petrol is Albor's identity and the default. Navy and Ochre
+// brand colour: night navy with terracotta/peach text is Albor's identity and the
+// default (same values as DAILY_PALETTE). Navy and Ochre
 // are optional accents a user can pick later (theme picker) — the brand itself
-// (store assets, share cards, notifications) always stays Petrol.
+// (store assets, share cards, notifications) always keeps the default.
 //
 // Every accent defines the same four roles per mode so any accent works in
 // every component:
@@ -37,10 +38,10 @@ const NEUTRALS = {
     rewardText: '#8A6418',
     dawn: '#E9A94B',                     // sunrise gold: hero light, primary CTA on hero
     dawnText: '#8A5A0E',                 // dawn as text on paper (5.3:1)
-    heroSurface: '#1B4B48',              // petrol hero card (white text 9.5:1)
-    heroBorder: '#1B4B48',               // reward as text on paper (5.4:1)
-    onHero: '#F5F1E8',                   // primary text on the petrol hero surface
-    onHeroSoft: 'rgba(245,241,232,0.78)', // secondary text on the petrol hero surface
+    heroSurface: '#172B44',              // navy hero card
+    heroBorder: '#172B44',
+    onHero: '#F5F1E8',                   // primary text on the hero surface
+    onHeroSoft: 'rgba(245,241,232,0.78)', // secondary text on the hero surface
     onDawn: '#2A1E08',                   // text on a dawn-filled button
     overlaySoft: 'rgba(0,0,0,0.03)',
     overlayDark: 'rgba(0,0,0,0.24)',
@@ -72,8 +73,8 @@ const NEUTRALS = {
     rewardText: '#E5C27A',
     dawn: '#F0C170',
     dawnText: '#F0C170',
-    heroSurface: '#1F3A37',
-    heroBorder: '#2E5A55',
+    heroSurface: '#1E3046',
+    heroBorder: '#39495A',
     onHero: '#F5F1E8',
     onHeroSoft: 'rgba(245,241,232,0.78)',
     onDawn: '#2A1E08',
@@ -88,23 +89,23 @@ const NEUTRALS = {
 };
 
 export const ACCENTS = {
-  petrol: {
-    id: 'petrol',
+  albor: {
+    id: 'albor',
     light: {
-      primary: '#1F5F5B',                // 7.4:1 with white, 6.7:1 on paper
-      onPrimary: '#FFFFFF',
-      primaryText: '#1F5F5B',
-      primaryContainer: '#E2EDEA',
-      ctaGradientStart: '#1F5F5B',          // flat CTA: no gradient
-      ctaGradientEnd: '#1F5F5B',
+      primary: '#172B44',                // same navy as DAILY_PALETTE
+      onPrimary: '#FFF9EF',
+      primaryText: '#A4431E',
+      primaryContainer: '#F3E3D3',
+      ctaGradientStart: '#172B44',          // flat CTA: no gradient
+      ctaGradientEnd: '#172B44',
     },
     dark: {
-      primary: '#7CC0B6',                // 8.8:1 on background
-      onPrimary: '#1A1A1A',
-      primaryText: '#7CC0B6',
-      primaryContainer: '#1F3634',
-      ctaGradientStart: '#7CC0B6',          // flat CTA: no gradient
-      ctaGradientEnd: '#7CC0B6',
+      primary: '#FFC085',
+      onPrimary: '#152233',
+      primaryText: '#FFBE82',
+      primaryContainer: '#2B3A4E',
+      ctaGradientStart: '#FFC085',          // flat CTA: no gradient
+      ctaGradientEnd: '#FFC085',
     },
   },
   navy: {
@@ -147,7 +148,7 @@ export const ACCENTS = {
   },
 };
 
-export const DEFAULT_ACCENT = 'petrol';
+export const DEFAULT_ACCENT = 'albor';
 
 export const buildPalette = (mode = 'light', accentId = DEFAULT_ACCENT) => {
   const m = mode === 'dark' ? 'dark' : 'light';
@@ -177,16 +178,16 @@ export const HOME_PALETTE = {
     border: '#E6DFD0',
     hairline: '#E5DEC9',                 // Profile rows and the tab bar's top line
     danger: '#B84A27',                   // reset / delete links, 4.6:1 on background
-    petrol: '#134E5E',                   // titles, selected chip, rank numbers
-    onPetrol: '#FFFFFF',
+    brand: '#172B44',                    // selected chip, icons, rank numbers
+    onBrand: '#FFFFFF',
     amber: '#E87A24',                    // progress, main button, Premium banner
     onAmber: '#FFFFFF',                  // 2.9:1, set by the design: keep it bold
     amberText: '#A8500C',                // small amber labels, 5.5:1 on card
     amberTrack: '#EADFCB',
-    text: '#0B2B33',
+    text: '#182335',
     textSecondary: '#5B6078',
-    heroSurface: '#134E5E',              // next-step card
-    heroBorder: '#134E5E',
+    heroSurface: '#172B44',              // next-step card
+    heroBorder: '#172B44',
     heroAccent: '#F0C170',
     onHero: '#FFFFFF',
     onHeroSoft: 'rgba(255,255,255,0.82)',
@@ -198,16 +199,16 @@ export const HOME_PALETTE = {
     border: '#34322E',
     hairline: '#34322E',
     danger: '#F06A4A',
-    petrol: '#7CC0B6',
-    onPetrol: '#12201F',
+    brand: '#FFC085',
+    onBrand: '#152233',
     amber: '#E87A24',
     onAmber: '#FFFFFF',
     amberText: '#F0A264',
     amberTrack: '#34322E',
     text: '#F2EEE8',
     textSecondary: '#A8A29A',
-    heroSurface: '#123F4B',
-    heroBorder: '#24596A',
+    heroSurface: '#1E3046',
+    heroBorder: '#39495A',
     heroAccent: '#F0C170',
     onHero: '#F5F1E8',
     onHeroSoft: 'rgba(245,241,232,0.8)',
@@ -239,6 +240,30 @@ export const DAILY_PALETTE = {
     primary: '#FFC085',
     onPrimary: '#152233',
   },
+};
+
+// Veil behind sheets and dialogs, and the corner radius of bottom sheets.
+export const SCRIM = 'rgba(3, 13, 32, 0.67)';
+export const SHEET_RADIUS = 26;
+
+// The app palette with its page, surface, text and accent roles taken from
+// DAILY_PALETTE, for screens written against useTheme().colors.
+export const withDailyPalette = (base, isDark) => {
+  const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
+  return {
+    ...base,
+    background: c.page,
+    backgroundDark: c.surface,
+    cardBackground: c.surface,
+    surfaceContainerHigh: c.surface,
+    primaryContainer: c.surface,
+    text: c.title,
+    textSecondary: c.muted,
+    border: c.divider,
+    primary: c.primary,
+    onPrimary: c.onPrimary,
+    primaryText: c.accent,
+  };
 };
 
 // [fontFamily, size, lineHeight] per text role, from tokens.json.

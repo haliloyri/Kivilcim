@@ -1,4 +1,69 @@
 {
+  "2411": {
+    "title": "Kitty: Hiç Olmayan Arkadaşa Yazılan Mektuplar",
+    "list_no": 413,
+    "status": "yayinda",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metni görülmedi",
+    "surum": "Opus56"
+  },
+  "2412": {
+    "title": "Geveze Kızın Üç Cezası ve Şiirle Verdiği Cevap",
+    "list_no": 413,
+    "status": "yayinda",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni high; NCERT'in hafif uyarlanmış metninden",
+    "surum": "Opus56"
+  },
+  "2413": {
+    "title": "Margot'ya Gelen Çağrı ve Yağmurda Kat Kat Giysi",
+    "list_no": 413,
+    "status": "yayinda",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni high; yağmur yalnız B sürümünde",
+    "surum": "Opus56"
+  },
+  "2414": {
+    "title": "Evde Bırakılan Sahte Adres",
+    "list_no": 413,
+    "status": "yayinda",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni high; adresin sahte olduğu kesin değil, başlık \"Masada Bırakılan Adres\" oldu",
+    "surum": "Opus56"
+  },
+  "2415": {
+    "title": "Miep'in Kapısına Bırakılan Yaşlı Kadın",
+    "list_no": 413,
+    "status": "yayinda",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kısaltılmış okul metni ve ikincil özetlerden; 'bırakılan' ikincil kaynağa dayanıyor",
+    "surum": "Opus56"
+  },
   "44-06": {
     "title": "John Glenn'in Yörüngede Yüzü Aşmayan Nabzı",
     "list_no": 44,
@@ -264,5 +329,135 @@
       "de": "gecti, 3 uyarı"
     },
     "note": "brief OK ama olgu az: kitap yalnız arama parçaları; Berkeley grubu, Alan'ın sonucu, Fiore'un cevabı doğrulanamadı. Kitap metni gerek."
+  },
+  "413-06": {
+    "title": "Sekizinci Kişiye Yer Açmak",
+    "list_no": 413,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitabın tam metni görülmedi",
+    "surum": "Opus56"
+  },
+  "413-07": {
+    "title": "Annesinin Duasını Geri Çeviren Kız, Dokuz Ay Sonra",
+    "list_no": 413,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitabın tam metni görülmedi",
+    "surum": "Opus56"
+  },
+  "234-02": {
+    "title": "Louis Zamperini'nin Kırılamayan İradesi",
+    "list_no": 234,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metni görülmedi, kaynaklar tarih ve nakil nedeni üzerinde çelişiyor",
+    "surum": "Opus56"
+  },
+  "221-02": {
+    "title": "Şikago Fuarındaki Beyaz Şehir ve Karanlık Sır",
+    "list_no": 221,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metni görülmedi, ana kaynak Adam Selzer",
+    "surum": "Opus56"
+  },
+  "242-02": {
+    "title": "Kara Deliklerin Tamamen Kara Olmadığı An",
+    "list_no": 242,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap metni yalnız Weinstein alıntısından",
+    "surum": "Opus56"
+  },
+  "228-02": {
+    "title": "Zebralar Neden Ata Dönüşmedi?",
+    "list_no": 228,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; ana kaynak Diamond'ın 2002 makalesi, açıklama tartışmalı",
+    "surum": "Opus56"
+  },
+  "216-02": {
+    "title": "Bilimin En Büyük Sorularını Sorabilmek",
+    "list_no": 216,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; olgular kısaltılmış genç okur baskısından",
+    "surum": "Opus56"
+  },
+  "307-05": {
+    "title": "Yabancıları Okuduğumuzu Neden Sanıyoruz?",
+    "list_no": 307,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "brief güveni medium; kitap yalnız özetlerden",
+    "surum": "Opus56"
+  },
+  "304-06": {
+    "title": "Babil'in En Basit Zenginlik Kuralı",
+    "list_no": 304,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "",
+    "surum": "Opus56"
+  },
+  "214-02": {
+    "title": "Platon'un Mağarasından Kim Çıkmak İster?",
+    "list_no": 214,
+    "status": "okuma-bekliyor",
+    "langs": {
+      "en": "gecti-strict",
+      "es": "gecti-strict",
+      "tr": "gecti-strict",
+      "de": "gecti-strict"
+    },
+    "note": "",
+    "surum": "Opus56"
   }
 }

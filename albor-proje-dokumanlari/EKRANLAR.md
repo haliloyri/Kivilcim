@@ -139,10 +139,8 @@ Hikayelerin sosyal ortamlarda kullanılmak üzere kısa versiyonlarına erişim 
 
 | Tip | Açıklama |
 |-----|----------|
-| **Punchline** | En çarpıcı tek cümle çıkarım |
 | **30 Saniye** | Hikayenin 30 saniyelik özeti |
 | **Soru** | Düşündürücü soru formatı |
-| **Anahtar Kontrast** | Hikayenin kilit karşıtlığı |
 
 **Özellikler:**
 - Her variant için tek tıkla kopyalama

@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
+import { showDailyLimit } from '../components/DailyLimitHost';
 import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
 import { useCareerPath } from '../context/CareerPathContext';
@@ -109,7 +110,7 @@ const CareerToolkitScreen = ({ navigation, route }) => {
     // Same free-tier gate as Home and Search.
     const allowed = await consumeFreeRead(story?.story_id);
     if (!allowed) {
-      navigation.navigate('Paywall', { reason: 'free_limit_reached', source: 'career_toolkit_locked' });
+      showDailyLimit('career_toolkit_locked', story?.story_id);
       return;
     }
     navigation.navigate('StoryDetail', { story });

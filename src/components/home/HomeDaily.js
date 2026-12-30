@@ -271,15 +271,15 @@ const HomeDaily = ({
   const metaTopic = isDiscovery ? '' : topic;
   const metaRest = minutes ? `${minutes} ${t('minLabel', lang)}` : '';
   const metaLine = [metaTopic, metaRest].filter(Boolean).join(' · ');
-  const subtitle = isDone && view?.conversationOpener
-    ? `“${view.conversationOpener}”`
-    : String(story?.hook || story?.description || '').trim();
+  const subtitle = String(story?.hook || story?.description || '').trim();
   const discoverLabel = t(isDone ? 'homeStoryDiscover' : 'homeStoryAnother', lang);
   const discoverIcon = isDiscovering ? <ActivityIndicator size="small" color={c.onPrimary} /> : null;
+  const startLabel = t(cardState === STORY_CARD_STATES.IN_PROGRESS ? 'homeDailyContinue' : 'homeStoryStart', lang);
+  // The picture and the title open the story too; "again" only once it is finished.
+  const openLabel = `${isDone ? t('homeStoryReopen', lang) : startLabel}: ${story?.title || ''}`;
   let primary;
   if (cardState === STORY_CARD_STATES.NOT_STARTED || cardState === STORY_CARD_STATES.IN_PROGRESS) {
-    const label = t(cardState === STORY_CARD_STATES.IN_PROGRESS ? 'homeDailyContinue' : 'homeStoryStart', lang);
-    primary = { label, a11y: `${label}: ${story?.title || ''}`, icon: 'arrow-forward', onPress: () => onRead?.(story) };
+    primary = { label: startLabel, a11y: openLabel, icon: 'arrow-forward', onPress: () => onRead?.(story) };
   } else if (!isUsed && hasConversation) {
     const label = t('homeDailyUseInConversation', lang);
     primary = { label, a11y: `${label}: ${story?.title || ''}`, icon: 'chatbubbles-outline', iconLeft: true, onPress: () => onUseInConversation?.(story) };
@@ -351,7 +351,7 @@ const HomeDaily = ({
             <Animated.View style={[StyleSheet.absoluteFill, cardMotion]}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${t('homeStoryReopen', lang)}: ${story?.title || ''}`}
+              accessibilityLabel={openLabel}
               onPress={() => onRead?.(story)}
               style={StyleSheet.absoluteFill}
             >
@@ -370,7 +370,7 @@ const HomeDaily = ({
             <Animated.View style={[StyleSheet.absoluteFill, cardMotion]}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${t('homeStoryReopen', lang)}: ${story.title}`}
+                accessibilityLabel={openLabel}
                 onPress={() => onRead?.(story)}
                 style={StyleSheet.absoluteFill}
               >
@@ -423,11 +423,11 @@ const HomeDaily = ({
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${t('homeStoryReopen', lang)}: ${story.title}`}
+                accessibilityLabel={openLabel}
                 onPress={() => onRead?.(story)}
                 style={pressed}
               >
-                <Text accessibilityRole="header" style={[type('hero'), styles.heroTitle, { color: c.title }]}>{story.title}</Text>
+                <Text accessibilityRole="header" maxFontSizeMultiplier={1.4} style={[type('hero'), styles.heroTitle, { color: c.title }]}>{story.title}</Text>
               </Pressable>
               {metaLine ? (
                 <Text accessibilityLabel={metaLine} style={[type('meta', { fontSize: 14 }), { color: c.muted, marginTop: 4 }]}>
@@ -539,7 +539,11 @@ const HomeDaily = ({
                   testID="home-story-today"
                   accessibilityRole="button"
                   accessibilityLabel={[t('homeStoryToday', lang), dailyStory.title, t(STATUS_KEYS[dailyState], lang)].join(', ')}
-                  onPress={onReturnDaily}
+                  onPress={() => {
+                    onReturnDaily?.();
+                    // The story comes back on the card at the top of the page.
+                    scrollRef.current?.scrollTo({ y: 0, animated: !reduceMotion });
+                  }}
                   style={(state) => [styles.row, pressed(state)]}
                 >
                   <Thumb story={dailyStory} size={58} isDark={isDark} />
@@ -714,7 +718,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   notice: { marginTop: 16, gap: 4, alignItems: 'center' },
-  heroTitle: { marginTop: 8 },
+  // The line is tighter than the font: the padding keeps the dots of a first-line Ü, Ö or İ.
+  heroTitle: { marginTop: 2, paddingTop: 6 },
   primary: {
     marginTop: 24,
     minHeight: 54,

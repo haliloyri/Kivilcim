@@ -36,14 +36,14 @@ describe('AdOrPremiumSheet', () => {
     mockUsed = 2;
     mount();
     expect(texts()).toEqual(expect.arrayContaining([
-      'Bugünlük hakların doldu',
-      'Ücretsiz hikâyeler',
-      '2 / 3',
-      'Yarın 3 yeni okuma hakkın olacak.',
+      'Bugünkü limitin doldu',
+      'Bugün 2 ücretsiz hikâye okudun.',
+      '2/3 hikâye',
+      'Yarın yenilenir',
       'ALBOR PREMIUM',
       'Sınırsız, reklamsız oku',
-      'Tüm hikâyelere dilediğin zaman eriş.',
-      'Premium planlarını gör',
+      'Tüm hikâyelere sınırsız erişim',
+      'Premium planlarını gör  →',
       'Şimdi değil',
     ]));
     expect(byId('limit-quota').props.accessibilityLabel)

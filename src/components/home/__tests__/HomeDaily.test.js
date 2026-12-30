@@ -31,7 +31,6 @@ const recallStory = { story_id: 9, title: 'Batık maliyet yanılgısı', descrip
 
 const view = (overrides = {}) => ({
   hasConversation: true,
-  conversationOpener: 'Anında fotoğraf fikri bir çocuğun sorusuyla doğdu.',
   lifeAction: '',
   continueStory: half,
   picks,
@@ -138,6 +137,11 @@ describe('HomeDaily after the story is finished', () => {
     expect(props.onDiscover).toHaveBeenCalled();
     press(button(tree, 'Hikâyeyi yeniden oku'));
     expect(props.onRead).toHaveBeenCalledWith(daily);
+  });
+
+  it('says "again" on the picture and title only for a finished story', () => {
+    expect(button(render(baseProps()), 'Hikâyeyi yeniden oku')).toBeUndefined();
+    expect(button(render({ ...baseProps(), ...doneProps }), 'Hikâyeyi yeniden oku')).toBeTruthy();
   });
 
   it('says "you finished the story" for a discovered story', () => {
@@ -266,7 +270,9 @@ describe('HomeDaily states, themes, languages and sizes', () => {
   it('uses the dark palette and the night picture in the dark theme', () => {
     mockIsDark = true;
     const tree = render();
-    const main = button(tree, 'Okumaya başla');
+    // The picture and the title carry the same label; the main button is the one with a fill.
+    const main = tree.root.findAll((node) => String(node.props.accessibilityLabel || '').startsWith('Okumaya başla')
+      && typeof node.props.style === 'function' && StyleSheet.flatten(node.props.style({ pressed: false }))?.backgroundColor)[0];
     const style = StyleSheet.flatten(main.props.style({ pressed: false }));
     expect(style.backgroundColor).toBe(DAILY_PALETTE.dark.primary);
     expect(tree.root.findAllByType(Image)[0].props.source).toBe(require('../../../../assets/stories/Polaroid-Koyu.png'));

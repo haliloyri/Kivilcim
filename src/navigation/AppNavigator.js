@@ -13,6 +13,7 @@ import { useStories } from '../context/StoriesContext';
 import { useCareerPath } from '../context/CareerPathContext';
 import { t } from '../locales/i18n';
 import CelebrationHost from '../features/achievements/CelebrationHost';
+import DailyLimitHost from '../components/DailyLimitHost';
 
 import OnboardingScreen from '../screens/OnboardingScreen';
 import ReadingReminderScreen from '../screens/ReadingReminderScreen';
@@ -64,12 +65,16 @@ function TabBarIcon({ name, focused, badge }) {
   );
 }
 
+// Four labels share the bar: larger text than this no longer fits a tab.
+const TAB_LABEL_MAX_SCALE = 1.3;
+
 function TabLabel({ focused, children }) {
   const { isDark } = useTheme();
   const palette = DAILY_PALETTE[isDark ? 'dark' : 'light'];
   return (
     <Text
       numberOfLines={1}
+      maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE}
       style={{
         marginTop: 4, fontSize: 11.5, lineHeight: 16,
         color: focused ? palette.accent : palette.muted,
@@ -130,7 +135,7 @@ function MainTabs() {
     ? Math.max(Math.min(insets.bottom, 12), 8)
     : Math.min(insets.bottom, 12);
   // 58 = 9 top + 23 icon + 4 gap + 16 label + 6 bottom; the label line grows with the text size.
-  const barBody = 42 + Math.ceil(16 * Math.max(fontScale || 1, 1));
+  const barBody = 42 + Math.ceil(16 * Math.min(Math.max(fontScale || 1, 1), TAB_LABEL_MAX_SCALE));
   const tabLabels = {
     HomeTab: t('navHome', lang),
     LibraryTab: t('navLibrary', lang),
@@ -199,7 +204,7 @@ export default function AppNavigator({ fontsReady = true }) {
   // Only the first story load holds the launch screen; later reloads (language change) must not unmount the app.
   const storiesLoadedOnce = useRef(false);
   if (!storiesLoading) storiesLoadedOnce.current = true;
-  const { colors } = useTheme();
+  const { isDark } = useTheme();
   const [isNavigationReady, setIsNavigationReady] = useState(false);
   const [activeRouteName, setActiveRouteName] = useState(null);
   const readActiveRouteName = () => setActiveRouteName(appNavigationRef.current?.getCurrentRoute?.()?.name ?? null);
@@ -300,7 +305,7 @@ export default function AppNavigator({ fontsReady = true }) {
     ...DefaultTheme,
     colors: {
       ...DefaultTheme.colors,
-      background: colors.background,
+      background: DAILY_PALETTE[isDark ? 'dark' : 'light'].page,
     },
   };
 
@@ -338,6 +343,7 @@ export default function AppNavigator({ fontsReady = true }) {
       </NavigationContainer>
 
       <CelebrationHost navigationRef={appNavigationRef} navigationReady={isNavigationReady} />
+      <DailyLimitHost navigationRef={appNavigationRef} />
     </>
   );
 }

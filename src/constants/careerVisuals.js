@@ -3,8 +3,8 @@
  * Her unvanın amblem görseli (`image`) vardır; kilitli durumda gradient + kilit ikonu gösterilir.
  * Ionicons `icon` yalnızca share kartı ve yedek olarak kalır.
  */
-// Yol vurgusu = DESIGN.md kategori ailesi (ortak yol marka petrolü). `accent` açık tema, `accentDark` koyu tema.
-const common = { pathId: 'common', accent: '#1F5F5B', accentDark: '#7CC0B6', light: ['#3A726F', '#164442'], dark: ['#1C5652', '#10302E'], share: '#EEEBE0' };
+// Yol vurgusu = DESIGN.md kategori ailesi (ortak yol marka laciverti). `accent` açık tema, `accentDark` koyu tema.
+const common = { pathId: 'common', accent: '#172B44', accentDark: '#F0C170', light: ['#3B557A', '#172B44'], dark: ['#2B4263', '#101E30'], share: '#EEEBE0' };
 const exploration = { pathId: 'exploration', accent: '#1F7FA8', accentDark: '#7CC3E3', light: ['#3A8EB2', '#165B79'], dark: ['#1C7297', '#104054'], share: '#E9F2F6' };
 const depth = { pathId: 'depth', accent: '#5B5FB5', accentDark: '#A5A9F0', light: ['#6F72BE', '#424482'], dark: ['#5256A3', '#2E305A'], share: '#EFEFF8' };
 const transfer = { pathId: 'transfer', accent: '#A5623A', accentDark: '#E0A27C', light: ['#B07552', '#77472A'], dark: ['#945834', '#52311D'], share: '#F6EFEB' };
@@ -24,7 +24,7 @@ export const CAREER_VISUALS = Object.freeze({
   light_carrier: { ...transfer, icon: 'flame-outline', shareBackground: transfer.share, image: require('../../assets/career/nodes/light_carrier.png') },
 });
 
-/** Yol başına hero görseli (petrol marka + yol vurgusu). Bilinmeyen yol ortak görsele düşer. */
+/** Yol başına hero görseli (lacivert marka + yol vurgusu). Bilinmeyen yol ortak görsele düşer. */
 export const CAREER_HEROES = Object.freeze({
   common: require('../../assets/career/hero-common.png'),
   exploration: require('../../assets/career/hero-exploration.png'),
@@ -84,5 +84,8 @@ export const getCareerVisualState = (visualKey, status = 'future', isDark = fals
   if (status === 'current') return { visual, colors: isDark ? visual.dark : visual.light, icon: visual.icon, iconColor: '#FFFFFF', image: visual.image, opacity: 1 };
   return { visual, colors: isDark ? ['#38383D', '#25252A'] : ['#E9E6E1', '#CBC6BF'], icon: 'lock-closed-outline', iconColor: isDark ? '#A5A3A0' : '#847D74', image: LOCKED_IMAGES[visualKey] || LOCKED_IMAGES.first_light, opacity: 1 };
 };
+
+/** Celebration scene of each path (keys of SCENES in features/achievements/visuals). */
+export const CAREER_SCENES = Object.freeze({ common: 'reading', exploration: 'discovery', depth: 'philosophy', transfer: 'conversation' });
 
 export const CAREER_VISUAL_KEYS = Object.freeze(Object.keys(CAREER_VISUALS));

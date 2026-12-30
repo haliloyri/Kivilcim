@@ -2,9 +2,12 @@ let mockStories = [];
 let mockStoriesLoading = false;
 let mockErrorMsg = null;
 let mockRead = {};
+let mockCareerEvents = [];
 const mockRefresh = jest.fn();
 
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
+jest.mock('../../components/BadgeShareSheet', () => 'BadgeShareSheet');
+jest.mock('../../utils/analytics', () => ({ ANALYTICS_EVENTS: {}, trackEvent: jest.fn() }));
 jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
 jest.mock('react-native-safe-area-context', () => {
   const { View } = require('react-native');
@@ -21,7 +24,7 @@ jest.mock('../../context/UserDataContext', () => ({
     history: [], readCountsByStory: mockRead, completedStories: [], inProgressStories: [], variantUsage: [], consumeFreeRead: async () => true,
   }),
 }));
-jest.mock('../../context/CareerPathContext', () => ({ useCareerPath: () => ({ careerEvents: [], markPathTabSeen: jest.fn() }) }));
+jest.mock('../../context/CareerPathContext', () => ({ useCareerPath: () => ({ careerEvents: mockCareerEvents, markPathTabSeen: jest.fn() }) }));
 
 import React from 'react';
 import { Text } from 'react-native';
@@ -54,6 +57,7 @@ beforeEach(async () => {
   mockStoriesLoading = false;
   mockErrorMsg = null;
   mockRead = {};
+  mockCareerEvents = [];
 });
 
 const LEAD = 'Liderlik, Ekibine ne zaman alan açarsın?';
@@ -67,6 +71,19 @@ describe('Yolum', () => {
     expect(texts(tree)).toContain('Nasıl bir yol seçersin?');
     await press(tree, 'Yolumu seç');
     expect(navigation.navigate).toHaveBeenCalledWith('YolumRoutes');
+    act(() => tree.unmount());
+  });
+
+  test.each([[true], [false]])('the weekly recap notification opens the week card only when there is one (%s)', async (hasRead) => {
+    mockCareerEvents = hasRead ? [{ storyId: '1', creditType: 'H', occurredAt: new Date().toISOString() }] : [];
+    const nav = { ...navigation, setParams: jest.fn() };
+    let tree;
+    await act(async () => { tree = TestRenderer.create(<ProgressScreen navigation={nav} route={{ params: { openWeeklyRecap: 1 } }} />); });
+    await flush();
+    const sheet = tree.root.findByType('BadgeShareSheet');
+    expect(sheet.props.visible).toBe(hasRead);
+    expect(sheet.props.achievement?.kind).toBe(hasRead ? 'weekly' : undefined);
+    expect(nav.setParams).toHaveBeenCalledWith({ openWeeklyRecap: undefined });
     act(() => tree.unmount());
   });
 

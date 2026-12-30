@@ -21,7 +21,7 @@ describe('thresholds', () => {
       expect(evaluate(statsFor(def, def.target - 1)).grant).not.toContain(def.id);
       const at = evaluate(statsFor(def, def.target));
       expect(at.grant).toContain(def.id);
-      const repeat = evaluate(statsFor(def, def.target + 1), at.grant);
+      const repeat = evaluate(statsFor(def, def.target), at.grant);
       expect(repeat.grant).toEqual([]);
       expect(repeat.primary).toBeNull();
     });

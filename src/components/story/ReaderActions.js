@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
+import { withDailyPalette } from '../../theme/theme';
 import { t } from '../../locales/i18n';
 
 function ConversationButton({ onPress, lang, colors }) {
@@ -18,7 +19,8 @@ function ConversationButton({ onPress, lang, colors }) {
 }
 
 function FloatingActions({ scrollOffset, viewportHeight, endActionsY, hidden, onConversation, lang }) {
-  const { colors, layout } = useTheme();
+  const { colors: baseColors, layout, isDark } = useTheme();
+  const colors = withDailyPalette(baseColors, isDark);
   const insets = useSafeAreaInsets();
   const directionAnchor = useSharedValue(0);
   const lastOffset = useSharedValue(0);
@@ -53,7 +55,8 @@ function FloatingActions({ scrollOffset, viewportHeight, endActionsY, hidden, on
 }
 
 export default function ReaderActions(props) {
-  const { colors } = useTheme();
+  const { colors: baseColors, isDark } = useTheme();
+  const colors = withDailyPalette(baseColors, isDark);
   if (props.compact) return <FloatingActions {...props} />;
   return <View style={{ gap: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 22 }}>
     <ConversationButton onPress={props.onConversation} lang={props.lang} colors={colors} />
@@ -64,7 +67,7 @@ const styles = StyleSheet.create({
   floating: { position: 'absolute', bottom: 0, left: 0, right: 0 },
   primary: { minHeight: 48, paddingVertical: 13, paddingHorizontal: 16, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   primaryText: { fontFamily: 'Inter_600SemiBold', fontSize: 16, flexShrink: 1 },
-  heading: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, lineHeight: 30, textAlign: 'center' },
+  heading: { fontFamily: 'Lora_700Bold', fontSize: 24, lineHeight: 30, textAlign: 'center' },
   description: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21 },
   record: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
 });

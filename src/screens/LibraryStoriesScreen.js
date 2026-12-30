@@ -18,18 +18,18 @@ const LibraryStoriesScreen = ({ navigation, route }) => {
     if (kind === 'book') {
       const book = data.books.find((item) => item.id === String(id));
       return {
-        stories: data.stories.filter((story) => String(story.source_book_id) === String(id)),
+        stories: data.listedStories.filter((story) => String(story.source_book_id) === String(id)),
         title: book?.title || fallbackTitle,
         author: book?.author,
       };
     }
     const topic = data.topics.find((item) => item.id === String(id));
     return {
-      stories: data.stories.filter((story) => String(story.parent_cat_id) === String(id)),
+      stories: data.listedStories.filter((story) => String(story.parent_cat_id) === String(id)),
       title: topic?.name || fallbackTitle,
       author: null,
     };
-  }, [data.books, data.stories, data.topics, fallbackTitle, id, kind]);
+  }, [data.books, data.listedStories, data.topics, fallbackTitle, id, kind]);
 
   const count = t(stories.length === 1 ? 'libStoryCountOne' : 'libStoryCount', lang, { count: stories.length });
 

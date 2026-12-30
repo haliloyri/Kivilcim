@@ -1,0 +1,96 @@
+{
+  "book_no": null,
+  "title": "Why Fish Don't Exist",
+  "authors": [
+    "Lulu Miller"
+  ],
+  "year": "2020",
+  "sources": [
+    "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+    "https://www.salon.com/2020/04/15/why-fish-dont-exist-lulu-miller-david-starr-jordan",
+    "https://behavioralscientist.org/?p=23647",
+    "https://www.michiganpublic.org/2020-04-17/learning-lessons-from-inspiration-despite-complexity-in-why-fish-dont-exist",
+    "https://www.thebeliever.net/logger/an-interview-with-lulu-miller/",
+    "https://www.kirkusreviews.com/book-reviews/lulu-miller/why-fish-dont-exist/"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "David Starr Jordan, founding president of Stanford University, spent some 30 years catching fish, naming them and putting them in jars.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f2",
+      "claim": "He is credited with discovering a full fifth of the fish species known in his day.",
+      "source": "https://www.kirkusreviews.com/book-reviews/lulu-miller/why-fish-dont-exist/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "An earlier part of his fish work had been struck by lightning and burned to the ground.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f4",
+      "claim": "Each fish went into a jar with a tin tag carrying its identifying information; the jars were stacked high at Stanford.",
+      "source": "https://www.salon.com/2020/04/15/why-fish-dont-exist-lulu-miller-david-starr-jordan",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "On a spring day in 1906 the San Francisco earthquake broke the jars; glass was strewn over the floor and about a thousand fish were separated from their names.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f6",
+      "claim": "Jordan took needle and thread and stitched the tin tags directly onto as many fish as his memory could match.",
+      "source": "https://www.salon.com/2020/04/15/why-fish-dont-exist-lulu-miller-david-starr-jordan",
+      "confidence": "medium"
+    },
+    {
+      "id": "f7",
+      "claim": "When Lulu Miller first heard of the man with the needle, her thought was: what a foolish human, trying to keep order in a world ruled by chaos.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "Years later she had wrecked a relationship she loved and felt lonely and unsure of the path ahead; she went back to find out how he had kept going.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f9",
+      "claim": "She found that Jordan was one of the earliest, loudest and most powerful proponents of eugenics.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "He believed traits he linked to poverty and criminality could be purged from society through sterilization.",
+      "source": "https://behavioralscientist.org/?p=23647",
+      "confidence": "medium"
+    },
+    {
+      "id": "f11",
+      "claim": "Miller looked for remorse in his autobiography and could not find any.",
+      "source": "https://www.salon.com/2020/04/15/why-fish-dont-exist-lulu-miller-david-starr-jordan",
+      "confidence": "medium"
+    },
+    {
+      "id": "f12",
+      "claim": "Miller says his worst fault was clinging too tightly to his beliefs.",
+      "source": "https://www.michiganpublic.org/2020-04-17/learning-lessons-from-inspiration-despite-complexity-in-why-fish-dont-exist",
+      "confidence": "medium"
+    },
+    {
+      "id": "f13",
+      "claim": "Many taxonomists no longer accept 'fish' as one sound category: lungfish are closer to cows than to salmon.",
+      "source": "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+      "confidence": "medium"
+    }
+  ]
+}

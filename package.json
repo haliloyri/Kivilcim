@@ -8,18 +8,6 @@
     "android": "npm run kill-port && RCT_METRO_PORT=8081 expo run:android --port 8081",
     "ios": "npm run kill-port && RCT_METRO_PORT=8081 expo run:ios --port 8081",
     "web": "npm run kill-port && expo start --web --port 8081",
-    "story:gap": "node scripts/story-pipeline/gap-report.mjs",
-    "story:sync": "node scripts/story-pipeline/sync-inventory.mjs",
-    "story:validate": "node scripts/story-pipeline/validate-batch.mjs",
-    "story:audit": "node scripts/story-pipeline/audit-translations.mjs",
-    "story:audit-facts": "node scripts/story-pipeline/audit-facts.mjs",
-    "story:propose-markers": "node scripts/story-pipeline/propose-marker-repair.mjs",
-    "story:build-content-fix": "node scripts/story-pipeline/build-content-fix-A1-003.mjs",
-    "story:build-summaries": "node scripts/story-pipeline/build-one-minute-summaries.mjs",
-    "story:validate-summaries": "node scripts/story-pipeline/validate-one-minute-summaries.mjs",
-    "story:ingest": "node scripts/story-pipeline/ingest-batch.mjs",
-    "story:publish": "node scripts/p1/publish-local.mjs",
-    "story:check-docs": "node scripts/p1/check-docs.mjs",
     "tag:export": "node scripts/tagging/export-sample.mjs",
     "tag:check": "node scripts/tagging/evaluate.mjs --check",
     "tag:laya": "USE_TF=0 .venv-laya/bin/python scripts/tagging/run-laya.py",
@@ -35,8 +23,7 @@
     "merge": "node scripts/merge.mjs",
     "test": "jest --runInBand",
     "test:career": "jest --runInBand src/config/__tests__/featureFlags.test.js src/utils/__tests__/careerProgress.test.js src/utils/__tests__/careerLearning.test.js src/utils/__tests__/careerShare.test.js src/utils/__tests__/learningMilestones.test.js src/utils/__tests__/careerNextAction.test.js src/utils/__tests__/careerNavigation.test.js src/utils/__tests__/careerSync.test.js src/utils/__tests__/localDate.test.js src/utils/__tests__/storyCompletion.test.js src/utils/__tests__/careerToolkit.test.js src/utils/__tests__/careerIdeaPackage.test.js src/utils/__tests__/careerPreview.test.js src/services/__tests__/careerEvents.test.js src/services/__tests__/careerSchema.test.js src/services/__tests__/migrateCareerPath.test.js src/services/__tests__/offlineQueue.test.js src/locales/__tests__/careerCopy.test.js src/components/career/__tests__/CareerPathExperience.smoke.test.js src/components/career/__tests__/LearningMilestoneModal.test.js",
-    "ios:device": "bash scripts/install-ios.sh",
-    "story:dedup": "node scripts/story-pipeline/topic-dedup.mjs"
+    "ios:device": "bash scripts/install-ios.sh"
   },
   "dependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.2",
@@ -51,12 +38,14 @@
     "@supabase/supabase-js": "^2.108.2",
     "babel-preset-expo": "~58.0.0",
     "expo": "^58.0.0",
+    "expo-apple-authentication": "~58.0.3",
     "expo-application": "~58.1.2",
     "expo-asset": "~58.0.18",
     "expo-audio": "~58.0.10",
     "expo-build-properties": "~58.0.11",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.13",
+    "expo-crypto": "~58.0.9",
     "expo-device": "~58.0.5",
     "expo-file-system": "~58.0.11",
     "expo-font": "~58.0.10",
@@ -66,6 +55,7 @@
     "expo-localization": "~58.0.5",
     "expo-media-library": "~58.0.12",
     "expo-notifications": "~58.1.6",
+    "expo-secure-store": "~58.0.4",
     "expo-sharing": "~58.0.20",
     "expo-speech": "~58.0.3",
     "expo-splash-screen": "~58.0.11",
@@ -73,6 +63,7 @@
     "expo-status-bar": "~58.0.4",
     "expo-store-review": "~58.0.2",
     "expo-tracking-transparency": "~58.0.2",
+    "expo-web-browser": "~58.1.0",
     "posthog-react-native": "^4.52.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -101,6 +92,11 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/codex/",
+      "<rootDir>/r2-worker/"
+    ],
     "modulePaths": [
       "<rootDir>/node_modules/expo/node_modules"
     ]

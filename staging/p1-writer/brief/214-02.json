@@ -1,0 +1,145 @@
+{
+  "key": "214-02",
+  "story_id": null,
+  "queue_title": "Platon'un Mağarasından Kim Çıkmak İster?",
+  "kind": "concept",
+  "category_profile": "felsefe",
+  "book": {
+    "title": "The Republic",
+    "author": "Plato",
+    "year": "c. 375 BCE",
+    "list_no": 214
+  },
+  "confidence": "high",
+  "confidence_note": "Book VII was read in Benjamin Jowett's public-domain English translation (classics.mit.edu), through a page reader that returned paraphrase and checked short quotes, not line by line. English quotes are Jowett's wording; other languages should render them as plain speech, not as an established translation. That no prisoner asks to leave, and that the one who frees him is not identified, are observations about the passage, not statements by Plato. The return to the den is a supposition by Socrates; do not say the man goes back in order to free the others. Leave out that philosophers must be compelled to go back down and rule, and that the least eager rulers are best: story 1712 in the DB already tells that. Many readers hear Socrates' own trial in the threat of death; no source read here was used for that, so leave it out. Do not name modern parallels (screens, media) as Plato's meaning.",
+  "sources": [
+    "http://classics.mit.edu/Plato/republic.8.vii.html",
+    "https://en.wikipedia.org/wiki/Allegory_of_the_cave"
+  ],
+  "facts": [
+    "The cave is an image Socrates builds aloud for Glaucon in Book VII of The Republic. It is imagined, not a report of a real event.",
+    "People have lived in an underground den since childhood with their legs and necks chained, so they can only look at the wall in front of them. A fire burns behind and above them.",
+    "Between the fire and the prisoners runs a low wall. Other people walk along it carrying vessels, statues and figures of animals made of wood and stone; the prisoners see only the shadows. When a carrier speaks, they take the voice to come from the passing shadow.",
+    "Glaucon says: 'You have shown me a strange image, and they are strange prisoners.' Socrates answers: 'Like ourselves.'",
+    "In the passage no prisoner asks to leave. One is released, by someone Socrates never identifies, and is compelled to stand up, turn his neck and look toward the light.",
+    "The glare hurts him. Made to look straight at the light, he turns away to the shadows, which he can see and which seem clearer and truer to him than the things he is now being shown.",
+    "He is then 'reluctantly dragged up a steep and rugged ascent' and held fast until he is out in the sunlight, where at first he is dazzled and cannot make out any of the real things around him.",
+    "His sight comes back in stages: first shadows, then reflections in water, then the things themselves, then the moon and stars by night, and last the sun.",
+    "Remembering the den, he counts himself lucky and pities the others. The prisoners used to give honours to whoever was quickest to spot the passing shadows and best at guessing which would come next; he no longer cares for those prizes.",
+    "Socrates then supposes that the man goes back to his old seat. His eyes are full of darkness, getting used to it again may take a considerable time, and he has to compete at judging shadows with prisoners who never left. He looks ridiculous.",
+    "The others say that 'up he went and down he came without his eyes', and that it is 'better not even to think of ascending'. If anyone tried to free another and lead him up, and they could catch him, they would put him to death.",
+    "Socrates adds that eyes are confused in two ways, by coming out of the light and by going into it, and that a sensible person who sees someone confused will first ask which of the two it is, and not be quick to laugh.",
+    "Socrates concludes that education does not put sight into blind eyes: the power to learn is already in the soul, and has to be turned toward the light, as an eye that could only turn together with the whole body."
+  ],
+  "scene_details": [
+    "legs and necks chained, faces toward one wall",
+    "figures of animals in wood and stone carried along a low wall in front of a fire",
+    "honours for the prisoner who best guesses which shadow comes next",
+    "a steep and rugged way up, and a man dragged along it",
+    "reflections in water, seen before the things themselves",
+    "a man back in his old seat, eyes full of darkness, losing at judging shadows"
+  ],
+  "tension": "The way out is open to one prisoner, and he does not want it: the light hurts, and the shadows look clearer to him than the real things.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "An underground den, a fire burning at the back, and a row of people chained so they can only face the wall."
+    },
+    "es": {
+      "move": "quote",
+      "idea": "Open on Glaucon's remark: 'You have shown me a strange image, and they are strange prisoners.'"
+    },
+    "tr": {
+      "move": "action",
+      "idea": "Chained people watch shadows cross a wall and compete to guess which will come next, with honours for the best."
+    },
+    "de": {
+      "move": "object",
+      "idea": "An animal figure of wood or stone is carried past a fire, and the people in front of the wall know only its shadow."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The man who has seen the sun is back in his old seat, unable to see in the dark, and the others have yet to decide what his journey was worth.",
+    "answer_fact": "The others say that 'up he went and down he came without his eyes', and that it is 'better not even to think of ascending'. If anyone tried to free another and lead him up, and they could catch him, they would put him to death."
+  },
+  "mirror_moment": {
+    "scene": "Made to look at the light, the freed prisoner turns away from it, back to the shadows he can see.",
+    "reader_parallel": "Someone close to you says that you interrupt people. Before they have finished, you are already listing the times you didn't, and your own answer sounds very clear to you."
+  },
+  "lessons": [
+    {
+      "title_idea": "Comfort is not proof of truth",
+      "idea": "Their silence does not show that they are happy inside, only that they cannot name any other possibility.",
+      "anchor": "No prisoner asks to be let out.",
+      "fact": 5,
+      "mirror": "Saying 'I am fine as I am' without ever having seen another way."
+    },
+    {
+      "title_idea": "The truth hurts at first",
+      "idea": "A shaking insight dazzles before it enlightens; the wish to run back comes from habit more than weakness, because people trust what they can see.",
+      "anchor": "The light hurts the freed man and he turns back to the shadows.",
+      "fact": 6,
+      "mirror": "The criticism that made you angriest may have dazzled you because it was true."
+    },
+    {
+      "title_idea": "Knowing is not enough, you have to turn",
+      "idea": "The eye can already see; the hard part is turning the whole body.",
+      "anchor": "Socrates says education does not put sight into blind eyes.",
+      "fact": 13,
+      "mirror": "You may have seen long ago what has to change, and still sit facing the wall."
+    },
+    {
+      "title_idea": "What you have seen may leave you alone",
+      "idea": "Whoever breaks the shared language looks ridiculous first and dangerous next, even when right.",
+      "anchor": "The man who has looked at the sun loses at judging shadows, and the others call his journey worthless.",
+      "fact": 11,
+      "mirror": "When you change, the first objection may come from those who know you best."
+    },
+    {
+      "title_idea": "The one you laugh at may have seen more than you",
+      "idea": "Laughing at once at someone who stumbles is the cheapest way to hide our own blind spot.",
+      "anchor": "Eyes are confused both on the way into the light and on the way out of it.",
+      "fact": 12,
+      "mirror": "Thinking 'I told you so' at someone's stumble, when you are the one who never got up."
+    }
+  ],
+  "questions": {
+    "daily": [
+      "If you sat in front of that wall, which idea would be the one you call 'just how it is' and never looked behind?",
+      "If your chain came off today, which old place would you go back to only because you are used to it?",
+      "In the cave, praise goes to the best guesser of shadows. Whose 'well done' keeps you in a game you do not want?"
+    ],
+    "judgement": [
+      "Who did you move away from because they dazzled you like the light, and what truth had they told you?",
+      "Whose stumbling did you watch and think 'should never have gone up', without asking why you never got up yourself?"
+    ],
+    "return": [
+      "Which truth you saw up there do you keep to yourself so that the people you love will not laugh?"
+    ]
+  },
+  "reflect_final": "You are at the foot of the slope with everything familiar behind you. Which comfort would you leave behind to take the first step?",
+  "reflect_fact": 7,
+  "use_cases": [
+    {
+      "situation": "You have found a better way to do something you have done the same way for years",
+      "hook": "How long could you bear looking like a beginner, and what would send you back to the old way?",
+      "context": "self"
+    },
+    {
+      "situation": "A view your friends make fun of has started to make sense to you",
+      "hook": "What would it cost you to go on laughing with them?",
+      "context": "social"
+    },
+    {
+      "situation": "A close friend is still doing something wrong that you struggled to give up",
+      "hook": "Which sentence would you say to them, knowing they may be angry with you?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "New light burns the eyes at first; choosing the comforting shadow over the truth that hurts is our oldest reflex.",
+  "conversation_variants": {
+    "punchline_idea": "Shadows are safe and the sun hurts; defending what you saw outside takes as much courage as leaving the cave.",
+    "thirty_sec_idea": "Prisoners know only shadows on a wall; one is pulled up into the sun, slowly learns to see, and when he is put back and stumbles in the dark, the others take him as proof that nobody should go up.",
+    "key_contrast_idea": "the others see a man whose eyes were ruined up there versus a man whose eyes have not yet got used to the dark again"
+  }
+}

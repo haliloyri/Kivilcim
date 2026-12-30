@@ -2,6 +2,7 @@ const mockStore = { saved: [], listeners: new Set() };
 let mockStories = [];
 let mockStoriesLoading = false;
 let mockErrorMsg = null;
+let mockPreferences;
 
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Ionicons' }));
@@ -36,6 +37,7 @@ jest.mock('../../context/UserDataContext', () => {
       }, []);
       return {
         history: [],
+        preferences: mockPreferences,
         careerTakeaways: { 3: { reference: 'takeaway' } },
         inProgressStories: [{ id: '3', progress: 0.65 }],
         readCountsByStory: { 2: 1 },
@@ -56,6 +58,7 @@ import { StyleSheet, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import LibraryScreen from '../LibraryScreen';
 import LibrarySavedScreen from '../LibrarySavedScreen';
+import { StoryArt } from '../../components/library/LibraryParts';
 import SearchScreen, { SEARCH_DEBOUNCE_MS } from '../SearchScreen';
 
 const STORIES = [
@@ -92,20 +95,57 @@ beforeEach(() => {
   mockStories = STORIES;
   mockStoriesLoading = false;
   mockErrorMsg = null;
+  mockPreferences = undefined;
 });
 
 describe('LibraryScreen', () => {
+  it('shows a picture on every story row, but not with very large text', () => {
+    const dimensions = jest.spyOn(require('react-native'), 'useWindowDimensions');
+    const window = { width: 390, height: 844, scale: 3 };
+    dimensions.mockReturnValue({ ...window, fontScale: 1 });
+    const screen = <LibraryScreen navigation={makeNavigation()} route={{ params: {} }} />;
+    expect(render(screen).root.findAllByType(StoryArt).map((node) => node.props.story.story_id)).toEqual([1, 2, 3]);
+    dimensions.mockReturnValue({ ...window, fontScale: 1.6 });
+    const large = render(screen);
+    expect(large.root.findAllByType(StoryArt)).toHaveLength(0);
+    expect(visibleStoryTitles(large)).toHaveLength(3);
+    dimensions.mockRestore();
+  });
+
   it('uses the three shortcuts without opening the filter sheet', async () => {
     const navigation = makeNavigation();
     const tree = render(<LibraryScreen navigation={navigation} route={{ params: {} }} />);
     await press(control(tree, 'Okuduklarım', 'button'));
     expect(visibleStoryTitles(tree)).toEqual(['Işık ve gölge']);
     await press(control(tree, 'Okuduklarım', 'button'));
-    await press(control(tree, 'Notlarım', 'button'));
+    await press(control(tree, 'Çıkarımlarım', 'button'));
     expect(visibleStoryTitles(tree)).toEqual(['Son yaklaşma']);
-    expect(control(tree, 'Psikoloji, Son yaklaşma', 'button').props.accessibilityHint).toContain('65% · 1 not');
+    expect(control(tree, 'Psikoloji, Son yaklaşma', 'button').props.accessibilityHint).toContain('65% · Çıkarım saklandı');
     await press(control(tree, 'Kaydettiklerim', 'button'));
     expect(navigation.navigate).toHaveBeenCalledWith('LibrarySaved');
+  });
+
+  it('lists only the selected story collections, but keeps read stories and notes', async () => {
+    mockStories = STORIES.map((story, index) => ({ ...story, version: index === 0 ? 'Opus56' : 'SON55' }));
+    mockPreferences = { storyCollections: ['opus56'] };
+    const tree = render(<LibraryScreen navigation={makeNavigation()} route={{ params: {} }} />);
+    expect(visibleStoryTitles(tree)).toEqual(['Kodak kendi icadından korktu']);
+    await press(control(tree, 'Okuduklarım', 'button'));
+    expect(visibleStoryTitles(tree)).toEqual(['Işık ve gölge']);
+    await press(control(tree, 'Okuduklarım', 'button'));
+    await press(control(tree, 'Çıkarımlarım', 'button'));
+    expect(visibleStoryTitles(tree)).toEqual(['Son yaklaşma']);
+  });
+
+  it('follows the selected collections in books, topics and search too', async () => {
+    mockStories = STORIES.map((story, index) => ({ ...story, version: index === 0 ? 'Opus56' : 'SON55' }));
+    mockPreferences = { storyCollections: ['opus56'] };
+    const tree = render(<LibraryScreen navigation={makeNavigation()} route={{ params: {} }} />);
+    // Story 2 of the second book is read, so the book stays with that one story.
+    expect(control(tree, 'Hızlı ve Yavaş Düşünme', 'button').props.accessibilityLabel).toContain('1 hikâye');
+    mockStore.saved = ['3'];
+    await act(async () => { mockStore.listeners.forEach((listener) => listener()); });
+    expect(control(tree, 'Hızlı ve Yavaş Düşünme', 'button').props.accessibilityLabel).toContain('2 hikâye');
   });
 
   it('switches tabs without losing the other lists', async () => {

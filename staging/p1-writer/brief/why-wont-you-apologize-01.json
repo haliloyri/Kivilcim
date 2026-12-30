@@ -1,0 +1,143 @@
+{
+  "key": "why-wont-you-apologize-01",
+  "story_id": null,
+  "queue_title": "Beş Muz ve Reddedilen Özür: Lerner'ın Mutfak Kavgası",
+  "kind": "anecdote",
+  "category_profile": "iletisim",
+  "book": {
+    "title": "Why Won't You Apologize?",
+    "author": "Harriet Lerner",
+    "year": "2017",
+    "list_no": null
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not read. The quarrel comes from Lerner's spoken account in a podcast transcript the site itself calls not fully accurate, and from a SorryWatch review that quotes the book briefly. English quotes are transcript wording: render them as plain speech. No source says the quarrel happened in the kitchen, although the queue title does; do not name a room. Steve's reasons, the date and what became of the bananas are not given. Whether they made up the same day is not in a page that was read: leave it open. The San Francisco apology was a demonstration during a talk, not the end of the quarrel that day.",
+  "sources": [
+    "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+    "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner"
+  ],
+  "facts": [
+    "Harriet Lerner's husband Steve comes home from grocery shopping with five totally ripe bananas, all at the same level of ripeness.",
+    "They are not big banana eaters, no one in the house bakes banana bread, and they had talked about bananas before.",
+    "She was in a bad mood and having what she calls a low self-esteem day.",
+    "She immediately demanded an apology for the bananas that would go to waste.",
+    "When he did not apologize at once she went at him, in her words, like a trial attorney: how could he do this knowing that three bananas would end up in the compost bin, and what kind of person lets food rot in a world where people go hungry.",
+    "She ended with: 'What's wrong with you?'",
+    "In the book, as quoted by SorryWatch, she writes that it took her 'all of ten seconds' to leap from three bananas that would rot to what sort of person would do such a thing.",
+    "Steve got defensive and told her she could do the shopping herself if she was going to criticize how he did it. He did not apologize.",
+    "She argued back and stormed out of the room, wondering why she was suddenly the bad guy; she would never buy five bananas at the same level of ripeness.",
+    "Looking back, she says banana shopping is not a life and death issue, and that people won't apologize if they feel over-accused.",
+    "She says: we can apologize for what we do, but we cannot apologize for who we are.",
+    "At a talk in San Francisco, with Steve in the audience, she demonstrated an apology to him that ended: 'But don't do it again.'",
+    "She says the only fact in the story is that three bananas would end up in the compost; the rest was her leap to what sort of person he was. She adds that people can treat their dry cleaners better than their partners."
+  ],
+  "scene_details": [
+    "five ripe bananas, all at the same level of ripeness",
+    "the compost bin three of them are headed for",
+    "'What's wrong with you?'",
+    "storming out of the room",
+    "Steve sitting in the audience at her talk"
+  ],
+  "tension": "She wants an apology for three bananas, and every sentence she adds makes that apology less likely.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "A man comes home from the grocery store and is asked for an apology at once."
+    },
+    "es": {
+      "move": "quote",
+      "idea": "Open on 'What's wrong with you?', said about bananas."
+    },
+    "tr": {
+      "move": "object",
+      "idea": "Five bananas come home, all equally ripe, in a house where nobody eats many."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Five bananas, of which three will end up in the compost."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "She had gone from three bananas to what kind of person he was, and he had not yet answered.",
+    "answer_fact": "Steve got defensive and told her she could do the shopping herself if she was going to criticize how he did it. He did not apologize."
+  },
+  "mirror_moment": {
+    "scene": "She ends a complaint about bananas with 'What's wrong with you?'",
+    "reader_parallel": "A borrowed car comes back with an empty tank, and your message about petrol ends with a sentence about what the person is like."
+  },
+  "lessons": [
+    {
+      "title_idea": "Anger moves from the deed to the person in ten seconds",
+      "idea": "The jump is so fast that the speaker does not notice changing the subject.",
+      "anchor": "Lerner leaps from three bananas to what kind of person her husband is.",
+      "fact": 7,
+      "mirror": "Starting with 'you did this' and ending with 'that's just how you are'."
+    },
+    {
+      "title_idea": "Being right does not bring an apology",
+      "idea": "The more someone is accused, the more they defend themselves.",
+      "anchor": "Her sum about the bananas may be correct, and Steve defends himself.",
+      "fact": 8,
+      "mirror": "Pressing on because you were right, until the other person went silent."
+    },
+    {
+      "title_idea": "Anger is not always about what is in front of it",
+      "idea": "The object only happens to be there on a bad day.",
+      "anchor": "Lerner says later that she was in a bad mood that day.",
+      "fact": 3,
+      "mirror": "Making someone at home pay for a day that went badly."
+    },
+    {
+      "title_idea": "Whoever storms out feels like the wronged one",
+      "idea": "On the way out people replay only the other person's words.",
+      "anchor": "She leaves the room wondering why she is the bad guy.",
+      "fact": 9,
+      "mirror": "Repeating their words in your head and skipping your own."
+    },
+    {
+      "title_idea": "One 'but' takes an apology back",
+      "idea": "The last clause returns the blame to the other person.",
+      "anchor": "Lerner's demonstration ends with 'But don't do it again.'",
+      "fact": 12,
+      "mirror": "Keeping the last word for yourself while apologizing."
+    }
+  ],
+  "questions": {
+    "daily": [
+      "What are the five bananas in your home, the small matter you have talked over many times and still fight about?",
+      "Which sentence comes easily to you at home that you would never say to a neighbour?"
+    ],
+    "judgement": [
+      "Whom did you write off as 'that sort of person' on the strength of a single act?",
+      "In Steve's place, which accusation would make you defend yourself instead of apologizing?"
+    ],
+    "return": [
+      "Lerner does not hide her own part when she tells the story. In the quarrel you always tell through the other person's fault, what was your part?"
+    ]
+  },
+  "reflect_final": "The person you owe an apology is sitting in the audience. Without saying 'but', which sentence would you say, and which point where you were right would you have to swallow?",
+  "reflect_fact": 12,
+  "use_cases": [
+    {
+      "situation": "You have written someone an angry message and not sent it yet",
+      "hook": "Which sentence in it is about who they are, not about what they did?",
+      "context": "self"
+    },
+    {
+      "situation": "Someone at home has again done the thing you have talked about so often",
+      "hook": "What would cost you more this time, keeping quiet or saying it once more?",
+      "context": "family"
+    },
+    {
+      "situation": "You and a close friend are each waiting for the other to apologize",
+      "hook": "What could you go without hearing in order to take the first step?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "The rotting fruit is forgotten; 'what kind of person are you' stays in the house.",
+  "conversation_variants": {
+    "punchline_idea": "She was angry at three bananas and judged her husband; naming the mistake without touching the person is harder than being right.",
+    "thirty_sec_idea": "A psychologist who writes about apologies demands one for five ripe bananas, ends up asking her husband what is wrong with him, gets a defence instead, and storms out.",
+    "key_contrast_idea": "a rotting banana versus a hurt person"
+  }
+}

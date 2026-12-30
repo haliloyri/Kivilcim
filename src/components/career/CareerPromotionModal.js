@@ -15,7 +15,7 @@ import { useStories } from '../../context/StoriesContext';
 import { buildLearningSummary } from '../../utils/careerLearning';
 import { buildRankShare } from '../../utils/careerShare';
 import useReducedMotion from '../../hooks/useReducedMotion';
-import { getCareerVisual } from '../../constants/careerVisuals';
+import { CAREER_SCENES, getCareerVisual } from '../../constants/careerVisuals';
 import { CelebrationChip } from '../cards/CelebrationCard';
 import { SCRIM, CelebrationFrame, celebrationStyles as frame } from '../../features/achievements/CelebrationFrame';
 import { sceneFor } from '../../features/achievements/visuals';
@@ -25,7 +25,6 @@ const nodeIndex = new Map(CAREER_NODES.map((node, index) => [node.id, index]));
 
 // Same window as the awards: each path has its scene, and Albi lifts the
 // emblem higher at each step of a path.
-const SCENE_BY_PATH = { common: 'reading', exploration: 'discovery', depth: 'philosophy', transfer: 'conversation' };
 const POSE_BY_ORDER = { 1: 'hold', 2: 'raise', 3: 'jump' };
 
 const CareerPromotionModal = () => {
@@ -99,7 +98,7 @@ const CareerPromotionModal = () => {
         <View style={[frame.scrim, { backgroundColor: SCRIM }]}>
           <CelebrationFrame
             frameKey={node.id}
-            scene={sceneFor(SCENE_BY_PATH[node.pathId] || 'reading')}
+            scene={sceneFor(CAREER_SCENES[node.pathId] || 'reading')}
             pose={POSE_BY_ORDER[node.order] || 'hold'}
             renderMedal={(size) => <Image accessible={false} source={getCareerVisual(node.visualKey).image} resizeMode="cover" style={{ width: size, height: size, borderRadius: size / 2 }} />}
             onClose={dismiss}

@@ -15,6 +15,7 @@ import {
 } from 'expo-audio';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from '../../context/ThemeContext';
+import { SCRIM, SHEET_RADIUS, withDailyPalette } from '../../theme/theme';
 import { useUserData } from '../../context/UserDataContext';
 import { t } from '../../locales/i18n';
 import { intlLocaleFor } from '../../utils/locale';
@@ -182,7 +183,8 @@ export const useStoryVoiceRecorder = (story, lang) => {
 };
 
 export default function VoiceRecorderSheet({ visible, onClose, recorder, categoryTheme, lang }) {
-  const { colors } = useTheme();
+  const { colors: baseColors, isDark } = useTheme();
+  const colors = withDailyPalette(baseColors, isDark);
   const insets = useSafeAreaInsets();
   const styles = makeStyles(colors);
   const { isRecording, recordingDuration, recordings, playingIndex, toggleRecording, playRecording, deleteRecording } = recorder;
@@ -280,17 +282,17 @@ export default function VoiceRecorderSheet({ visible, onClose, recorder, categor
 }
 
 const makeStyles = (colors) => StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
+  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: SCRIM },
   sheet: {
     backgroundColor: colors.background,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: SHEET_RADIUS,
+    borderTopRightRadius: SHEET_RADIUS,
     paddingTop: 16,
     paddingHorizontal: 20,
   },
   headRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
   headRight: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  title: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 20, color: colors.text },
+  title: { fontFamily: 'Lora_700Bold', fontSize: 20, color: colors.text },
   count: { fontFamily: 'Inter_400Regular', fontSize: 13, color: colors.textSecondary },
   recordBtn: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 14 },
   mic: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },

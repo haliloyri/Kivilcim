@@ -1,0 +1,102 @@
+{
+  "key": "2412",
+  "story_id": 2412,
+  "queue_title": "Geveze Kızın Üç Cezası ve Şiirle Verdiği Cevap",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "high",
+  "confidence_note": "The 21 June 1942 entry was read in an official Indian school textbook (NCERT), which prints it 'with slight adaptation'. The Anne Frank House cites this entry as Version B, the text Anne rewrote in 1944, so do not present it as notes made the same evening. The third title differs by translation: 'Quack, Quack, Quack, Said Mistress Chatterbox' or 'says Mrs. Natterbeak'. The poem itself was not seen: give its plot only and never quote or invent a line. The entry does not say why Keesing gave up the punishments; report only what followed. Category İlham; no change of profile. The Jewish Lyceum is context and must be stated plainly, not turned into a moral.",
+  "sources": [
+    "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+    "https://ncert.nic.in/textbook/pdf/jeff104.pdf"
+  ],
+  "facts": [
+    "In 1942 Aäron Keesing, born in 1885, began teaching at the Jewish Lyceum in Amsterdam and had Anne Frank in his mathematics class.",
+    "Anne writes that she gets along pretty well with all nine of her teachers, seven men and two women, but that Mr Keesing, whom she calls an old fogey, was annoyed with her for ages because she talked so much.",
+    "After several warnings Keesing set her an essay as extra homework on the subject 'A Chatterbox'. She jotted the title in her notebook, put it in her bag and tried to keep quiet.",
+    "That evening she thought about it while chewing the tip of her fountain pen. Anyone could ramble and leave big spaces between the words, she writes; the trick was to find convincing arguments for the necessity of talking.",
+    "She filled the three pages he had asked for. She argued that talking is a student's trait, that she would try to control it, and that she could never be cured because her mother talked as much as she did, if not more, and little can be done about inherited traits.",
+    "Keesing had a good laugh at the arguments. When she talked through the next lesson he set a second essay, 'An Incorrigible Chatterbox'. She handed it in and he had nothing to complain about for two whole lessons.",
+    "In the third lesson he announced, as punishment for talking in class, an essay entitled 'Quack, Quack, Quack, Said Mistress Chatterbox'. The class roared with laughter and Anne had to laugh too, though she had nearly used up her ideas about chatterboxes.",
+    "Her friend Sanne, who was good at poetry, offered to help her write the whole essay in verse, and Anne jumped for joy. She writes that Keesing meant to play a joke on her with the ridiculous subject, and that she would make sure the joke was on him.",
+    "The poem was about a mother duck and a father swan with three baby ducklings, who were bitten to death by the father because they quacked too much.",
+    "Anne writes that luckily Keesing took the joke the right way. He read the poem to the class with his own comments, and to several other classes as well.",
+    "Since then, she writes, she has been allowed to talk and has had no extra homework, and Keesing is always making jokes.",
+    "Anne also told the whole incident in detail in a separate story, 'A Maths Lesson'.",
+    "Keesing was exempted from deportation because of his mixed marriage and survived the war. Otto Frank listed him among the people who should get a copy of the published diary, and after receiving it Keesing visited Otto at his office in 1947."
+  ],
+  "scene_details": [
+    "the title jotted in a notebook and put in a bag",
+    "the chewed tip of a fountain pen",
+    "three pages on why talking is necessary",
+    "the class roaring at 'Quack, Quack, Quack, Said Mistress Chatterbox'",
+    "a father swan, a mother duck and three ducklings in verse",
+    "the teacher reading the poem aloud to several classes"
+  ],
+  "tension": "The third punishment is a joke at her expense, the whole class is laughing, and she has almost nothing left to say on the subject.",
+  "opening_moves": {
+    "en": {
+      "move": "object",
+      "idea": "The essay title she copies into her notebook and drops in her bag to worry about later."
+    },
+    "es": {
+      "move": "place",
+      "idea": "A mathematics classroom at the Jewish Lyceum in Amsterdam, where one pupil keeps talking."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "She chews the tip of her fountain pen, looking for an argument that would prove talking is necessary."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Nine teachers, and only the one who teaches mathematics has been annoyed with her for ages."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Two essays in, her ideas about chatterboxes were nearly used up, and the new title had been chosen to make the class laugh.",
+    "answer_fact": "Her friend Sanne, who was good at poetry, offered to help her write the whole essay in verse, and Anne jumped for joy. She writes that Keesing meant to play a joke on her with the ridiculous subject, and that she would make sure the joke was on him."
+  },
+  "mirror_moment": {
+    "scene": "Given a title meant to make fun of her, she accepts it and sets about writing it from beginning to end in verse.",
+    "reader_parallel": "At the holiday table the relatives make the same old joke about how you are always late. For the next dinner you write the invitation yourself, in rhyme, with the latecomer as its hero, and read it out over the soup."
+  },
+  "lessons": [
+    {
+      "idea": "A joke made at your expense can become your own material when you carry it further than the person who started it.",
+      "anchor": "She took Keesing's mocking title, turned it into a poem about a swan and quacking ducklings, and he read it aloud to several classes.",
+      "limit": "It depends on the other person being able to laugh too; Anne herself writes that luckily Keesing took the joke the right way.",
+      "fact": 10
+    }
+  ],
+  "reflect_final": "Which trait that runs in your family would you defend, even to a teacher who'd had enough of it?",
+  "use_cases": [
+    {
+      "situation": "There's someone who always teases you about the same habit",
+      "hook": "If you got in first next time, how would your version of the joke begin?",
+      "context": "self"
+    },
+    {
+      "situation": "A friend is telling everyone about your old blunder again",
+      "hook": "If you were the one telling it this time, which part would you exaggerate most?",
+      "context": "oneonone"
+    },
+    {
+      "situation": "Someone makes fun of the notice you put up, in front of everybody",
+      "hook": "What would you add to push the joke one step further?",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "Told to write about quacking, she handed in ducklings that rhymed, and the teacher read them to other classes.",
+  "conversation_variants": {
+    "punchline_idea": "She blamed her talking on her mother: it was inherited.",
+    "thirty_sec_idea": "Three essays for talking in class; the third title is a joke on her, so she writes it as a poem and the teacher reads it around the school.",
+    "key_contrast_idea": "a punishment to be served versus a stage to be used"
+  },
+  "reflect_fact": 5
+}

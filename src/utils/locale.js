@@ -16,6 +16,17 @@ export const DEFAULT_INTL_LOCALE = 'en-US';
 export const SUPPORTED_LANGS = Object.keys(APP_LANG_TO_LOCALE);
 export const DEFAULT_LANG = 'en';
 
+/** Language before the reader has picked one: the phone's, or English when the app does not have it. */
+export const getDeviceLang = () => {
+  try {
+    const { getLocales } = require('expo-localization');
+    const code = getLocales()[0]?.languageCode;
+    return SUPPORTED_LANGS.includes(code) ? code : DEFAULT_LANG;
+  } catch {
+    return DEFAULT_LANG;
+  }
+};
+
 export const intlLocaleFor = (lang) => APP_LANG_TO_LOCALE[lang] || DEFAULT_INTL_LOCALE;
 
 /**

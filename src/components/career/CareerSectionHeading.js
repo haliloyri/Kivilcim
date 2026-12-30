@@ -6,7 +6,7 @@ const CareerSectionHeading = ({ p, children, subtitle, headingRef }) => (
   <View style={styles.row}>
     <View style={[styles.bar, { backgroundColor: p.amber }]} />
     <View style={styles.body}>
-      <Text ref={headingRef} accessible accessibilityRole="header" selectable style={[styles.title, { color: p.petrol }]}>{children}</Text>
+      <Text ref={headingRef} accessible accessibilityRole="header" selectable style={[styles.title, { color: p.text }]}>{children}</Text>
       {typeof subtitle === 'string' ? <Text selectable style={[styles.subtitle, { color: p.textSecondary }]}>{subtitle}</Text> : subtitle}
     </View>
   </View>

@@ -1,0 +1,641 @@
+{
+  "book_no": null,
+  "title": "The Diary of a Young Girl",
+  "authors": [
+    "Anne Frank"
+  ],
+  "year": "1947",
+  "sources": [
+    "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+    "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/",
+    "https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+    "https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl",
+    "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+    "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+    "https://research.annefrank.org/en/gebeurtenissen/dd82fa2f-943e-4be3-9d8f-5e72245f7990/",
+    "https://www.annefrank.org/en/timeline/137/the-frank-family-goes-into-hiding/",
+    "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+    "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+    "https://research.annefrank.org/en/gebeurtenissen/b59c8c6f-eb57-46a8-8ecb-a9d5b05dbbf9/",
+    "https://research.annefrank.org/en/onderwerpen/6f4311e6-168c-4225-8c74-2c25a7f0a957/",
+    "https://research.annefrank.org/en/onderwerpen/2fb11179-54a6-4458-b02a-4f2ceed5147a/",
+    "https://research.annefrank.org/en/personen/3fc12a2a-b048-4a7e-97f6-bd9a9ee6d629",
+    "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+    "https://www.annefrank.org/en/anne-frank/main-characters/miep-gies/",
+    "https://research.annefrank.org/en/personen/960fd1b1-4b84-4e4b-9eac-145c17dbf2b2/",
+    "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12",
+    "https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/",
+    "https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/",
+    "https://shmoop.com/tuesday-november-10-1942.html",
+    "https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards",
+    "https://research.annefrank.org/en/locaties/a699d98a-eab0-4e27-a4a1-f2c76df56892/",
+    "https://en.wikipedia.org/wiki/Fritz_Pfeffer",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1943",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18/flashcards",
+    "https://shmoop.com/friday-april-2-1943.html",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12",
+    "https://shmoop.com/sunday-2-january-1944.html",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1944",
+    "https://www.annefrank.ch/en/family/edith-frank-hollaender",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12/flashcards",
+    "https://www.annefrank.org/en/anne-frank/diary/two-versions-annes-diary/",
+    "https://www.annefrank.org/en/anne-frank/main-characters/edith-frank/",
+    "https://research.annefrank.org/en/onderwerpen/c3bfed4c-e311-4c9e-b4ea-ea6cca2a9b75/"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Anne Frank got the diary on 12 June 1942, her 13th birthday, and wrote that she hoped to be able to entrust everything to it.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "In an early entry she lists classmates and says of Jacqueline van Maarsen that she \"is supposedly my best friend, but I've never had a real friend.\"",
+      "source": "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "On 21 September 1942, in hiding for just over two months, she wrote that she would love to correspond with somebody and would from now on write her diary in letter form. The first letter went to Jettje, and a few lines the same evening to Emmy; both were invented.",
+      "source": "https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "That day she had finished or almost finished a Joop ter Heul novel by Cissy van Marxveldt and was waiting for Mr Kleiman to bring the last two volumes on Saturday.",
+      "source": "https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "Kitty first appeared in the diary on 22 September 1942. The name came from Kitty Francken in the Joop ter Heul novels, a cheerful, cheeky girl who smuggled a children's piano into class, played it during the lesson and was sent home for a week.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "She wrote to eight fictional friends: Kitty, Pop, Phien, Conny, Lou, Marjan, Jettje and Emmy.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "She told Kitty: 'Dear Kitty... I like writing to you most, you know that don't you, and I hope the feeling is mutual.'",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "In October 1942 she fantasised about skating and playing in a film with Kitty in neutral Switzerland.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "In the first half year in the Annex Pop got nine letters and Kitty only eight.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "The last entry in the first, red-checked diary is dated 5 December 1942. Her original 1943 notebooks have not survived, so it is unknown when she began writing only to Kitty.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/ ; https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "In the next surviving notebook, from 22 December 1943, every letter is addressed to Kitty. Her father had found the notebook; she told Kitty it was of a respectable thickness.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/ ; https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "After minister Bolkestein's radio appeal of 28 March 1944 to keep personal documents, she began in May 1944 to rewrite the diary on loose coloured sheets.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/ ; https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "In the first letter of the rewritten version (dated 20 June 1942) she explains that the diary itself will be her friend and that the friend is called Kitty. All letters of that version begin 'Dear Kitty'.",
+      "source": "https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/ ; https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "Her last letter is dated 1 August 1944, three days before the arrest.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/",
+      "confidence": "high"
+    },
+    {
+      "id": "f15",
+      "claim": "In 1942 Aäron Keesing, born in 1885, began teaching at the Jewish Lyceum in Amsterdam and had Anne Frank in his mathematics class.",
+      "source": "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+      "confidence": "high"
+    },
+    {
+      "id": "f16",
+      "claim": "Anne writes that she gets along pretty well with all nine of her teachers, seven men and two women, but that Mr Keesing, whom she calls an old fogey, was annoyed with her for ages because she talked so much.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f17",
+      "claim": "After several warnings Keesing set her an essay as extra homework on the subject 'A Chatterbox'. She jotted the title in her notebook, put it in her bag and tried to keep quiet.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f18",
+      "claim": "That evening she thought about it while chewing the tip of her fountain pen. Anyone could ramble and leave big spaces between the words, she writes; the trick was to find convincing arguments for the necessity of talking.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f19",
+      "claim": "She filled the three pages he had asked for. She argued that talking is a student's trait, that she would try to control it, and that she could never be cured because her mother talked as much as she did, if not more, and little can be done about inherited traits.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f20",
+      "claim": "Keesing had a good laugh at the arguments. When she talked through the next lesson he set a second essay, 'An Incorrigible Chatterbox'. She handed it in and he had nothing to complain about for two whole lessons.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f21",
+      "claim": "In the third lesson he announced, as punishment for talking in class, an essay entitled 'Quack, Quack, Quack, Said Mistress Chatterbox'. The class roared with laughter and Anne had to laugh too, though she had nearly used up her ideas about chatterboxes.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f22",
+      "claim": "Her friend Sanne, who was good at poetry, offered to help her write the whole essay in verse, and Anne jumped for joy. She writes that Keesing meant to play a joke on her with the ridiculous subject, and that she would make sure the joke was on him.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f23",
+      "claim": "The poem was about a mother duck and a father swan with three baby ducklings, who were bitten to death by the father because they quacked too much.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f24",
+      "claim": "Anne writes that luckily Keesing took the joke the right way. He read the poem to the class with his own comments, and to several other classes as well.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf ; https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+      "confidence": "high"
+    },
+    {
+      "id": "f25",
+      "claim": "Since then, she writes, she has been allowed to talk and has had no extra homework, and Keesing is always making jokes.",
+      "source": "https://ncert.nic.in/textbook/pdf/jeff104.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f26",
+      "claim": "Anne also told the whole incident in detail in a separate story, 'A Maths Lesson'.",
+      "source": "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+      "confidence": "high"
+    },
+    {
+      "id": "f27",
+      "claim": "Keesing was exempted from deportation because of his mixed marriage and survived the war. Otto Frank listed him among the people who should get a copy of the published diary, and after receiving it Keesing visited Otto at his office in 1947.",
+      "source": "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+      "confidence": "high"
+    },
+    {
+      "id": "f28",
+      "claim": "On Sunday 5 July 1942 a call-up for sixteen-year-old Margot Frank was delivered at the family's home on Merwedeplein in Amsterdam. It came from the Nazi office for 'Jewish emigration', and she was among the first group of Jews in the Netherlands to be summoned, supposedly for work in Germany.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/dd82fa2f-943e-4be3-9d8f-5e72245f7990/ ; https://www.annefrank.org/en/timeline/137/the-frank-family-goes-into-hiding/ ; https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f29",
+      "claim": "When the bell rang at three o'clock Anne did not hear it; she was reading in a deckchair on the veranda in the sun.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f30",
+      "claim": "In the published diary Margot appears at the kitchen door and whispers that their father has received a call-up from the SS. He was out, visiting a Jewish old people's home and suspecting nothing.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f31",
+      "claim": "Later, in their bedroom, Margot told Anne that the call-up was not for their father but for her. Anne began to cry.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f32",
+      "claim": "The two sisters packed the most necessary things in their schoolbags. Anne put her diary in first, then curlers, handkerchiefs, schoolbooks, a comb and old letters.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f33",
+      "claim": "She writes that, with hiding in mind, she stuffed the most senseless things into the bag, but that she is not sorry: memories mean more to her than clothes.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f34",
+      "claim": "That evening Miep Gies, and later Miep and her husband Jan, carried off shoes, clothes, books and underwear in a bag and in Jan's deep pockets. They left at half past eleven.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f35",
+      "claim": "Their mother woke Anne at half past five. All four dressed as thickly as if they had to spend the night in a refrigerator, only to take more clothes along. No Jew in their position, she writes, would have dared to leave home with a suitcase full of clothes.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f36",
+      "claim": "Anne wore two vests, three pairs of underpants, two pairs of stockings and a dress, and over them a skirt, a coat, a summer coat, sturdy shoes, a cap, a scarf and more. She was nearly suffocating before they left the house.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f37",
+      "claim": "Margot filled her schoolbag with schoolbooks, fetched her bicycle and rode off behind Miep. Anne still did not know where the hiding place was.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf ; https://research.annefrank.org/en/gebeurtenissen/dd82fa2f-943e-4be3-9d8f-5e72245f7990/",
+      "confidence": "high"
+    },
+    {
+      "id": "f38",
+      "claim": "At half past seven Anne and her parents closed the door behind them. The only one she had to say goodbye to was her cat Moortje, who was to go to the neighbours. The beds were stripped back, the breakfast things stood on the table and a pound of meat for the cat lay in the kitchen.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f39",
+      "claim": "In the version Anne rewrote almost two years later, she and her parents walk through pouring rain, each with a schoolbag and a shopping bag filled to the top. Workmen on their way to work look at them with pity, and she writes that the yellow star spoke for itself.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf ; https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+      "confidence": "high"
+    },
+    {
+      "id": "f40",
+      "claim": "Only in the street did her parents tell her the plan bit by bit. The hiding place was in her father's office building, and the move had been planned for 16 July; the call-up brought it forward by ten days.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf ; https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+      "confidence": "high"
+    },
+    {
+      "id": "f41",
+      "claim": "On the morning of Monday 6 July 1942 the Frank family left their flat on Merwedeplein in Amsterdam for a hiding place in Otto Frank's office building. Margot had gone ahead by bicycle with Miep Gies; Otto, Edith and Anne went on foot.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/ ; https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f42",
+      "claim": "They left the beds stripped back and the breakfast things on the table, and a note asking their lodger, Werner Goldschmidt, to have the cat taken to the neighbours.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f43",
+      "claim": "The van Daans joined them a week later, on 13 July, and Mr van Daan told them what had happened in the flat.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf ; https://research.annefrank.org/en/gebeurtenissen/b59c8c6f-eb57-46a8-8ecb-a9d5b05dbbf9/",
+      "confidence": "high"
+    },
+    {
+      "id": "f44",
+      "claim": "Goldschmidt had telephoned him at nine o'clock that Monday and asked him to come over. Van Daan found him very agitated and afraid that the house would be searched, so they went through all the rooms, cleared the table and tidied up a little.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f45",
+      "claim": "On Mrs Frank's desk van Daan saw a slip of paper with an address in Maastricht. He knew she had left it there on purpose, but he acted surprised and alarmed and urged Goldschmidt to burn it.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f46",
+      "claim": "He insisted that he knew nothing about the disappearance. Then he said he suddenly remembered a high-ranking officer, a childhood friend of Mr Frank stationed in Maastricht, who had come to the office about six months earlier and promised to help.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf ; https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+      "confidence": "high"
+    },
+    {
+      "id": "f47",
+      "claim": "He supposed that the officer had kept his word and brought the Franks to Belgium and from there to Switzerland. He told Goldschmidt to say this to acquaintances who asked, but to leave out Maastricht.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f48",
+      "claim": "By the time van Daan reached the hiding place he had already heard this explanation himself from several different people.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f49",
+      "claim": "The family found the story very funny, but laughed even more at people's imagination: a family on Merwedeplein had seen all four of them cycle past in the morning, and another woman was certain that they had been loaded onto a military vehicle in the middle of the night.",
+      "source": "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f50",
+      "claim": "The Anne Frank House says the paper was meant to give the impression that the family had left the country, and that it is unclear which address in Maastricht it named.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+      "confidence": "high"
+    },
+    {
+      "id": "f51",
+      "claim": "Later the helpers misled Johan Broks, a company representative who was curious about where Otto Frank had gone. An envelope addressed in Otto's hand came back to the office with a postmark from a border town, as if he had left for Switzerland.",
+      "source": "https://research.annefrank.org/en/onderwerpen/6f4311e6-168c-4225-8c74-2c25a7f0a957/ ; https://research.annefrank.org/en/onderwerpen/2fb11179-54a6-4458-b02a-4f2ceed5147a/",
+      "confidence": "high"
+    },
+    {
+      "id": "f52",
+      "claim": "Goldschmidt, who was Jewish, was himself arrested in the summer of 1942 and later went into hiding. His hiding place was discovered, he was deported in September 1944, and he died in Bergen-Belsen on 5 February 1945.",
+      "source": "https://research.annefrank.org/en/personen/3fc12a2a-b048-4a7e-97f6-bd9a9ee6d629",
+      "confidence": "high"
+    },
+    {
+      "id": "f53",
+      "claim": "Miep Gies worked in Otto Frank's office. When he asked her in 1942 whether she would help his family in hiding and bring them food, she answered, 'Yes, of course.'",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/ ; https://www.annefrank.org/en/anne-frank/main-characters/miep-gies/",
+      "confidence": "high"
+    },
+    {
+      "id": "f54",
+      "claim": "In October 1942 seven people were hiding in the Annex. Miep collected the shopping list in the morning, brought the shopping at noon when it was available, and was responsible for meat and vegetables.",
+      "source": "https://research.annefrank.org/en/personen/960fd1b1-4b84-4e4b-9eac-145c17dbf2b2/ ; https://www.annefrank.org/en/anne-frank/main-characters/miep-gies/ ; https://research.annefrank.org/en/gebeurtenissen/b59c8c6f-eb57-46a8-8ecb-a9d5b05dbbf9/",
+      "confidence": "high"
+    },
+    {
+      "id": "f55",
+      "claim": "In the letter dated 9 October 1942 Anne writes that she has only sad news: Jewish friends and acquaintances are being taken away in large numbers, loaded into cattle wagons and sent to the camp at Westerbork.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+      "confidence": "high"
+    },
+    {
+      "id": "f56",
+      "claim": "In the same letter Anne writes that Miep told them of cruel events and was very upset herself.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f57",
+      "claim": "One night shortly before, an old Jewish woman sat in front of Miep's door. She had to wait there for the Gestapo car that was collecting people.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+      "confidence": "medium"
+    },
+    {
+      "id": "f58",
+      "claim": "The old woman was trembling with fear. English aircraft droned overhead, searchlights cut through the dark and anti-aircraft guns thundered.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "f59",
+      "claim": "Miep did not dare to bring the woman inside. Anne adds that the Germans punish anyone who helps Jews very severely.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12",
+      "confidence": "medium"
+    },
+    {
+      "id": "f60",
+      "claim": "Miep recalled in a 1992 interview that her husband Jan advised her not to tell the people in hiding everything, because they were locked up and bad news weighed on them more: she should limit herself to about half.",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f61",
+      "claim": "She tried, but Anne sensed that she knew more, took her aside and asked, 'Miep, what's going on…', until Miep told her everything. Miep did not know that Anne was writing it down.",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f62",
+      "claim": "In the same interview Miep said that many people did not help, some because they were afraid. 'If someone is afraid, you shouldn't hold that against him or her.' She thought that honestly admitting it takes courage.",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f63",
+      "claim": "Miep also said that she and the other helpers were not heroes and had done their duty as human beings.",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f64",
+      "claim": "Miep was not arrested in the raid on 4 August 1944. She and Bep Voskuijl gathered up Anne's papers from the floor, and Miep kept them without reading them.",
+      "source": "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/ ; https://research.annefrank.org/en/personen/960fd1b1-4b84-4e4b-9eac-145c17dbf2b2/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f65",
+      "claim": "The entry in which Anne tells the Keesing story (21 June 1942) is cited by the Anne Frank House as Version B, the version she rewrote in 1944.",
+      "source": "https://research.annefrank.org/en/personen/2dfcab1f-2aeb-4e48-9834-72009d9ab39c/",
+      "confidence": "high"
+    },
+    {
+      "id": "f66",
+      "claim": "In Version A of the diary a policeman calls Margot's name from the door downstairs and gives her mother a card saying that Margot has to report to the S.S. The exact content of the call-up is unknown.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/dd82fa2f-943e-4be3-9d8f-5e72245f7990/",
+      "confidence": "high"
+    },
+    {
+      "id": "f67",
+      "claim": "Version A limits the walk of 6 July 1942 to 'We had to walk to the office'; the pouring rain and pitying looks are from Version B, written almost two years later.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+      "confidence": "high"
+    },
+    {
+      "id": "f68",
+      "claim": "The Anne Frank House timeline says the Franks told their subtenant that they were going to Switzerland; in the diary the Switzerland story comes from Mr van Daan.",
+      "source": "https://www.annefrank.org/en/timeline/137/the-frank-family-goes-into-hiding/ ; https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f69",
+      "claim": "In autumn 1942 seven people were hiding in the Annex: the Franks and the Van Pels family, called van Daan in the diary. Fritz Pfeffer, a dentist treating Miep Gies and an acquaintance of Otto and Edith Frank, asked Miep whether she knew of a hiding place, because raids were increasing.",
+      "source": "https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/ ; https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f70",
+      "claim": "In the entry of 10 November 1942 Anne writes that the group had long believed there was room and food for one more person, but had been afraid of adding to the burden on the helpers Mr Kugler and Mr Kleiman.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12",
+      "confidence": "medium"
+    },
+    {
+      "id": "f71",
+      "claim": "As reports of what was happening to the Jews grew worse, Otto Frank asked the two men. They agreed: 'It's just as dangerous, whether there are seven or eight.'",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards ; https://shmoop.com/tuesday-november-10-1942.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f72",
+      "claim": "Anne wrote on 10 November 1942: 'Great news, an 8th person is going to hide with us!!'",
+      "source": "https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/",
+      "confidence": "high"
+    },
+    {
+      "id": "f73",
+      "claim": "In the diary Miep reports that the dentist, whom Anne calls Dussel, asked for a few days first: he wanted to bring his patient records up to date, settle his accounts and see a couple of patients. Anne found the delay hard to understand.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f74",
+      "claim": "Pfeffer went into hiding on 16 November 1942. According to the diary Mr Kleiman met him in front of the post office. At the office Miep had him take off his coat, so that the yellow star on it could not be seen, and later led him through the bookcase.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a ; https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/ ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f75",
+      "claim": "He had not been told whom he would find. He had heard that the Franks had fled abroad, and he was so astonished to see them that he could barely speak.",
+      "source": "https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/ ; https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/ ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22",
+      "confidence": "high"
+    },
+    {
+      "id": "f76",
+      "claim": "He was given Margot's place in the small room, about 10 square metres, that she had shared with Anne. Margot moved into her parents' room and slept there on an accordion bed.",
+      "source": "https://research.annefrank.org/en/locaties/a699d98a-eab0-4e27-a4a1-f2c76df56892/ ; https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a ; https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/",
+      "confidence": "high"
+    },
+    {
+      "id": "f77",
+      "claim": "In the entry of 19 November 1942 Anne writes that she does not find it very pleasant that a stranger now shares the use of everything in her room, but that one has to give something up for a good cause.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22",
+      "confidence": "medium"
+    },
+    {
+      "id": "f78",
+      "claim": "In the same entry she quotes her father: if only somebody can be saved, everything else is secondary. She adds that he is right.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f79",
+      "claim": "The new arrival told them of countless friends and acquaintances who had been arrested, and of military cars driving through the streets every evening in search of Jews. Anne wrote that she felt bad lying in her warm bed.",
+      "source": "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f80",
+      "claim": "By 28 November 1942 Anne's opinion had soured: she describes him as a strict lecturer on manners who reports her faults to her mother. In December she complains that he shushes her at night and wakes her early on Sundays with his exercises, jiggling the chairs that lengthen her bed.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards ; https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f81",
+      "claim": "He shared the room with Anne until the raid of 4 August 1944, when all eight people in hiding were arrested. Camp records give his death as 20 December 1944, in Neuengamme.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a ; https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/ ; https://en.wikipedia.org/wiki/Fritz_Pfeffer",
+      "confidence": "high"
+    },
+    {
+      "id": "f82",
+      "claim": "Anne was used to saying her bedtime prayers with her father. In the entry of 2 April 1943 her mother comes into her room and offers to hear them in his place.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18 ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1943",
+      "confidence": "medium"
+    },
+    {
+      "id": "f83",
+      "claim": "Anne refused: 'No, Momsy.'",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "f84",
+      "claim": "Her mother turned at the door and said, 'I don't want to be angry with you. I can't make you love me!' Tears were running down her face as she left.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18/flashcards ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1943",
+      "confidence": "medium"
+    },
+    {
+      "id": "f85",
+      "claim": "Anne explains the refusal in the diary: 'I can't be a hypocrite and pray with her when I don't feel like it.'",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "f86",
+      "claim": "Her mother cried for half the night. Anne writes that it was mean to reject her so cruelly and that she feels sorry for her: for the first time she noticed that her coldness hurt her mother.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18 ; https://shmoop.com/friday-april-2-1943.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f87",
+      "claim": "Her father avoided looking at her. When their eyes met, she sensed that he silently blamed her. She was expected to apologise and refused, because she believed she had told the truth about her feelings.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18/flashcards ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18 ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1943 ; https://shmoop.com/friday-april-2-1943.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f88",
+      "claim": "Nine months later, in the entry of 2 January 1944, Anne reread her diary and found many letters about her mother written in such anger that she was shocked: 'Anne, is that really you talking about hate? Oh, Anne, how could you?'",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12 ; https://shmoop.com/sunday-2-january-1944.html ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1944",
+      "confidence": "medium"
+    },
+    {
+      "id": "f89",
+      "claim": "She explains that her moods had kept her from seeing anyone's point of view except her own.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12 ; https://shmoop.com/sunday-2-january-1944.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f90",
+      "claim": "In the same entry she writes about her mother: 'It's true, she didn't understand me, but I didn't understand her either.' She calls the result a vicious circle of unpleasantness and sorrow.",
+      "source": "https://www.annefrank.ch/en/family/edith-frank-hollaender ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12",
+      "confidence": "high"
+    },
+    {
+      "id": "f91",
+      "claim": "She soothes her conscience with the thought that unkind words are better down on paper than carried around by her mother in her heart.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12/flashcards",
+      "confidence": "medium"
+    },
+    {
+      "id": "f92",
+      "claim": "She did not declare everything mended. She writes that she still cannot love her mother with the devotion of a child.",
+      "source": "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12 ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12/flashcards ; https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1944",
+      "confidence": "medium"
+    },
+    {
+      "id": "f93",
+      "claim": "When she rewrote the diary from 20 May 1944 she added under 2 January 1944: 'The period when I caused Mummy to shed tears is over, I have grown wiser and Mummy's nerves are not so much on edge.' She says that she usually keeps quiet when she is annoyed, that her mother does the same, and that they therefore seem to get along much better.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/two-versions-annes-diary/",
+      "confidence": "high"
+    },
+    {
+      "id": "f94",
+      "claim": "The conflict did not end there. On 6 January 1944 she wrote that her mother was precisely the kind of example she did not want to follow; she left that passage out of the rewritten version.",
+      "source": "https://www.annefrank.org/en/anne-frank/diary/two-versions-annes-diary/ ; https://www.annefrank.org/en/anne-frank/main-characters/edith-frank/",
+      "confidence": "high"
+    },
+    {
+      "id": "f95",
+      "claim": "Otto Frank later said that Edith suffered more from the conflict than Anne did, and that he was relieved that Anne had acknowledged her own part in it.",
+      "source": "https://research.annefrank.org/en/onderwerpen/c3bfed4c-e311-4c9e-b4ea-ea6cca2a9b75/",
+      "confidence": "high"
+    },
+    {
+      "id": "f96",
+      "claim": "Edith, Margot and Anne were deported to Auschwitz-Birkenau in September 1944. A fellow prisoner, Bloeme Evers-Emden, recalled: 'There were always the three of them, mother and daughters.' Edith died there on 6 January 1945.",
+      "source": "https://research.annefrank.org/en/onderwerpen/c3bfed4c-e311-4c9e-b4ea-ea6cca2a9b75/ ; https://www.annefrank.org/en/anne-frank/main-characters/edith-frank/ ; https://www.annefrank.ch/en/family/edith-frank-hollaender",
+      "confidence": "high"
+    },
+    {
+      "id": "f97",
+      "claim": "In Version A Pfeffer's possible arrival is first mentioned on 21 September 1942. Version A gives no exact arrival date; Version B places the arrival on 17 November 1942, while the Anne Frank House gives 16 November.",
+      "source": "https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a",
+      "confidence": "high"
+    },
+    {
+      "id": "f98",
+      "claim": "The sources differ on where the dentist believed the Franks had gone: Switzerland according to the Anne Frank House, Belgium according to a summary of the diary entry.",
+      "source": "https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/ ; https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "book_no": 221,
+  "title": "The Devil in the White City",
+  "authors": [
+    "Erik Larson"
+  ],
+  "year": "2003",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Devil_in_the_White_City",
+    "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+    "https://en.wikipedia.org/wiki/H._H._Holmes",
+    "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+    "https://www.salon.com/2019/04/22/the-making-of-the-white-city-devil-how-h-h-holmes-became-a-serial-killer-legend",
+    "https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115",
+    "https://www.aetv.com/articles/h-h-holmes-murder-castle-hotel",
+    "https://www.cbsnews.com/chicago/news/chicago-hauntings-h-h-holmes-murder-castle-post-office",
+    "https://www.gradesaver.com/the-devil-in-the-white-city/study-guide/summary",
+    "https://www.litcharts.com/lit/the-devil-in-the-white-city/quotes",
+    "https://www.shmoop.com/study-guides/devil-in-the-white-city/part-3-chapter-20-summary.html",
+    "https://www.legendsofamerica.com/h-h-holmes/"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The book follows two men around the 1893 Chicago World's Fair: Daniel Burnham, the architect behind the fair, and H. H. Holmes, a con man and murderer.",
+      "source": "https://en.wikipedia.org/wiki/The_Devil_in_the_White_City",
+      "confidence": "medium"
+    },
+    {
+      "id": "f2",
+      "claim": "According to the book (via a study guide), Francis Millet advised painting the fair's buildings white, which gave it the nickname 'the White City'.",
+      "source": "https://www.gradesaver.com/the-devil-in-the-white-city/study-guide/summary",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "The fair's facades were made of staff, a mixture of plaster, cement and jute fibre; Millet's team applied white oil and lead paint with compressed-air sprayers, faster than brushing.",
+      "source": "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+      "confidence": "medium"
+    },
+    {
+      "id": "f4",
+      "claim": "Nearly 200 new, temporary buildings were put up for the fair.",
+      "source": "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "The fair was open to the public from 1 May to 30 October 1893 and drew more than 27 million visits.",
+      "source": "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+      "confidence": "medium"
+    },
+    {
+      "id": "f6",
+      "claim": "The book opens its Chicago with a thousand trains a day bringing newcomers and the remark 'How easy it was to disappear.' (p. 11, via LitCharts)",
+      "source": "https://www.litcharts.com/lit/the-devil-in-the-white-city/quotes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f7",
+      "claim": "The book depicts Holmes's building as a working fair-time hotel from which guests sometimes vanish without notice (via LitCharts, Part 3 ch. 2).",
+      "source": "https://www.litcharts.com/lit/the-devil-in-the-white-city/quotes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "CONTRADICTS f7: Adam Selzer says the third floor was never finished, furnished or opened to the public as a hotel.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+      "confidence": "medium"
+    },
+    {
+      "id": "f9",
+      "claim": "Holmes's Englewood building had shops on the first floor and long-term apartments on the second; in 1892 he added a third floor, telling investors and suppliers it would be a hotel for fair visitors.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago ; https://en.wikipedia.org/wiki/H._H._Holmes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "Holmes bought furniture on credit, did not pay, and hid it in rooms in the building.",
+      "source": "https://en.wikipedia.org/wiki/H._H._Holmes ; https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115",
+      "confidence": "medium"
+    },
+    {
+      "id": "f11",
+      "claim": "In March 1893, before the fair opened, the Chicago Tribune reported the hidden rooms after Holmes was caught hiding unpaid-for furniture in them.",
+      "source": "https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115 ; https://www.salon.com/2019/04/22/the-making-of-the-white-city-devil-how-h-h-holmes-became-a-serial-killer-legend",
+      "confidence": "medium"
+    },
+    {
+      "id": "f12",
+      "claim": "Selzer: 'Doors got wallpapered over really just for hiding stolen furniture, more than anything else.'",
+      "source": "https://www.aetv.com/articles/h-h-holmes-murder-castle-hotel",
+      "confidence": "medium"
+    },
+    {
+      "id": "f13",
+      "claim": "Selzer: the passages were not secret from the people who lived and worked in the building.",
+      "source": "https://www.aetv.com/articles/h-h-holmes-murder-castle-hotel",
+      "confidence": "medium"
+    },
+    {
+      "id": "f14",
+      "claim": "After the furniture search became news, investors in the planned hotel pulled out.",
+      "source": "https://www.legendsofamerica.com/h-h-holmes/",
+      "confidence": "low"
+    },
+    {
+      "id": "f15",
+      "claim": "In the book's account (via Shmoop), a collection agency's attorney brought Holmes face to face with his creditors; the debt was put at at least $50,000, and Holmes left Chicago when he learned they were leaning toward having him arrested.",
+      "source": "https://www.shmoop.com/study-guides/devil-in-the-white-city/part-3-chapter-20-summary.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f16",
+      "claim": "Holmes was arrested in Boston on 17 November 1894, convicted in 1895 of the murder of his associate Benjamin Pitezel, and executed in 1896.",
+      "source": "https://en.wikipedia.org/wiki/H._H._Holmes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f17",
+      "claim": "During the 1895 investigation newspapers filled the building with sensational features; Pulitzer's The World published a fictional floor plan in August 1895.",
+      "source": "https://en.wikipedia.org/wiki/H._H._Holmes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f18",
+      "claim": "Harold Schechter attributes the building's horror features to yellow journalism.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+      "confidence": "medium"
+    },
+    {
+      "id": "f19",
+      "claim": "DISPUTED: claims of up to 200 victims are inflated; Selzer says about nine people can be linked to Holmes with some confidence, all people he already knew.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+      "confidence": "medium"
+    },
+    {
+      "id": "f20",
+      "claim": "DISPUTED: Holmes confessed to 27 killings, but some of the people he named were still alive.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago ; https://en.wikipedia.org/wiki/H._H._Holmes",
+      "confidence": "medium"
+    },
+    {
+      "id": "f21",
+      "claim": "DISPUTED: there is no evidence that Holmes trapped strangers visiting the fair in a hotel to kill them.",
+      "source": "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+      "confidence": "medium"
+    },
+    {
+      "id": "f22",
+      "claim": "Only one World's Fair visitor, Nannie Williams, is suspected of having been killed there, a count Selzer says is unchanged since 1895; Holmes knew her.",
+      "source": "https://www.salon.com/2019/04/22/the-making-of-the-white-city-devil-how-h-h-holmes-became-a-serial-killer-legend",
+      "confidence": "medium"
+    },
+    {
+      "id": "f23",
+      "claim": "Sources differ on where the 'hundreds of victims' claim began: 1930s pulps (Time Out) or Herbert Asbury's 1940 book Gem of the Prairie (History.com).",
+      "source": "https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115 ; https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+      "confidence": "low"
+    },
+    {
+      "id": "f24",
+      "claim": "Selzer calls the book 'more of a novel than a work of nonfiction' but says its endnotes are open about how much of the Holmes material is imagined.",
+      "source": "https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115",
+      "confidence": "medium"
+    },
+    {
+      "id": "f25",
+      "claim": "Malcolm Jones (Newsweek) objected that Larson admits only in the back notes that the Holmes murder chapters are conjecture built on a handful of facts.",
+      "source": "https://en.wikipedia.org/wiki/The_Devil_in_the_White_City",
+      "confidence": "medium"
+    },
+    {
+      "id": "f26",
+      "claim": "Holmes's building was damaged by fire in 1895 but not destroyed; it stood for more than forty years with its top two floors rebuilt.",
+      "source": "https://www.salon.com/2019/04/22/the-making-of-the-white-city-devil-how-h-h-holmes-became-a-serial-killer-legend",
+      "confidence": "medium"
+    }
+  ]
+}

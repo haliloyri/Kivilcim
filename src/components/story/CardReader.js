@@ -15,7 +15,7 @@ import StoryCover from '../home/StoryCover';
 import StoryBody from './StoryBody';
 import StoryEnding, { getStoryEnding } from './StoryEnding';
 
-const CARD_NAME_KEYS = { lesson: 'storySectionLessons', apply: 'readerApplyCard' };
+const CARD_NAME_KEYS = { lesson: 'storySectionLessons', questions: 'readerQuestionsCard', apply: 'readerApplyCard' };
 const COVER_HEIGHT = 150;
 const GUTTER = 22;
 
@@ -51,7 +51,7 @@ const CardReader = ({
   const current = Math.min(active, total - 1);
   const isLast = current === total - 1;
   React.useEffect(() => { onCardChange?.(current, total); }, [current, total, onCardChange]);
-  const applyIndex = cards.findIndex((card) => card.kind === 'apply');
+  const applyIndex = cards.findIndex((card) => card.kind === 'questions' || card.kind === 'apply');
   // The closing card: the story's question and first step, when it has them.
   const lastCard = cards[total - 1];
   const ending = React.useMemo(
@@ -165,7 +165,7 @@ const CardReader = ({
               onLayout={(event) => measureCard(index, event.nativeEvent.layout)}
               style={[styles.card, isEnding && styles.endingCard, viewport > 0 && { minHeight: viewport - CARD_GAP * 2 }]}
             >
-              {isEnding ? null : card.kind === 'lesson' || card.kind === 'apply' ? (
+              {isEnding ? null : name ? (
                 <View style={styles.sectionHead}>
                   <View style={styles.sectionBar} />
                   <View style={styles.sectionText}>
@@ -177,7 +177,7 @@ const CardReader = ({
                   <View style={styles.dot} />
                   <Text style={styles.kicker}>{toUpperFor(`${chapter} ${index + 1}`, lang)}</Text>
                   {index === 0 && collection ? (
-                    <Ionicons name={collection.icon} size={15} color={c.amberText} accessibilityLabel={t(collection.label, lang)} />
+                    <Ionicons name={collection.icon} size={15} color={c.accent} accessibilityLabel={t(collection.label, lang)} />
                   ) : null}
                 </View>
               )}

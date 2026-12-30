@@ -223,12 +223,13 @@ test('the bookmark toggles the favourite without opening the story', () => {
   expect(props.openStory).not.toHaveBeenCalled();
 });
 
-test('a punchline that fell back to Turkish is not shown', () => {
-  const item = { ...story, description: 'Own language', conversation_punchline: 'Fallback' };
-  mount({ sections: { ...emptySections, conversation: [item] } });
+test('the conversation shelf shows the hook, or the description without one', () => {
+  const withHook = { ...story, story_id: 'h', hook: 'Hook', description: 'Hidden description' };
+  const without = { ...story, story_id: 'd', hook: '', description: 'Description' };
+  mount({ sections: { ...emptySections, conversation: [withHook, without] } });
 
-  expect(texts()).toContain('Own language');
-  expect(texts()).not.toContain('Fallback');
+  expect(texts()).toEqual(expect.arrayContaining(['Hook', 'Description']));
+  expect(texts()).not.toContain('Hidden description');
 });
 
 test('the Premium banner shows only when asked and opens the paywall', () => {

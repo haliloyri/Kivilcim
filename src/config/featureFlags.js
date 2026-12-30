@@ -23,3 +23,11 @@ export const isFeatureEnabled = (name) => FEATURE_FLAGS[name] === true;
 // 'local' reads only the bundled database (set EXPO_PUBLIC_STORIES_SOURCE=local).
 const storiesSourceRaw = String(process.env.EXPO_PUBLIC_STORIES_SOURCE || 'supabase').trim().toLowerCase();
 export const STORIES_SOURCE = storiesSourceRaw === 'local' ? 'local' : 'supabase';
+
+// Change this value by hand.
+//   true  — with an internet connection, every story list and story text shown
+//           comes from Supabase; the phone's copy is used only without one.
+//   false — the phone's copy is shown first and Supabase only brings new and
+//           changed stories.
+// Has no effect when STORIES_SOURCE is 'local'.
+export const ONLINE_FIRST_STORIES = true;

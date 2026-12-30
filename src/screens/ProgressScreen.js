@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Pressable, ScrollView, StatusBar, StyleSheet, Text, View,
 } from 'react-native';
 import { useIsFocused, useScrollToTop } from '@react-navigation/native';
 import { t } from '../locales/i18n';
 import { useCareerPath } from '../context/CareerPathContext';
+import { useUserData } from '../context/UserDataContext';
 import useYolum from '../hooks/useYolum';
+import { useStatusBackdrop } from '../components/TabHero';
 import LucideIcon from '../components/icons/LucideIcon';
 import { Divider, StoryArt, useLibraryTheme } from '../components/library/LibraryParts';
 import {
@@ -15,6 +17,10 @@ import { ACHIEVEMENT_BY_ID } from '../features/achievements/catalog';
 import { fullTitleOf, lockedOf, titleOf } from '../features/achievements/copy';
 import { Medal, ProgressBar, recentEarned } from '../features/achievements/AchievementParts';
 import { routeDone } from './YolumRoutesScreen';
+import BadgeShareSheet from '../components/BadgeShareSheet';
+import { buildLearningSummary } from '../utils/careerLearning';
+import { buildWeeklyShare } from '../utils/careerShare';
+import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 
 /** Fixed blocks in the shape of the page while it loads; never a fake zero. */
 const Placeholder = () => {
@@ -102,11 +108,14 @@ const Recent = ({ achievements, onOpen, onAll }) => {
 
 // Yolum: the chosen route and its next story come first, then recent awards
 // and the way into Yolculuğum. Route choice and awards are kept apart.
-const ProgressScreen = ({ navigation }) => {
+const ProgressScreen = ({ navigation, route: screen }) => {
   const { c, isDark, lang, gutter } = useLibraryTheme();
   const isFocused = useIsFocused();
-  const { markPathTabSeen } = useCareerPath();
+  const { markPathTabSeen, loading: careerLoading, career } = useCareerPath();
+  const { userProfile } = useUserData();
+  const [weeklyShare, setWeeklyShare] = useState(null);
   const data = useYolum(navigation);
+  const { onScroll, backdrop } = useStatusBackdrop(c);
   const scrollRef = useRef(null);
   useScrollToTop(scrollRef);
 
@@ -114,6 +123,19 @@ const ProgressScreen = ({ navigation }) => {
   useEffect(() => {
     if (isFocused) markPathTabSeen();
   }, [isFocused, markPathTabSeen]);
+
+  // Opened from the weekly recap notification: show this week's card once the
+  // records are here. A week without a story has no card, only the page.
+  const weeklyRecapRequest = screen?.params?.openWeeklyRecap;
+  const recapReady = Boolean(weeklyRecapRequest) && !data.loading && !careerLoading;
+  useEffect(() => {
+    if (!recapReady) return;
+    navigation.setParams({ openWeeklyRecap: undefined });
+    const learning = buildLearningSummary({ events: data.careerEvents, stories: data.stories });
+    const hasRecap = learning.week.stories > 0;
+    trackEvent(ANALYTICS_EVENTS.WEEKLY_RECAP_NOTIFICATION_OPENED, { stories: learning.week.stories, hasRecap });
+    if (hasRecap) setWeeklyShare(buildWeeklyShare({ learning, name: userProfile?.displayName, lang }));
+  }, [recapReady, navigation, data.careerEvents, data.stories, userProfile?.displayName, lang]);
 
   const { route, stats, achievements } = data;
   const openPicker = () => navigation.navigate('YolumRoutes');
@@ -125,7 +147,13 @@ const ProgressScreen = ({ navigation }) => {
   const journeyLink = (
     <>
       <Divider style={styles.sectionDivider} />
-      <QuickLink icon="Route" plain title={t('ach.journeyTitle', lang)} onPress={openJourney} />
+      <QuickLink
+        icon="Route"
+        plain
+        title={t('ach.journeyTitle', lang)}
+        subtitle={career?.displayedTitle ? t('career.share.currentTitle', lang, { title: t(career.displayedTitle, lang) }) : null}
+        onPress={openJourney}
+      />
     </>
   );
   const recent = <Recent achievements={achievements} onOpen={openBadge} onAll={openAwards} />;
@@ -227,10 +255,12 @@ const ProgressScreen = ({ navigation }) => {
   return (
     <View style={[styles.flex, { backgroundColor: c.page }]}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
+      <ScrollView ref={scrollRef} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={styles.content}>
         <YolumHero stats={data.loading || data.error ? null : stats} />
         <View style={{ paddingHorizontal: gutter, paddingTop: 16 }}>{body}</View>
       </ScrollView>
+      {backdrop}
+      <BadgeShareSheet visible={Boolean(weeklyShare)} achievement={weeklyShare} name={userProfile?.displayName} onClose={() => setWeeklyShare(null)} />
     </View>
   );
 };

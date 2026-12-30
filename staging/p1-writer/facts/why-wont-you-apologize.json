@@ -1,0 +1,92 @@
+{
+  "book_no": null,
+  "title": "Why Won't You Apologize?",
+  "authors": [
+    "Harriet Lerner"
+  ],
+  "year": "2017",
+  "sources": [
+    "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+    "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Harriet Lerner's husband Steve comes home from grocery shopping with five totally ripe bananas, all at the same level of ripeness.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f2",
+      "claim": "They are not big banana eaters, no one in the house bakes banana bread, and they had talked about bananas before.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "She was in a bad mood and having what she calls a low self-esteem day.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f4",
+      "claim": "She immediately demanded an apology for the bananas that would go to waste.",
+      "source": "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "When he did not apologize at once she went at him, in her words, like a trial attorney: how could he do this knowing that three bananas would end up in the compost bin, and what kind of person lets food rot in a world where people go hungry.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f6",
+      "claim": "She ended with: 'What's wrong with you?'",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f7",
+      "claim": "In the book, as quoted by SorryWatch, she writes that it took her 'all of ten seconds' to leap from three bananas that would rot to what sort of person would do such a thing.",
+      "source": "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "Steve got defensive and told her she could do the shopping herself if she was going to criticize how he did it. He did not apologize.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f9",
+      "claim": "She argued back and stormed out of the room, wondering why she was suddenly the bad guy; she would never buy five bananas at the same level of ripeness.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "Looking back, she says banana shopping is not a life and death issue, and that people won't apologize if they feel over-accused.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f11",
+      "claim": "She says: we can apologize for what we do, but we cannot apologize for who we are.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    },
+    {
+      "id": "f12",
+      "claim": "At a talk in San Francisco, with Steve in the audience, she demonstrated an apology to him that ended: 'But don't do it again.'",
+      "source": "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f13",
+      "claim": "She says the only fact in the story is that three bananas would end up in the compost; the rest was her leap to what sort of person he was. She adds that people can treat their dry cleaners better than their partners.",
+      "source": "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner",
+      "confidence": "medium"
+    }
+  ]
+}

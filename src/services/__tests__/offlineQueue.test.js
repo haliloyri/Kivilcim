@@ -10,7 +10,12 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 
 jest.mock('../supabase', () => ({
   SUPABASE_LIVE: true,
-  supabase: { rpc: jest.fn(), from: jest.fn(), auth: { getSession: jest.fn() } },
+  supabase: { rpc: jest.fn(), from: jest.fn() },
+  getStoredUserId: jest.fn(),
+}));
+
+jest.mock('../storyUid', () => ({
+  toStoryUid: jest.fn((id) => Promise.resolve(Number(id) < 9000 ? `uid-${id}` : null)),
 }));
 
 jest.mock('../connectivity', () => ({
@@ -19,8 +24,9 @@ jest.mock('../connectivity', () => ({
 }));
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { supabase } from '../supabase';
+import { supabase, getStoredUserId } from '../supabase';
 import { isOnline } from '../connectivity';
+import { toStoryUid } from '../storyUid';
 import {
   enqueueAndSync, flushOfflineQueue, hasPendingSync, getPendingSyncCount,
 } from '../offlineQueue';
@@ -33,7 +39,8 @@ describe('offline career queue', () => {
   beforeEach(() => {
     Object.keys(mockStorage).forEach((key) => delete mockStorage[key]);
     jest.clearAllMocks();
-    supabase.auth.getSession.mockResolvedValue({ data: { session: { user: { id: 'current-user' } } } });
+    getStoredUserId.mockResolvedValue('current-user');
+    mockStorage['@albor_local_migrated_v1'] = JSON.stringify({ userId: 'current-user' });
     isOnline.mockResolvedValue(true);
     supabase.rpc.mockResolvedValue({ error: null });
     supabase.from.mockImplementation(() => ({
@@ -58,6 +65,81 @@ describe('offline career queue', () => {
         queuedAt: expect.any(String),
       }),
     ]);
+  });
+
+  it('reports pending sync until the local data was backfilled for this account', async () => {
+    expect(await hasPendingSync()).toBe(false);
+    mockStorage['@albor_local_migrated_v1'] = JSON.stringify({ userId: 'former-user' });
+    expect(await hasPendingSync()).toBe(true);
+  });
+
+  it('sends story writes with the server UUID', async () => {
+    const upsert = jest.fn(() => Promise.resolve({ error: null }));
+    supabase.from.mockImplementation(() => ({ upsert }));
+
+    await enqueueAndSync('add_favorite', { storyId: '9001' }); // not on the server yet
+    await enqueueAndSync('add_favorite', { storyId: '7' });
+
+    expect(upsert.mock.calls.map(([row]) => row)).toEqual([{ user_id: 'current-user', story_id: 'uid-7' }]);
+    expect(await getPendingSyncCount()).toBe(1); // 9001 waits for the catalogue sync, without blocking 7
+  });
+
+  it.each([
+    ['conversation_used', 'insight_saved', { source: 'x', clientSubtype: 'conversation_used' }],
+    ['voice_recording', 'insight_saved', { source: 'x', clientSubtype: 'voice_recording' }],
+    ['story_saved', 'insight_saved', { source: 'x', clientSubtype: 'story_saved' }],
+    ['takeaway_saved', 'takeaway_saved', { source: 'x' }],
+  ])('sends the career subtype %s under a name the server accepts', async (eventSubtype, sent, metadata) => {
+    await enqueueAndSync('record_career_event', { event: { storyId: '7', creditType: 'D', eventSubtype, metadata: { source: 'x' } } });
+    expect(supabase.rpc).toHaveBeenCalledWith('record_career_event', expect.objectContaining({
+      p_event_subtype: sent, p_metadata_json: metadata,
+    }));
+  });
+
+  it.each([401, 429, 503])('keeps a write queued on a temporary server failure (%i)', async (status) => {
+    supabase.rpc.mockResolvedValueOnce({ error: { message: 'unavailable' }, status });
+    await enqueueAndSync('upsert_legacy_badges', { badgeIds: ['a'] });
+    expect(await getPendingSyncCount()).toBe(1);
+
+    await flushOfflineQueue();
+    expect(await getPendingSyncCount()).toBe(0);
+  });
+
+  it('retries by itself after a temporary failure', async () => {
+    jest.useFakeTimers();
+    try {
+      supabase.rpc.mockResolvedValueOnce({ error: { message: 'unavailable' }, status: 503 });
+      await enqueueAndSync('upsert_legacy_badges', { badgeIds: ['a'] });
+      await jest.advanceTimersByTimeAsync(65 * 1000);
+      expect(await getPendingSyncCount()).toBe(0);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('drops a write the server rejects for good', async () => {
+    supabase.rpc.mockResolvedValueOnce({ error: { message: 'invalid_credit_type', code: 'P0001' }, status: 400 });
+    await enqueueAndSync('upsert_legacy_badges', { badgeIds: ['a'] });
+    expect(await getPendingSyncCount()).toBe(0);
+  });
+
+  it('stores the write before sending it', async () => {
+    let storedDuringRequest;
+    supabase.rpc.mockImplementationOnce(async () => {
+      storedDuringRequest = await getPendingSyncCount();
+      return { error: null };
+    });
+    await enqueueAndSync('upsert_legacy_badges', { badgeIds: ['a'] });
+    expect(storedDuringRequest).toBe(1);
+    expect(await getPendingSyncCount()).toBe(0);
+  });
+
+  it('keeps a story write queued when the id map cannot be downloaded', async () => {
+    toStoryUid.mockRejectedValueOnce(new Error('stories: TypeError: Network request failed'));
+
+    await enqueueAndSync('record_read', { storyId: '7', readAt: '2026-12-27' });
+
+    expect(await getPendingSyncCount()).toBe(1);
   });
 
   it('never replays another session’s queued career write', async () => {
@@ -130,7 +212,7 @@ describe('offline career queue', () => {
   });
 
   it('skips queueing when the device has no session yet', async () => {
-    supabase.auth.getSession.mockResolvedValue({ data: { session: null } });
+    getStoredUserId.mockResolvedValue(null);
     isOnline.mockResolvedValue(false);
 
     await enqueueAndSync('upsert_legacy_badges', { badgeIds: ['a'] });

@@ -1,0 +1,37 @@
+{
+  "book": {
+    "list_no": 413,
+    "author": "Anne Frank",
+    "year": 1947,
+    "category_id": 22,
+    "title": {
+      "tr": "Anne Frank'ın Hatıra Defteri",
+      "en": "The Diary of a Young Girl",
+      "es": "Diario de Ana Frank",
+      "de": "Tagebuch der Anne Frank"
+    },
+    "category_name": {
+      "tr": "İlham",
+      "en": "Inspiration",
+      "es": "Inspiración",
+      "de": "Inspiration"
+    }
+  },
+  "story": {
+    "version": "Opus56",
+    "quality": "strong",
+    "sensitive": 0,
+    "title": {
+      "tr": "Geveze Kızın Üç Cezası ve Şiirle Verdiği Cevap",
+      "en": "Quack, Quack, Quack, Said Mistress Chatterbox",
+      "es": "Cuac, cuac, cuac, dijo la señorita Charlatana",
+      "de": "Quak, quak, quak, sagte Fräulein Schnatterbeck"
+    },
+    "description": {
+      "tr": "Derste susmayan Anne Frank'a matematik öğretmeni üst üste kompozisyon cezası verir. Üçüncü başlık bütün sınıfı güldürür.",
+      "en": "Anne Frank talks too much in maths, and her teacher keeps setting essays about it. The third title is meant to make the whole class laugh.",
+      "es": "Anne Frank no para de hablar en clase de matemáticas y el profesor la castiga con redacciones. El tercer título hace reír a toda la clase.",
+      "de": "Anne Frank redet im Matheunterricht zu viel und bekommt dafür einen Strafaufsatz nach dem anderen. Beim dritten Titel lacht die ganze Klasse."
+    }
+  }
+}

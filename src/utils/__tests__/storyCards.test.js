@@ -62,6 +62,40 @@ describe('buildStoryCards', () => {
     expect(cards.every((card) => card.segments.filter((s) => s.type === 'lesson').length === 1)).toBe(true);
   });
 
+  const LAYERED = `[[lessons]]
+$$**Başlık.** Ders.$$
+
+[[reflect]]
+**Günlük hayat**
+- Bir?
+- İki?
+
+**Dönüş**
+- Üç?
+
+&&Son soru?&&
+
+[[use]]
+%%context:self | Durum :: "Söz"%%`;
+
+  it('gives labelled question layers a card of their own, before the closing card', () => {
+    const cards = cardsOf(LAYERED);
+    expect(cards.map((card) => card.kind)).toEqual(['lesson', 'questions', 'apply']);
+    expect(cards[1].segments.map((s) => s.type)).toEqual(['section', 'text', 'bullet', 'bullet', 'text', 'bullet']);
+    expect(cards[2].segments.map((s) => s.type)).toEqual(['reflection', 'section', 'usecase']);
+    expect(cards.flatMap((card) => card.segments)).toEqual(parseStoryMarkup(LAYERED).segments);
+  });
+
+  it('keeps unlabelled reflect bullets on the apply card', () => {
+    const cards = cardsOf('[[reflect]]\n- Bir?\n- İki?\n\n&&Son soru?&&');
+    expect(cards.map((card) => card.kind)).toEqual(['apply']);
+  });
+
+  it('adds no questions card for a label with no question under it', () => {
+    const cards = cardsOf('[[reflect]]\n**Kendinize sorun**\n\n&&Son soru?&&');
+    expect(cards.map((card) => card.kind)).toEqual(['apply']);
+  });
+
   it('works without an opening section and with no segments', () => {
     expect(cardsOf('[[story]]\nBir.').map((card) => card.kind)).toEqual(['story']);
     expect(buildStoryCards([])).toEqual([]);

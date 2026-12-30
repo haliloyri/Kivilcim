@@ -1,0 +1,35 @@
+{
+  "story_id": 2412,
+  "verdict": "keep",
+  "verify_note": "high: The 21 June 1942 entry was read in an official Indian school textbook (NCERT), which prints it 'with slight adaptation'. The Anne Frank House cites this entry as Version B, the text Anne rewrote in 1944, so do not present it as notes made the same evening. The third title differs by translation: 'Quack, Quack, Quack, Said Mistress Chatterbox' or 'says Mrs. Natterbeak'. The poem itself was not seen: give its plot only and never quote or invent a line. The entry does not say why Keesing gave up the punishments; report only what followed. Category İlham; no change of profile. The Jewish Lyceum is context and must be stated plainly, not turned into a moral.",
+  "title_changed": {
+    "tr": true,
+    "en": true,
+    "es": true,
+    "de": true
+  },
+  "tr": {
+    "title": "Geveze Kızın Üç Cezası ve Şiirle Verdiği Cevap",
+    "description": "Derste susmayan Anne Frank'a matematik öğretmeni üst üste kompozisyon cezası verir. Üçüncü başlık bütün sınıfı güldürür.",
+    "hook": "Vaklamak üzerine yazması istenince ödevini şiirle yazdı.",
+    "one_minute_summary": "Anne Frank çok konuştuğu için matematik öğretmeni Keesing'den \"Bir Geveze\" başlıklı bir kompozisyon cezası aldı. Konuşmayı annesinden aldığını savundu, Keesing güldü. İkinci ödev de işe yaramayınca üçüncü başlık \"Vak, Vak, Vak, Dedi Geveze Hanım\" oldu. Anne, arkadaşı Sanne'nin önerisiyle ödevi baştan sona şiir olarak yazdı. Keesing şakayı kaldırdı, şiiri birkaç sınıfta okudu. O günden sonra Anne'nin konuşmasına ses çıkarmadı ve ek ödev vermedi."
+  },
+  "en": {
+    "title": "Quack, Quack, Quack, Said Mistress Chatterbox",
+    "description": "Anne Frank talks too much in maths, and her teacher keeps setting essays about it. The third title is meant to make the whole class laugh.",
+    "hook": "Her defence for talking in class was that she'd inherited it from her mother.",
+    "one_minute_summary": "Mr Keesing, Anne Frank's maths teacher, punished her chatter with an essay called \"A Chatterbox.\" She argued that talking ran in the family, and he laughed. A second essay followed, then a third with a mocking title about quacking. Her friend Sanne offered to help her write it all in verse, and they handed in a poem about ducklings who quacked too much. Keesing took the joke well and read it to several classes. After that Anne was allowed to talk and got no extra homework."
+  },
+  "es": {
+    "title": "Cuac, cuac, cuac, dijo la señorita Charlatana",
+    "description": "Anne Frank no para de hablar en clase de matemáticas y el profesor la castiga con redacciones. El tercer título hace reír a toda la clase.",
+    "hook": "Se defendió diciendo que lo de hablar tanto lo había heredado de su madre.",
+    "one_minute_summary": "El profesor Keesing castigó a Anne Frank por hablar en clase con una redacción titulada «Una charlatana». Ella alegó que era cosa heredada de su madre, y él se rio. Hubo una segunda redacción y luego una tercera, con un título burlón sobre graznidos. Su amiga Sanne se ofreció a ayudarla a escribirla en verso, y el resultado fue un poema sobre unos patitos que graznaban demasiado. Keesing se tomó bien la broma y lo leyó en varias clases. Desde entonces la dejó hablar y no le puso más deberes extra."
+  },
+  "de": {
+    "title": "Quak, quak, quak, sagte Fräulein Schnatterbeck",
+    "description": "Anne Frank redet im Matheunterricht zu viel und bekommt dafür einen Strafaufsatz nach dem anderen. Beim dritten Titel lacht die ganze Klasse.",
+    "hook": "Das viele Reden, erklärte sie ihrem Lehrer, habe sie von ihrer Mutter geerbt.",
+    "one_minute_summary": "Weil Anne Frank ständig redete, gab ihr der Mathelehrer Keesing einen Aufsatz über „Eine Schwatzliese“ auf. Sie berief sich auf die Vererbung, und er lachte. Auf den zweiten Aufsatz folgte ein dritter mit einem Spotttitel übers Quaken. Ihre Freundin Sanne bot an, ihr zu helfen und alles in Versen zu schreiben, und so entstand ein Gedicht über Küken, die zu viel quaken. Keesing verstand den Spaß und las es auch in anderen Klassen vor. Danach durfte Anne reden und bekam keine Extraaufgaben mehr."
+  }
+}

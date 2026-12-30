@@ -36,7 +36,7 @@ test('plain themes render no art layers', () => {
 });
 
 test.each([
-  ['petrol', 1],
+  ['night', 1],
   ['paper', 1],
   ['dawn', 0],
 ])('%s theme renders background and book, lightbulb count %i', (art, bulbs) => {
@@ -52,9 +52,9 @@ test.each([
 test('art reserve shrinks the text to keep it clear of the drawings', () => {
   const blocks = [{ type: 'quote', label: 'Ayna kutusu', text: LONG }];
   const plain = fitShareCardText(blocks, 'post');
-  const art = fitShareCardText(blocks, 'post', getShareCardArtReserve('petrol', 'post'));
-  expect(art.available).toBe(plain.available - getShareCardArtReserve('petrol', 'post'));
+  const art = fitShareCardText(blocks, 'post', getShareCardArtReserve('night', 'post'));
+  expect(art.available).toBe(plain.available - getShareCardArtReserve('night', 'post'));
   expect(art.quoteSize).toBeLessThan(plain.quoteSize);
-  expect(getShareCardArtReserve('dawn', 'post')).toBeLessThan(getShareCardArtReserve('petrol', 'post'));
+  expect(getShareCardArtReserve('dawn', 'post')).toBeLessThan(getShareCardArtReserve('night', 'post'));
   expect(getShareCardArtReserve(undefined, 'post')).toBe(0);
 });

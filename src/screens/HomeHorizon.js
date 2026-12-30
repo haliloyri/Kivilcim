@@ -26,8 +26,7 @@ const FEED_TITLE_KEYS = {
   voice: 'homeVoiceTitle',
 };
 
-// A Turkish punchline can stand in for a missing translation; show only our own language.
-const conversationNote = (story) => (story.conversation_punchline_localized ? story.conversation_punchline : '');
+const conversationNote = (story) => story.hook;
 
 const HomeHorizon = ({
   navigation,
@@ -108,7 +107,7 @@ const HomeHorizon = ({
 
         {isOffline ? (
           <View style={[styles.offline, { marginHorizontal: layout.padding.horizontal, backgroundColor: c.card, borderColor: c.border }]}>
-            <Ionicons name="cloud-offline-outline" size={15} color={c.petrol} />
+            <Ionicons name="cloud-offline-outline" size={15} color={c.brand} />
             <Text style={[styles.offlineText, { color: c.textSecondary }]}>{t('homeOfflineStoriesNotice', lang)}</Text>
           </View>
         ) : null}

@@ -109,7 +109,7 @@ export function readStories(db) {
                 ORDER BY lang_code)) AS langs,
             (SELECT GROUP_CONCAT(lang_code) FROM (
                SELECT lang_code FROM story_conversation_variants
-                WHERE story_id = s.id AND punchline IS NOT NULL AND punchline <> ''
+                WHERE story_id = s.id AND thirty_sec IS NOT NULL AND thirty_sec <> ''
                 ORDER BY lang_code)) AS variant_langs,
             (SELECT GROUP_CONCAT(lang_code) FROM (
                SELECT lang_code FROM story_translations

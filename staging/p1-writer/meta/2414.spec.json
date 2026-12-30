@@ -1,0 +1,38 @@
+{
+  "book": {
+    "list_no": 413,
+    "author": "Anne Frank",
+    "year": 1947,
+    "category_id": 22,
+    "title": {
+      "tr": "Anne Frank'ın Hatıra Defteri",
+      "en": "The Diary of a Young Girl",
+      "es": "Diario de Ana Frank",
+      "de": "Tagebuch der Anne Frank"
+    },
+    "category_name": {
+      "tr": "İlham",
+      "en": "Inspiration",
+      "es": "Inspiración",
+      "de": "Inspiration"
+    }
+  },
+  "story": {
+    "version": "Opus56",
+    "quality": "strong",
+    "sensitive": 1,
+    "title": {
+      "tr": "Masada Bırakılan Adres",
+      "en": "An Address in Maastricht",
+      "es": "Una dirección en Maastricht",
+      "de": "Eine Adresse in Maastricht"
+    },
+    "description": {
+      "tr": "Frank ailesi evden ayrıldıktan sonra kiracı, masada Maastricht'te bir adres yazılı bir kâğıtla karşılaşır. Mahallede söylenti yayılmaya başlar.",
+      "en": "The Franks have vanished from their flat, and a slip of paper lies on the desk. One of the two men in the room knows why it's there.",
+      "es": "Los Frank han desaparecido de su casa y en el escritorio queda un papel. De los dos hombres que lo miran, solo uno sabe por qué está ahí.",
+      "de": "Die Franks sind aus ihrer Wohnung verschwunden, auf dem Schreibtisch liegt ein Zettel. Von den zwei Männern im Zimmer weiß nur einer, warum."
+    },
+    "flag_note": "Hassas: Sürgün, toplama kampında ölüm"
+  }
+}

@@ -6,8 +6,9 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
-import { HOME_PALETTE } from '../../theme/theme';
+import { withDailyPalette } from '../../theme/theme';
 import { toUpperFor } from '../../utils/locale';
+import { isLayerLabel } from '../../utils/storyCards';
 import { parseInline } from '../../utils/storyMarkup';
 
 const SECTION_TITLE_KEYS = {
@@ -23,14 +24,15 @@ const SECTION_TITLE_KEYS = {
 const ITALIC = { fontFamily: 'Inter_400Regular_Italic' };
 const BOLD_ITALIC = { fontFamily: 'Inter_700Bold_Italic' };
 
-/** Text with **bold** and *italic* runs. */
-const RichText = ({ text, style, boldStyle, ...rest }) => (
+/** Text with **bold**, *italic* and ##highlight## runs. */
+const RichText = ({ text, style, boldStyle, highlightStyle, ...rest }) => (
   <Text style={style} {...rest}>
     {parseInline(text).map((run, i) => {
       let runStyle = null;
       if (run.bold && run.italic) runStyle = [boldStyle, BOLD_ITALIC];
       else if (run.bold) runStyle = boldStyle;
       else if (run.italic) runStyle = ITALIC;
+      if (run.highlight) runStyle = [highlightStyle, runStyle];
       return <Text key={i} style={runStyle}>{run.text}</Text>;
     })}
   </Text>
@@ -79,13 +81,13 @@ const StoryBody = ({
   onTryUseCase,
   carded = false,
 }) => {
-  const { colors, isDark } = useTheme();
+  const { colors: baseColors, isDark } = useTheme();
+  const colors = withDailyPalette(baseColors, isDark);
   const accent = categoryTheme?.accent || colors.primary;
   const textAccent = categoryTheme?.textAccent || colors.primaryText;
   const border = categoryTheme?.borderColor || colors.border;
   const tint = categoryTheme?.backgroundColor || (isDark ? colors.backgroundDark : colors.background);
   const styles = makeStyles(colors, isDark);
-  const palette = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const lh = (size, k = lineSpacing) => Math.round(size * k);
   // Cards to say to someone live on the conversation screen; only personal
   // ('self') cards stay on the reading page.
@@ -127,8 +129,11 @@ const StoryBody = ({
                   styles.body,
                   { fontSize, lineHeight: lh(fontSize) },
                   seg.section === 'open' && !carded && [styles.openText, { borderLeftColor: accent }],
+                  isLayerLabel(seg) && styles.layerLabel,
                 ]}
                 boldStyle={styles.bold}
+                highlightStyle={styles.highlightRun}
+                accessibilityRole={isLayerLabel(seg) ? 'header' : undefined}
               />
             );
 
@@ -146,8 +151,8 @@ const StoryBody = ({
           case 'highlight':
             if (carded) {
               return (
-                <View key={key} style={[styles.insight, { backgroundColor: palette.background, borderColor: palette.border }]}>
-                  <Ionicons name="search" size={18} color={palette.petrol} style={styles.insightIcon} />
+                <View key={key} style={[styles.insight, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}>
+                  <Ionicons name="search" size={18} color={colors.primary} style={styles.insightIcon} />
                   <RichText
                     text={seg.content}
                     style={[styles.insightText, { fontSize, lineHeight: lh(fontSize) }]}
@@ -280,6 +285,11 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     fontFamily: 'Inter_700Bold',
     color: colors.text,
   },
+  // A marked part of a sentence.
+  highlightRun: {
+    fontFamily: 'Inter_700Bold',
+    color: colors.primaryText,
+  },
   openText: {
     fontFamily: 'Inter_400Regular',
     borderLeftWidth: 3,
@@ -297,7 +307,7 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitle: {
-    fontFamily: 'PlayfairDisplay_700Bold',
+    fontFamily: 'Lora_700Bold',
     color: colors.text,
   },
   quoteLine: {
@@ -335,6 +345,11 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     flex: 1,
     fontFamily: 'Inter_500Medium',
     color: colors.text,
+  },
+  // A layer of questions: set off from the layer above, close to its own.
+  layerLabel: {
+    marginTop: 10,
+    marginBottom: 10,
   },
   bulletRow: {
     flexDirection: 'row',
@@ -455,7 +470,7 @@ const makeStyles = (colors, isDark) => StyleSheet.create({
     marginBottom: 8,
   },
   pocketText: {
-    fontFamily: 'PlayfairDisplay_700Bold',
+    fontFamily: 'Lora_700Bold',
     color: colors.text,
   },
   contrastRow: {

@@ -14,17 +14,21 @@
  */
 
 import 'react-native-url-polyfill/auto';
+import '../utils/cryptoPolyfill';
+import { localToday } from '../utils/localDate';
 import { createClient } from '@supabase/supabase-js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Application from 'expo-application';
 import { Platform } from 'react-native';
+import { toStoryUid, toLocalStoryId } from './storyUid';
+import { forgetPreviousAccount, mirrorSession, setAsidePreviousAccount } from './recoveryKey';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 const SB_CONFIG = Constants.expoConfig?.extra?.supabase ?? {};
-const SUPABASE_URL  = SB_CONFIG.url     ?? '';
-const SUPABASE_ANON = SB_CONFIG.anonKey ?? '';
+export const SUPABASE_URL  = SB_CONFIG.url     ?? '';
+export const SUPABASE_ANON = SB_CONFIG.anonKey ?? '';
 
 const isPlaceholder = (v) => !v || v.startsWith('REPLACE_') || v === '';
 
@@ -50,9 +54,13 @@ export const supabase = createClient(
       autoRefreshToken: SUPABASE_LIVE,
       persistSession: true,
       detectSessionInUrl: false,
+      // The browser sign-in returns a one-time code, never the tokens themselves.
+      flowType: 'pkce',
     },
   }
 );
+
+if (SUPABASE_LIVE) supabase.auth.onAuthStateChange(mirrorSession);
 
 /**
  * Call the `audio-url` Edge Function. Online it goes through the client (with
@@ -90,6 +98,20 @@ export const getCurrentUser = async () => {
   const { data: { user } } = await supabase.auth.getUser();
   return user ?? null;
 };
+
+// The persisted session's user, read straight from storage. auth.getSession()
+// returns no session once the token expired (~1 h) and can't be refreshed, so
+// offline it can't tell "signed in" from "never signed in".
+export const getStoredUser = async () => {
+  try {
+    return JSON.parse(await AsyncStorage.getItem(supabase.auth.storageKey))?.user ?? null;
+  } catch {
+    return null;
+  }
+};
+
+/** Id of this device's account; needs no network. Null before the first session. */
+export const getStoredUserId = async () => (await getStoredUser())?.id ?? null;
 
 /**
  * Sign up with email and password.
@@ -203,10 +225,12 @@ export const getDeviceId = async () => {
  * Ensure there is an active membership tied to this device.
  *
  * - If a session already exists (returning user), reuse it — no network sign-in.
+ *   If its account no longer exists on the server, drop it and start a new one.
  * - Otherwise create an anonymous Supabase user (the "device token") and write
  *   the device id onto the profile so data is matchable.
  *
- * Call this once during app startup, before reading/writing per-user data.
+ * Call this before reading the catalogue or per-user data. Concurrent calls
+ * share one attempt, so a device never opens two accounts.
  * Returns the user, or null when Supabase isn't configured / sign-in failed.
  *
  * Requires "Anonymous sign-ins" to be enabled in the Supabase project
@@ -214,17 +238,38 @@ export const getDeviceId = async () => {
  *
  * @returns {Promise<import('@supabase/supabase-js').User|null>}
  */
-export const ensureDeviceSession = async () => {
-  if (!SUPABASE_LIVE) return null;
+export const ensureDeviceSession = () => {
+  if (!SUPABASE_LIVE) return Promise.resolve(null);
+  if (!_deviceSessionPromise) {
+    _deviceSessionPromise = openDeviceSession().finally(() => { _deviceSessionPromise = null; });
+  }
+  return _deviceSessionPromise;
+};
+
+let _deviceSessionPromise = null;
+
+const openDeviceSession = async () => {
   try {
     // Reuse the persisted session — this is the device token.
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    // Token expired and the server can't be reached: keep the account. Signing
+    // in again here would replace it with a new one.
+    if (sessionError?.name === 'AuthRetryableFetchError') {
+      const storedUser = await getStoredUser();
+      _cachedDeviceUserId = storedUser?.id ?? null;
+      return storedUser;
+    }
     if (session?.user) {
-      _cachedDeviceUserId = session.user.id;
-      return session.user;
+      const { error: userError } = await supabase.auth.getUser();
+      if (userError?.code !== 'user_not_found') {
+        _cachedDeviceUserId = session.user.id;
+        return session.user;
+      }
+      await supabase.auth.signOut({ scope: 'local' });
     }
 
     // No session yet → create an anonymous membership for this device.
+    await setAsidePreviousAccount();
     const deviceId = await getDeviceId();
     const { data, error } = await supabase.auth.signInAnonymously({
       options: { data: { device_id: deviceId } },
@@ -252,6 +297,8 @@ export const ensureDeviceSession = async () => {
 // current user's id without threading auth state through every call site.
 let _cachedDeviceUserId = null;
 export const getCachedDeviceUserId = () => _cachedDeviceUserId;
+/** After signing in to another account (accountLink.js). */
+export const rememberDeviceUser = (user) => { _cachedDeviceUserId = user?.id ?? null; };
 
 /**
  * Claims a referral: the invited (current) user reports the referrer's id
@@ -265,9 +312,11 @@ export const getCachedDeviceUserId = () => _cachedDeviceUserId;
 export const claimReferral = async ({ referrerId, storyId = null, lang = null }) => {
   if (!SUPABASE_LIVE || !referrerId) return { claimed: false, premiumBonusUntil: null };
   try {
+    // Attribution detail only: an unknown story must not cost the user the bonus.
+    const storyUid = storyId != null ? await toStoryUid(storyId).catch(() => null) : null;
     const { data, error } = await supabase.rpc('claim_referral', {
       p_referrer_id: referrerId,
-      p_story_id: storyId != null ? Number(storyId) : null,
+      p_story_id: storyUid,
       p_lang: lang,
     });
     if (error) {
@@ -374,7 +423,40 @@ export const removePushToken = async (token) => {
 // state — see ToServerTasks.md. All of these are per-user, RLS-protected
 // tables (auth.uid() = user_id), so every call here is scoped to `userId`
 // and will simply return nothing / fail silently if `userId` doesn't match
-// the caller's session.
+// the caller's session. Story ids are integers in the app and UUIDs on the
+// server; the helpers below convert them (see storyUid.js).
+
+/**
+ * Every row of a per-user table; the API returns at most 1000 per request.
+ * Unlike the best-effort helpers below it throws on error.
+ */
+export const selectAllRows = async (table, columns, userId, orderBy) => {
+  const PAGE = 1000;
+  const rows = [];
+  for (let from = 0; ; from += PAGE) {
+    let query = supabase.from(table).select(columns).eq('user_id', userId);
+    for (const column of orderBy) query = query.order(column, { ascending: true });
+    const { data, error } = await query.range(from, from + PAGE - 1);
+    if (error) throw new Error(`${table}: ${error.message}`);
+    rows.push(...data);
+    if (data.length < PAGE) return rows;
+  }
+};
+
+// Best-effort like the helpers themselves: null means "skip this write".
+const storyUidOrNull = async (storyId) => {
+  try {
+    return await toStoryUid(storyId);
+  } catch (e) {
+    console.warn('[supabase] story id map unavailable:', e?.message);
+    return null;
+  }
+};
+
+const localStoryIds = async (rows) => {
+  const ids = await Promise.all((rows ?? []).map((r) => toLocalStoryId(r.story_id)));
+  return ids.filter(Boolean);
+};
 
 // ── Reads / stats ──
 
@@ -384,10 +466,12 @@ export const removePushToken = async (token) => {
  */
 export const recordReadOnServer = async (userId, storyId, dateStr = null) => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
-  const read_at = dateStr || new Date().toISOString().split('T')[0];
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
+  const read_at = dateStr || localToday();
   const { error } = await supabase
     .from('user_reads')
-    .upsert({ user_id: userId, story_id: Number(storyId), read_at }, { onConflict: 'user_id,story_id' });
+    .upsert({ user_id: userId, story_id, read_at }, { onConflict: 'user_id,story_id' });
   if (error) console.error('[supabase] recordReadOnServer:', error.message);
 };
 
@@ -408,7 +492,13 @@ export const getUserStatsFromServer = async () => {
       console.warn('[supabase] getUserStatsFromServer:', error.message);
       return null;
     }
-    return data ?? null;
+    if (!data) return null;
+    const counts = {};
+    for (const [uid, count] of Object.entries(data.read_counts_by_story ?? {})) {
+      const storyId = await toLocalStoryId(uid);
+      if (storyId) counts[storyId] = count;
+    }
+    return { ...data, read_counts_by_story: counts };
   } catch (e) {
     console.warn('[supabase] getUserStatsFromServer exception:', e.message);
     return null;
@@ -430,10 +520,12 @@ export const clearUserReadsOnServer = async (userId) => {
 
 export const setLikeOnServer = async (userId, storyId, liked = true) => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   const { error } = await supabase
     .from('user_likes')
     .upsert(
-      { user_id: userId, story_id: Number(storyId), liked, liked_at: new Date().toISOString() },
+      { user_id: userId, story_id, liked, liked_at: new Date().toISOString() },
       { onConflict: 'user_id,story_id' }
     );
   if (error) console.error('[supabase] setLikeOnServer:', error.message);
@@ -450,7 +542,7 @@ export const getLikedStoryIdsFromServer = async (userId) => {
     console.error('[supabase] getLikedStoryIdsFromServer:', error.message);
     return [];
   }
-  return (data ?? []).map((r) => String(r.story_id));
+  return localStoryIds(data);
 };
 
 // ── Selected categories (onboarding) ──
@@ -490,7 +582,7 @@ export const setSelectedCategoriesOnServer = async (userId, categoryIds = []) =>
 
 export const recordStreakFreezeOnServer = async (userId, dateStr = null) => {
   if (!SUPABASE_LIVE || !userId) return;
-  const freeze_date = dateStr || new Date().toISOString().split('T')[0];
+  const freeze_date = dateStr || localToday();
   const { error } = await supabase
     .from('user_streak_freezes')
     .upsert({ user_id: userId, freeze_date }, { onConflict: 'user_id,freeze_date', ignoreDuplicates: true });
@@ -529,24 +621,28 @@ export const getFavoritesFromServer = async (userId) => {
     console.error('[supabase] getFavoritesFromServer:', error.message);
     return [];
   }
-  return (data ?? []).map((r) => String(r.story_id));
+  return localStoryIds(data);
 };
 
 export const addFavoriteOnServer = async (userId, storyId) => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   const { error } = await supabase
     .from('user_favorites')
-    .upsert({ user_id: userId, story_id: Number(storyId) }, { onConflict: 'user_id,story_id', ignoreDuplicates: true });
+    .upsert({ user_id: userId, story_id }, { onConflict: 'user_id,story_id', ignoreDuplicates: true });
   if (error) console.error('[supabase] addFavoriteOnServer:', error.message);
 };
 
 export const removeFavoriteOnServer = async (userId, storyId) => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   const { error } = await supabase
     .from('user_favorites')
     .delete()
     .eq('user_id', userId)
-    .eq('story_id', Number(storyId));
+    .eq('story_id', story_id);
   if (error) console.error('[supabase] removeFavoriteOnServer:', error.message);
 };
 
@@ -564,19 +660,23 @@ export const getCollectionsFromServer = async (userId) => {
   }
   const map = {};
   for (const row of data ?? []) {
+    const storyId = await toLocalStoryId(row.story_id);
+    if (!storyId) continue;
     const key = row.collection_id;
     if (!map[key]) map[key] = [];
-    map[key].push(String(row.story_id));
+    map[key].push(storyId);
   }
   return map;
 };
 
 export const addToCollectionOnServer = async (userId, storyId, collectionId = 'saved_for_later') => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   const { error } = await supabase
     .from('user_collections')
     .upsert(
-      { user_id: userId, collection_id: collectionId, story_id: Number(storyId) },
+      { user_id: userId, collection_id: collectionId, story_id },
       { onConflict: 'user_id,collection_id,story_id', ignoreDuplicates: true }
     );
   if (error) console.error('[supabase] addToCollectionOnServer:', error.message);
@@ -584,12 +684,14 @@ export const addToCollectionOnServer = async (userId, storyId, collectionId = 's
 
 export const removeFromCollectionOnServer = async (userId, storyId, collectionId = 'saved_for_later') => {
   if (!SUPABASE_LIVE || !userId || storyId == null) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   const { error } = await supabase
     .from('user_collections')
     .delete()
     .eq('user_id', userId)
     .eq('collection_id', collectionId)
-    .eq('story_id', Number(storyId));
+    .eq('story_id', story_id);
   if (error) console.error('[supabase] removeFromCollectionOnServer:', error.message);
 };
 
@@ -615,8 +717,9 @@ export const recordVariantUsageOnServer = async ({
   feedbackRating = null,
 }) => {
   if (!SUPABASE_LIVE) return { error: null, skipped: true };
-  const { data, error } = await supabase.rpc('record_variant_usage', {
-    p_story_id: storyId != null ? Number(storyId) : null,
+  const storyUid = storyId != null ? await storyUidOrNull(storyId) : null;
+  const { data, error, status } = await supabase.rpc('record_variant_usage', {
+    p_story_id: storyUid,
     p_story_title: storyTitle ?? null,
     p_story_category: storyCategory ?? null,
     p_variant_type: variantType ?? null,
@@ -627,9 +730,9 @@ export const recordVariantUsageOnServer = async ({
   });
   if (error) {
     if (error.message !== 'quota_exceeded') {
-      console.error('[supabase] recordVariantUsageOnServer:', error.message);
+      console.warn('[supabase] recordVariantUsageOnServer:', error.message);
     }
-    return { error, id: null };
+    return { error: Object.assign(error, { status }), id: null };
   }
   return { error: null, id: data };
 };
@@ -642,11 +745,13 @@ export const recordVariantUsageOnServer = async ({
  */
 export const removeVariantUsageOnServer = async (userId, { storyId, variantId, variantKey = null }) => {
   if (!SUPABASE_LIVE || !userId) return;
+  const story_id = await storyUidOrNull(storyId);
+  if (!story_id) return;
   let query = supabase
     .from('user_variant_usage')
     .delete()
     .eq('user_id', userId)
-    .eq('story_id', Number(storyId))
+    .eq('story_id', story_id)
     .eq('action', 'mark_used');
   query = variantKey ? query.eq('variant_key', variantKey) : query.eq('variant_id', variantId);
   const { error } = await query;
@@ -665,8 +770,8 @@ export const getVariantUsageFromServer = async (userId, limit = 2000) => {
     console.error('[supabase] getVariantUsageFromServer:', error.message);
     return [];
   }
-  return (data ?? []).map((r) => ({
-    storyId: String(r.story_id),
+  return Promise.all((data ?? []).map(async (r) => ({
+    storyId: await toLocalStoryId(r.story_id),
     storyTitle: r.story_title,
     storyCategory: r.story_category,
     variantType: r.variant_type,
@@ -675,7 +780,7 @@ export const getVariantUsageFromServer = async (userId, limit = 2000) => {
     action: r.action,
     feedbackRating: r.feedback_rating,
     usedAt: r.used_at,
-  }));
+  })));
 };
 
 // ── Badges (seen state) ──
@@ -719,6 +824,7 @@ export const deleteAccountOnServer = async () => {
     }
     _cachedDeviceUserId = null;
     await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+    await forgetPreviousAccount();
     return true;
   } catch (e) {
     console.error('[supabase] deleteAccountOnServer exception:', e?.message);
@@ -766,24 +872,26 @@ export const resetUserDataOnServer = async (userId) => {
 export const getCareerSnapshotFromServer = async () => {
   if (!SUPABASE_LIVE) return null;
   try {
-    const [eventsResult, stateResult, nodesResult, legacyBadgesResult] = await Promise.all([
-      supabase.from('user_career_events').select('*').order('occurred_at', { ascending: true }).order('event_id', { ascending: true }),
+    const user = await ensureDeviceSession();
+    if (!user) return null;
+    const [eventRows, stateResult, nodesResult, legacyBadgesResult] = await Promise.all([
+      selectAllRows('user_career_events', '*', user.id, ['occurred_at', 'event_id']),
       supabase.from('user_career_state').select('*').maybeSingle(),
       supabase.from('user_career_nodes').select('*').order('earned_at', { ascending: true }),
       supabase.from('user_legacy_badges').select('badge_id').order('badge_id', { ascending: true }),
     ]);
-    const error = eventsResult.error || stateResult.error || nodesResult.error || legacyBadgesResult.error;
+    const error = stateResult.error || nodesResult.error || legacyBadgesResult.error;
     if (error) {
       console.warn('[supabase] getCareerSnapshotFromServer:', error.message);
       return null;
     }
-    const events = (eventsResult.data || []).map((row) => ({
+    const events = (await Promise.all(eventRows.map(async (row) => ({
       eventId: row.event_id, creditKey: row.credit_key, creditType: row.credit_type,
-      eventSubtype: row.event_subtype, storyId: row.story_id, categoryId: row.category_id,
+      eventSubtype: row.event_subtype, storyId: await toLocalStoryId(row.story_id), categoryId: row.category_id,
       completionMethod: row.completion_method, occurredAt: row.occurred_at,
       localDay: row.local_day, timezoneOffsetMinutes: row.timezone_offset_minutes,
       ruleVersion: row.rule_version, metadata: row.metadata_json,
-    }));
+    })))).filter((event) => event.storyId);
     const nodes = (nodesResult.data || []).map((row) => ({
       nodeId: row.node_id, pathId: row.path_id, ruleVersion: row.rule_version,
       earnedAt: row.earned_at, seenAt: row.seen_at, awardSource: row.award_source,

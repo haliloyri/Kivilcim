@@ -1,6 +1,6 @@
 # Konu Kuyruğu — Kitap Dışı Hikâyeler
 
-Keşif → onay → yazım döngüsünün durum dosyası. `vaka-scout` aday ekler, sen işaretlersin, `hikaye-loop` yazar.
+Keşif → onay → yazım döngüsünün durum dosyası. Adaylar elle eklenir, sen işaretlersin, metin bu depo dışında yazılır.
 
 ## Nasıl kullanılır
 
@@ -97,7 +97,7 @@ Etiketler `VAKA_HIKAYELERI_ENTEGRASYON_PLANI.md > Etiket sözlüğü` tablosunda
 
 ## Adaylar
 
-<!-- vaka-scout yeni turları bu satırın altına, en yeni tur en üstte olacak şekilde ekler. -->
+<!-- Yeni turlar bu satırın altına, en yeni tur en üstte olacak şekilde eklenir. -->
 
 ### Tur 1 — 2026-11-19
 

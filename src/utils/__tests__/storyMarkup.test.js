@@ -66,6 +66,36 @@ describe('parseInline', () => {
   });
 });
 
+describe('##marks## inside a paragraph', () => {
+  const segmentsOf = (line) => parseStoryMarkup(`[[story]]\n${line}`).segments.slice(1).map((s) => [s.type, s.section, s.content]);
+  it('makes a marked sentence a highlight between its neighbours', () => {
+    expect(segmentsOf('He put it in one line: ##"It shows him."## Then came more. ##Second one.##')).toEqual([
+      ['text', 'story', 'He put it in one line:'],
+      ['highlight', 'story', '"It shows him."'],
+      ['text', 'story', 'Then came more.'],
+      ['highlight', 'story', 'Second one.'],
+    ]);
+  });
+  it('keeps a marked part of a sentence in its line', () => {
+    const line = 'In step three ##you write the cost of doing nothing.## This cost is real.';
+    expect(segmentsOf(line)).toEqual([['text', 'story', line]]);
+    expect(segmentsOf('It ended. ##The process is weak##, she writes.')).toHaveLength(1);
+    expect(parseInline('a ##b *c*## d')).toEqual([
+      { text: 'a ', bold: false, italic: false },
+      { text: 'b ', bold: false, italic: false, highlight: true },
+      { text: 'c', bold: false, italic: true, highlight: true },
+      { text: ' d', bold: false, italic: false },
+    ]);
+    expect(toPlainText(`[[story]]\n${line}`)).toBe('In step three you write the cost of doing nothing. This cost is real.');
+  });
+  it('keeps the marked sentence in the narrative text', () => {
+    expect(getNarrativeText('[[story]]\nIn one line: ##It shows him.## More came.')).toBe('In one line:\n\nIt shows him.\n\nMore came.');
+  });
+  it('keeps an unmatched ## literally', () => {
+    expect(parseInline('a ## b')).toEqual([{ text: 'a ## b', bold: false, italic: false }]);
+  });
+});
+
 describe('format detection', () => {
   it('detects P1 by section tag', () => {
     expect(isP1Content(P1_SAMPLE)).toBe(true);

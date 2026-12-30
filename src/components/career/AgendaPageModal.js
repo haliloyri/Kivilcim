@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useCareerPath } from '../../context/CareerPathContext';
 import { useStories } from '../../context/StoriesContext';
@@ -13,7 +13,10 @@ import { buildAgendaPageShare } from '../../utils/careerShare';
 import { toLocalDay } from '../../utils/localDate';
 import { getTakeawayText } from '../../utils/storyMarkup';
 import BadgeShareSheet from '../BadgeShareSheet';
-import { CelebrationButton, CelebrationChip, CelebrationQuote, celebrationBackdrop } from '../cards/CelebrationCard';
+import { sceneFor } from '../../features/achievements/visuals';
+import {
+  CelebrationButton, CelebrationCard, CelebrationChip, CelebrationIconEmblem, CelebrationQuote, celebrationBackdrop,
+} from '../cards/CelebrationCard';
 
 const BLOCKER_KEY = 'agenda_page';
 
@@ -60,7 +63,7 @@ const pickTakeaway = (path, careerTakeaways) => {
 };
 
 const AgendaPageModal = () => {
-  const { colors, lang } = useTheme();
+  const { lang } = useTheme();
   const { unseenPromotions, milestoneVisible } = useCareerPath();
   const { isLoadingUserData, activeBadgeModal, setBadgePresentationBlocked, badgePresentationBlockers, userProfile, careerTakeaways } = useUserData();
   const [page, clearPage] = useEarnedAgendaPage();
@@ -97,17 +100,23 @@ const AgendaPageModal = () => {
       {page ? <Modal visible={visible} transparent animationType="fade" onRequestClose={clearPage} accessibilityViewIsModal>
         <View style={celebrationBackdrop()}>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-            <View style={[styles.card, { backgroundColor: colors.modalSurface, borderColor: colors.border }]}>
-              <Text accessibilityRole="header" style={[styles.kicker, { color: colors.dawnText }]}>{t('agenda.page.title', lang)}</Text>
-              <Text style={[styles.title, { color: colors.text }]}>{page.title}</Text>
-              {page.idea ? <Text style={[styles.idea, { color: colors.textSecondary }]}>{page.idea}</Text> : null}
+            <CelebrationCard
+              onClose={clearPage}
+              scene={sceneFor('route')}
+              emblem={<CelebrationIconEmblem icon="journal-outline" />}
+              kicker={t('agenda.page.title', lang)}
+              title={page.title}
+              description={page.idea}
+              actions={(
+                <>
+                  <CelebrationButton variant="primary" icon="share-social-outline" label={t('agenda.page.share', lang)} onPress={openShare} />
+                  <CelebrationButton variant="text" label={t('career.close', lang)} onPress={clearPage} />
+                </>
+              )}
+            >
               {takeaway ? <CelebrationQuote quote={takeaway.text} author={takeaway.storyTitle} /> : null}
               {page.inWindow ? <CelebrationChip tone="reward" icon="calendar-outline" label={t('agenda.inWindow', lang)} /> : null}
-              <View style={styles.actions}>
-                <CelebrationButton variant="primary" icon="share-social-outline" label={t('agenda.page.share', lang)} onPress={openShare} />
-                <CelebrationButton variant="text" label={t('career.close', lang)} onPress={clearPage} />
-              </View>
-            </View>
+            </CelebrationCard>
           </ScrollView>
         </View>
       </Modal> : null}
@@ -119,11 +128,6 @@ const AgendaPageModal = () => {
 const styles = StyleSheet.create({
   scroll: { alignSelf: 'stretch', flexGrow: 0 },
   scrollContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
-  card: { width: '100%', maxWidth: 380, borderRadius: 28, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 22, paddingTop: 26, paddingBottom: 22, alignItems: 'center' },
-  kicker: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18, textAlign: 'center' },
-  title: { alignSelf: 'stretch', fontFamily: 'PlayfairDisplay_700Bold', fontSize: 28, lineHeight: 34, textAlign: 'center', marginTop: 8 },
-  idea: { alignSelf: 'stretch', fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22, textAlign: 'center', marginTop: 10 },
-  actions: { alignSelf: 'stretch', gap: 10, marginTop: 20 },
 });
 
 export default AgendaPageModal;

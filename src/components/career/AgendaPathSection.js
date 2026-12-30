@@ -36,7 +36,7 @@ const AgendaPathSection = ({ agenda, onOpenStory, onSharePage, p }) => {
         onPress={() => onOpenStory?.(id)}
         style={[styles.storyRow, { borderColor: p.hairline }]}
       >
-        <Ionicons name={read ? 'checkmark-circle' : 'ellipse-outline'} size={18} color={read ? p.petrol : p.textSecondary} />
+        <Ionicons name={read ? 'checkmark-circle' : 'ellipse-outline'} size={18} color={read ? p.brand : p.textSecondary} />
         <Text style={[styles.storyTitle, { color: read ? p.textSecondary : p.text }]}>{story?.title}</Text>
         {onOpenStory ? <Ionicons name="chevron-forward" size={16} color={p.textSecondary} /> : null}
       </TouchableOpacity>
@@ -54,11 +54,11 @@ const AgendaPathSection = ({ agenda, onOpenStory, onSharePage, p }) => {
           {eyebrow('agenda.thisMonth')}
           <View style={[styles.card, { borderColor: p.hairline, backgroundColor: p.surfaceSoft }]}>
             <View pointerEvents="none" style={[styles.strip, { backgroundColor: p.amber }]} />
-            <Text style={[styles.pathTitle, { color: p.petrol }]}>{current.title}</Text>
+            <Text style={[styles.pathTitle, { color: p.text }]}>{current.title}</Text>
             {current.idea ? <Text style={[styles.body, { color: p.text }]}>{current.idea}</Text> : null}
             <View style={styles.progressRow}>
               <View style={[styles.track, { backgroundColor: p.amberTrack }]}>
-                <View style={[styles.fill, { backgroundColor: p.petrol, width: `${current.total > 0 ? Math.round((current.readCount / current.total) * 100) : 0}%` }]} />
+                <View style={[styles.fill, { backgroundColor: p.brand, width: `${current.total > 0 ? Math.round((current.readCount / current.total) * 100) : 0}%` }]} />
               </View>
               <Text style={[styles.caption, { color: p.textSecondary }]}>{progress(current)}</Text>
             </View>
@@ -80,10 +80,10 @@ const AgendaPathSection = ({ agenda, onOpenStory, onSharePage, p }) => {
                 activeOpacity={0.8}
                 disabled={!onOpenStory}
                 onPress={() => onOpenStory?.(storyIdOf(current.nextStory))}
-                style={[styles.cta, { backgroundColor: p.petrol }]}
+                style={[styles.cta, { backgroundColor: p.brand }]}
               >
-                <Text style={[styles.ctaText, { color: p.onPetrol }]}>{t('agenda.continue', lang)}</Text>
-                <Ionicons name="arrow-forward" size={16} color={p.onPetrol} />
+                <Text style={[styles.ctaText, { color: p.onBrand }]}>{t('agenda.continue', lang)}</Text>
+                <Ionicons name="arrow-forward" size={16} color={p.onBrand} />
               </TouchableOpacity>
             ) : null}
           </View>

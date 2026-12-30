@@ -5,6 +5,7 @@ import { getReadHistory } from '../../db/db';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
 import { HOME_PALETTE } from '../../theme/theme';
+import { localToday, toLocalDay } from '../../utils/localDate';
 import CareerSectionHeading from './CareerSectionHeading';
 
 const HEATMAP_WEEKS = 8;
@@ -13,7 +14,7 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
   const { isDark, lang } = useTheme();
   const p = HOME_PALETTE[isDark ? 'dark' : 'light'];
   const [days, setDays] = useState([]);
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = localToday();
   const protectedToday = (streakFreezeDates || []).includes(todayKey);
   const atRisk = Number(streak) > 0 && Number(todayReadsCount) === 0 && !protectedToday;
   const activeDays = useMemo(() => days.filter((day) => day.level > 0).length, [days]);
@@ -32,7 +33,7 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
         const next = Array.from({ length: HEATMAP_WEEKS * 7 }, (_, index) => {
           const date = new Date(start);
           date.setDate(start.getDate() + index);
-          const key = date.toISOString().slice(0, 10);
+          const key = toLocalDay(date);
           const count = byDay[key] || 0;
           return { key, future: date > today, level: count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : 3 };
         });
@@ -49,8 +50,8 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
   const colorFor = (day) => {
     if (day?.future) return 'transparent';
     if (!day?.level) return p.amberTrack;
-    if (day.level === 1) return `${p.petrol}80`;
-    if (day.level === 2) return p.petrol;
+    if (day.level === 1) return `${p.brand}80`;
+    if (day.level === 2) return p.brand;
     return p.amber;
   };
   const heatmapLabel = t('career.rhythm.heatmapLabel', lang, { weeks: HEATMAP_WEEKS, days: activeDays });
@@ -76,7 +77,7 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
       </CareerSectionHeading>
       {weekLine && onShareWeek ? (
         <TouchableOpacity accessibilityRole="button" accessibilityLabel={shareWeekLabel} onPress={onShareWeek} style={[styles.weekShare, { borderColor: p.hairline }]}>
-          <Ionicons name="share-social-outline" size={15} color={p.petrol} />
+          <Ionicons name="share-social-outline" size={15} color={p.brand} />
           <Text style={[styles.weekShareText, { color: p.text }]}>{shareWeekLabel}</Text>
         </TouchableOpacity>
       ) : null}
@@ -98,7 +99,7 @@ const CareerRhythmSection = ({ weekLine, onShareWeek, shareWeekLabel, totalReads
         </View>
         <View style={styles.legend}><Text selectable style={[styles.legendText, { color: p.textSecondary }]}>{t('career.rhythm.less', lang)}</Text>{[0, 1, 2, 3].map((level) => <View key={level} style={[styles.legendDot, { backgroundColor: colorFor({ level }) }]} />)}<Text selectable style={[styles.legendText, { color: p.textSecondary }]}>{t('career.rhythm.more', lang)}</Text></View>
       </View>
-      {showFreeze ? <View style={[styles.freeze, { borderColor: p.hairline, backgroundColor: p.surfaceSoft }]}><Ionicons name={protectedToday ? 'shield-checkmark-outline' : 'shield-outline'} size={20} color={p.petrol} /><View style={{ flex: 1 }}><Text selectable style={[styles.freezeTitle, { color: p.text }]}>{t(protectedToday ? 'streakFreezeProtectedTitle' : 'streakFreezeTitle', lang)}</Text><Text selectable style={[styles.freezeCopy, { color: p.textSecondary }]}>{t(protectedToday ? 'streakFreezeProtectedSub' : isPremium ? 'streakFreezePremiumSub' : 'streakFreezeLockedSub', lang).replace('{{credits}}', String(streakFreezeCredits || 0))}</Text></View>{!protectedToday ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)} onPress={freezeAction} style={[styles.freezeButton, { borderColor: p.hairline }]}><Text selectable style={[styles.freezeButtonText, { color: p.petrol }]}>{t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)}</Text></TouchableOpacity> : null}</View> : null}
+      {showFreeze ? <View style={[styles.freeze, { borderColor: p.hairline, backgroundColor: p.surfaceSoft }]}><Ionicons name={protectedToday ? 'shield-checkmark-outline' : 'shield-outline'} size={20} color={p.brand} /><View style={{ flex: 1 }}><Text selectable style={[styles.freezeTitle, { color: p.text }]}>{t(protectedToday ? 'streakFreezeProtectedTitle' : 'streakFreezeTitle', lang)}</Text><Text selectable style={[styles.freezeCopy, { color: p.textSecondary }]}>{t(protectedToday ? 'streakFreezeProtectedSub' : isPremium ? 'streakFreezePremiumSub' : 'streakFreezeLockedSub', lang).replace('{{credits}}', String(streakFreezeCredits || 0))}</Text></View>{!protectedToday ? <TouchableOpacity accessibilityRole="button" accessibilityLabel={t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)} onPress={freezeAction} style={[styles.freezeButton, { borderColor: p.hairline }]}><Text selectable style={[styles.freezeButtonText, { color: p.brand }]}>{t(isPremium ? 'streakFreezeUseCta' : 'streakFreezePremiumCta', lang)}</Text></TouchableOpacity> : null}</View> : null}
     </View>
   );
 };

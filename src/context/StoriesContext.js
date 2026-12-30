@@ -1,13 +1,17 @@
 // StoriesContext — renders stories from the local SQLite DB, then (when
-// STORIES_SOURCE is 'supabase', the default) syncs the catalogue from Supabase
-// into SQLite and reloads if anything changed. Supabase decides which stories
-// are active; the bundled DB is the offline fallback.
+// STORIES_SOURCE is 'supabase', the default) pulls new and changed stories in
+// the active language from Supabase into SQLite and reloads if anything changed.
+// The bundled DB is the offline fallback.
+// With ONLINE_FIRST_STORIES (config/featureFlags.js) and a connection, the lists
+// come straight from Supabase instead and SQLite is only updated for offline use.
 // Refreshes automatically when the language changes.
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useTheme } from './ThemeContext';
 import { getStoriesForLang, getCategoriesFromDb, getParentCategories, getAgendaPathsForLang, waitForData } from '../db/db';
 import { SUPABASE_LIVE } from '../services/supabase';
 import { syncContentFromSupabase } from '../services/contentSync';
+import { fetchRemoteCatalog, shouldReadStoriesOnline } from '../services/remoteStories';
+import { isNetworkError } from '../services/offlineQueue';
 import { isOnline, onConnectivityChange } from '../services/connectivity';
 import { clearStoriesCache } from '../services/storiesCache';
 import { STORIES_SOURCE } from '../config/featureFlags';
@@ -41,15 +45,22 @@ export const StoriesProvider = ({ children }) => {
   const remoteSyncPending = useRef(false);
   const syncingRef = useRef(false);
   const loadFromSqliteRef = useRef(null);
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   // Pull the catalogue into SQLite in the background; reload only on change.
   const syncRemote = useCallback(async () => {
     if (!USE_REMOTE_STORIES || !SUPABASE_LIVE || syncingRef.current) return;
     syncingRef.current = true;
     try {
-      const { changed } = await syncContentFromSupabase();
+      let syncedLang;
+      // The language can change while a sync runs: sync the new one too.
+      while (syncedLang !== langRef.current) {
+        syncedLang = langRef.current;
+        const { changed } = await syncContentFromSupabase(syncedLang);
+        if (changed && loadFromSqliteRef.current && (await loadFromSqliteRef.current())) setErrorMsg(null);
+      }
       remoteSyncPending.current = false;
-      if (changed && loadFromSqliteRef.current && (await loadFromSqliteRef.current())) setErrorMsg(null);
       setStoriesSource('supabase');
     } catch (e) {
       remoteSyncPending.current = true;
@@ -59,12 +70,53 @@ export const StoriesProvider = ({ children }) => {
     }
   }, []);
 
+  // Shows the lists straight from Supabase (ONLINE_FIRST_STORIES). Returns false
+  // when the phone's copy must be used: flag off, or no working connection.
+  // A server error is thrown, so it is shown instead of being hidden by old data.
+  const loadFromServer = useCallback(async () => {
+    if (!(await shouldReadStoriesOnline())) return false;
+    let catalog;
+    try {
+      catalog = await fetchRemoteCatalog(lang);
+    } catch (e) {
+      if (!isNetworkError(e)) throw e;
+      console.warn('[StoriesContext] server not reachable, using the phone copy:', e.message);
+      return false;
+    }
+    if (langRef.current !== lang) return true; // the refresh of the new language takes over
+    loadFromSqliteRef.current = null; // the background sync must not replace these lists
+    setStories(catalog.stories);
+    setCategories(catalog.categories);
+    setParentCategories(catalog.parentCategories);
+    setAgendaPaths(catalog.agendaPaths);
+    setContentLang(lang);
+    setStoriesSource('supabase');
+    setIsOffline(false);
+    setErrorMsg(null);
+    return true;
+  }, [lang]);
+
   const refresh = useCallback(async () => {
     setLoading(true);
     setErrorMsg(null);
     if (!staleCacheCleared) {
       staleCacheCleared = true;
       clearStoriesCache().catch(() => {});
+    }
+
+    try {
+      if (await loadFromServer()) {
+        setLoading(false);
+        // Keep the offline copy up to date.
+        syncRemote().catch((e) => console.warn('[StoriesContext] Supabase sync failed:', e.message));
+        return;
+      }
+    } catch (e) {
+      console.error('[StoriesContext] server load error:', e);
+      remoteSyncPending.current = true;
+      setErrorMsg(e.message || String(e));
+      setLoading(false);
+      return;
     }
 
     const loadFromSqlite = async () => {
@@ -117,7 +169,7 @@ export const StoriesProvider = ({ children }) => {
       console.warn('[StoriesContext] Supabase sync failed:', e.message);
       if (!hasLocalStories) setErrorMsg(e.message || String(e));
     }
-  }, [lang, syncRemote]);
+  }, [lang, syncRemote, loadFromServer]);
 
   // Reload when language changes
   useEffect(() => {
@@ -128,9 +180,11 @@ export const StoriesProvider = ({ children }) => {
   useEffect(() => onConnectivityChange((online) => {
     setIsOffline(!online);
     if (online && remoteSyncPending.current) {
-      syncRemote().catch((e) => console.warn('[StoriesContext] Supabase sync failed:', e.message));
+      loadFromServer()
+        .then(syncRemote)
+        .catch((e) => console.warn('[StoriesContext] Supabase sync failed:', e.message));
     }
-  }), [syncRemote]);
+  }), [syncRemote, loadFromServer]);
 
   const value = useMemo(() => ({
     stories,

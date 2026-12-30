@@ -4,7 +4,7 @@ jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(() => Promise.resolve(false)), shareAsync: jest.fn() }));
 jest.mock('../../hooks/useReducedMotion', () => () => false);
-jest.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { text: '#222', textSecondary: '#777', modalSurface: '#FFF', surfaceContainerHigh: '#EEE', primary: '#134E5E', onPrimary: '#FFF', primaryText: '#134E5E', dawn: '#E8A33C' }, lang: 'tr', isDark: false }) }));
+jest.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { text: '#222', textSecondary: '#777', modalSurface: '#FFF', surfaceContainerHigh: '#EEE', primary: '#172B44', onPrimary: '#FFF', primaryText: '#172B44', dawn: '#E8A33C' }, lang: 'tr', isDark: false }) }));
 
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';

@@ -124,7 +124,8 @@ const getDaysSinceLastRead = async () => {
         const lastReadDate = new Date(`${history[i].day}T00:00:00`);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        return Math.floor((today - lastReadDate) / (1000 * 60 * 60 * 24));
+        // Rounded: a daylight-saving change makes one day 23 or 25 hours long.
+        return Math.round((today - lastReadDate) / (1000 * 60 * 60 * 24));
       }
     }
     return null;
@@ -205,7 +206,7 @@ const buildNotificationBody = ({
   const template = t(templateKey, lang);
   const body = template
     .replace('{{target}}', String(dailyStoryTarget))
-    .replace('{{streak}}', String(Math.max(3, streak || 0)))
+    .replace('{{streak}}', String(streak || 0))
     .replace('{{daysAway}}', String(Math.max(1, daysSinceLastRead || 1)));
 
   return {
@@ -214,7 +215,16 @@ const buildNotificationBody = ({
   };
 };
 
-export async function scheduleDailyNotifications(options = 'tr') {
+// Runs one at a time: each run cancels everything and schedules again, so two
+// overlapping runs would leave every reminder scheduled twice.
+let lastScheduleRun = Promise.resolve();
+export function scheduleDailyNotifications(options = 'tr') {
+  const run = lastScheduleRun.then(() => applySchedule(options));
+  lastScheduleRun = run.catch(() => {});
+  return run;
+}
+
+async function applySchedule(options) {
   const normalized = typeof options === 'string' ? { lang: options } : (options || {});
   const lang = normalized.lang || 'tr';
   // Master switch off (Profile → Hatırlatmalar): clear everything, schedule nothing.
@@ -283,7 +293,7 @@ export async function scheduleDailyNotifications(options = 'tr') {
       name: 'Daily Reminders',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#1F5F5B',
+      lightColor: '#A4431E',
     });
   }
 
@@ -325,9 +335,15 @@ export async function scheduleDailyNotifications(options = 'tr') {
     });
   }
 
-  // Streak-risk night reminder if streak >= 2
+  // Streak-risk night reminder if streak >= 2, once, on the next evening the
+  // streak can end: today if nothing was read yet, otherwise tomorrow. Reading
+  // reschedules it (UserDataContext).
   // Weekday: 22:30 — Weekend: 21:45 (earlier, people sleep earlier on weekends)
-  if (streak >= 2) {
+  const streakRiskAt = new Date();
+  if (daysSinceLastRead === 0) streakRiskAt.setDate(streakRiskAt.getDate() + 1);
+  if ([0, 6].includes(streakRiskAt.getDay())) streakRiskAt.setHours(21, 45, 0, 0);
+  else streakRiskAt.setHours(22, 30, 0, 0);
+  if (streak >= 2 && streakRiskAt > new Date()) {
     const { body: streakRiskBody } = buildNotificationBody({
       segment: NOTIFICATION_SEGMENTS.STREAK_RISK,
       lang,
@@ -335,25 +351,14 @@ export async function scheduleDailyNotifications(options = 'tr') {
       streak,
       daysSinceLastRead,
     });
-    const makeStreakContent = () => notifContent(streakRiskBody, 'streak');
-
-    await scheduleWeeklyForDays({
-      days: WEEKDAYS,
-      hour: 22,
-      minute: 30,
-      makeContent: makeStreakContent,
-    });
-
-    await scheduleWeeklyForDays({
-      days: WEEKEND_DAYS,
-      hour: 21,
-      minute: 45,
-      makeContent: makeStreakContent,
+    await Notifications.scheduleNotificationAsync({
+      content: await notifContent(streakRiskBody, 'streak'),
+      trigger: { type: 'date', date: streakRiskAt },
     });
   }
 
   // Weekly recap ("Haftam"): Sunday 18:30, only for readers with something to
-  // look back on. Tapping it deep-links to İlerleme and opens the share card.
+  // look back on. Tapping it deep-links to Yolum and opens the share card.
   if (totalReads > 0) {
     await Notifications.scheduleNotificationAsync({
       content: await withAttachments({
@@ -403,7 +408,7 @@ export function setupNotificationHandler() {
       name: 'Daily Reminders',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#1F5F5B',
+      lightColor: '#A4431E',
     }).catch(() => {});
   }
 }
@@ -568,7 +573,7 @@ export async function registerAndSavePushToken(userId = null) {
         name: 'Albor Notifications',
         importance: Notifications.AndroidImportance.HIGH,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#1F5F5B',
+        lightColor: '#A4431E',
       });
     }
 

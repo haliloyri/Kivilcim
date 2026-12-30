@@ -6,6 +6,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
+import { withDailyPalette } from '../theme/theme';
 import { useUserData } from '../context/UserDataContext';
 import { getLegalUrls } from '../constants/externalLinks';
 import { t } from '../locales/i18n';
@@ -20,7 +21,7 @@ const TRIAL_COPY_DAYS = 7;
 
 // Text on the hero surface and the dawn-gold CTA (DESIGN.md §5).
 const HERO_TEXT = '#F5F1E8';
-const HERO_TEXT_SOFT = '#D5E4E0';
+const HERO_TEXT_SOFT = '#D6DCE4';
 const DAWN_CTA_INK = '#2A1E08';
 
 // Brand motif: sun rising over the hero card (same drawing as the home hero).
@@ -48,14 +49,15 @@ const PLAN_SPECS = {
 
 const FEATURES = [
   { key: 'feat1', icon: 'book-outline' },
-  { key: 'feat2', icon: 'mic-outline' },
+  { key: 'feat2', icon: 'headset-outline' },
   { key: 'feat3', icon: 'share-social-outline' },
   { key: 'feat4', icon: 'journal-outline' },
   { key: 'feat5', icon: 'ban-outline' },
 ];
 
 const PaywallScreen = ({ navigation, route }) => {
-  const { colors, typography, layout, isDark, lang } = useTheme();
+  const { colors: baseColors, typography, layout, isDark, lang } = useTheme();
+  const colors = withDailyPalette(baseColors, isDark);
   const insets = useSafeAreaInsets();
   const [planId, setPlanId] = useState(DEFAULT_PLAN_ID);
   const [purchaseConfirmed, setPurchaseConfirmed] = useState(false);
@@ -163,7 +165,8 @@ const PaywallScreen = ({ navigation, route }) => {
     const currency = y.currencyCode || m.currencyCode;
     return {
       savingsPct: Math.max(0, Math.floor((1 - y.price / (m.price * 12)) * 100)),
-      monthlyEquivalent: formatCurrency(y.price / 12, currency, lang),
+      // The store's own string keeps both prices on the plan in one format.
+      monthlyEquivalent: y.pricePerMonthString || formatCurrency(y.price / 12, currency, lang),
     };
   }, [livePackages, lang]);
 
@@ -378,6 +381,8 @@ const PaywallScreen = ({ navigation, route }) => {
       if (result?.success && result?.entitled) {
         setPurchaseConfirmed(true);
         Alert.alert(t('paywallRestoreSuccessTitle', lang), t('paywallRestoreSuccessSub', lang));
+      } else if (!result?.success) {
+        Alert.alert(t('alert_error', lang), t('profileRestoreError', lang));
       } else {
         Alert.alert(t('paywallRestoreNoneTitle', lang), t('paywallRestoreNoneSub', lang));
       }
@@ -449,10 +454,10 @@ const PaywallScreen = ({ navigation, route }) => {
       color: colors.dawnText,
     },
     heroTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
+      fontFamily: 'Lora_700Bold',
       fontSize: 27,
       lineHeight: 33,
-      color: colors.primaryText,
+      color: colors.text,
       marginTop: 6,
       maxWidth: '80%',
     },
@@ -512,9 +517,9 @@ const PaywallScreen = ({ navigation, route }) => {
       minWidth: 0,
     },
     planName: {
-      fontFamily: 'PlayfairDisplay_700Bold',
+      fontFamily: 'Lora_700Bold',
       fontSize: 17,
-      color: colors.primaryText,
+      color: colors.text,
     },
     planEffectivePrice: {
       fontFamily: 'Inter_600SemiBold',

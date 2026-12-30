@@ -1,0 +1,102 @@
+{
+  "key": "2413",
+  "story_id": 2413,
+  "queue_title": "Margot'ya Gelen Çağrı ve Yağmurda Kat Kat Giysi",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "high",
+  "confidence_note": "The 8 and 9 July 1942 letters were read in the publisher's official German sample (Fischer), so wording is given by meaning. Accounts differ: Version A says a policeman called Margot's name from the door downstairs and handed her mother a card; the published text says Margot first told Anne the call-up was for their father. The pouring rain and the pitying looks are in Version B, written almost two years later; Version A says only that they had to walk to the office. Attribute rain and looks to the diary Anne rewrote. The exact content of the call-up is unknown. Sources differ slightly on when Miep fetched Margot (seven or about half past seven). Do not claim that wearing the clothes was what freed space for the keepsakes; the text does not link them. Kitap kategorisi İlham; toplum-tarih profile chosen because the subject is persecution. Do not compare the reader's move or house clearing with flight, and do not suggest that families who had no hiding place failed to prepare.",
+  "sources": [
+    "https://research.annefrank.org/en/gebeurtenissen/dd82fa2f-943e-4be3-9d8f-5e72245f7990/",
+    "https://www.annefrank.org/en/timeline/137/the-frank-family-goes-into-hiding/",
+    "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+    "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/"
+  ],
+  "facts": [
+    "On Sunday 5 July 1942 a call-up for sixteen-year-old Margot Frank was delivered at the family's home on Merwedeplein in Amsterdam. It came from the Nazi office for 'Jewish emigration', and she was among the first group of Jews in the Netherlands to be summoned, supposedly for work in Germany.",
+    "When the bell rang at three o'clock Anne did not hear it; she was reading in a deckchair on the veranda in the sun.",
+    "In the published diary Margot appears at the kitchen door and whispers that their father has received a call-up from the SS. He was out, visiting a Jewish old people's home and suspecting nothing.",
+    "Later, in their bedroom, Margot told Anne that the call-up was not for their father but for her. Anne began to cry.",
+    "The two sisters packed the most necessary things in their schoolbags. Anne put her diary in first, then curlers, handkerchiefs, schoolbooks, a comb and old letters.",
+    "She writes that, with hiding in mind, she stuffed the most senseless things into the bag, but that she is not sorry: memories mean more to her than clothes.",
+    "That evening Miep Gies, and later Miep and her husband Jan, carried off shoes, clothes, books and underwear in a bag and in Jan's deep pockets. They left at half past eleven.",
+    "Their mother woke Anne at half past five. All four dressed as thickly as if they had to spend the night in a refrigerator, only to take more clothes along. No Jew in their position, she writes, would have dared to leave home with a suitcase full of clothes.",
+    "Anne wore two vests, three pairs of underpants, two pairs of stockings and a dress, and over them a skirt, a coat, a summer coat, sturdy shoes, a cap, a scarf and more. She was nearly suffocating before they left the house.",
+    "Margot filled her schoolbag with schoolbooks, fetched her bicycle and rode off behind Miep. Anne still did not know where the hiding place was.",
+    "At half past seven Anne and her parents closed the door behind them. The only one she had to say goodbye to was her cat Moortje, who was to go to the neighbours. The beds were stripped back, the breakfast things stood on the table and a pound of meat for the cat lay in the kitchen.",
+    "In the version Anne rewrote almost two years later, she and her parents walk through pouring rain, each with a schoolbag and a shopping bag filled to the top. Workmen on their way to work look at them with pity, and she writes that the yellow star spoke for itself.",
+    "Only in the street did her parents tell her the plan bit by bit. The hiding place was in her father's office building, and the move had been planned for 16 July; the call-up brought it forward by ten days."
+  ],
+  "scene_details": [
+    "a deckchair on the veranda in the sun",
+    "a schoolbag with a diary, curlers, a comb and old letters",
+    "two vests, three pairs of underpants, two pairs of stockings, a dress, a skirt, two coats",
+    "breakfast things left on the table and a pound of meat for the cat",
+    "three people walking in pouring rain, each with a schoolbag and a shopping bag"
+  ],
+  "tension": "The family has one night to leave without looking as if it is leaving, so clothes go on their bodies and the girl fills her bag with things she herself calls senseless.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "A veranda in Amsterdam on a hot Sunday, a girl reading in a deckchair, a doorbell she does not hear."
+    },
+    "es": {
+      "move": "number",
+      "idea": "Two vests, three pairs of underpants, two pairs of stockings: one girl puts them all on for a single walk."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "She puts her diary in the schoolbag first, then the curlers."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A pound of meat for the cat stays behind in the kitchen."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Their father was still out, and Anne believed that the call-up carried his name.",
+    "answer_fact": "Later, in their bedroom, Margot told Anne that the call-up was not for their father but for her. Anne began to cry."
+  },
+  "mirror_moment": {
+    "scene": "Packing her schoolbag for the hiding place, she puts in her diary first, then curlers and old letters, and does not regret it.",
+    "reader_parallel": "Helping to clear a grandmother's flat, you leave the good coat on its hanger. The recipe notebook with the oil stains goes into your bag, although you know every recipe in it by heart."
+  },
+  "lessons": [
+    {
+      "idea": "The worth of an object can lie in what it remembers, even when it is of no practical use.",
+      "anchor": "Anne calls the things in her bag senseless and writes that she is not sorry, because memories mean more to her than clothes.",
+      "fact": 6
+    }
+  ],
+  "reflect_final": "As a child, what piece of family news did you hear later than everyone else, and from whom?",
+  "use_cases": [
+    {
+      "situation": "You're moving, and everyone gets just one box for personal things",
+      "hook": "Which thing of no use to anybody would you still make room for?",
+      "context": "family"
+    },
+    {
+      "situation": "A guest laughs at something old and battered on your shelf",
+      "hook": "Which day in that object's life would you want to tell them about?",
+      "context": "social"
+    },
+    {
+      "situation": "Sorting a cupboard, you find something you haven't used in years",
+      "hook": "If you threw it out, who would become a little harder to remember?",
+      "context": "self"
+    }
+  ],
+  "pocket_idea": "She wore her clothes and packed her memories: the first thing in the schoolbag was the diary.",
+  "conversation_variants": {
+    "punchline_idea": "Dressed for a refrigerator, on a rainy July morning.",
+    "thirty_sec_idea": "A call-up comes for a sixteen-year-old on Sunday; by Monday morning the family is out of the door in layers of clothes, and the diary is in the schoolbag.",
+    "key_contrast_idea": "what they wore to keep versus what she packed to remember"
+  },
+  "reflect_fact": 13
+}

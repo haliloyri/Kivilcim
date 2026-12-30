@@ -1,0 +1,16 @@
+:root{--bg:#fbf8f1;--fg:#26231d;--mut:#6f6859;--line:#ddd5c4;--acc:#8a4b14;--soft:#f3ecdd;--mark:#f6dfa6}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a17;--fg:#ece6da;--mut:#a89f8d;--line:#3a372f;--acc:#e3a15f;--soft:#26241f;--mark:#5b4617}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+nav,.langs,h3,small,header p,.use b,.next{font-family:-apple-system,system-ui,sans-serif}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:16px 12px;font-size:15px;line-height:1.35}
+nav a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:inherit;text-decoration:none}nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--soft);font-weight:600}nav a span{color:var(--mut);min-width:18px;text-align:right}nav small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+main{padding:0 24px 80px}.langs{position:sticky;top:0;background:var(--bg);max-width:680px;margin:auto;padding:12px 0;display:flex;gap:6px;border-bottom:1px solid var(--line);z-index:1}
+button{font:inherit;font-size:15px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+article{max-width:680px;margin:auto}h2{font-size:32px;line-height:1.2;margin:36px 0 6px;text-wrap:balance}header p{color:var(--mut);font-size:15px;margin:0}
+section{margin-top:44px}h3{font-size:21px;line-height:1.3;color:var(--acc);margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--acc)}h4{font-size:19px;margin:20px 0 6px}p{margin:0 0 1em}
+blockquote{margin:1.2em 0;padding:0 0 0 20px;border-left:1px solid var(--mut);font-style:italic}mark{background:var(--mark);color:inherit;padding:1px 3px}
+.big{font-size:22px;line-height:1.5}ul{list-style:none;margin:0;padding:0}li{padding:14px 0;border-bottom:1px solid var(--line)}li p{margin:4px 0 0}.use b{font-size:14px;color:var(--mut)}.ask{font-style:italic}
+.q{padding-left:18px;border-left:2px solid var(--line)}.next{max-width:680px;margin:48px auto 0;display:flex;justify-content:space-between}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:0 16px 60px}h2{font-size:27px}}
+main{padding-top:12px}.note{max-width:680px;margin:40px auto 0;color:var(--mut);font:14px/1.5 -apple-system,system-ui,sans-serif}button:disabled{opacity:.4;cursor:default}
+nav details{border-bottom:1px solid var(--line)}nav summary{cursor:pointer;padding:12px 8px;font-weight:600}nav summary small{margin-top:2px}nav summary:focus-visible,nav a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}article header p+p{margin-top:4px}.src a{color:inherit}article{overflow-wrap:anywhere}.note a{color:inherit}@media(max-width:800px){nav{max-height:none}nav details:not([open]){min-height:44px}}

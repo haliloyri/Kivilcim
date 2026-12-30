@@ -1,0 +1,109 @@
+{
+  "key": "234-02",
+  "story_id": null,
+  "queue_title": "Louis Zamperini'nin Kırılamayan İradesi",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "Unbroken",
+    "author": "Laura Hillenbrand",
+    "year": "2010",
+    "list_no": 234
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not seen. The event rests on Shmoop's chapter summaries of the book (chapters 25-27) plus independent accounts: CBS News, History.com, CBN and Awesome Stories. The spoken quotes come from outside the book: the greeting from CBS, 'There's no way I can read this' and 'My knees buckled' from Zamperini's CBN interview, the script line from his memoir Devil at My Heels as quoted by Awesome Stories. Do not attribute them to Hillenbrand. Zamperini believed the transfer to Naoetsu was the price of refusing; the book summary read gives no cause, so do not state the link as fact. The date of the second request varies (weeks or months after the first): write 'later'. ww2online says he refused broadcasts altogether; the other sources agree he made one in his own words. Do not describe the studio, the look of the script, the men's names or their exact words; none was found. Other prisoners who did read propaganda must not be judged or described. The raft and the 1950 forgiveness are already told in story 1749: leave both out. No national stereotype.",
+  "sources": [
+    "https://www.shmoop.com/study-guides/unbroken/chapter-25-summary.html",
+    "https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html",
+    "https://www.shmoop.com/study-guides/unbroken/chapter-27-summary.html",
+    "https://www.cbsnews.com/news/adrift-and-alone",
+    "https://www.awesomestories.com/pdf/make/140359",
+    "https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+    "https://cbn.com/article/war/unbrokens-louis-zamperini-rest-story",
+    "https://www.ww2online.org/view/louis-zamperini",
+    "https://en.wikipedia.org/wiki/Louis_Zamperini"
+  ],
+  "facts": [
+    "Louis Zamperini, a runner at the 1936 Olympics, was a prisoner of war at the Omori camp in Tokyo in late 1944. A guard the prisoners called 'the Bird' (Mutsuhiro Watanabe) singled him out for beatings there.",
+    "He had never been registered as a prisoner of war. When he had been missing for a year and a day, the US authorities declared him dead, and his family was notified.",
+    "In November 1944 he was taken to the Radio Tokyo studio and offered the chance to send a message home. He wrote that message himself, so that his parents would know it was him.",
+    "In the message he asked his parents to look after his guns. He had grown up hunting, and his family knew the Japanese would not have known about that.",
+    "The message went out on 18 November 1944. It began, 'Hello, Mother and Father, Brother and friends.' It was heard in his home town, Torrance, California; his parents first suspected a fake, then recognised his voice in a rebroadcast.",
+    "Later the radio men asked for a second broadcast. This time they had written the script themselves.",
+    "The script turned the mistaken death notice against his own government. In his memoir Zamperini gives lines such as 'It's certainly a sad world when a fellow can't even be allowed to live.'",
+    "Reading their words would have meant far better living conditions than his quarters, which were infested with rats and bedbugs.",
+    "When he would not read it, they threatened to send him to a punishment camp.",
+    "He refused and did not make the second broadcast. In a later interview he recalled saying, 'There's no way I can read this.'",
+    "In early 1945 he was sent by train to another camp, Naoetsu. He had hoped to get away from the Bird, but the Bird was waiting there. 'My knees buckled,' he recalled."
+  ],
+  "scene_details": [
+    "a radio studio in Tokyo",
+    "a message to his parents that he wrote himself, asking them to look after his guns",
+    "'Hello, Mother and Father, Brother and friends'",
+    "a second script, written by the radio men",
+    "quarters with rats and bedbugs",
+    "'There's no way I can read this'",
+    "a train to another camp, and the Bird waiting there"
+  ],
+  "tension": "The same radio men who had let his family hear that he was alive now wanted his voice for their words, with easier conditions on one side and a punishment camp on the other.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "A radio studio in Tokyo, late 1944: a prisoner from a nearby camp is about to speak to his parents."
+    },
+    "es": {
+      "move": "action",
+      "idea": "A prisoner writes a message to his parents and asks them to look after his guns."
+    },
+    "tr": {
+      "move": "number",
+      "idea": "Missing for a year and a day: that was when a living prisoner was declared dead at home."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A radio script written by others, meant to be read in one prisoner's voice."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The radio men had named the punishment camp, and the script was still unread.",
+    "answer_fact": "He refused and did not make the second broadcast. In a later interview he recalled saying, 'There's no way I can read this.'"
+  },
+  "mirror_moment": {
+    "scene": "Zamperini is given the second script, sees that the words are not his, and says there is no way he can read it.",
+    "reader_parallel": "A friend who stood by you in a hard time wants you to back up their version of a quarrel. You tell only what you saw, the way home is quiet, and they may not call for a while."
+  },
+  "lessons": [
+    {
+      "idea": "Acting on what you believe does not guarantee that things will work out afterwards.",
+      "anchor": "Zamperini refused to read the script; in early 1945, at the new camp he was sent to, the same guard was waiting for him.",
+      "fact": 11,
+      "title_idea": "The right decision may not make life easier",
+      "price": "There may be no reward: a friend goes quiet, and all you keep is words you can stand behind."
+    }
+  ],
+  "reflect_final": "If you were offered a far more comfortable life, which sentence would you never say in your own voice in return?",
+  "reflect_fact": 8,
+  "use_cases": [
+    {
+      "situation": "You nod along to things you don't agree with so as not to be rude",
+      "hook": "Which of these small nods would cause you the most trouble if you stopped?",
+      "context": "self"
+    },
+    {
+      "situation": "Everyone at the table agrees, and now it is your turn",
+      "hook": "If you kept quiet, whom would you put at ease and whom would you leave alone?",
+      "context": "family"
+    },
+    {
+      "situation": "You said no on principle, and someone close to you paid for it too",
+      "hook": "If you had to decide again, what would you tell them beforehand?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "Zamperini lent the microphone his voice for a message about his guns, and withheld it from a script he had not written.",
+  "conversation_variants": {
+    "punchline_idea": "His first broadcast proved he was alive; the one he never made showed whose voice it was.",
+    "thirty_sec_idea": "A prisoner declared dead at home gets to tell his parents over Radio Tokyo that he is alive; when the radio men return with their own script, he refuses it despite the threat of a punishment camp.",
+    "key_contrast_idea": "a message he wrote himself versus a script written for him"
+  }
+}

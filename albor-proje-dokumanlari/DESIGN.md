@@ -7,17 +7,19 @@ Eski palet belgeleri (Digital Hearth, Nocturnal Bibliophile, kategori gradyanlar
 
 ---
 
+> **Güncelleme (2026-12-28):** Geçerli palet `theme.js` içindeki `DAILY_PALETTE`, başlık yazı tipi **Lora**. Sayfa zemini açık temada `#FFF9EF`, koyu temada `#101E30`; kart ve kutular `surface` (`#F3EBDD` / `#1E3046`). `useTheme().colors` ile yazılmış ekranlar bu renkleri `withDailyPalette(colors, isDark)` ile alır. Alttan açılan paneller `SHEET_RADIUS` (26), panel ve pencere karartmaları `SCRIM` kullanır. Aşağıda bununla çelişen nötr renkler ve Playfair notları eski düzeni anlatır.
+
 ## 1. Marka kimliği
 
 | | |
 |---|---|
 | Ad | Albor (şafak) |
 | Duygu | Sakin, güvenilir, günün başında küçük bir ışık. Kalabalık değil, editoryal |
-| Ana renk | **Derin petrol** `#1F5F5B` |
+| Ana renk | **Gece laciverti** `#172B44` (koyu tema şeftali `#FFC085`). Petrol yeşili kullanılmaz; `noPetrol.test.js` denetler |
 | Işık rengi | **Şafak altını** `#E9A94B` (koyu tema `#F0C170`) |
 | Zemin | **Kâğıt** `#F7F3EC`, mürekkep `#24211E` |
 | Yazı tipleri | Başlık: **Playfair Display**. Gövde ve arayüz: **Inter** |
-| İmza motifi | Petrol kart üzerinde altın güneş (`HeroSun`) |
+| İmza motifi | Lacivert kart üzerinde altın güneş (`HeroSun`) |
 
 **Altın kuralı:** Altın yalnızca *ışık, ritüel ve ödül* içindir: hero kartın güneşi, birincil CTA, seri (alev), rozet, hedef tamamlandı. Kategori ikonlarında, kenarlıklarda ya da genel vurguda kullanılmaz.
 
@@ -27,7 +29,7 @@ Eski palet belgeleri (Digital Hearth, Nocturnal Bibliophile, kategori gradyanlar
 
 ## 2. Renk tokenları
 
-Tokenlar `NEUTRALS` (kâğıt, mürekkep, yüzeyler) ve `ACCENTS` (petrol, lacivert, koyu sarı) olarak ayrılır. Varsayılan ve marka her zaman **petrol**. Bileşenlerde sabit hex yerine `useTheme().colors` kullanılır.
+Tokenlar `NEUTRALS` (kâğıt, mürekkep, yüzeyler) ve `ACCENTS` (albor, lacivert, koyu sarı) olarak ayrılır. Varsayılan ve marka her zaman **albor** (gece laciverti). Bileşenlerde sabit hex yerine `useTheme().colors` kullanılır.
 
 ### 2.1 Nötrler
 
@@ -55,16 +57,16 @@ Tokenlar `NEUTRALS` (kâğıt, mürekkep, yüzeyler) ve `ACCENTS` (petrol, laciv
 | Altın yazı | `dawnText` | `#8A5A0E` (5,3:1) | `#F0C170` |
 | Ödül | `reward`, `rewardText` | `#C89B3C`, `#8A6418` | `#E5C27A` |
 
-### 2.3 Petrol vurgusu (varsayılan)
+### 2.3 Albor vurgusu (varsayılan)
 
 | Rol | Açık | Koyu |
 |---|---|---|
-| `primary` (dolu yüzey, seçili pill) | `#1F5F5B` | `#7CC0B6` |
-| `onPrimary` | `#FFFFFF` | `#1A1A1A` |
-| `primaryText` | `#1F5F5B` | `#7CC0B6` |
-| `primaryContainer` | `#E2EDEA` | `#1F3634` |
+| `primary` (dolu yüzey, seçili pill) | `#172B44` | `#FFC085` |
+| `onPrimary` | `#FFF9EF` | `#152233` |
+| `primaryText` | `#A4431E` | `#FFBE82` |
+| `primaryContainer` | `#F3E3D3` | `#2B3A4E` |
 
-Lacivert (`#1F3A5C`) ve koyu sarı (`#D4952A`) kullanıcıya sonradan sunulabilecek seçenekler. Marka (mağaza varlıkları, paylaşım kartı, bildirim) her zaman petrol.
+Lacivert (`#1F3A5C`) ve koyu sarı (`#D4952A`) kullanıcıya sonradan sunulabilecek seçenekler. Marka (mağaza varlıkları, paylaşım kartı, bildirim) her zaman gece laciverti.
 
 ### 2.4 Kontrast kuralı
 Metin ≥ 4,5:1, ikon ve grafik ≥ 3:1. Hero üzerindeki beyaz yazı 9,5:1. Yeni bir renk eklerken önce kontrastı hesapla, sonra token olarak `theme.js`'e ekle.
@@ -85,21 +87,21 @@ Başlıklarda `adjustsFontSizeToFit` yalnızca hero'da kullanılır.
 
 ## 4. Ana sayfa yapısı (yukarıdan aşağıya)
 
-> **Güncelleme (2026-12-15, Rev 2.4):** Keşfet sayfası ve sekme çubuğu artık `theme.js` içindeki `HOME_PALETTE` renklerini kullanır (petrol `#134E5E`, kehribar `#E87A24`). "Sıradaki adım" kartı petrol zeminlidir: solda silik logo güneşinin üstünde hikâye ve kitap bilgisi, sağda kartın %42'sini kenardan kenara kaplayan kategori görseli. Sıra: rütbe ve arama, sıradaki adım, keşfet alanları, kategori seçkisi, en yeni, editörün seçtikleri, sohbette kullanmalık, sesli anlatmalık, tüm hikâyeler akışı; altta sabit Premium banner (ücretsiz kullanıcıda). Aşağıdaki liste ve hero kart kuralları eski düzeni anlatır. Son iki seçki editoryal puandan gelir (`src/constants/editorialPicks.js`); topluluk istatistiği gibi sunulmaz.
+> **Güncelleme (2026-12-15, Rev 2.4):** Keşfet sayfası ve sekme çubuğu artık `theme.js` içindeki `HOME_PALETTE` renklerini kullanır (lacivert `#172B44`, kehribar `#E87A24`). "Sıradaki adım" kartı lacivert zeminlidir: solda silik logo güneşinin üstünde hikâye ve kitap bilgisi, sağda kartın %42'sini kenardan kenara kaplayan kategori görseli. Sıra: rütbe ve arama, sıradaki adım, keşfet alanları, kategori seçkisi, en yeni, editörün seçtikleri, sohbette kullanmalık, sesli anlatmalık, tüm hikâyeler akışı; altta sabit Premium banner (ücretsiz kullanıcıda). Aşağıdaki liste ve hero kart kuralları eski düzeni anlatır. Son iki seçki editoryal puandan gelir (`src/constants/editorialPicks.js`); topluluk istatistiği gibi sunulmaz.
 
 1. **Üst alan:** tarih (küçük, ikincil) + selamlama (Playfair) solda. Sağda seri hapı (alev + sayı) ve Albor Yolu girişi.
 2. **Arama:** tek satır alan, "Hikâye veya kategori ara…".
 3. **Birincil kart** (ekranın tek baskın nesnesi):
    - Yarım kalan hikâye varsa **"Kaldığın yerden"** kartı: başlık, kalan süre, kategori rozeti ve adı, yazar, `Devam et` ve `Dinle` butonları.
-   - Yoksa **"Sonraki adım"** petrol hero kartı (Albor Yolu / günün hikâyesi), altın güneş, altın CTA.
-   - Her ikisi de petrol yüzeyde. **Kategori filtresinden etkilenmez.**
+   - Yoksa **"Sonraki adım"** lacivert hero kartı (Albor Yolu / günün hikâyesi), altın güneş, altın CTA.
+   - Her ikisi de lacivert yüzeyde. **Kategori filtresinden etkilenmez.**
 4. **Günlük şerit:** "Bugün 1/3 hikâye" + üç segmentli ilerleme + seri satırı + "Albor Yolu" bağlantısı.
 5. **"Senin için seçtiklerimiz":** yatay kaydırmalı kartlar (genişlik 216), ilk kart sola hizalı, kilitli kartlar sona yerleşir.
 6. **Kategori pill'leri:** görsel + ad yan yana, yatay kaydırma. Filtre, altındaki akışı ve seçtiklerimizi değiştirir; birincil kartı değiştirmez.
 7. **"Daha Fazla Hikâye":** dikey liste, kategori görselli satır kartı.
 
 **UX ilkeleri**
-- Ekranda **tek** birincil eylem vardır: petrol hero kartın CTA'sı.
+- Ekranda **tek** birincil eylem vardır: lacivert hero kartın CTA'sı.
 - Kullanıcının kaldığı yer her zaman en üstte. Filtre onu kapatmaz.
 - Filtre, filtrelediği içeriğin hemen üstünde durur.
 - Tüm dokunma hedefleri ≥ 44 pt.
@@ -138,7 +140,7 @@ Her kategori için aynı çizimden iki çıktı vardır: **küçük ikon** (pill
 | Toprak | `#A5623A` | `#E0A27C` | Tarih (amfora), Liderlik (dağ ve bayrak) |
 | Gül | `#C0507A` | `#F29AB8` | Sağlık (artılı elma) |
 | Arduvaz | `#4C5B7A` | `#A9B7D6` | İş (evrak çantası), Üretkenlik (kum saati) |
-| Petrol | `#1F5F5B` | `#7CC0B6` | Tümü (dört kare) |
+| Lacivert | `#172B44` | `#FFC085` | Tümü (dört kare) |
 
 ### 6.2 Çizim kuralları
 - Yalnızca dolgulu şekil; çizgi ikon yok. Ana ton + ikinci ton + iç detay (açık).

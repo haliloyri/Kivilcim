@@ -1,0 +1,143 @@
+{
+  "key": "why-wont-you-apologize-01",
+  "story_id": null,
+  "queue_title": "Beş Muz ve Reddedilen Özür: Lerner'ın Mutfak Kavgası",
+  "kind": "anecdote",
+  "category_profile": "iletisim",
+  "book": {
+    "title": "Why Won't You Apologize?",
+    "author": "Harriet Lerner",
+    "year": "2017",
+    "list_no": null
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not read. The quarrel comes from Lerner's spoken account in a podcast transcript the site itself calls not fully accurate, and from a SorryWatch review that quotes the book briefly. English quotes are transcript wording: render them as plain speech. No source says the quarrel happened in the kitchen, although the queue title does; do not name a room. Steve's reasons, the date and what became of the bananas are not given. Whether they made up the same day is not in a page that was read: leave it open. The San Francisco apology was a demonstration during a talk, not the end of the quarrel that day.",
+  "sources": [
+    "https://sorrywatch.com/why-wont-you-apologize-at-least-for-the-damn-bananas/",
+    "https://www.couplestherapistcouch.com/blog/296-how-to-apologize-with-harriet-lerner"
+  ],
+  "facts": [
+    "Harriet Lerner's husband Steve comes home from grocery shopping with five totally ripe bananas, all at the same level of ripeness.",
+    "They are not big banana eaters, no one in the house bakes banana bread, and they had talked about bananas before.",
+    "She was in a bad mood and having what she calls a low self-esteem day.",
+    "She immediately demanded an apology for the bananas that would go to waste.",
+    "When he did not apologize at once she went at him, in her words, like a trial attorney: how could he do this knowing that three bananas would end up in the compost bin, and what kind of person lets food rot in a world where people go hungry.",
+    "She ended with: 'What's wrong with you?'",
+    "In the book, as quoted by SorryWatch, she writes that it took her 'all of ten seconds' to leap from three bananas that would rot to what sort of person would do such a thing.",
+    "Steve got defensive and told her she could do the shopping herself if she was going to criticize how he did it. He did not apologize.",
+    "She argued back and stormed out of the room, wondering why she was suddenly the bad guy; she would never buy five bananas at the same level of ripeness.",
+    "Looking back, she says banana shopping is not a life and death issue, and that people won't apologize if they feel over-accused.",
+    "She says: we can apologize for what we do, but we cannot apologize for who we are.",
+    "At a talk in San Francisco, with Steve in the audience, she demonstrated an apology to him that ended: 'But don't do it again.'",
+    "She says the only fact in the story is that three bananas would end up in the compost; the rest was her leap to what sort of person he was. She adds that people can treat their dry cleaners better than their partners."
+  ],
+  "scene_details": [
+    "five ripe bananas, all at the same level of ripeness",
+    "the compost bin three of them are headed for",
+    "'What's wrong with you?'",
+    "storming out of the room",
+    "Steve sitting in the audience at her talk"
+  ],
+  "tension": "She wants an apology for three bananas, and every sentence she adds makes that apology less likely.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "A man comes home from the grocery store and is asked for an apology at once."
+    },
+    "es": {
+      "move": "quote",
+      "idea": "Open on 'What's wrong with you?', said about bananas."
+    },
+    "tr": {
+      "move": "object",
+      "idea": "Five bananas come home, all equally ripe, in a house where nobody eats many."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Five bananas, of which three will end up in the compost."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "She had gone from three bananas to what kind of person he was, and he had not yet answered.",
+    "answer_fact": "Steve got defensive and told her she could do the shopping herself if she was going to criticize how he did it. He did not apologize."
+  },
+  "mirror_moment": {
+    "scene": "She ends a complaint about bananas with 'What's wrong with you?'",
+    "reader_parallel": "A borrowed car comes back with an empty tank, and your message about petrol ends with a sentence about what the person is like."
+  },
+  "lessons": [
+    {
+      "title_idea": "anger slides from the deed to the person within seconds",
+      "idea": "speaker does not notice the subject has changed",
+      "anchor": "her leap from three bananas to his character",
+      "fact": 7,
+      "mirror": "complaint about one act turning into a verdict on someone"
+    },
+    {
+      "title_idea": "being right does not produce an apology",
+      "idea": "more accusation, more defence",
+      "anchor": "her sum is correct, Steve still defends himself",
+      "fact": 8,
+      "mirror": "pressing harder because you are right"
+    },
+    {
+      "title_idea": "the anger was partly there before the bananas",
+      "idea": "object just happens to be there on a bad day",
+      "anchor": "her bad mood that day",
+      "fact": 3,
+      "mirror": "someone at home paying for your bad day"
+    },
+    {
+      "title_idea": "whoever storms out feels wronged",
+      "idea": "own words are forgotten first",
+      "anchor": "she leaves wondering why she is the bad guy",
+      "fact": 9,
+      "mirror": "remembering their words, not your own"
+    },
+    {
+      "title_idea": "a 'but' at the end spoils an apology",
+      "idea": "last clause hands the blame back",
+      "anchor": "her demonstration ending 'But don't do it again'",
+      "fact": 12,
+      "mirror": "keeping the last word while apologizing"
+    }
+  ],
+  "questions": {
+    "daily": [
+      "the small recurring fight in the reader's own home",
+      "a sentence said at home, never to a neighbour"
+    ],
+    "judgement": [
+      "someone written off because of one act",
+      "in Steve's place: the accusation that triggers self-defence"
+    ],
+    "return": [
+      "a quarrel always told as the other's fault; reader's own part"
+    ]
+  },
+  "reflect_final": "owed apology, that person in the audience: the sentence without 'but', and what stays unsaid",
+  "reflect_fact": 12,
+  "use_cases": [
+    {
+      "situation": "You have written someone an angry message and not sent it yet",
+      "hook": "Which sentence in it is about who they are, not about what they did?",
+      "context": "self"
+    },
+    {
+      "situation": "Someone at home has again done the thing you have talked about so often",
+      "hook": "What would cost you more this time, keeping quiet or saying it once more?",
+      "context": "family"
+    },
+    {
+      "situation": "You and a close friend are each waiting for the other to apologize",
+      "hook": "What could you go without hearing in order to take the first step?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "fruit rots and is forgotten; a verdict on someone's character stays",
+  "conversation_variants": {
+    "punchline_idea": "apology expert picks a fight with her husband over five bananas",
+    "thirty_sec_idea": "demand for an apology, ten-second leap, his defence, she storms out",
+    "key_contrast_idea": "bananas versus character"
+  }
+}

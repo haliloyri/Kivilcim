@@ -1,0 +1,102 @@
+{
+  "key": "307-05",
+  "story_id": null,
+  "queue_title": "Yabancıları Okuduğumuzu Neden Sanıyoruz?",
+  "kind": "concept",
+  "category_profile": "iletisim",
+  "book": {
+    "title": "Talking to Strangers",
+    "author": "Malcolm Gladwell",
+    "year": "2019",
+    "list_no": 307
+  },
+  "confidence": "medium",
+  "confidence_note": "The book text was not read; the experiment is known from secondary summaries that agree with each other, two short page quotes on LitCharts and the abstract of the 2001 paper. The number of participants, who they were, where it took place, and any percentages were not found: do not state or hint at them. Say 'most', not 'all'. No participant's own words are available; 'random' is a summary, not a quote. The BEAT / WINNER judgement (fact 5) rests on one summary: tell it briefly, without a name, gender or dialogue. The sources do not say whether the strangers' judgements were right or wrong, so do not claim they were proven false. The studies show what people believe about their insight; they do not show that nothing can ever be learned about a stranger. No later research contradicting the result was found, but the search was not exhaustive. The word stems are English: keep the English words and gloss them where needed, or describe them; do not invent stems in another language and present them as the study's. Montes, Madoff, Chamberlain and Kansas City are other stories of this book: leave them out.",
+  "sources": [
+    "https://www.shortform.com/blog/word-stem-completion-task/",
+    "https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger",
+    "https://donaldroth.org/the-inscrutable-other-a-review-of-talking-to-strangers/",
+    "https://www.tosummarise.com/book-summary-talking-to-strangers-by-malcolm-gladwell/",
+    "https://api.openalex.org/works/doi:10.1037/0022-3514.81.4.639",
+    "https://en.wikipedia.org/wiki/Illusion_of_asymmetric_insight"
+  ],
+  "facts": [
+    "In Talking to Strangers Malcolm Gladwell describes a word-completion task that the psychologist Emily Pronin and her team gave to a group of people. They got words with missing letters, among them TOU_ _, B_ _T and _ _NNER, and were to fill the blanks quickly, without thinking it over.",
+    "The same stem allows different words: TOU_ _ can become TOUCH or TOUGH.",
+    "Asked whether the words they had just written said anything about their personality, most participants said no. To them the words were random.",
+    "The participants were then given lists that other people, strangers to them, had completed. Now they readily drew conclusions about the personality of whoever had filled in the list.",
+    "One participant judged a stranger to be competitive because the stranger had written BEAT and WINNER.",
+    "Pronin calls this the 'illusion of asymmetric insight': the conviction that we know others better than they know us, and that we have insights about them that they lack, but not the other way round.",
+    "Gladwell comments in the book: 'We jump at the chance to judge strangers. We would never do that to ourselves, of course.'",
+    "The research was published in 2001 by Pronin, Justin Kruger, Kenneth Savitsky and Lee Ross under the title 'You don't know me, but I know you'. It reports six studies.",
+    "According to the paper's abstract, people regard observable behaviour, such as word completions, as more revealing of others than of themselves, and private thoughts and feelings as more revealing of themselves than of others.",
+    "The bias was not limited to strangers. In the same series of studies people also believed that they knew their close friends better than those friends knew them."
+  ],
+  "scene_details": [
+    "a sheet of words with letters missing: TOU_ _, B_ _T, _ _NNER",
+    "filling the blanks quickly, without thinking it over",
+    "a second list, already completed by a stranger",
+    "the words BEAT and WINNER on a stranger's list"
+  ],
+  "tension": "The people who had just called their own words random read a character out of a stranger's words, from the very same kind of sheet.",
+  "opening_moves": {
+    "en": {
+      "move": "object",
+      "idea": "A sheet of unfinished words: TOU_ _ could still become TOUCH or TOUGH."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Someone fills in the missing letters fast, as told, without stopping to think about the words."
+    },
+    "tr": {
+      "move": "quote",
+      "idea": "A 2001 research paper carries a title that sounds like half of an argument: 'You don't know me, but I know you'."
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "People had just written down a row of words of their own, and most of them said those words had nothing to do with them."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "So far each person had judged only their own list; a stranger's list had not yet been put in front of them.",
+    "answer_fact": "The participants were then given lists that other people, strangers to them, had completed. Now they readily drew conclusions about the personality of whoever had filled in the list."
+  },
+  "mirror_moment": {
+    "scene": "A participant who has just called their own words random looks at a stranger's completed list and sees a personality in it.",
+    "reader_parallel": "Someone you barely know answers you with one word, and you find them cold. That same morning you typed the same one word to someone, with shopping bags in your hands."
+  },
+  "lessons": [
+    {
+      "idea": "You know the day behind your own behaviour; a stranger's you only see from outside.",
+      "anchor": "Most participants called their own words random, then described what kind of person a stranger was from that stranger's list.",
+      "fact": 4,
+      "title_idea": "You find reasons for yourself and character in others",
+      "price": "Holding back the verdict means putting up with not being sure for a while."
+    }
+  ],
+  "reflect_final": "If someone you think you know very well said 'You never understood me', which event would come to mind first?",
+  "reflect_fact": 10,
+  "use_cases": [
+    {
+      "situation": "You silently grade the people you see on the street and at the till",
+      "hook": "Which of those grades would hurt if someone gave it to you?",
+      "context": "self"
+    },
+    {
+      "situation": "Your friends have already made up their minds about someone you have just met",
+      "hook": "What would you be risking in the group if you defended them?",
+      "context": "social"
+    },
+    {
+      "situation": "You kept your distance for a long time from someone you had misjudged",
+      "hook": "If you confessed it to them, which question could you not answer?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "When I fill in the missing letters it is chance; when a stranger does, I take it for character.",
+  "conversation_variants": {
+    "punchline_idea": "We are sure that our own half-finished words mean nothing and that a stranger's give them away.",
+    "thirty_sec_idea": "People complete words with missing letters and most say the result says nothing about them; handed a stranger's list, they start describing the stranger, down to calling someone competitive over BEAT and WINNER.",
+    "key_contrast_idea": "my list, a set of random words, versus your list, a portrait of you"
+  }
+}

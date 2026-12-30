@@ -1,0 +1,79 @@
+{
+  "book_no": 307,
+  "title": "Talking to Strangers: What We Should Know about the People We Don't Know",
+  "authors": [
+    "Malcolm Gladwell"
+  ],
+  "year": "2019",
+  "sources": [
+    "https://www.shortform.com/blog/word-stem-completion-task/",
+    "https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger",
+    "https://donaldroth.org/the-inscrutable-other-a-review-of-talking-to-strangers/",
+    "https://www.tosummarise.com/book-summary-talking-to-strangers-by-malcolm-gladwell/",
+    "https://api.openalex.org/works/doi:10.1037/0022-3514.81.4.639",
+    "https://en.wikipedia.org/wiki/Illusion_of_asymmetric_insight"
+  ],
+  "source_note": "The book text was not read. Book wording comes only from page quotes shown on LitCharts. The 2001 paper was seen only as its abstract (OpenAlex); its full text is closed.",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "In Talking to Strangers Malcolm Gladwell describes a word-completion task that the psychologist Emily Pronin and her team gave to a group of people. They got words with missing letters, among them TOU_ _, B_ _T and _ _NNER, and were to fill the blanks quickly, without thinking it over.",
+      "source": "https://www.shortform.com/blog/word-stem-completion-task/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f2",
+      "claim": "The same stem allows different words: TOU_ _ can become TOUCH or TOUGH.",
+      "source": "https://www.shortform.com/blog/word-stem-completion-task/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f3",
+      "claim": "Asked whether the words they had just written said anything about their personality, most participants said no. To them the words were random.",
+      "source": "https://www.shortform.com/blog/word-stem-completion-task/ ; https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger ; https://www.tosummarise.com/book-summary-talking-to-strangers-by-malcolm-gladwell/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f4",
+      "claim": "The participants were then given lists that other people, strangers to them, had completed. Now they readily drew conclusions about the personality of whoever had filled in the list.",
+      "source": "https://www.shortform.com/blog/word-stem-completion-task/ ; https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger ; https://www.tosummarise.com/book-summary-talking-to-strangers-by-malcolm-gladwell/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "One participant judged a stranger to be competitive because the stranger had written BEAT and WINNER.",
+      "source": "https://www.shortform.com/blog/word-stem-completion-task/",
+      "confidence": "low"
+    },
+    {
+      "id": "f6",
+      "claim": "Pronin calls this the 'illusion of asymmetric insight': the conviction that we know others better than they know us, and that we have insights about them that they lack, but not the other way round.",
+      "source": "https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger (book p. 49)",
+      "confidence": "medium"
+    },
+    {
+      "id": "f7",
+      "claim": "Gladwell comments in the book: 'We jump at the chance to judge strangers. We would never do that to ourselves, of course.'",
+      "source": "https://www.litcharts.com/lit/talking-to-strangers/themes/self-vs-stranger (book p. 50)",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "The research was published in 2001 by Pronin, Justin Kruger, Kenneth Savitsky and Lee Ross under the title 'You don't know me, but I know you'. It reports six studies.",
+      "source": "https://api.openalex.org/works/doi:10.1037/0022-3514.81.4.639 ; https://en.wikipedia.org/wiki/Illusion_of_asymmetric_insight",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "According to the paper's abstract, people regard observable behaviour, such as word completions, as more revealing of others than of themselves, and private thoughts and feelings as more revealing of themselves than of others.",
+      "source": "https://api.openalex.org/works/doi:10.1037/0022-3514.81.4.639",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "The bias was not limited to strangers. In the same series of studies people also believed that they knew their close friends better than those friends knew them.",
+      "source": "https://en.wikipedia.org/wiki/Illusion_of_asymmetric_insight",
+      "confidence": "medium"
+    }
+  ]
+}

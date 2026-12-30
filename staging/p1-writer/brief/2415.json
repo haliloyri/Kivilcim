@@ -1,0 +1,105 @@
+{
+  "key": "2415",
+  "story_id": 2415,
+  "queue_title": "Miep'in Kapısına Bırakılan Yaşlı Kadın",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "medium",
+  "confidence_note": "The scene is known only through Anne's letter of 9 October 1942, in which she retells what Miep told her. It was read in a shortened German school adaptation and in secondary summaries, not in the full text; Miep's own memoir was not seen. Summaries differ: the Gestapo left the woman on Miep's doorstep (LitCharts, American Literature), or she sat there at night waiting for the car that collected people (school text). The woman's name, her fate, any words spoken and the exact date are unknown: say so or stay silent, and invent nothing. Do not state that Miep kept the door shut to protect the people in the Annex; no source read says this, only that she did not dare and that helping Jews was severely punished. That Miep herself said she had not dared is inferred from Anne retelling Miep's account; keep it as 'Anne writes that Miep did not dare'. Miep's remarks about fear come from a 1992 interview and are about other people who did not help; she does not mention this night there. Whether this entry is from Version A or B was not established. Category İlham; toplum-tarih profile chosen because the subject is persecution. The woman must not become a device for the reader's growth, and the reader's example must not be presented as equal to that night.",
+  "sources": [
+    "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/",
+    "https://www.annefrank.org/en/anne-frank/main-characters/miep-gies/",
+    "https://research.annefrank.org/en/personen/960fd1b1-4b84-4e4b-9eac-145c17dbf2b2/",
+    "https://research.annefrank.org/en/gebeurtenissen/b59c8c6f-eb57-46a8-8ecb-a9d5b05dbbf9/",
+    "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12"
+  ],
+  "facts": [
+    "Miep Gies worked in Otto Frank's office. When he asked her in 1942 whether she would help his family in hiding and bring them food, she answered, 'Yes, of course.'",
+    "In October 1942 seven people were hiding in the Annex. Miep collected the shopping list in the morning, brought the shopping at noon when it was available, and was responsible for meat and vegetables.",
+    "In the letter dated 9 October 1942 Anne writes that she has only sad news: Jewish friends and acquaintances are being taken away in large numbers, loaded into cattle wagons and sent to the camp at Westerbork.",
+    "In the same letter Anne writes that Miep told them of cruel events and was very upset herself.",
+    "One night shortly before, an old Jewish woman sat in front of Miep's door. She had to wait there for the Gestapo car that was collecting people.",
+    "The old woman was trembling with fear. English aircraft droned overhead, searchlights cut through the dark and anti-aircraft guns thundered.",
+    "Miep did not dare to bring the woman inside. Anne adds that the Germans punish anyone who helps Jews very severely.",
+    "Miep recalled in a 1992 interview that her husband Jan advised her not to tell the people in hiding everything, because they were locked up and bad news weighed on them more: she should limit herself to about half.",
+    "She tried, but Anne sensed that she knew more, took her aside and asked, 'Miep, what's going on…', until Miep told her everything. Miep did not know that Anne was writing it down.",
+    "In the same interview Miep said that many people did not help, some because they were afraid. 'If someone is afraid, you shouldn't hold that against him or her.' She thought that honestly admitting it takes courage.",
+    "Miep also said that she and the other helpers were not heroes and had done their duty as human beings.",
+    "Miep was not arrested in the raid on 4 August 1944. She and Bep Voskuijl gathered up Anne's papers from the floor, and Miep kept them without reading them."
+  ],
+  "scene_details": [
+    "an old woman sitting in front of a door at night",
+    "searchlights in the dark and anti-aircraft guns",
+    "the car that was collecting people",
+    "a shopping list collected in the morning",
+    "Anne taking Miep aside: 'Miep, what's going on…'"
+  ],
+  "tension": "The woman who said 'Yes, of course' to a family in hiding had someone trembling in front of her own door and did not dare to open it.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "A doorstep in Amsterdam at night, searchlights overhead, an old woman sitting there."
+    },
+    "es": {
+      "move": "action",
+      "idea": "Anne takes Miep aside as she is about to leave and asks what is going on outside."
+    },
+    "tr": {
+      "move": "number",
+      "idea": "Seven people in hiding wait each noon for what one woman can carry to them."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A shopping list, collected in the morning from people who cannot go out."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The car had not come yet, and the old woman was still sitting in front of the door.",
+    "answer_fact": "Miep did not dare to bring the woman inside. Anne adds that the Germans punish anyone who helps Jews very severely."
+  },
+  "mirror_moment": {
+    "scene": "Back in the Annex, Miep tells what happened in front of her door, including that she did not dare to bring the woman in.",
+    "reader_parallel": "On the evening bus a man shouts at an older passenger, and you keep your eyes on your phone until your stop. At supper you tell the story, and you also tell the part about the phone."
+  },
+  "lessons": [
+    {
+      "idea": "An honest account of what happened includes the point at which we were afraid and did nothing.",
+      "anchor": "Miep told the people in hiding about the old woman and that she had not dared to bring her in; Anne wrote it down.",
+      "fact": 7
+    }
+  ],
+  "reflect_final": "When someone close to you tells only half of some bad news, what gives the other half away?",
+  "use_cases": [
+    {
+      "situation": "Your brother is retelling an old row that you both saw",
+      "hook": "Which part of your own would you add, the part he doesn't know?",
+      "context": "family"
+    },
+    {
+      "situation": "A friend tells you about a time they were too scared to speak up",
+      "hook": "Which silence of your own would you share in return?",
+      "context": "social"
+    },
+    {
+      "situation": "There's a story in which you get a little braver every time you tell it",
+      "hook": "If you told it once exactly as it was, where would you hesitate?",
+      "context": "self"
+    }
+  ],
+  "pocket_idea": "We know about the old woman at the door because Miep also told Anne what she had not dared to do.",
+  "conversation_variants": {
+    "punchline_idea": "Miep never called herself a hero, and she told Anne about this night as well.",
+    "thirty_sec_idea": "A helper of people in hiding finds an old woman waiting for the Gestapo car at her own door, does not dare to take her in, and tells Anne, who writes it down.",
+    "key_contrast_idea": "the door she did not open versus the story she did not hide"
+  },
+  "reflect_fact": 9
+}

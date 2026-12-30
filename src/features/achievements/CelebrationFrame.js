@@ -12,7 +12,7 @@ import { ALBI_CANVAS, MEDAL_IN_ALBI, albiFor } from './visuals';
 // The celebration window's look (prompts/02-Modal-UX.md), shared by awards
 // and career titles. It holds no state of its own beyond the entrance.
 
-export const SCRIM = 'rgba(3, 13, 32, 0.67)';
+export { SCRIM } from '../../theme/theme';
 const SURFACE = { light: '#FFF9EF', dark: '#1E3046' };
 const SCENE_TINT = { light: 'rgba(16, 30, 48, 0.06)', dark: 'rgba(16, 30, 48, 0.54)' };
 const HERO = { width: 346, height: 224 };

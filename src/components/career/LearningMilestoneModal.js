@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Modal, StyleSheet, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { Ionicons } from '@expo/vector-icons';
 import { useCareerPath } from '../../context/CareerPathContext';
 import { useStories } from '../../context/StoriesContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -17,7 +16,7 @@ import { sceneFor } from '../../features/achievements/visuals';
 import { nextMilestoneState, pickMilestoneCelebration } from '../../utils/learningMilestones';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import BadgeShareSheet from '../BadgeShareSheet';
-import { CelebrationCard, CelebrationButton, celebrationBackdrop } from '../cards/CelebrationCard';
+import { CelebrationCard, CelebrationButton, CelebrationIconEmblem, celebrationBackdrop } from '../cards/CelebrationCard';
 
 const STORAGE_KEY = '@albor_learning_milestones_v1';
 
@@ -122,9 +121,7 @@ export const MilestoneModalView = ({ milestone, kickerKey, primaryKey, onClose, 
           emblem={categoryArt ? (
             <Image accessible={false} source={categoryArt} resizeMode="cover" style={styles.emblemImage} />
           ) : (
-            <View accessible={false} style={styles.emblemDisc}>
-              <Ionicons name={isBooks ? 'library-outline' : 'compass-outline'} size={30} color="#FFF9EF" />
-            </View>
+            <CelebrationIconEmblem icon={isBooks ? 'library-outline' : 'compass-outline'} />
           )}
           kicker={t(kickerKey, lang)}
           title={isBooks
@@ -152,7 +149,6 @@ export const MilestoneReviewModal = ({ milestone, onClose, onShare }) => (
 
 const styles = StyleSheet.create({
   emblemImage: { width: '100%', height: '100%' },
-  emblemDisc: { flex: 1, alignSelf: 'stretch', backgroundColor: '#172B44', borderWidth: 3, borderColor: '#C9893F', borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });
 
 export default LearningMilestoneModal;

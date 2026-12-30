@@ -1,0 +1,38 @@
+{
+  "book": {
+    "list_no": 413,
+    "author": "Anne Frank",
+    "year": 1947,
+    "category_id": 22,
+    "title": {
+      "tr": "Anne Frank'ın Hatıra Defteri",
+      "en": "The Diary of a Young Girl",
+      "es": "Diario de Ana Frank",
+      "de": "Tagebuch der Anne Frank"
+    },
+    "category_name": {
+      "tr": "İlham",
+      "en": "Inspiration",
+      "es": "Inspiración",
+      "de": "Inspiration"
+    }
+  },
+  "story": {
+    "version": "Opus56",
+    "quality": "strong",
+    "sensitive": 1,
+    "title": {
+      "tr": "Miep'in Kapısındaki Yaşlı Kadın",
+      "en": "The Old Woman at Miep's Door",
+      "es": "La anciana ante la puerta de Miep",
+      "de": "Die alte Frau vor Mieps Tür"
+    },
+    "description": {
+      "tr": "1942 sonbaharında bir gece, Miep Gies'in kapısının önünde yaşlı bir Yahudi kadın Gestapo arabasını bekler. Miep saklananlara o geceyi anlatır.",
+      "en": "One night in the autumn of 1942, an old Jewish woman has to wait on Miep Gies's doorstep for the Gestapo car. Miep tells the people in hiding about it.",
+      "es": "Una noche de otoño de 1942, una anciana judía tiene que esperar al coche de la Gestapo delante de la casa de Miep Gies. Miep se lo cuenta a los escondidos.",
+      "de": "In einer Herbstnacht 1942 muss eine alte jüdische Frau vor der Tür von Miep Gies auf den Wagen der Gestapo warten. Miep erzählt den Versteckten davon."
+    },
+    "flag_note": "Hassas: Gestapo tarafından götürülen yaşlı kadın"
+  }
+}

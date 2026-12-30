@@ -8,8 +8,8 @@ import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Stop } from 'react-na
 const VIEW_BOX = '112 140 800 800';
 const VB_SIZE = 800;
 
-// Deep Petrol night behind the rising gold sun (was navy #1D2F4C).
-export const LOGO_BACKGROUND = '#1D4A47';
+// Navy night behind the rising gold sun.
+export const LOGO_BACKGROUND = '#172B44';
 // Deprecated alias kept for older imports.
 export const LOGO_NAVY = LOGO_BACKGROUND;
 
@@ -47,13 +47,13 @@ export const Book = () => (
         <Stop offset="1" stopColor="#F7D39A" />
       </LinearGradient>
       <LinearGradient id="alCover" x1="0" y1="660" x2="0" y2="806" gradientUnits="userSpaceOnUse">
-        <Stop offset="0" stopColor="#3B8C88" />
-        <Stop offset="1" stopColor="#226763" />
+        <Stop offset="0" stopColor="#3A567C" />
+        <Stop offset="1" stopColor="#1E3553" />
       </LinearGradient>
     </Defs>
     <Path d="M130,700 C300,665 455,700 512,752 C569,700 724,665 894,700 L894,772 C735,738 580,758 520,806 L504,806 C444,758 289,738 130,772 Z" fill="url(#alCover)" />
-    <Path d="M130,700 C300,668 455,705 512,760 L512,776 C455,722 300,702 130,730 Z" fill="#2A706C" opacity={0.8} />
-    <Path d="M894,700 C724,668 569,705 512,760 L512,776 C569,722 724,702 894,730 Z" fill="#2A706C" opacity={0.8} />
+    <Path d="M130,700 C300,668 455,705 512,760 L512,776 C455,722 300,702 130,730 Z" fill="#29456A" opacity={0.8} />
+    <Path d="M894,700 C724,668 569,705 512,760 L512,776 C569,722 724,702 894,730 Z" fill="#29456A" opacity={0.8} />
     <Path d="M142,690 L210,600 C330,560 460,570 512,662 L512,775 C455,700 300,665 142,690 Z" fill="#E4AE68" />
     <Path d="M882,690 L814,600 C694,560 564,570 512,662 L512,775 C569,700 724,665 882,690 Z" fill="#E4AE68" />
     <Path d="M150,672 L214,588 C334,550 462,560 512,650 L512,760 C455,690 300,652 150,672 Z" fill="url(#alPageL)" />

@@ -2,6 +2,7 @@ import * as SQLite from 'expo-sqlite'
 import * as FileSystem from 'expo-file-system/legacy';
 import { Asset } from 'expo-asset';
 import { storyCaseFields } from '../utils/storyCaseFields';
+import { localToday, longestStreakFromDays, shiftDay, streakFromDays } from '../utils/localDate';
 
 const ONE_MINUTE_SUMMARY_SEED = require('../../assets/one-minute-summaries.json');
 
@@ -43,10 +44,26 @@ export const waitForData = () => _dataReadyPromise;
 
 // ──────────────────────────────────────────────────────
 //  DB VERSION - Bump this number to force a DB reset
-//  on the next app launch. This deletes the old DB
-//  and copies the fresh one from assets/albor.db.
+//  on the next app launch. This replaces the old DB with
+//  the fresh one from assets/albor.db; the reader's own
+//  records (USER_TABLES) are carried over.
 // ──────────────────────────────────────────────────────
-const DB_VERSION = 628; // 628: Leicester City (2409), Michael Jordan (2410) vaka hikâyeleri
+export const DB_VERSION = 643; // 643: 5 yeni kitap (470-474), 50 hikâye (2911-2960), 4 dil, Opus56
+// 642: 10 yeni kitap (460-469), 100 hikâye (2811-2910), 4 dil, Opus56
+// 641: 10 yeni kitap (450-459), 100 hikâye (2711-2810), 4 dil, Opus56
+// 640: 10 yeni kitap (440-449), 100 hikâye (2611-2710), 4 dil, Opus56
+// 639: 10 yeni kitap (430-439), 100 hikâye (2511-2610), 4 dil, Opus56
+// 638: 2421 Chrissie'nin yaşı (4 dil) ve Türkçe ders başlığı düzeltildi
+// 637: Aşkın Celladı 2420, 2422, 2423, 2425 kitaba uygun yeniden yazıldı, 4 dil
+// 636: Helium (2416-2504) EN, DE, ES çevirileri
+// 635: The Noonday Demon (429), 6 hikâye (2505-2510), 4 dil, Opus56
+// 634: Helium koleksiyonu, 15 kitap (414-428), 89 hikâye (2416-2504), yalnız Türkçe
+// 633: 2411-2415 sohbet kartları yansıma sorusu oldu
+// 632: 2411-2415 soru ve kart tekrarları düzeltildi
+// 631: 2411-2415 kısaltıldı
+// 630: Anne Frank'ın Hatıra Defteri (413), 5 hikâye (2411-2415), Opus56
+// 629: içerik güncellemesi (albor.db)
+// 628: Leicester City (2409), Michael Jordan (2410) vaka hikâyeleri
 // 627: 7 vaka hikâyesi (2402-2408): Netflix, Nokia, Apollo 13, Churchill, Beatles, Disney, Toy Story 2
 // 626: Kodak (2401) 1 dakikalık özet, 4 dil
 // 625: vaka hikâyeleri - stories.is_case, brand_tags, sources (Kodak pilotu)
@@ -75,6 +92,44 @@ const writeStoredVersion = async (v) => {
 // ──────────────────────────────────────────────────────
 //  INIT DB
 // ──────────────────────────────────────────────────────
+// The reader's records kept next to the content. A new user_* table in this DB
+// must be added here, or a DB_VERSION bump erases it.
+const USER_TABLES = ['user_selected_categories', 'user_reads', 'user_earlier_reads', 'user_likes', 'user_streak_freezes'];
+const OLD_DB_NAME = 'albor_old.db';
+
+// Copies USER_TABLES as they are; the migrations in initDb then apply as usual.
+// Safe to repeat. An unreadable old file is given up on, so the app still starts.
+const carryOverUserTables = async (db) => {
+  let oldDb;
+  try {
+    oldDb = SQLite.openDatabaseSync(OLD_DB_NAME);
+    for (const table of USER_TABLES) {
+      const definition = await oldDb.getFirstAsync(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?",
+        [table]
+      );
+      if (!definition) continue;
+      const rows = await oldDb.getAllAsync(`SELECT * FROM ${table}`);
+      await db.execAsync(`DROP TABLE IF EXISTS ${table};`);
+      await db.execAsync(definition.sql);
+      if (!rows.length) continue;
+      const columns = Object.keys(rows[0]);
+      await db.withTransactionAsync(async () => {
+        for (const row of rows) {
+          await db.runAsync(
+            `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`,
+            columns.map((column) => row[column])
+          );
+        }
+      });
+    }
+  } catch (error) {
+    console.error('User records could not be carried over:', error);
+  } finally {
+    try { oldDb?.closeSync(); } catch (_) { /* ignore */ }
+  }
+};
+
 const populateCategoryMappings = async (db) => {
   // Legacy category_mappings discarded. New schema uses categories, subcategories directly via the DB file.
 };
@@ -253,6 +308,23 @@ const migrateStoryActive = async (db) => {
   await db.execAsync(`UPDATE stories SET is_active = 1 WHERE is_active IS NOT 1;`);
 };
 
+// uid: the story's UUID on Supabase, filled in by services/storyUid.js.
+const migrateStoryUid = async (db) => {
+  const columns = await db.getAllAsync(`PRAGMA table_info(stories)`);
+  if (!columns.some((c) => c.name === 'uid')) {
+    await db.execAsync(`ALTER TABLE stories ADD COLUMN uid TEXT;`);
+  }
+};
+
+// body_stale: the text on the phone is missing or older than the server's
+// (services/contentSync.js); it is fetched when the story is opened.
+const migrateBodyStale = async (db) => {
+  const columns = await db.getAllAsync(`PRAGMA table_info(story_translations)`);
+  if (!columns.some((c) => c.name === 'body_stale')) {
+    await db.execAsync(`ALTER TABLE story_translations ADD COLUMN body_stale INTEGER NOT NULL DEFAULT 0;`);
+  }
+};
+
 const migrateStoryDuration = async (db) => {
   const columns = await db.getAllAsync(`PRAGMA table_info(stories)`);
   const names = new Set(columns.map((column) => column.name));
@@ -348,6 +420,7 @@ export const initDb = async () => {
   try {
     const dbDir = FileSystem.documentDirectory + 'SQLite';
     const dbPath = dbDir + '/albor.db';
+    const oldDbPath = dbDir + '/' + OLD_DB_NAME;
 
     // Ensure directory exists
     const dirInfo = await FileSystem.getInfoAsync(dbDir);
@@ -357,22 +430,26 @@ export const initDb = async () => {
 
     // -- Force Reset Logic --
     // Compare stored version with current DB_VERSION.
-    // If they differ the old DB file is deleted so the
-    // fresh copy from assets takes its place.
+    // If they differ the old DB file is set aside so the fresh copy from
+    // assets takes its place. The version is written only after the reader's
+    // records are in the new file, so an interrupted run starts over.
     const storedVersion = await readStoredVersion();
-    if (storedVersion < DB_VERSION) {
+    const isReset = storedVersion < DB_VERSION;
+    if (isReset) {
       console.log(
         'DB version mismatch (stored=' + storedVersion + ', current=' + DB_VERSION + '). ' +
-        'Deleting old DB for force reset...'
+        'Replacing the old DB...'
       );
-      // Close any existing connection first
-      if (dbInstance) {
-        try { dbInstance.closeSync(); } catch (_) { /* ignore */ }
-        dbInstance = null;
+      // Reading first lets SQLite finish a write that was cut off.
+      try { getDb().getFirstSync('SELECT COUNT(*) FROM sqlite_master'); } catch (_) { /* ignore */ }
+      try { dbInstance?.closeSync(); } catch (_) { /* ignore */ }
+      dbInstance = null;
+      // A file already set aside comes from an interrupted run: it holds the records.
+      if ((await FileSystem.getInfoAsync(oldDbPath)).exists) {
+        await FileSystem.deleteAsync(dbPath, { idempotent: true });
+      } else if ((await FileSystem.getInfoAsync(dbPath)).exists) {
+        await FileSystem.moveAsync({ from: dbPath, to: oldDbPath });
       }
-      await FileSystem.deleteAsync(dbPath, { idempotent: true });
-      await writeStoredVersion(DB_VERSION);
-      console.log('Old DB deleted. Will copy fresh DB from assets.');
     }
 
     // -- Copy from assets if DB does not exist --
@@ -421,6 +498,12 @@ export const initDb = async () => {
       db = getDb();
     }
 
+    if (isReset) {
+      await carryOverUserTables(db);
+      await FileSystem.deleteAsync(oldDbPath, { idempotent: true });
+      await writeStoredVersion(DB_VERSION);
+    }
+
     // Ensure essential user-state tables exist (these are NOT in the Admin DB)
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS user_selected_categories (
@@ -434,6 +517,12 @@ export const initDb = async () => {
         story_id TEXT,
         read_at TEXT,
         PRIMARY KEY(user_id, story_id)
+      );
+      CREATE TABLE IF NOT EXISTS user_earlier_reads (
+        user_id TEXT,
+        story_id TEXT,
+        read_at TEXT,
+        PRIMARY KEY(user_id, story_id, read_at)
       );
       CREATE TABLE IF NOT EXISTS user_likes (
         user_id TEXT,
@@ -465,6 +554,10 @@ export const initDb = async () => {
     await migrateStoryActive(db);
 
     await migrateStoryCaseFields(db);
+
+    await migrateStoryUid(db);
+
+    await migrateBodyStale(db);
 
     await ensureStoryConversationVariants(db);
 
@@ -527,19 +620,15 @@ export const getStoriesForLang = async (lang = 'tr') => {
       COALESCE(NULLIF(bt.title, ''),         bt_tr.title,         '') AS source_book,
       COALESCE(NULLIF(st.title, ''),         st_tr.title,         '') AS title,
       COALESCE(NULLIF(st.description, ''),   st_tr.description,   '') AS description,
-      COALESCE(NULLIF(st.content, ''),       st_tr.content,       '') AS body,
+      -- A text that has not been fetched yet stays empty instead of showing the Turkish one.
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.content ELSE st.content END, '') AS body,
+      CASE WHEN st.id IS NOT NULL AND (st.body_stale = 1 OR COALESCE(st.content, '') = '') THEN 1 ELSE 0 END AS body_pending,
       COALESCE(NULLIF(st.hook, ''),          st_tr.hook,          '') AS hook,
-      COALESCE(NULLIF(st.one_minute_summary, ''), st_tr.one_minute_summary, '') AS one_minute_summary,
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.one_minute_summary ELSE st.one_minute_summary END, '') AS one_minute_summary,
       COALESCE(NULLIF(s.thirty_sec, ''),     '')                  AS thirty_sec,
-      COALESCE(NULLIF(scv.punchline, ''),    scv_tr.punchline,    '') AS conversation_punchline,
-      -- Did the punchline come from the requested language, or from the Turkish
-      -- fallback above? Callers that must not show Turkish text to a non-Turkish
-      -- reader (onboarding's first-value card) filter on this.
-      CASE WHEN NULLIF(scv.punchline, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_punchline_localized,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
       CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
-      COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw
     FROM stories s
@@ -558,6 +647,8 @@ export const getStoriesForLang = async (lang = 'tr') => {
     LEFT JOIN book_translations bt    ON bt.book_id = b.id AND bt.lang_code = ?
     LEFT JOIN book_translations bt_tr ON bt_tr.book_id = b.id AND bt_tr.lang_code = 'tr'
     WHERE COALESCE(s.is_active, 1) = 1 AND (s.version != 'OH' OR ? = 'tr')
+      -- A story pulled from the server exists only in the languages synced so far.
+      AND COALESCE(st.title, '') != ''
     ORDER BY COALESCE(s.current_read_minutes, 1) DESC, s.id DESC
   `, [lang, lang, lang, lang, lang]);
 
@@ -567,10 +658,10 @@ export const getStoriesForLang = async (lang = 'tr') => {
     story_id: String(r.id),
     title: r.title || '',
     body: r.body || '',
+    body_pending: r.body_pending === 1,
     hook: r.hook || '',
     one_minute_summary: r.one_minute_summary || '',
     thirty_sec: r.thirty_sec || '',
-    conversation_punchline_localized: r.conversation_punchline_localized === 1,
   }));
 };
 
@@ -597,20 +688,19 @@ export const getStoryByLang = async (storyId, lang = 'tr') => {
       COALESCE(NULLIF(bt.title, ''),         bt_tr.title,         '') AS source_book,
       COALESCE(NULLIF(st.title, ''),         st_tr.title,         '') AS title,
       COALESCE(NULLIF(st.description, ''),   st_tr.description,   '') AS description,
-      COALESCE(NULLIF(st.content, ''),       st_tr.content,       '') AS body,
+      -- A text that has not been fetched yet stays empty instead of showing the Turkish one.
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.content ELSE st.content END, '') AS body,
+      CASE WHEN st.id IS NOT NULL AND (st.body_stale = 1 OR COALESCE(st.content, '') = '') THEN 1 ELSE 0 END AS body_pending,
       COALESCE(NULLIF(st.hook, ''),          st_tr.hook,          '') AS hook,
-      COALESCE(NULLIF(st.one_minute_summary, ''), st_tr.one_minute_summary, '') AS one_minute_summary,
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.one_minute_summary ELSE st.one_minute_summary END, '') AS one_minute_summary,
       COALESCE(NULLIF(s.thirty_sec, ''),     '')                  AS thirty_sec,
-      COALESCE(NULLIF(scv.punchline, ''),    scv_tr.punchline,    '') AS conversation_punchline,
       CASE WHEN NULLIF(st.title, '') IS NOT NULL THEN 1 ELSE 0 END AS title_localized,
       CASE WHEN NULLIF(st.description, '') IS NOT NULL THEN 1 ELSE 0 END AS description_localized,
       CASE WHEN NULLIF(st.hook, '') IS NOT NULL THEN 1 ELSE 0 END AS hook_localized,
       CASE WHEN NULLIF(st.content, '') IS NOT NULL THEN 1 ELSE 0 END AS body_localized,
-      CASE WHEN NULLIF(scv.punchline, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_punchline_localized,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
       CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
-      COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw
     FROM stories s
@@ -640,9 +730,9 @@ export const getStoryByLang = async (storyId, lang = 'tr') => {
     description_localized: r.description_localized === 1,
     hook_localized: r.hook_localized === 1,
     body_localized: r.body_localized === 1,
-    conversation_punchline_localized: r.conversation_punchline_localized === 1,
     title: r.title || '',
     body: r.body || '',
+    body_pending: r.body_pending === 1,
     hook: r.hook || '',
     one_minute_summary: r.one_minute_summary || '',
     thirty_sec: r.thirty_sec || '',
@@ -678,15 +768,15 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
       COALESCE(NULLIF(bt.title, ''),         bt_tr.title,         '') AS source_book,
       COALESCE(NULLIF(st.title, ''),         st_tr.title,         '') AS title,
       COALESCE(NULLIF(st.description, ''),   st_tr.description,   '') AS description,
-      COALESCE(NULLIF(st.content, ''),       st_tr.content,       '') AS body,
+      -- A text that has not been fetched yet stays empty instead of showing the Turkish one.
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.content ELSE st.content END, '') AS body,
+      CASE WHEN st.id IS NOT NULL AND (st.body_stale = 1 OR COALESCE(st.content, '') = '') THEN 1 ELSE 0 END AS body_pending,
       COALESCE(NULLIF(st.hook, ''),          st_tr.hook,          '') AS hook,
-      COALESCE(NULLIF(st.one_minute_summary, ''), st_tr.one_minute_summary, '') AS one_minute_summary,
+      COALESCE(CASE WHEN st.id IS NULL THEN st_tr.one_minute_summary ELSE st.one_minute_summary END, '') AS one_minute_summary,
       COALESCE(NULLIF(s.thirty_sec, ''),     '')                  AS thirty_sec,
-      COALESCE(NULLIF(scv.punchline, ''),    scv_tr.punchline,    '') AS conversation_punchline,
       COALESCE(NULLIF(scv.thirty_sec, ''),   scv_tr.thirty_sec,   '') AS conversation_thirty_sec,
       COALESCE(NULLIF(scv.question, ''),     scv_tr.question,     '') AS conversation_question,
       CASE WHEN NULLIF(scv.question, '') IS NOT NULL THEN 1 ELSE 0 END AS conversation_question_localized,
-      COALESCE(NULLIF(scv.key_contrast, ''), scv_tr.key_contrast,'') AS conversation_key_contrast,
       COALESCE(ct.translation, ct_tr.translation, c.category_name, 'Tümü') AS parent_cat,
       c.category_name AS parent_cat_raw,
       CASE WHEN LOWER(COALESCE(NULLIF(st.title, ''), st_tr.title, '')) LIKE ? THEN 0 ELSE 1 END AS rank_title,
@@ -712,7 +802,7 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
       OR LOWER(COALESCE(NULLIF(bt.title, ''), bt_tr.title, '')) LIKE ?
       OR LOWER(COALESCE(ct.translation, ct_tr.translation, c.category_name, '')) LIKE ?
       OR LOWER(COALESCE(sub.subcategory_name, '')) LIKE ?
-    ) AND COALESCE(s.is_active, 1) = 1 AND (s.version != 'OH' OR ? = 'tr')
+    ) AND COALESCE(s.is_active, 1) = 1 AND (s.version != 'OH' OR ? = 'tr') AND COALESCE(st.title, '') != ''
     ORDER BY rank_title ASC, rank_body ASC, rank_source ASC,
              COALESCE(s.current_read_minutes, 1) DESC, s.id DESC
     LIMIT ${safeLimit}
@@ -740,6 +830,7 @@ export const searchStoriesForLang = async (query, lang = 'tr', limit = 40) => {
     story_id: String(r.id),
     title: r.title || '',
     body: r.body || '',
+    body_pending: r.body_pending === 1,
     hook: r.hook || '',
     one_minute_summary: r.one_minute_summary || '',
     thirty_sec: r.thirty_sec || '',
@@ -939,10 +1030,25 @@ export const toggleSelectedCategory = async (userId = 'default', category) => {
 //  Reading stats — powered by user_reads table
 // ─────────────────────────────────────────────
 
+// user_reads holds one row per story, dated its latest read. Before that date
+// changes, the older day goes to user_earlier_reads: reading a story again must
+// not take an earlier day out of the streak.
+const keepEarlierRead = (db, userId, storyId, readAt) => db.runAsync(
+  `INSERT OR IGNORE INTO user_earlier_reads (user_id, story_id, read_at)
+   SELECT user_id, story_id, MIN(read_at, ?) FROM user_reads
+   WHERE user_id = ? AND story_id = ? AND read_at <> ?`,
+  [readAt, userId, storyId, readAt]
+);
+
+// Every day a story was read, repeats included.
+const ALL_READS = `(SELECT user_id, story_id, read_at FROM user_reads
+  UNION SELECT user_id, story_id, read_at FROM user_earlier_reads)`;
+
 export const recordRead = async (storyId, userId = 'default') => {
   await waitForDb();
   const db = getDb();
-  const now = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+  const now = localToday(); // YYYY-MM-DD
+  await keepEarlierRead(db, userId, String(storyId), now);
   await db.runAsync(
     `INSERT OR REPLACE INTO user_reads (user_id, story_id, read_at) VALUES (?, ?, ?)`,
     [userId, String(storyId), now]
@@ -962,7 +1068,7 @@ export const getTotalReads = async (userId = 'default') => {
 export const getTodayReadsCount = async (userId = 'default') => {
   await waitForDb();
   const db = getDb();
-  const today = new Date().toISOString().split('T')[0];
+  const today = localToday();
   const row = await db.getFirstAsync(
     `SELECT COUNT(*) as cnt FROM user_reads WHERE user_id = ? AND read_at = ?`,
     [userId, today]
@@ -973,12 +1079,11 @@ export const getTodayReadsCount = async (userId = 'default') => {
 export const getReadHistory = async (days = 90, userId = 'default') => {
   await waitForDb();
   const db = getDb();
-  const since = new Date();
-  since.setDate(since.getDate() - days);
-  const sinceStr = since.toISOString().split('T')[0];
+  const today = localToday();
+  const sinceStr = shiftDay(today, -days);
   const rows = await db.getAllAsync(
     `SELECT read_at AS day, COUNT(*) AS cnt
-     FROM user_reads
+     FROM ${ALL_READS}
      WHERE user_id = ? AND read_at >= ?
      GROUP BY read_at
      ORDER BY read_at`,
@@ -989,12 +1094,8 @@ export const getReadHistory = async (days = 90, userId = 'default') => {
   for (const r of rows) map[r.day] = r.cnt;
   // Fill all days in range
   const result = [];
-  const cursor = new Date(sinceStr);
-  const today = new Date().toISOString().split('T')[0];
-  while (cursor.toISOString().split('T')[0] <= today) {
-    const d = cursor.toISOString().split('T')[0];
+  for (let d = sinceStr; d <= today; d = shiftDay(d, 1)) {
     result.push({ day: d, count: map[d] || 0 });
-    cursor.setDate(cursor.getDate() + 1);
   }
   return result;
 };
@@ -1012,7 +1113,7 @@ const getStreakProtectedDays = async (userId = 'default') => {
 export const recordStreakFreeze = async (dateStr, userId = 'default') => {
   await waitForDb();
   const db = getDb();
-  const freezeDate = dateStr || new Date().toISOString().split('T')[0];
+  const freezeDate = dateStr || localToday();
   const usedAt = new Date().toISOString();
   await db.runAsync(
     `INSERT OR IGNORE INTO user_streak_freezes (user_id, freeze_date, used_at) VALUES (?, ?, ?)`,
@@ -1044,75 +1145,30 @@ export const clearUserReads = async (userId = 'default') => {
   await waitForDb();
   const db = getDb();
   await db.runAsync(`DELETE FROM user_reads WHERE user_id = ?`, [userId]);
+  await db.runAsync(`DELETE FROM user_earlier_reads WHERE user_id = ?`, [userId]);
   await db.runAsync(`DELETE FROM user_likes WHERE user_id = ?`, [userId]);
 };
 
 export const getStreak = async (userId = 'default') => {
   await waitForDb();
   const db = getDb();
-  // Get distinct reading days ordered descending
   const readRows = await db.getAllAsync(
-    `SELECT DISTINCT read_at AS day FROM user_reads WHERE user_id = ? ORDER BY read_at DESC`,
+    `SELECT DISTINCT read_at AS day FROM ${ALL_READS} WHERE user_id = ? ORDER BY read_at DESC`,
     [userId]
   );
   const protectedDays = await getStreakProtectedDays(userId);
-  const rows = Array.from(new Set([...readRows.map((row) => row.day), ...protectedDays]))
-    .filter(Boolean)
-    .sort((a, b) => (a < b ? 1 : -1))
-    .map((day) => ({ day }));
-  if (rows.length === 0) return 0;
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
-
-  const firstDay = new Date(rows[0].day + 'T00:00:00');
-  // Streak counts only if the most recent read is today or yesterday
-  if (firstDay < yesterday) return 0;
-
-  let streak = 1;
-  for (let i = 1; i < rows.length; i++) {
-    const prev = new Date(rows[i - 1].day + 'T00:00:00');
-    const curr = new Date(rows[i].day + 'T00:00:00');
-    const diff = (prev - curr) / (1000 * 60 * 60 * 24);
-    if (diff === 1) {
-      streak++;
-    } else {
-      break;
-    }
-  }
-  return streak;
+  return streakFromDays([...readRows.map((row) => row.day), ...protectedDays]);
 };
 
 export const getLongestStreak = async (userId = 'default') => {
   await waitForDb();
   const db = getDb();
   const readRows = await db.getAllAsync(
-    `SELECT DISTINCT read_at AS day FROM user_reads WHERE user_id = ? ORDER BY read_at ASC`,
+    `SELECT DISTINCT read_at AS day FROM ${ALL_READS} WHERE user_id = ? ORDER BY read_at ASC`,
     [userId]
   );
   const protectedDays = await getStreakProtectedDays(userId);
-  const rows = Array.from(new Set([...readRows.map((row) => row.day), ...protectedDays]))
-    .filter(Boolean)
-    .sort()
-    .map((day) => ({ day }));
-  if (rows.length === 0) return 0;
-
-  let longest = 1;
-  let current = 1;
-  for (let i = 1; i < rows.length; i++) {
-    const prev = new Date(rows[i - 1].day + 'T00:00:00');
-    const curr = new Date(rows[i].day + 'T00:00:00');
-    const diff = (curr - prev) / (1000 * 60 * 60 * 24);
-    if (diff === 1) {
-      current++;
-      if (current > longest) longest = current;
-    } else {
-      current = 1;
-    }
-  }
-  return longest;
+  return longestStreakFromDays([...readRows.map((row) => row.day), ...protectedDays]);
 };
 
 export const getReadsPerCategory = async (userId = 'default') => {
@@ -1181,6 +1237,37 @@ export const getAllUserReads = async (userId = 'default') => {
     console.error('getAllUserReads error:', error);
     return [];
   }
+};
+
+/**
+ * Adds an account's server records to the local ones (restoreFromServer.js).
+ * A story read on both sides keeps the later day; local likes stay as they are.
+ */
+export const mergeServerRecords = async ({ reads, likes, freezes }, userId = 'default') => {
+  await waitForDb();
+  const db = getDb();
+  await db.withTransactionAsync(async () => {
+    for (const [storyId, readAt] of reads) {
+      await keepEarlierRead(db, userId, storyId, readAt);
+      await db.runAsync(
+        `INSERT INTO user_reads (user_id, story_id, read_at) VALUES (?, ?, ?)
+         ON CONFLICT(user_id, story_id) DO UPDATE SET read_at = MAX(read_at, excluded.read_at)`,
+        [userId, storyId, readAt]
+      );
+    }
+    for (const [storyId, liked, likedAt] of likes) {
+      await db.runAsync(
+        `INSERT OR IGNORE INTO user_likes (user_id, story_id, liked, liked_at) VALUES (?, ?, ?, ?)`,
+        [userId, storyId, liked, likedAt]
+      );
+    }
+    for (const [day, usedAt] of freezes) {
+      await db.runAsync(
+        `INSERT OR IGNORE INTO user_streak_freezes (user_id, freeze_date, used_at) VALUES (?, ?, ?)`,
+        [userId, day, usedAt]
+      );
+    }
+  });
 };
 
 export const getAllUserLikes = async (userId = 'default') => {

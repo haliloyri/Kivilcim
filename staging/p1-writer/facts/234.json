@@ -1,0 +1,105 @@
+{
+  "book_no": 234,
+  "title": "Unbroken",
+  "authors": [
+    "Laura Hillenbrand"
+  ],
+  "year": "2010",
+  "sources": [
+    "https://www.shmoop.com/study-guides/unbroken/chapter-25-summary.html",
+    "https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html",
+    "https://www.shmoop.com/study-guides/unbroken/chapter-27-summary.html",
+    "https://www.cbsnews.com/news/adrift-and-alone",
+    "https://www.awesomestories.com/pdf/make/140359",
+    "https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+    "https://cbn.com/article/war/unbrokens-louis-zamperini-rest-story",
+    "https://www.ww2online.org/view/louis-zamperini",
+    "https://en.wikipedia.org/wiki/Louis_Zamperini"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Louis Zamperini, a runner at the 1936 Olympics, was a prisoner of war at the Omori camp in Tokyo in late 1944. A guard the prisoners called 'the Bird' (Mutsuhiro Watanabe) singled him out for beatings there.",
+      "source": "https://en.wikipedia.org/wiki/Louis_Zamperini; https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini; https://www.cbsnews.com/news/adrift-and-alone",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "He had never been registered as a prisoner of war. When he had been missing for a year and a day, the US authorities declared him dead, and his family was notified.",
+      "source": "https://en.wikipedia.org/wiki/Louis_Zamperini; https://www.awesomestories.com/pdf/make/140359",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "In November 1944 he was taken to the Radio Tokyo studio and offered the chance to send a message home. He wrote that message himself, so that his parents would know it was him.",
+      "source": "https://www.shmoop.com/study-guides/unbroken/chapter-25-summary.html; https://www.cbsnews.com/news/adrift-and-alone",
+      "confidence": "medium"
+    },
+    {
+      "id": "f4",
+      "claim": "In the message he asked his parents to look after his guns. He had grown up hunting, and his family knew the Japanese would not have known about that.",
+      "source": "https://www.shmoop.com/study-guides/unbroken/chapter-25-summary.html",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "The message went out on 18 November 1944. It began, 'Hello, Mother and Father, Brother and friends.' It was heard in his home town, Torrance, California; his parents first suspected a fake, then recognised his voice in a rebroadcast.",
+      "source": "https://www.cbsnews.com/news/adrift-and-alone; https://www.shmoop.com/study-guides/unbroken/chapter-25-summary.html; https://www.awesomestories.com/pdf/make/140359",
+      "confidence": "medium"
+    },
+    {
+      "id": "f6",
+      "claim": "Later the radio men asked for a second broadcast. This time they had written the script themselves.",
+      "source": "https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html; https://www.cbsnews.com/news/adrift-and-alone; https://www.awesomestories.com/pdf/make/140359",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "The script turned the mistaken death notice against his own government. In his memoir Zamperini gives lines such as 'It's certainly a sad world when a fellow can't even be allowed to live.'",
+      "source": "https://www.awesomestories.com/pdf/make/140359 (quoting Devil at My Heels, p. 170); https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "Reading their words would have meant far better living conditions than his quarters, which were infested with rats and bedbugs.",
+      "source": "https://www.awesomestories.com/pdf/make/140359",
+      "confidence": "medium"
+    },
+    {
+      "id": "f9",
+      "claim": "When he would not read it, they threatened to send him to a punishment camp.",
+      "source": "https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html; https://www.cbsnews.com/news/adrift-and-alone; https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "He refused and did not make the second broadcast. In a later interview he recalled saying, 'There's no way I can read this.'",
+      "source": "https://cbn.com/article/war/unbrokens-louis-zamperini-rest-story; https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html; https://www.cbsnews.com/news/adrift-and-alone; https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "In early 1945 he was sent by train to another camp, Naoetsu. He had hoped to get away from the Bird, but the Bird was waiting there. 'My knees buckled,' he recalled.",
+      "source": "https://www.shmoop.com/study-guides/unbroken/chapter-27-summary.html; https://www.awesomestories.com/pdf/make/140359; https://www.cbsnews.com/news/adrift-and-alone; https://cbn.com/article/war/unbrokens-louis-zamperini-rest-story",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Zamperini himself said he was sent to the slave labour camp because he refused the broadcast. Shmoop's summary of the book places the transfer after the February 1945 air raids and gives no such cause.",
+      "source": "https://cbn.com/article/war/unbrokens-louis-zamperini-rest-story; https://www.shmoop.com/study-guides/unbroken/chapter-27-summary.html",
+      "confidence": "low"
+    },
+    {
+      "id": "f13",
+      "claim": "Sources disagree on dates: the second request came 'a few months later' (CBS) or before New Year (Shmoop's chapter order); the transfer came in February (Shmoop) or March 1945 (Awesome Stories).",
+      "source": "https://www.cbsnews.com/news/adrift-and-alone; https://www.shmoop.com/study-guides/unbroken/chapter-26-summary.html; https://www.shmoop.com/study-guides/unbroken/chapter-27-summary.html; https://www.awesomestories.com/pdf/make/140359",
+      "confidence": "low"
+    },
+    {
+      "id": "f14",
+      "claim": "At Naoetsu, after a goat in his care died, Watanabe made him hold a heavy plank overhead; CBS gives 37 minutes.",
+      "source": "https://www.cbsnews.com/news/adrift-and-alone; https://www.history.com/articles/8-things-you-may-not-know-about-louis-zamperini",
+      "confidence": "medium"
+    }
+  ]
+}

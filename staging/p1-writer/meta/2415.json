@@ -1,0 +1,35 @@
+{
+  "story_id": 2415,
+  "verdict": "keep",
+  "verify_note": "medium: The scene is known only through Anne's letter of 9 October 1942, in which she retells what Miep told her. It was read in a shortened German school adaptation and in secondary summaries, not in the full text; Miep's own memoir was not seen. Summaries differ: the Gestapo left the woman on Miep's doorstep (LitCharts, American Literature), or she sat there at night waiting for the car that collected people (school text). The woman's name, her fate, any words spoken and the exact date are unknown: say so or stay silent, and invent nothing. Do not state that Miep kept the door shut to protect the people in the Annex; no source read says this, only that she did not dare and that helping Jews was severely punished. That Miep herself said she had not dared is inferred from Anne retelling Miep's account; keep it as 'Anne writes that Miep did not dare'. Miep's remarks about fear come from a 1992 interview and are about other people who did not help; she does not mention this night there. Whether this entry is from Version A or B was not established. Category İlham; toplum-tarih profile chosen because the subject is persecution. The woman must not become a device for the reader's growth, and the reader's example must not be presented as equal to that night.",
+  "title_changed": {
+    "tr": true,
+    "en": true,
+    "es": true,
+    "de": true
+  },
+  "tr": {
+    "title": "Miep'in Kapısındaki Yaşlı Kadın",
+    "description": "1942 sonbaharında bir gece, Miep Gies'in kapısının önünde yaşlı bir Yahudi kadın Gestapo arabasını bekler. Miep saklananlara o geceyi anlatır.",
+    "hook": "Miep Gies, yapamadığı şeyi de Anne Frank'a anlattı.",
+    "one_minute_summary": "Miep Gies, saklanan yedi kişiye yiyecek taşıyordu. 1942 sonbaharında bir gece kapısının önünde yaşlı bir Yahudi kadın Gestapo arabasını bekledi, korkudan titriyordu. Anne Frank'ın yazdığına göre Miep onu içeri almaya cesaret edemedi, Yahudilere yardım edenler çok ağır cezalandırılıyordu. Miep geceyi Arka Ev'dekilere anlattı, Anne de günlüğüne geçirdi. Kadının adı ve akıbeti bilinmiyor. Miep yarım yüzyıl sonra, korktuğunu dürüstçe kabul etmenin cesaret istediğini söyledi."
+  },
+  "en": {
+    "title": "The Old Woman at Miep's Door",
+    "description": "One night in the autumn of 1942, an old Jewish woman has to wait on Miep Gies's doorstep for the Gestapo car. Miep tells the people in hiding about it.",
+    "hook": "Miep Gies told Anne Frank about the night she didn't dare to open her door.",
+    "one_minute_summary": "Miep Gies brought food to seven people in hiding. One night in the autumn of 1942 an old Jewish woman sat outside her home, trembling, made to wait for the Gestapo car. Anne Frank writes that Miep didn't dare to bring her in, and that helping Jews was punished very severely. Miep told the people in the Annex, and Anne wrote it down. The woman's name and fate aren't known. Fifty years later Miep said that admitting fear honestly takes courage."
+  },
+  "es": {
+    "title": "La anciana ante la puerta de Miep",
+    "description": "Una noche de otoño de 1942, una anciana judía tiene que esperar al coche de la Gestapo delante de la casa de Miep Gies. Miep se lo cuenta a los escondidos.",
+    "hook": "Miep Gies le contó a Anne Frank también lo que no se había atrevido a hacer.",
+    "one_minute_summary": "Miep Gies llevaba comida a siete personas escondidas. Una noche de otoño de 1942, una anciana judía esperaba temblando ante su puerta el coche de la Gestapo. Anne Frank escribe que Miep no se atrevió a hacerla entrar y que ayudar a los judíos se castigaba con muchísima dureza. Miep lo contó en el escondite y Anne lo puso por escrito. No se sabe cómo se llamaba la mujer ni qué fue de ella. Medio siglo después, Miep dijo que reconocer el miedo con franqueza exige valor."
+  },
+  "de": {
+    "title": "Die alte Frau vor Mieps Tür",
+    "description": "In einer Herbstnacht 1942 muss eine alte jüdische Frau vor der Tür von Miep Gies auf den Wagen der Gestapo warten. Miep erzählt den Versteckten davon.",
+    "hook": "Miep Gies erzählte Anne Frank auch, was sie sich in jener Nacht nicht getraut hatte.",
+    "one_minute_summary": "Miep Gies brachte sieben Versteckten Lebensmittel. In einer Herbstnacht 1942 saß eine alte jüdische Frau zitternd vor ihrer Tür und musste auf den Wagen der Gestapo warten. Anne Frank schreibt, Miep habe sich nicht getraut, sie hereinzuholen, denn wer Juden half, wurde sehr hart bestraft. Miep erzählte es im Hinterhaus, und Anne schrieb es auf. Name und Schicksal der Frau sind unbekannt. Fünfzig Jahre später sagte Miep, es koste Mut, Angst ehrlich zuzugeben."
+  }
+}

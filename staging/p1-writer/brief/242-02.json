@@ -1,0 +1,106 @@
+{
+  "key": "242-02",
+  "story_id": null,
+  "queue_title": "Kara Deliklerin Tamamen Kara Olmadığı An",
+  "kind": "anecdote",
+  "category_profile": "bilim-saglik",
+  "book": {
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "year": "1988",
+    "list_no": 242
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not opened. Its passage (p. 105 of the 1988 Bantam edition) was read only as quoted in Galina Weinstein's paper; facts 9 and 10 come from it. The rest comes from Hawking's own lecture, an excerpt of his memoir My Brief History, and the Royal Society biographical memoir: do not say the book tells the bed scene, the goose or Rees's memory. Say 'Hawking recalled' instead. The place of the 1973 meeting is disputed (Krakow or Moscow), so leave it out. The date of the discovery is given as the end of 1973 or early 1974; 'a few months later' is safe. Fact 4's motive is Wheeler's recollection, not Hawking's statement. The well-known story that a session chairman called the result rubbish at the February 1974 conference rests on disputed evidence and is left out. No source read says Hawking apologised to Bekenstein or what Bekenstein said when he heard; stay silent. This was not a lone discovery: Bekenstein, Zel'dovich and Starobinsky came first with parts of it. Do not mention the book's single equation; another story covers it.",
+  "sources": [
+    "https://ar5iv.labs.arxiv.org/html/2102.11209",
+    "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture",
+    "https://arxiv.org/pdf/2002.03185",
+    "https://www.sciencefriday.com/articles/how-stephen-hawking-got-sucked-into-black-holes/",
+    "https://en.wikipedia.org/wiki/Hawking_radiation"
+  ],
+  "facts": [
+    "In 1970, a few days after his daughter Lucy was born, Hawking was getting into bed, which his disability made a slow process, when he realised that the area of a black hole's event horizon, its boundary, always increases when matter or radiation falls in.",
+    "In 1972 Jacob Bekenstein, a graduate student at Princeton, proposed that a black hole has entropy (a measure of how many hidden inner arrangements fit the same outside) and that it is tied to the horizon's area.",
+    "Hawking saw what looked like a fatal flaw: anything with entropy also has a temperature, anything with a temperature gives off radiation, and by definition nothing gets out of a black hole.",
+    "In 1973 Hawking published a paper with James Bardeen and Brandon Carter which stated that the effective temperature of a black hole is zero. The physicist John Wheeler later recalled that Bekenstein's argument had seemed so implausible to Hawking that the paper was written to prove it wrong.",
+    "In the early 1970s Hawking was gradually losing the ability to write. Martin Rees, who worked in the same building, recalled opening a book on quantum theory for him; Hawking sat hunched over it for hours and could not turn the pages without help.",
+    "Rees wondered at the time whether Hawking's powers were failing. Within a year Hawking had what Rees calls his best idea.",
+    "In September 1973 Hawking met the Soviet physicists Yakov Zel'dovich and Alexei Starobinsky, who pointed out to him that a spinning black hole should give off particles.",
+    "A few months later Hawking did his own calculation of how particles behave near a black hole under quantum theory. It showed that even black holes that do not spin give off particles at a steady rate.",
+    "In A Brief History of Time Hawking writes that he found this 'to my surprise and annoyance'. He first took it as a sign that one of his approximations was not valid.",
+    "In the same passage he admits he was afraid that Bekenstein would find out and use the result as a further argument for his ideas about black hole entropy, which Hawking still did not like.",
+    "Hawking said in a later lecture that he put a lot of effort into getting rid of the embarrassing effect, but the more he thought about it, the more it refused to go away.",
+    "What finally convinced him was that the outgoing particles had exactly the spectrum of a hot body: the black hole behaved like an ordinary warm object with a temperature. That made Bekenstein's proposal consistent.",
+    "Hawking told his colleague Dennis Sciama on 4 January 1974. Sciama told Roger Penrose, who phoned Hawking during his birthday dinner. Hawking talked for so long that his goose was spoiled.",
+    "A black hole with the mass of the sun would leak particles so slowly that they could not be detected. The radiation is widely accepted in theory, but it has not been directly observed from a black hole in space."
+  ],
+  "scene_details": [
+    "getting into bed slowly, a few days after a daughter's birth",
+    "a book on quantum theory that someone else has to open, and pages he cannot turn himself",
+    "sitting hunched and motionless over the book for hours",
+    "a 1973 paper giving a black hole's effective temperature as zero",
+    "a phone call during a birthday dinner, and a spoiled goose"
+  ],
+  "tension": "Hawking had co-signed a paper saying a black hole's temperature is zero, and now his own calculation was producing evidence for the man he had argued against.",
+  "opening_moves": {
+    "en": {
+      "move": "oddfact",
+      "idea": "A goose is spoiled at a birthday dinner because the host will not get off the phone about black holes."
+    },
+    "es": {
+      "move": "object",
+      "idea": "A book on quantum theory lies open in front of a man who cannot turn its pages himself."
+    },
+    "tr": {
+      "move": "number",
+      "idea": "Zero: the effective temperature of a black hole, according to a 1973 paper that Hawking signed with two colleagues."
+    },
+    "de": {
+      "move": "action",
+      "idea": "Hawking is getting slowly into bed, a few days after his daughter's birth, when a thought about black holes comes to him."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The particles kept coming out of the calculation, and Hawking had not yet found the mistake he expected to be there.",
+    "answer_fact": "What finally convinced him was that the outgoing particles had exactly the spectrum of a hot body: the black hole behaved like an ordinary warm object with a temperature. That made Bekenstein's proposal consistent."
+  },
+  "mirror_moment": {
+    "scene": "Hawking keeps trying to get rid of the result that supports Bekenstein, and it refuses to go away.",
+    "reader_parallel": "Your phone stays in the kitchen for a week and you sleep through. You put it down to the weather, then to a light dinner. When the excuses run out, you have to tell the person at home that they were right."
+  },
+  "lessons": [
+    {
+      "idea": "You accept the answer you like quickly and check the one that annoys you again and again.",
+      "anchor": "Hawking put a lot of effort into getting rid of a result that would help Bekenstein, and did not find the error he expected.",
+      "fact": 11,
+      "title_idea": "You look hardest for errors in the result you dislike",
+      "price": "Admitting it hurts your pride; not admitting it brings the old habit back."
+    }
+  ],
+  "reflect_final": "If someone you dislike noticed something true about you, what would you do to keep them from noticing?",
+  "reflect_fact": 10,
+  "use_cases": [
+    {
+      "situation": "A habit you say you have dropped is there on your spending list",
+      "hook": "Which word would you avoid when explaining that expense to yourself?",
+      "context": "self"
+    },
+    {
+      "situation": "People know you for a view you have defended for years, and you are no longer sure of it",
+      "hook": "Whose respect would you be afraid of losing if you said you had given it up?",
+      "context": "social"
+    },
+    {
+      "situation": "You realise you were wrong in an old argument that was closed long ago",
+      "hook": "Which would weigh more on you: reopening it to admit it, or carrying it inside?",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "Hawking went looking for the mistake in his calculation and found that black holes have a temperature.",
+  "conversation_variants": {
+    "punchline_idea": "Hawking's most famous discovery annoyed him, because it helped the man he had been arguing with.",
+    "thirty_sec_idea": "Bekenstein says black holes have entropy, Hawking objects that they would then have to glow, and Hawking's own calculation later shows that they do give off particles, just like a warm body.",
+    "key_contrast_idea": "the temperature of zero he had signed in 1973 versus the warm body his own calculation gave him months later"
+  }
+}

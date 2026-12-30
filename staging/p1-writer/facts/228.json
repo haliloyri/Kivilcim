@@ -1,0 +1,104 @@
+{
+  "book_no": 228,
+  "title": "Guns, Germs, and Steel",
+  "authors": [
+    "Jared Diamond"
+  ],
+  "year": "1997",
+  "sources": [
+    "https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+    "https://www.econlib.org/archives/2005/08/building_a_bett.html/",
+    "https://www.litcharts.com/lit/guns-germs-and-steel/chapter-9-zebras-unhappy-marriages-and-the-anna-karenina-principle",
+    "https://www.gutenberg.org/ebooks/11562.txt.utf-8",
+    "https://www.lindahall.org/about/news/scientist-of-the-day/lionel-walter-rothschild",
+    "https://en.wikipedia.org/wiki/Zebra",
+    "https://boards.straightdope.com/t/why-couldnt-humans-tame-zebras/431799?page=6",
+    "https://www.sciencealert.com/this-is-why-zebras-have-never-been-domesticated"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Diamond (Nature, 2002, citing tables 9.1 and 9.2 of the book) counts 148 species of large wild land mammals, plant-eating or omnivorous and weighing 45 kg or more; only 14 of them were domesticated.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "Horses and donkeys were domesticated, but none of the four zebra species, which belong to the same genus and can interbreed with them (Diamond 2002).",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "Diamond 2002: European horse breeders who settled in South Africa in the 1600s tried to domesticate zebras, as African herders had for millennia, and gave up after several centuries.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "Diamond 2002: zebras are \"incurably vicious\", bite a handler and do not let go, and injure more zoo-keepers each year than tigers do. He gives no data for the comparison in the passage.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "Diamond 2002: zebras have better peripheral vision than horses, which makes them impossible even for professional rodeo cowboys to lasso: they see the rope coming and flick their head away.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "medium"
+    },
+    {
+      "id": "f6",
+      "claim": "Diamond 2002 names six main obstacles to domestication: diet, slow growth and long birth spacing, nasty disposition, reluctance to breed in captivity, lack of follow-the-leader hierarchies, tendency to panic. Many species passed five of the six tests and were still not domesticated because they failed the sixth.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "Diamond 2002 argues that in most cases the obstacle lay with the species itself, not with the local people.",
+      "source": "Diamond, Nature 418 (2002), read directly: https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "Book, pp. 171-2, as quoted by Caplan: zebras \"were tried out as draft animals in 19th-century South Africa\" and \"have the unpleasant habit of biting a person and not letting go\".",
+      "source": "https://www.econlib.org/archives/2005/08/building_a_bett.html/",
+      "confidence": "medium"
+    },
+    {
+      "id": "f9",
+      "claim": "Book, as quoted by a reader on a forum: Lord Walter Rothschild drove through the streets of London in a carriage pulled by zebras.",
+      "source": "https://boards.straightdope.com/t/why-couldnt-humans-tame-zebras/431799?page=6",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "Walter Rothschild drove a zebra carriage to Buckingham Palace in the late 19th century to show that zebras could be tamed. The Linda Hall Library says four zebras; other accounts give other numbers.",
+      "source": "https://www.lindahall.org/about/news/scientist-of-the-day/lionel-walter-rothschild ; https://en.wikipedia.org/wiki/Zebra",
+      "confidence": "medium"
+    },
+    {
+      "id": "f11",
+      "claim": "Francis Galton, Inquiries into Human Faculty: \"Zebras, speaking broadly, are unmanageable.\" The Boers constantly tried to break them to harness and occasionally succeeded to a degree, but the animal's wild nature \"is always breaking out\".",
+      "source": "https://www.gutenberg.org/ebooks/11562.txt.utf-8",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Chapter 9 of the book is titled \"Zebras, Unhappy Marriages, and the Anna Karenina Principle\"; it lists a nasty disposition as what disqualifies the zebra.",
+      "source": "https://www.litcharts.com/lit/guns-germs-and-steel/chapter-9-zebras-unhappy-marriages-and-the-anna-karenina-principle",
+      "confidence": "medium"
+    },
+    {
+      "id": "f13",
+      "claim": "Bryan Caplan objects that domestication takes generations and pays poorly for breeders who already have better animals, so modern failures prove little, and that Diamond may suffer from hindsight bias.",
+      "source": "https://www.econlib.org/archives/2005/08/building_a_bett.html/",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "Individual zebras can be tamed, but the species was a poor candidate for domestication (ScienceAlert).",
+      "source": "https://www.sciencealert.com/this-is-why-zebras-have-never-been-domesticated",
+      "confidence": "medium"
+    }
+  ]
+}

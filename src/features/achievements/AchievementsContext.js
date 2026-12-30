@@ -65,11 +65,17 @@ const ownerIdOf = async () => {
 
 export const AchievementsProvider = ({ children }) => {
   const {
-    isLoadingUserData, history, readCountsByStory, variantUsage, favorites,
+    isLoadingUserData, history, readCountsByStory, variantUsage, favorites, favoriteCollections,
     totalReads, streak, longestStreak, categoryStats, shareCount, badgePresentationBlockers,
   } = useUserData();
   const { stories } = useStories();
   const { careerEvents } = useCareerPath();
+  // Bookmarks (the library's saved list) and hearts both count as saved.
+  const savedForLater = favoriteCollections?.saved_for_later;
+  const savedStoryIds = useMemo(
+    () => [...new Set([...(savedForLater || []), ...(favorites || [])].map(String))],
+    [savedForLater, favorites],
+  );
 
   const [ledger, setLedgerState] = useState(null);
   const [status, setStatus] = useState('idle');
@@ -126,11 +132,11 @@ export const AchievementsProvider = ({ children }) => {
       if (!current) {
         const [seenIds, pendingIds] = await Promise.all([readJsonArray(LEGACY_KEYS.seen), readJsonArray(LEGACY_KEYS.pending)]);
         const counterIds = checkBadges({
-          totalReads, streak, longestStreak, categoryStats, favoritesCount: (favorites || []).length, shareCount, variantUsage,
+          totalReads, streak, longestStreak, categoryStats, favoritesCount: savedStoryIds.length, shareCount, variantUsage,
         }).filter((badge) => badge.earned).map((badge) => badge.id);
         const firstAt = Object.values(firstCompletions(careerEvents)).map((entry) => entry.at).filter(Boolean).sort()[0] || null;
         const legacy = {
-          ownerId, seenIds, pendingIds, counterIds, categoryStats, favorites, firstReadAt: firstAt,
+          ownerId, seenIds, pendingIds, counterIds, categoryStats, favorites: savedStoryIds, firstReadAt: firstAt,
         };
         const { ledger: migrated, missing } = migrateLedger(null, legacy);
         if (missing.length) {
@@ -139,7 +145,7 @@ export const AchievementsProvider = ({ children }) => {
           return;
         }
         const activated = await activateLedger(migrated, {
-          ...legacy, shareCount, totalReads, longestStreak, favoritesCount: (favorites || []).length,
+          ...legacy, shareCount, totalReads, longestStreak, favoritesCount: savedStoryIds.length,
         });
         if (!activated) {
           setStatus('error');
@@ -212,12 +218,12 @@ export const AchievementsProvider = ({ children }) => {
   useEffect(() => {
     const current = ledgerRef.current;
     if (status !== 'ready' || !current || awaitingReset.current) return;
-    const saved = [...new Set([...current.evidence.saved, ...(favorites || []).map(String)])];
+    const saved = [...new Set([...current.evidence.saved, ...savedStoryIds])];
     const routes = [...new Set([...current.evidence.routes, ...completedRouteIds])];
     if (saved.length !== current.evidence.saved.length || routes.length !== current.evidence.routes.length) {
       commit({ ...current, evidence: { ...current.evidence, saved, routes } });
     }
-  }, [status, favorites, completedRouteIds, ledger, commit]);
+  }, [status, savedStoryIds, completedRouteIds, ledger, commit]);
 
   const stats = useMemo(() => buildMetrics({
     readIds,

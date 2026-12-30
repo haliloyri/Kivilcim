@@ -1,7 +1,7 @@
 /**
  * ShareCardArt
  *
- * Illustrated layers for the art share-card themes ('petrol', 'paper',
+ * Illustrated layers for the art share-card themes ('night', 'paper',
  * 'dawn'). Plain gradient themes have no `art` key and render none of this.
  *
  *   ShareCardArtBackground  full-card mist / glow / hills, behind everything
@@ -16,8 +16,8 @@ import { StyleSheet } from 'react-native';
 import Svg, { Defs, RadialGradient, Stop, Rect, Circle, Path, G } from 'react-native-svg';
 
 const PALETTE = {
-  petrol: { glow: '#E9A94B', mist: '#7CC0B6', hill: '#0F2B29', bulb: '#E9A94B', rays: '#E9A94B' },
-  paper: { glow: '#E2EDEA', mist: '#1F5F5B', bulb: '#1F5F5B', rays: '#C89B3C', ink: '#1F5F5B' },
+  night: { glow: '#FFBE82', mist: '#5F7FA8', hill: '#0A1423', bulb: '#FFBE82', rays: '#FFBE82' },
+  paper: { glow: '#F8E3CC', mist: '#A4431E', bulb: '#A4431E', rays: '#C89B3C', ink: '#172B44' },
   dawn: { glow: '#F0C170', sun: '#F0C170', star: '#F7F3EC' },
 };
 
@@ -35,7 +35,7 @@ export const ShareCardArtBackground = ({ art, width, height, glowY }) => {
           <Stop offset={art === 'dawn' ? '0.4' : '0.5'} stopColor={p.glow} stopOpacity={art === 'paper' ? 0.5 : 0.18} />
           <Stop offset="1" stopColor={p.glow} stopOpacity="0" />
         </RadialGradient>
-        {art === 'petrol' ? (
+        {p.hill ? (
           <RadialGradient id="mist" cx="0.5" cy="0.5" r="0.5">
             <Stop offset="0" stopColor={p.mist} stopOpacity="0.18" />
             <Stop offset="1" stopColor={p.mist} stopOpacity="0" />
@@ -43,7 +43,7 @@ export const ShareCardArtBackground = ({ art, width, height, glowY }) => {
         ) : null}
       </Defs>
 
-      {art === 'petrol' ? (
+      {p.hill ? (
         <>
           <Circle cx={width * 0.15} cy={height * 0.62} r={width * 0.45} fill="url(#mist)" />
           <Circle cx={width * 0.88} cy={height * 0.4} r={width * 0.42} fill="url(#mist)" />
@@ -52,7 +52,7 @@ export const ShareCardArtBackground = ({ art, width, height, glowY }) => {
 
       <Rect x="0" y="0" width={width} height={height} fill="url(#glow)" />
 
-      {art === 'petrol' ? (
+      {p.hill ? (
         <Path
           d={`M0 ${glowY + 40} Q${width * 0.15} ${glowY - 40} ${width * 0.26} ${glowY + 20} T${width * 0.52} ${glowY - 10} T${width * 0.78} ${glowY + 25} T${width} ${glowY - 40} V${height} H0Z`}
           fill={p.hill}

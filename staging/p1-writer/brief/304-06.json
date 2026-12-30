@@ -1,0 +1,142 @@
+{
+  "key": "304-06",
+  "story_id": null,
+  "queue_title": "Babil'in En Basit Zenginlik Kuralı",
+  "kind": "concept",
+  "category_profile": "is-finans",
+  "book": {
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "year": "1926",
+    "list_no": 304
+  },
+  "confidence": "high",
+  "confidence_note": "The whole chapter was read on Wikisource in two texts: the one listed as the 1926 book and the 1930 excerpt. They agree on every fact used here, with small differences in wording. Arkad, Algamish and Azmur are invented characters; this is a parable, not Babylonian history, so the story must say so once and never present it as a record. 'I was no shorter of funds' is the character's claim, not a finding. The book says a tenth 'no matter how little you earn'; do not repeat that as advice to a reader whose income does not cover food and rent. No returns, compound-interest sums or investment tips. The scribe is one of the book's figures; do not say Clason coined 'pay yourself first'. The title's 'simplest rule' is the queue's wording, not a quote. Already told in other stories and to be left out: Clason's booklets and map company, the Egibi family, Hammurabi's law 48, Grace Groner, Ronald Read, and the line about ten coins and nine. The 'Ninth Law' in the parable is not linked to Hammurabi by the text.",
+  "sources": [
+    "https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon/Chapter_2",
+    "https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon_and_Other_Stories/The_Richest_Man_In_Babylon"
+  ],
+  "facts": [
+    "In George S. Clason's parable, set in ancient Babylon, the rich man Arkad tells old friends how he began: as a scribe in the hall of records, writing on clay tablets for long hours each day.",
+    "Month after month he had nothing to show for his pay. Food, clothing, penance to the gods, and other things he could no longer remember absorbed all of it.",
+    "Algamish, a rich money lender, ordered a copy of the Ninth Law and offered him two coppers if it was done in two days. The law was long, and when Algamish returned the copy was unfinished.",
+    "Arkad offered a bargain: he would carve all night and finish by sunrise if Algamish told him how to become rich too. Algamish called him forward, but agreed.",
+    "He carved all night. His back pained him and the smell of the lamp wick made his head ache. At sunup the tablets were complete.",
+    "Algamish paid with one sentence: 'I found the road to wealth when I decided that a part of all I earned was mine to keep.' He added, 'And so will you,' then said no more. Arkad asked, 'Is that all?'",
+    "Arkad objected that surely everything he earned was his to keep. 'Far from it,' said Algamish: he paid the garment-maker, the sandal-maker and for his food. 'You pay to everyone but yourself.'",
+    "Algamish named the size of the share: not less than a tenth, however little Arkad earned, and set aside first. What he bought from the clothes-maker and the sandal-maker had to be paid for out of the rest.",
+    "Arkad tried it. Each time he was paid he took one copper from every ten and hid it away. He says he was no shorter of funds than before and noticed little difference.",
+    "The habit did not protect the money. He gave the first year's savings to Azmur, a brickmaker who was going to buy jewels in Tyre, and Azmur was sold worthless bits of glass. Arkad went back to saving each tenth copper, and by then it was no longer difficult.",
+    "Years later Arkad advises his friends not to strain or try to save too much: if a tenth is as much as they can comfortably keep, they should be content with that and enjoy life."
+  ],
+  "scene_details": [
+    "clay tablets carved through the night by the light of a wick",
+    "an aching back and a headache from the smell of the wick",
+    "an old money lender with shaggy brows, speaking in a low, forceful tone",
+    "'Is that all?' asked at sunup, with the tablets finished",
+    "one copper taken from every ten and hidden away"
+  ],
+  "tension": "A scribe works through the night for the secret of wealth and is paid with one sentence so short that he asks whether that is all.",
+  "opening_moves": {
+    "en": {
+      "move": "number",
+      "idea": "Two days, two coppers, one long law to copy onto clay: the deadline comes and the scribe has not finished."
+    },
+    "es": {
+      "move": "object",
+      "idea": "The scribe's copper coins go to the garment-maker, to the sandal-maker, and to things he can no longer remember."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "A young scribe is carving clay through the night, his back aching and his head sore from the smell of the wick."
+    },
+    "de": {
+      "move": "quote",
+      "idea": "'Is that all?' asks a scribe at sunup, after a whole night of work for one answer."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The tablets were finished and the old man had said his one sentence, and Arkad could not yet tell whether it was worth the night he had given for it.",
+    "answer_fact": "Arkad tried it. Each time he was paid he took one copper from every ten and hid it away. He says he was no shorter of funds than before and noticed little difference."
+  },
+  "mirror_moment": {
+    "scene": "At the end of the month the scribe has nothing to show for his pay, and part of it went on things he can no longer remember.",
+    "reader_parallel": "You will read once the evening's work is done, and the bookmark stays on the same page for weeks. If you sit down to read first, the dishes wait in the sink and someone's favour waits until tomorrow."
+  },
+  "lessons": [
+    {
+      "title_idea": "Whoever keeps up with everyone is late for themselves",
+      "idea": "When your share comes last, everyone who wants something from you decides how big it is.",
+      "anchor": "Month after month Arkad's pay is spread over others and he has nothing to show for it.",
+      "fact": 2,
+      "mirror": "At the end of a day of seeing to everyone, putting off again the hour you had promised yourself."
+    },
+    {
+      "title_idea": "A simple answer feels like too little",
+      "idea": "People measure an answer by the effort it cost them, not by whether it works.",
+      "anchor": "After a night of work the scribe hears one sentence and asks 'Is that all?'",
+      "fact": 6,
+      "mirror": "Knowing for years what would do you good, and still waiting for a bigger secret."
+    },
+    {
+      "title_idea": "You may not even miss what you say you cannot give up",
+      "idea": "The loss is judged before it is tried.",
+      "anchor": "One copper in ten is gone and Arkad notices little difference.",
+      "fact": 9,
+      "mirror": "Saying 'I can't do without it' about something whose absence you never tried."
+    },
+    {
+      "title_idea": "Saving is one thing, entrusting is another",
+      "idea": "The care that built something up does not by itself choose good hands for it.",
+      "anchor": "Arkad gives a year's savings to a brickmaker who is to buy jewels, and it ends in bits of glass.",
+      "fact": 10,
+      "mirror": "Leaving what you worked hardest for in the wrong hands because you were shy of asking."
+    },
+    {
+      "title_idea": "What you take to be yours may already be given away",
+      "idea": "Owning something on paper hides how much of it is already promised.",
+      "anchor": "Arkad objects that all he earns is his, and the old man counts the people he pays.",
+      "fact": 7,
+      "mirror": "Saying 'I live my own life' without counting how much of it goes to other people's wishes."
+    }
+  ],
+  "reflect_final": "A year of your work has turned into bits of glass and ten coppers lie in front of you again. What would you have to forgive in yourself to put one aside again?",
+  "reflect_fact": 10,
+  "use_cases": [
+    {
+      "situation": "The month is over and you can't remember where the money went",
+      "hook": "Which of your expenses would be hardest to cut, and why that one?",
+      "context": "self"
+    },
+    {
+      "situation": "The people close to you call it selfish that you keep part of the weekend for yourself",
+      "hook": "How much of that time would you give up to please them?",
+      "context": "family"
+    },
+    {
+      "situation": "A close friend asks to borrow the money you have set aside",
+      "hook": "What would you be afraid of losing if you said no, and what if you said yes?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "The hand that gives everyone their share comes back empty; what we forget most easily is what we owe ourselves.",
+  "conversation_variants": {
+    "punchline_idea": "Learning the secret took one night; setting your own share aside first asks for a fresh decision every day.",
+    "thirty_sec_idea": "In Clason's parable a scribe trades a night of carving for a rich man's secret, hears that part of his pay is his to keep, asks whether that is all, then tries one copper in ten and hardly misses it.",
+    "key_contrast_idea": "paying everyone versus keeping some for yourself"
+  },
+  "questions": {
+    "daily": [
+      "Arkad sees at the end of the month that the money has melted away. Which habit of yours do you avoid adding up the cost of?",
+      "If you set aside a little each day like one copper in ten, which thing you have put off for years would be well under way?"
+    ],
+    "judgement": [
+      "Which remark did you wave away with 'is that all?' that later proved right, and who had said it?",
+      "If the old man told you 'you pay to everyone but yourself', who would come to mind first, and why is it so hard to say no to them?",
+      "Whom did you find selfish for taking their own share first, and what did you envy in them?"
+    ],
+    "return": [
+      "Arkad tells old friends years later what he learned. What did you learn late, and whom did you not tell in time?"
+    ]
+  }
+}

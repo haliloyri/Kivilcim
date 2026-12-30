@@ -1,0 +1,35 @@
+{
+  "story_id": 2411,
+  "verdict": "keep",
+  "verify_note": "medium: The book's full text was not seen; facts come from the Anne Frank House and its research site, plus quotes in secondary summaries. When she dropped the other friends is unknown (1943 originals lost). Do not say why she chose Kitty. Quotes are translated by meaning from English.",
+  "title_changed": {
+    "tr": true,
+    "en": true,
+    "es": true,
+    "de": true
+  },
+  "tr": {
+    "title": "Kitty: Hiç Olmayan Arkadaşa Yazılan Mektuplar",
+    "description": "Arka Ev'de saklanan Anne Frank biriyle mektuplaşmak ister ve günlüğünü mektuplara çevirir. Yazdığı arkadaşların hiçbiri gerçek değildir.",
+    "hook": "Anne Frank'ın en çok yazdığı arkadaşı, okuduğu bir romandan çıkmıştı.",
+    "one_minute_summary": "Anne Frank 1942 eylülünde, saklandığı evde, biriyle mektuplaşmayı çok istediğini yazdı ve günlüğünü mektup biçiminde tutmaya başladı. Sekiz hayali arkadaşı oldu. Kitty adını Joop ter Heul romanlarından aldı. İlk yarım yılda Pop'a dokuz, Kitty'ye sekiz mektup yazdı. 22 Aralık 1943'te başlayan defterde ise bütün mektuplar Kitty'ye yazılmıştı. 1944'te günlüğünü yeniden yazarken defterin kendisini Kitty adlı bir arkadaş olarak tanıttı."
+  },
+  "en": {
+    "title": "Dear Kitty, Who Never Existed",
+    "description": "In hiding, Anne Frank wishes she could write to somebody. She turns her diary into letters and starts inventing the people who will get them.",
+    "hook": "The friend Anne Frank confided in began as a cheeky schoolgirl in somebody else's novel.",
+    "one_minute_summary": "In September 1942, two months into hiding, Anne Frank wrote that she'd love to correspond with somebody and began keeping her diary as letters. Eight made-up friends received them. Kitty's name came from the Joop ter Heul novels, and at first Pop got more letters than she did. By the notebook that starts on 22 December 1943, every letter goes to Kitty. When Anne rewrote the diary in 1944, she introduced the diary itself as a friend with that name."
+  },
+  "es": {
+    "title": "Querida Kitty, la amiga inventada",
+    "description": "Escondida en Ámsterdam, Anne Frank quiere cartearse con alguien. Convierte su diario en cartas y se inventa a quienes van a recibirlas.",
+    "hook": "Antes de ser la confidente de Anne Frank, Kitty tocaba un piano de juguete en una novela juvenil.",
+    "one_minute_summary": "En septiembre de 1942, tras algo más de dos meses escondida, Anne Frank escribió que le encantaría cartearse con alguien y empezó a llevar su diario en forma de cartas. Se las dirigía a ocho amigos imaginarios. El nombre de Kitty salió de las novelas de Joop ter Heul, y al principio Pop recibía más cartas que ella. En el cuaderno que empieza el 22 de diciembre de 1943, todas son para Kitty. Al reescribir el diario en 1944, Anne presentó el propio diario como una amiga con ese nombre."
+  },
+  "de": {
+    "title": "Liebe Kitty, die es nie gab",
+    "description": "Im Versteck wünscht sich Anne Frank jemanden, dem sie Briefe schreiben kann. Also macht sie aus ihrem Tagebuch Post an erfundene Freunde.",
+    "hook": "Kitty schmuggelte in einem Mädchenroman ein Kinderklavier ins Klassenzimmer, bevor Anne Frank ihr schrieb.",
+    "one_minute_summary": "Im September 1942 schrieb Anne Frank im Versteck, sie würde gern mit jemandem Briefe wechseln, und führte ihr Tagebuch von da an in Briefform. Acht erfundene Freunde bekamen Post. Kittys Name stammte aus den Joop-ter-Heul-Romanen, und anfangs gingen mehr Briefe an Pop als an sie. In dem Heft, das am 22. Dezember 1943 beginnt, ist jeder Brief an Kitty gerichtet. Als Anne das Tagebuch 1944 neu schrieb, stellte sie es selbst als Freundin mit diesem Namen vor."
+  }
+}

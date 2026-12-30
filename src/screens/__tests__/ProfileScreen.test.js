@@ -1,6 +1,7 @@
 const mockUpdatePreferences = jest.fn().mockResolvedValue();
 const mockUpdateUserProfile = jest.fn().mockResolvedValue();
 const mockSetLang = jest.fn();
+const mockSetSelectedCategories = jest.fn().mockResolvedValue();
 const mockSetItem = jest.fn().mockResolvedValue();
 let mockPreferences;
 let mockPermission;
@@ -24,6 +25,7 @@ jest.mock('../../context/ThemeContext', () => ({
   useTheme: () => ({
     colors: { modalOverlay: '#000' },
     isDark: false, lang: 'en', setLang: mockSetLang, themePreference: 'light', selectedCategories: [3],
+    setSelectedCategories: mockSetSelectedCategories,
   }),
 }));
 jest.mock('../../context/UserDataContext', () => ({
@@ -59,6 +61,20 @@ const press = async (label) => { await act(async () => { await button(label).pro
 afterEach(async () => {
   await act(async () => { tree.unmount(); });
   jest.clearAllMocks();
+});
+
+test('changed topics are also saved with the account preferences', async () => {
+  await render();
+  await press('My interests, 1 topic');
+  await press('History');
+  await press('Save');
+  expect(mockSetSelectedCategories).toHaveBeenCalledWith([]);
+  expect(mockUpdatePreferences).toHaveBeenCalledWith({ categories: [] });
+});
+
+test('the status bar keeps a page-coloured backdrop while scrolling', async () => {
+  await render();
+  expect(tree.root.findAll((node) => node.props.testID === 'status-backdrop').length).toBeGreaterThan(0);
 });
 
 test('rows show the current values', async () => {

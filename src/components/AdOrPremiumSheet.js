@@ -60,12 +60,7 @@ const AdOrPremiumSheet = ({
 }) => {
   const { isDark } = useTheme();
   const { freeQuotaUsed } = useUserData();
-  const base = DAILY_PALETTE[isDark ? 'dark' : 'light'];
-  const c = { ...base, title: isDark ? '#7CC0B6' : '#1F5F5B',
-    accent: isDark ? '#7CC0B6' : '#08796F',
-    primary: isDark ? '#F0C170' : '#E9A94B',
-    onPrimary: '#2A1E08', surface: isDark ? '#201F1D' : '#FFFDF9',
-    page: isDark ? '#141413' : '#F7F3EC' };
+  const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();
   const reduceMotion = useReducedMotion();

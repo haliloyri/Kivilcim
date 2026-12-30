@@ -44,7 +44,7 @@ export const HomePathHeader = ({ homePath, nextRankTitle = '', streak = 0, navig
       >
         <Text style={[styles.rankEyebrow, { color: c.textSecondary }]}>{t('homeRankLabel', lang)}</Text>
         <View style={styles.rankTitleRow}>
-          <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.rankTitle, { color: c.petrol, fontSize: isSmallPhone ? 22 : 26 }]}>
+          <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.rankTitle, { color: c.text, fontSize: isSmallPhone ? 22 : 26 }]}>
             {t(titleKey, lang)}
           </Text>
           <Ionicons name="star" size={17} color={c.amber} />
@@ -62,7 +62,7 @@ export const HomePathHeader = ({ homePath, nextRankTitle = '', streak = 0, navig
           accessibilityLabel={t('searchInputAccessibility', lang)}
           style={[styles.searchButton, { borderColor: c.border, backgroundColor: c.card }]}
         >
-          <Ionicons name="search-outline" size={20} color={c.petrol} />
+          <Ionicons name="search-outline" size={20} color={c.brand} />
         </TouchableOpacity>
         {streak > 0 ? (
           <View
@@ -178,7 +178,7 @@ export const HomePathStepCard = ({ homePath, nextRankTitle, loading = false, onS
     >
       {loading ? (
         <View style={styles.loadingStep}>
-          <ActivityIndicator color={c.petrol} />
+          <ActivityIndicator color={c.brand} />
         </View>
       ) : (
         <>
@@ -269,7 +269,7 @@ export const HomePathFeed = ({
           {statusKey ? (
             <View style={styles.feedStatusRow}>
               {locked ? <Ionicons name="lock-closed" size={11} color={c.textSecondary} /> : null}
-              <Text numberOfLines={1} style={[styles.feedStatus, { color: locked ? c.textSecondary : c.petrol }]}>{t(statusKey, lang)}</Text>
+              <Text numberOfLines={1} style={[styles.feedStatus, { color: locked ? c.textSecondary : c.brand }]}>{t(statusKey, lang)}</Text>
             </View>
           ) : null}
           <Text numberOfLines={2} style={[styles.feedTitle, { color: c.text }]}>{story.title}</Text>
@@ -283,7 +283,7 @@ export const HomePathFeed = ({
     );
   };
 
-  if (loading) return <ActivityIndicator style={styles.spinner} color={c.petrol} />;
+  if (loading) return <ActivityIndicator style={styles.spinner} color={c.brand} />;
   if (!entries.length) {
     if (!hasStories && !isSearchActive) {
       return (
@@ -304,7 +304,7 @@ export const HomePathFeed = ({
   return (
     <View style={styles.feed}>
       {entries.map((entry) => renderEntry(entry))}
-      {isFetchingMore ? <ActivityIndicator style={styles.spinner} color={c.petrol} /> : null}
+      {isFetchingMore ? <ActivityIndicator style={styles.spinner} color={c.brand} /> : null}
     </View>
   );
 };

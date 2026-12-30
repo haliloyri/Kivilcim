@@ -82,7 +82,6 @@ Custom agents in `.github/agents/`:
 | **RN UI Developer** | Create/modify screens, components, navigation with proper patterns |
 | **i18n Manager** | Add/update/audit translation keys across all 4 languages (en, tr, es, de) |
 | **Albor Yolu Phase Runner** | Execute Albor Yolu phases 0–10 in a persistent implement-test-checkpoint loop |
-| **P1 story line** (`.claude/skills/`) | Skills, not agents: `hikaye-moderator` runs the line, `hikaye-brief` builds the brief, `hikaye-yaz` writes one language per call, `hikaye-denetle` checks and fixes, `hikaye-yayin` writes the DB. Output only to `staging/p1-writer/`. The old `hikaye-yazari` and `hikaye-editor` agents are in `arsiv-sil-hikaye/` |
 
 ## Available Skills
 Custom skills in `.github/skills/`:
@@ -100,37 +99,16 @@ Custom skills in `.github/skills/`:
 | **expo-prebuild** | `prebuild yap`, `native güncelle`, `expo prebuild` |
 | **db-migration** | `veritabanı değiştir`, `tablo ekle`, `schema güncelle` |
 | **albor-reel** (`.claude/skills/`) | `reels videosu yap`, `reel üret`, `make a reel` — fixed-format marketing reel from `reels/<id>/reel.json` |
-| **hikaye-moderator** (`.claude/skills/`) | `hikâye yaz`, `kuyruğu işle`, `pilot hikâye` — the P1 book-story writing line. Runs in the main session and starts one general sub-agent per step: `hikaye-brief` (Opus, web) → `hikaye-yaz` (one language per call; en/es Opus, tr/de Sonnet) → `hikaye-denetle` (scripts first, Opus only on findings) → `hikaye-yayin` (Haiku, only when the user says "DB'ye yaz"). Output: `staging/p1-writer/` |
 | **proofread-stories** | `hikayeleri kontrol et`, `dil dil kontrol et`, `parça parça kontrol et`, `yazım yanlışı var mı`, `onaylı düzeltmeleri uygula` |
 
-## Story Content Pipeline (P1 rewrite) — rules for every agent
-The 770 book stories are being rewritten into the "P1" podcast-style format.
-Plan: [HIKAYE_DONUSUM_PLANI.md](HIKAYE_DONUSUM_PLANI.md) · conversation cards:
-[SOHBETTE_KULLAN_ENTEGRASYON_PLANI.md](SOHBETTE_KULLAN_ENTEGRASYON_PLANI.md) ·
-automated (Anthropic Batch) pipeline: [batch/README.md](batch/README.md).
-
-**Where things live**
-- Source per story: `staging/p1/manifest.json` (one entry per `story_id`; read only the entries you need — the file is ~1.3 MB).
-- Official outputs: `staging/p1/brief/<id>.json`, `staging/p1/<lang>/<id>.md`, `staging/p1/<lang>/<id>.variants.json`.
-- Progress report (free, no API): `node batch/07-status.mjs en --list`.
-
-**Format decisions** (1 lesson + 1 question, lesson length/tone, all 4 languages, caveats) live in [batch/prompts/story-instructions.md](batch/prompts/story-instructions.md), section "Lesson and question rules". Read it before writing any story.
-
-**Numbers come from one place.** Length targets, hard limits and banned phrases live in [scripts/p1/lang-config.mjs](scripts/p1/lang-config.mjs). Prompts use `{LEN_*}` / `{VOICE_*}` placeholders; never type a word range into a prompt or a doc by hand. After editing any prompt or plan doc run `npm run story:check-docs` — it fails when the prompt, the plan and the config disagree. The validator is format-aware: `p1v2` (exactly 1 lesson + 1 question, no reflect bullets) for new stories, `legacy` (2–3 lessons + bullets) for the existing catalogue, detected per file.
+## Story Content
+Story text is written outside this repository. There is no story writing, validation or publishing tool here.
+App purpose, story sections and conversation headings: [HIKAYE_YAPISI.md](HIKAYE_YAPISI.md).
 
 **Hard rules**
-1. **Never create, edit or overwrite anything in `staging/p1/brief/` or `staging/p1/<lang>/`** unless the user explicitly asks. These are the production outputs of the Batch pipeline (Claude Opus), which skips any id whose file already exists.
-2. Never write to `assets/albor.db` and never run `scripts/p1/apply-to-db.mjs` or anything that touches Supabase — the user applies content to the DB by hand after review. **Exception (user-authorized):** the `hikaye-yayin` skill may write validated stories to `assets/albor.db` only via `scripts/p1/apply-writer.mjs`, and only when the user says "DB'ye yaz" (overwrites existing text, backs up first).
-3. Agent-made stories go to a **separate folder**: `staging/p1-<agent>/` (e.g. `staging/p1-codex/brief/`, `staging/p1-codex/en/`).
-4. Use cards in `[[use]]` MUST start with `%%context:<meeting|oneonone|family|social|self> | ` — the app parser (`src/utils/storyMarkup.js`) needs the literal `context:` prefix.
-5. Validate before reporting: `node scripts/p1/validate-dir.mjs en staging/p1-codex/en <ids>` must print `N/N passed`.
-
-**Producing a story by hand (same inputs the Batch pipeline uses)**
-1. `node batch/08-export-agent-inputs.mjs en <ids>` → writes `staging/p1-codex/inputs/`:
-   `brief-system.md`, `story-system.en.md`, `<id>.brief-user.md`.
-2. Brief step: follow `brief-system.md` as your system instructions, `<id>.brief-user.md` as the request → save the JSON object (no code fences) to `staging/p1-codex/brief/<id>.json`.
-3. Story step: follow `story-system.en.md`, with your own brief as the input → save the ```story block body to `staging/p1-codex/en/<id>.md` and the ```variants block body to `staging/p1-codex/en/<id>.variants.json`.
-4. Stay faithful to the BOOK: do not invent anecdotes, quotes, numbers or names the book does not contain; set `confidence` honestly in the brief.
+1. Never edit `staging/p1/` or `staging/p1-writer/` unless the user explicitly asks.
+2. Never write to `assets/albor.db` or Supabase unless the user explicitly asks.
+3. Use cards in `[[use]]` MUST start with `%%context:<meeting|oneonone|family|social|self> | ` — the app parser (`src/utils/storyMarkup.js`) needs the literal `context:` prefix.
 
 ## Prefer Links, Not Duplication
 This file is intentionally concise. For detailed operational steps and troubleshooting:

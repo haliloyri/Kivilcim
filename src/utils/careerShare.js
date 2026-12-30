@@ -1,5 +1,5 @@
 import { t } from '../locales/i18n';
-import { getCareerVisual } from '../constants/careerVisuals';
+import { CAREER_SCENES, getCareerVisual } from '../constants/careerVisuals';
 
 const readerName = (name, lang) => {
   const safe = String(name || '').trim().slice(0, 30);
@@ -29,6 +29,7 @@ export const buildRankShare = ({ titleKey, pathId = null, visualKey = null, lear
       { value: Number(learning?.minutes) || 0, label: t('career.learned.minutes', lang) },
     ] : null,
     visualKey: visualKey || 'first_light',
+    scene: CAREER_SCENES[pathId] || 'reading',
     earnedDate: earnedAt,
   };
 };
@@ -50,6 +51,7 @@ export const buildWeeklyShare = ({ learning, currentTitleKey = null, name, lang 
     ],
     icon: 'calendar-outline',
     visualKey: 'curious',
+    scene: 'reading',
     earnedDate: null,
   };
 };
@@ -70,6 +72,7 @@ export const buildAgendaPageShare = ({ path, lang }) => ({
   stats: null,
   icon: 'journal-outline',
   visualKey: 'first_light',
+  scene: 'route',
   earnedDate: path.completedDay || null,
 });
 
@@ -89,5 +92,6 @@ export const buildBooksMilestoneShare = ({ count, learning, name, lang }) => ({
   ],
   icon: 'library-outline',
   visualKey: 'wisdom_cartographer',
+  scene: 'reading',
   earnedDate: null,
 });

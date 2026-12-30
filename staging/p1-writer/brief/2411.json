@@ -1,0 +1,104 @@
+{
+  "key": "2411",
+  "story_id": 2411,
+  "queue_title": "Kitty: Hiç Olmayan Arkadaşa Yazılan Mektuplar",
+  "kind": "anecdote",
+  "category_profile": "gelisim-verimlilik",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's full text was not seen; facts come from the Anne Frank House and its research site, plus quotes in secondary summaries. When she dropped the other friends is unknown (1943 originals lost). Do not say why she chose Kitty. Quotes are translated by meaning from English.",
+  "sources": [
+    "https://www.annefrank.org/en/anne-frank/diary/so-who-is-dear-kitty/",
+    "https://www.annefrank.org/en/anne-frank/diary/complete-works-anne-frank/",
+    "https://research.annefrank.org/en/onderwerpen/58b5fe11-0b39-46e0-809e-1e1a5eccb1e7/",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1942",
+    "https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl"
+  ],
+  "facts": [
+    "Anne Frank got the diary on 12 June 1942, her 13th birthday, and wrote that she hoped to be able to entrust everything to it.",
+    "In an early entry she lists classmates and says of Jacqueline van Maarsen that she \"is supposedly my best friend, but I've never had a real friend.\"",
+    "On 21 September 1942, in hiding for just over two months, she wrote that she would love to correspond with somebody and would from now on write her diary in letter form. The first letter went to Jettje, and a few lines the same evening to Emmy; both were invented.",
+    "That day she had finished or almost finished a Joop ter Heul novel by Cissy van Marxveldt and was waiting for Mr Kleiman to bring the last two volumes on Saturday.",
+    "Kitty first appeared in the diary on 22 September 1942. The name came from Kitty Francken in the Joop ter Heul novels, a cheerful, cheeky girl who smuggled a children's piano into class, played it during the lesson and was sent home for a week.",
+    "She wrote to eight fictional friends: Kitty, Pop, Phien, Conny, Lou, Marjan, Jettje and Emmy.",
+    "She told Kitty: 'Dear Kitty... I like writing to you most, you know that don't you, and I hope the feeling is mutual.'",
+    "In October 1942 she fantasised about skating and playing in a film with Kitty in neutral Switzerland.",
+    "In the first half year in the Annex Pop got nine letters and Kitty only eight.",
+    "The last entry in the first, red-checked diary is dated 5 December 1942. Her original 1943 notebooks have not survived, so it is unknown when she began writing only to Kitty.",
+    "In the next surviving notebook, from 22 December 1943, every letter is addressed to Kitty. Her father had found the notebook; she told Kitty it was of a respectable thickness.",
+    "After minister Bolkestein's radio appeal of 28 March 1944 to keep personal documents, she began in May 1944 to rewrite the diary on loose coloured sheets.",
+    "In the first letter of the rewritten version (dated 20 June 1942) she explains that the diary itself will be her friend and that the friend is called Kitty. All letters of that version begin 'Dear Kitty'.",
+    "Her last letter is dated 1 August 1944, three days before the arrest."
+  ],
+  "scene_details": [
+    "a red-checked diary",
+    "waiting for Mr Kleiman to bring two novels on Saturday",
+    "a children's piano smuggled into a classroom",
+    "nine letters to Pop, eight to Kitty",
+    "loose coloured sheets of copy paper"
+  ],
+  "tension": "A girl who says she has no real friend wants to correspond with someone while in hiding, so she writes to people who do not exist.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "She ends an entry by starting a letter to Jettje, who does not exist."
+    },
+    "es": {
+      "move": "object",
+      "idea": "The red-checked diary she got for her birthday."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "The Annex in Amsterdam in September 1942, the diary open, two novels due on Saturday."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Eight friends receive letters in one diary, and none of them exists."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The original 1943 notebooks are lost, so no page shows whom she was writing to that year.",
+    "answer_fact": "In the next surviving notebook, from 22 December 1943, every letter is addressed to Kitty. Her father had found the notebook; she told Kitty it was of a respectable thickness."
+  },
+  "mirror_moment": {
+    "scene": "She starts the page with a name, 'Dear Jettje', instead of an ordinary entry.",
+    "reader_parallel": "After moving to a new city, a notebook among the unpacked boxes stays empty all evening until a faraway aunt's name goes at the top. The letter stays in the drawer and gets no answer."
+  },
+  "lessons": [
+    {
+      "idea": "Words come more easily when they are addressed to one particular person.",
+      "anchor": "She turned the diary into letters and wrote that she liked this way much better.",
+      "fact": 3
+    }
+  ],
+  "reflect_final": "What small thing happened to you this week that you haven't told a single person about yet?",
+  "use_cases": [
+    {
+      "situation": "You're scrolling through your contacts, wanting to tell someone about your day",
+      "hook": "Who could you ring without planning your first sentence?",
+      "context": "self"
+    },
+    {
+      "situation": "You'd like to write to a friend you haven't spoken to in ages",
+      "hook": "Which detail, one that only they would get, would you open with?",
+      "context": "oneonone"
+    },
+    {
+      "situation": "You're about to pin up another notice that nobody in the building will read",
+      "hook": "If you were writing it to just one neighbour, which sentence would you change first?",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "She gave her diary a name and told the hiding years to that name.",
+  "conversation_variants": {
+    "punchline_idea": "Kitty was a cheeky girl from a novel.",
+    "thirty_sec_idea": "In hiding, Anne wants a pen friend, invents eight, ends with one.",
+    "key_contrast_idea": "diary to letter"
+  },
+  "reflect_fact": 1
+}

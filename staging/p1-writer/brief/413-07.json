@@ -1,0 +1,115 @@
+{
+  "key": "413-07",
+  "story_id": null,
+  "queue_title": "Annesinin Duasını Geri Çeviren Kız, Dokuz Ay Sonra",
+  "kind": "anecdote",
+  "category_profile": "iletisim",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "medium",
+  "confidence_note": "The full text of the diary was not read. The entries of 2 April 1943 and 2 January 1944 were read through several overlapping summaries with short quotations; the added passage of 2 January 1944, the passage of 6 January and Otto Frank's remarks come from the Anne Frank House. Translations differ in wording ('Mummy', 'Momsy', 'Mother'). Why her father did not come that evening is not given in the sources read: leave it open. Anne's original 1943 notebooks have not survived, so the April scene is known from her rewritten version of 1944; this is inferred from the general history of the manuscript, not stated for this entry. The last addition to the January entry dates from the rewriting that began in May 1944, not from January itself: do not merge the two moments. Do not write that Anne apologised to her mother, that her mother read the diary, or that they were reconciled: no source read says so, and fact 13 shows the friction going on. Category İlham; iletisim profile chosen because the subject is a mother and daughter. No diagnosis of either. The camp (fact 15) is told plainly or left out; no lesson may rest on it.",
+  "sources": [
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1943",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1943-march-18-to-may-18/flashcards",
+    "https://shmoop.com/friday-april-2-1943.html",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12",
+    "https://shmoop.com/sunday-2-january-1944.html",
+    "https://www.litcharts.com/lit/the-diary-of-anne-frank/year-1944",
+    "https://www.annefrank.ch/en/family/edith-frank-hollaender",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1944-january-2-to-january-12/flashcards",
+    "https://www.annefrank.org/en/anne-frank/diary/two-versions-annes-diary/",
+    "https://www.annefrank.org/en/anne-frank/main-characters/edith-frank/",
+    "https://research.annefrank.org/en/onderwerpen/c3bfed4c-e311-4c9e-b4ea-ea6cca2a9b75/"
+  ],
+  "facts": [
+    "Anne was used to saying her bedtime prayers with her father. In the entry of 2 April 1943 her mother comes into her room and offers to hear them in his place.",
+    "Anne refused: 'No, Momsy.'",
+    "Her mother turned at the door and said, 'I don't want to be angry with you. I can't make you love me!' Tears were running down her face as she left.",
+    "Anne explains the refusal in the diary: 'I can't be a hypocrite and pray with her when I don't feel like it.'",
+    "Her mother cried for half the night. Anne writes that it was mean to reject her so cruelly and that she feels sorry for her: for the first time she noticed that her coldness hurt her mother.",
+    "Her father avoided looking at her. When their eyes met, she sensed that he silently blamed her. She was expected to apologise and refused, because she believed she had told the truth about her feelings.",
+    "Nine months later, in the entry of 2 January 1944, Anne reread her diary and found many letters about her mother written in such anger that she was shocked: 'Anne, is that really you talking about hate? Oh, Anne, how could you?'",
+    "She explains that her moods had kept her from seeing anyone's point of view except her own.",
+    "In the same entry she writes about her mother: 'It's true, she didn't understand me, but I didn't understand her either.' She calls the result a vicious circle of unpleasantness and sorrow.",
+    "She soothes her conscience with the thought that unkind words are better down on paper than carried around by her mother in her heart.",
+    "She did not declare everything mended. She writes that she still cannot love her mother with the devotion of a child.",
+    "When she rewrote the diary from 20 May 1944 she added under 2 January 1944: 'The period when I caused Mummy to shed tears is over, I have grown wiser and Mummy's nerves are not so much on edge.' She says that she usually keeps quiet when she is annoyed, that her mother does the same, and that they therefore seem to get along much better.",
+    "The conflict did not end there. On 6 January 1944 she wrote that her mother was precisely the kind of example she did not want to follow; she left that passage out of the rewritten version.",
+    "Otto Frank later said that Edith suffered more from the conflict than Anne did, and that he was relieved that Anne had acknowledged her own part in it.",
+    "Edith, Margot and Anne were deported to Auschwitz-Birkenau in September 1944. A fellow prisoner, Bloeme Evers-Emden, recalled: 'There were always the three of them, mother and daughters.' Edith died there on 6 January 1945."
+  ],
+  "scene_details": [
+    "a bedroom at prayer time, with the mother coming in instead of the father",
+    "the mother turning at the door, tears running down her face",
+    "'I can't make you love me!'",
+    "the father avoiding Anne's eyes",
+    "Anne leafing through her own diary and finding the angry letters",
+    "'Anne, is that really you talking about hate?'"
+  ],
+  "tension": "Anne was sure that she had only been honest with her mother, and that honesty had made her mother cry for half the night.",
+  "opening_moves": {
+    "en": {
+      "move": "quote",
+      "idea": "'No, Momsy.' Two words at bedtime, in answer to an offer to pray together."
+    },
+    "es": {
+      "move": "action",
+      "idea": "A mother on her way out of her daughter's room turns round at the door."
+    },
+    "tr": {
+      "move": "object",
+      "idea": "A diary being leafed through by the girl who filled it, who stops at the pages about her mother."
+    },
+    "de": {
+      "move": "place",
+      "idea": "A bedroom in the hiding place at prayer time, where the mother comes in instead of the father."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Anne had refused to apologise, and the angry letters about her mother stayed in the diary, where she had not yet read them as a stranger would.",
+    "answer_fact": "Nine months later, in the entry of 2 January 1944, Anne reread her diary and found many letters about her mother written in such anger that she was shocked: 'Anne, is that really you talking about hate? Oh, Anne, how could you?'"
+  },
+  "mirror_moment": {
+    "scene": "Anne leafs through her diary, finds the letters about her mother and hardly recognises the person who wrote them.",
+    "reader_parallel": "You come across old messages with your sister and first find the line where you were right. You may never have stopped to read her short reply underneath."
+  },
+  "lessons": [
+    {
+      "idea": "Saying exactly what you feel only tells your own side.",
+      "anchor": "Anne believed she had told the truth that evening; nine months later, reading her own words, she saw that she had not understood her mother either.",
+      "fact": 9,
+      "title_idea": "You can be honest and still be unfair",
+      "price": "Reading it now may cost you part of a certainty you have kept for a long time."
+    }
+  ],
+  "reflect_final": "If you had to either hurt someone you love or put on an act for them, which would be easier to live with?",
+  "reflect_fact": 4,
+  "use_cases": [
+    {
+      "situation": "A long message you wrote in anger is waiting to be sent",
+      "hook": "Which sentence would embarrass you tomorrow morning, and which would you stand by?",
+      "context": "self"
+    },
+    {
+      "situation": "Everyone at home expects an apology from you, and you think you did the right thing",
+      "hook": "What would apologising feel like admitting?",
+      "context": "family"
+    },
+    {
+      "situation": "You get on well with someone you hurt years ago, but you have never talked about that day",
+      "hook": "What part of today's ease would you risk by bringing it up?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "The diary that took Anne's side for months was also the one that asked her: is that really you talking about hate?",
+  "conversation_variants": {
+    "punchline_idea": "Anne found the harshest words about her mother in her own handwriting.",
+    "thirty_sec_idea": "Anne turns down her mother's offer to pray with her and will not apologise; nine months later she rereads her diary, is shocked at herself and writes that neither of them had understood the other.",
+    "key_contrast_idea": "being honest about what you feel versus having understood the person in front of you"
+  }
+}

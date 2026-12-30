@@ -195,6 +195,18 @@ export const pickDiscoveryStory = ({
 };
 
 /**
+ * What "Another story" shows next: an unread story the reader may open and has
+ * not been shown today. When none is left (today's free stories are spent, so
+ * only the opened ones would come round again) any unread story is offered;
+ * opening it explains the daily limit.
+ */
+export const pickNextDiscovery = (input) => {
+  const seen = asSet((input.seenIds || []).map(String));
+  return pickDiscoveryStory({ ...input, canOpen: (id) => input.canOpen(id) && !seen.has(String(id)) })
+    || pickDiscoveryStory({ ...input, canOpen: () => true });
+};
+
+/**
  * Today's story id. A pin from today wins even after the story is read, so the
  * page keeps the same scene once the story is finished. A new day takes the
  * first unread story the reader may open, in the order of `candidates`.
@@ -251,12 +263,9 @@ export const buildDailyHome = ({
     .find((story) => isFresh(story) && !reads.has(idOf(story))) || null;
 
   const hasConversation = Boolean(dailyStory && (
-    dailyStory.conversation_punchline || dailyStory.conversation_thirty_sec || dailyStory.conversation_question
+    dailyStory.conversation_thirty_sec || dailyStory.conversation_question
   ));
   // A Turkish line can stand in for a missing translation; show only our own language.
-  const conversationOpener = dailyStory?.conversation_punchline_localized
-    ? String(dailyStory.conversation_punchline || '').trim()
-    : '';
   const lifeAction = isComplete && dailyStory?.conversation_question_localized
     ? String(dailyStory.conversation_question || '').trim()
     : '';
@@ -278,7 +287,6 @@ export const buildDailyHome = ({
 
   return {
     hasConversation,
-    conversationOpener,
     lifeAction,
     continueStory,
     picks,

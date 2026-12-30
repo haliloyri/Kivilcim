@@ -48,6 +48,7 @@ const COMPASS = {
 };
 const COMPASS_RATIO = 1170 / 447;
 const HERO_ASPECT = 1.3;
+const MIN_HERO = 120;
 const HERO_FADE = 80;
 const HEADER_HEIGHT = 50;
 const TOPIC_GAP = 10;
@@ -105,6 +106,9 @@ const OnboardingScreen = () => {
   const [selected, setSelected] = useState(() => (preferences?.categories || []).map(String));
   const [languageOpen, setLanguageOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Measured on the first step: the space between header and buttons, and the text in it.
+  const [viewHeight, setViewHeight] = useState(0);
+  const [textHeight, setTextHeight] = useState(0);
   const savingRef = useRef(false);
 
   useEffect(() => {
@@ -160,7 +164,9 @@ const OnboardingScreen = () => {
   /* ── 01: sample story ── */
   const renderFirst = () => {
     // The picture gives way first on short screens and at large text sizes.
-    const heroHeight = Math.round(Math.min(width / HERO_ASPECT, height * 0.36) / Math.max(1, fontScale));
+    const fullHero = Math.min(width / HERO_ASPECT, height * 0.36) / Math.max(1, fontScale);
+    const room = viewHeight && textHeight ? viewHeight - textHeight : fullHero;
+    const heroHeight = Math.round(Math.min(fullHero, Math.max(room, MIN_HERO)));
     return (
       <>
         <View style={[styles.header, { paddingHorizontal: gutter }]}>
@@ -181,7 +187,11 @@ const OnboardingScreen = () => {
             <LucideIcon name="ChevronDown" size={16} color={c.muted} />
           </Pressable>
         </View>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scroll}
+          onLayout={(event) => setViewHeight(event.nativeEvent.layout.height)}
+        >
           <View style={{ height: heroHeight, backgroundColor: c.surface }}>
             <Image
               source={getDailyArt(SAMPLE_STORY_ID, HERO_ASPECT, isDark)}
@@ -195,7 +205,7 @@ const OnboardingScreen = () => {
               style={[styles.fade, { height: Math.min(HERO_FADE, heroHeight) }]}
             />
           </View>
-          <View style={{ paddingHorizontal: gutter, paddingBottom: bottomSpace }}>
+          <View style={{ paddingHorizontal: gutter }} onLayout={(event) => setTextHeight(event.nativeEvent.layout.height)}>
             <Text style={[type('eyebrow'), styles.eyebrow, { color: c.accent }]}>
               {toUpperFor(t('onboarding_first_eyebrow', lang), lang)}
             </Text>
@@ -208,25 +218,28 @@ const OnboardingScreen = () => {
             <View style={[styles.quote, { borderLeftColor: c.accent }]}>
               <Text style={[type('quote'), { color: c.title }]}>{t('onboarding_first_question', lang)}</Text>
             </View>
-            <PrimaryButton
-              testID="onboarding-choose"
-              label={t('onboarding_choose_topics', lang)}
-              onPress={() => goTo('topics')}
-              busy={saving}
-              c={c}
-            />
-            <Pressable
-              testID="onboarding-skip"
-              accessibilityRole="button"
-              accessibilityLabel={t('onboarding_go_home', lang)}
-              disabled={saving}
-              onPress={() => finish(true)}
-              style={(state) => [styles.skip, pressed(state)]}
-            >
-              <Text style={[styles.skipText, { color: c.accent }]}>{t('onboarding_go_home', lang)}</Text>
-            </Pressable>
           </View>
         </ScrollView>
+        {/* Outside the scroll view: long texts must not push the way on off the screen. */}
+        <View style={{ paddingHorizontal: gutter, paddingBottom: bottomSpace }}>
+          <PrimaryButton
+            testID="onboarding-choose"
+            label={t('onboarding_choose_topics', lang)}
+            onPress={() => goTo('topics')}
+            busy={saving}
+            c={c}
+          />
+          <Pressable
+            testID="onboarding-skip"
+            accessibilityRole="button"
+            accessibilityLabel={t('onboarding_go_home', lang)}
+            disabled={saving}
+            onPress={() => finish(true)}
+            style={(state) => [styles.skip, pressed(state)]}
+          >
+            <Text style={[styles.skipText, { color: c.accent }]}>{t('onboarding_go_home', lang)}</Text>
+          </Pressable>
+        </View>
         {languageOpen ? (
           <>
             <Pressable {...hidden} style={styles.fill} onPress={() => setLanguageOpen(false)} />
@@ -394,7 +407,8 @@ const styles = StyleSheet.create({
   menuText: { fontSize: 15, lineHeight: 21 },
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   eyebrow: { letterSpacing: 1.5, marginTop: 8 },
-  firstTitle: { marginTop: 8 },
+  // Padding keeps the dots of a first-line Ü, Ö or İ: the line is tighter than the font.
+  firstTitle: { marginTop: 2, paddingTop: 6 },
   firstBody: { fontFamily: 'Lora_400Regular', fontSize: 16.5, lineHeight: 22, marginTop: 10 },
   quote: { borderLeftWidth: 2, paddingLeft: 12, marginTop: 16, marginBottom: 24 },
   primary: { minHeight: 54, borderRadius: 15, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },

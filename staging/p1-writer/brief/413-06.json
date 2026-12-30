@@ -1,0 +1,146 @@
+{
+  "key": "413-06",
+  "story_id": null,
+  "queue_title": "Sekizinci Kişiye Yer Açmak",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "medium",
+  "confidence_note": "The full text of the diary was not read. The entry of 19 November 1942 was read in a shortened German school adaptation; the entries of 10, 12, 17 and 28 November and of December through summaries with short quotations; dates, room and beds come from the Anne Frank House. The father's sentence (fact 10) is an English rendering of the adapted German text: report it, do not put it in quotation marks. In the diary the dentist is called Dussel; his real name was Fritz Pfeffer. Use one name and explain the other at most once. Arrival is 16 November according to the Anne Frank House and 17 November in Version B; 'mid-November' is safe. Sources differ on whether he believed the Franks were in Switzerland or Belgium: say 'abroad', and do not retell the false-address story, which is a separate story in the app. The later quarrel over the writing desk is also a separate queue title: leave it out. Anne's view of him is one-sided; do not present him as a villain. Margot's feelings about moving are unknown. Category İlham; toplum-tarih profile chosen because the subject is persecution. The reader's example must not be presented as equal to hiding a person. Questions and lessons do not put the reader in hiding or at risk of arrest; they ask only about the same move in ordinary life.",
+  "sources": [
+    "https://www.annefrank.org/en/anne-frank/main-characters/fritz-pfeffer/",
+    "https://www.annefrank.org/en/timeline/76/fritz-pfeffer-goes-into-hiding/",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-october-7-to-november-12/flashcards",
+    "https://shmoop.com/tuesday-november-10-1942.html",
+    "https://research.annefrank.org/en/gebeurtenissen/bf1d0f70-0256-4d10-b157-61718883963a",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22",
+    "https://americanliterature.com/author/anne-frank/book/the-diary-of-a-young-girl/1942-november-17-to-december-22/flashcards",
+    "https://research.annefrank.org/en/locaties/a699d98a-eab0-4e27-a4a1-f2c76df56892/",
+    "https://www.sos-halberstadt.bildung-lsa.de/dat/cms1001934/images/vergangenheit/AnneFrank.pdf",
+    "https://en.wikipedia.org/wiki/Fritz_Pfeffer"
+  ],
+  "facts": [
+    "In autumn 1942 seven people were hiding in the Annex: the Franks and the Van Pels family, called van Daan in the diary. Fritz Pfeffer, a dentist treating Miep Gies and an acquaintance of Otto and Edith Frank, asked Miep whether she knew of a hiding place, because raids were increasing.",
+    "In the entry of 10 November 1942 Anne writes that the group had long believed there was room and food for one more person, but had been afraid of adding to the burden on the helpers Mr Kugler and Mr Kleiman.",
+    "As reports of what was happening to the Jews grew worse, Otto Frank asked the two men. They agreed: 'It's just as dangerous, whether there are seven or eight.'",
+    "Anne wrote on 10 November 1942: 'Great news, an 8th person is going to hide with us!!'",
+    "In the diary Miep reports that the dentist, whom Anne calls Dussel, asked for a few days first: he wanted to bring his patient records up to date, settle his accounts and see a couple of patients. Anne found the delay hard to understand.",
+    "Pfeffer went into hiding on 16 November 1942. According to the diary Mr Kleiman met him in front of the post office. At the office Miep had him take off his coat, so that the yellow star on it could not be seen, and later led him through the bookcase.",
+    "He had not been told whom he would find. He had heard that the Franks had fled abroad, and he was so astonished to see them that he could barely speak.",
+    "He was given Margot's place in the small room, about 10 square metres, that she had shared with Anne. Margot moved into her parents' room and slept there on an accordion bed.",
+    "In the entry of 19 November 1942 Anne writes that she does not find it very pleasant that a stranger now shares the use of everything in her room, but that one has to give something up for a good cause.",
+    "In the same entry she quotes her father: if only somebody can be saved, everything else is secondary. She adds that he is right.",
+    "The new arrival told them of countless friends and acquaintances who had been arrested, and of military cars driving through the streets every evening in search of Jews. Anne wrote that she felt bad lying in her warm bed.",
+    "By 28 November 1942 Anne's opinion had soured: she describes him as a strict lecturer on manners who reports her faults to her mother. In December she complains that he shushes her at night and wakes her early on Sundays with his exercises, jiggling the chairs that lengthen her bed.",
+    "He shared the room with Anne until the raid of 4 August 1944, when all eight people in hiding were arrested. Camp records give his death as 20 December 1944, in Neuengamme."
+  ],
+  "scene_details": [
+    "a room of about 10 square metres shared by two people",
+    "Margot's accordion bed in her parents' room",
+    "the coat with the yellow star, taken off in the office",
+    "the bookcase that hides the entrance",
+    "chairs added to lengthen Anne's bed",
+    "'It's just as dangerous, whether there are seven or eight.'"
+  ],
+  "tension": "There had long been room and food for one more, but the people in hiding were afraid to ask more of the helpers who already risked themselves for seven.",
+  "opening_moves": {
+    "en": {
+      "move": "place",
+      "idea": "A room of about ten square metres behind a bookcase, where two sisters sleep and a bed is about to change hands."
+    },
+    "es": {
+      "move": "number",
+      "idea": "Seven people live in hiding, and they have counted: the food and the space would stretch to one more."
+    },
+    "tr": {
+      "move": "action",
+      "idea": "Margot leaves the small room she shares with her sister and moves in with her parents."
+    },
+    "de": {
+      "move": "object",
+      "idea": "An accordion bed is set up in the parents' room, because a place next door has to become free."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Otto Frank had put the question to Kugler and Kleiman, and an eighth person depended on their answer.",
+    "answer_fact": "As reports of what was happening to the Jews grew worse, Otto Frank asked the two men. They agreed: 'It's just as dangerous, whether there are seven or eight.'"
+  },
+  "mirror_moment": {
+    "scene": "Anne gives up half of her small room to a stranger and admits in the diary that she does not find it very pleasant.",
+    "reader_parallel": "A friend who has just separated has been sleeping on your sofa for weeks, and you miss your quiet evenings. You say that you need Sunday to yourself, and the spare key stays with them."
+  },
+  "lessons": [
+    {
+      "title_idea": "Not daring to ask is deciding for the other person",
+      "idea": "Silence out of consideration takes away the other person's chance to say yes.",
+      "anchor": "There was room for one more, but for a long time the group was afraid of adding to the helpers' burden.",
+      "fact": 2,
+      "mirror": "Saying nothing because you 'don't want to bother' someone."
+    },
+    {
+      "title_idea": "The delay that angers you may have its reasons",
+      "idea": "Slowness is easily read as not taking things seriously.",
+      "anchor": "Anne finds it hard to understand why the dentist asks for a few days; he is finishing his patient records.",
+      "fact": 5,
+      "mirror": "Being angry with someone who kept you waiting without asking what they were trying to put in order."
+    },
+    {
+      "title_idea": "A good deed is still good when you do not feel like it",
+      "idea": "Disliking a sacrifice does not cancel it; it only shows what it costs you.",
+      "anchor": "Anne writes that she does not find sharing her room very pleasant, and shares it.",
+      "fact": 9,
+      "mirror": "Not admitting that helping wears you out, and taking it out on something small."
+    },
+    {
+      "title_idea": "Making room takes a day, living together takes every day",
+      "idea": "The large decision is followed by many small ones nobody counts.",
+      "anchor": "In December Anne complains about Pfeffer's Sunday morning exercises.",
+      "fact": 12,
+      "mirror": "Thinking you put up with someone's habits and never wondering which of yours they put up with."
+    }
+  ],
+  "reflect_final": "Kugler and Kleiman agreed knowing the price. When you are asked for help that costs something, what of yours do you try hardest to protect before you say yes?",
+  "reflect_fact": 3,
+  "use_cases": [
+    {
+      "situation": "A relative is going to stay with you for a while",
+      "hook": "Which habit would you give up for them, and which would you keep no matter what?",
+      "context": "family"
+    },
+    {
+      "situation": "Someone you helped doesn't thank you as much as you expected",
+      "hook": "What had you been expecting without admitting it even to yourself?",
+      "context": "social"
+    },
+    {
+      "situation": "A promise you made has turned out heavier than you thought",
+      "hook": "What else would you give up before you said that you can't go on?",
+      "context": "self"
+    }
+  ],
+  "pocket_idea": "Room for one more does not open when the house grows; it opens when someone gives up a little of their own place.",
+  "conversation_variants": {
+    "punchline_idea": "The danger was the same with eight, but the room got smaller; making room for someone asks you to accept what you will not enjoy.",
+    "thirty_sec_idea": "Seven people in hiding want to take in an eighth but fear burdening their helpers; the helpers agree, Margot changes rooms, and Anne shares hers with a dentist she soon finds hard to bear.",
+    "key_contrast_idea": "the danger that stayed the same with eight versus the small room that did not"
+  },
+  "questions": {
+    "daily": [
+      "Half of ten square metres is left to Anne. Which corner or hour do you not want to share with anyone, and why do you guard it so?",
+      "Which request did you keep back for months for fear of being a burden, and whom was it meant for?"
+    ],
+    "judgement": [
+      "The dentist's delay seemed odd to Anne. Whose slowness did you take for indifference, and how did you learn what was behind it?",
+      "We know that room only from Anne's pen. If the person you complain about kept a diary, which sentence would they write about you?"
+    ],
+    "return": [
+      "On the page where she agrees with her father, Anne does not hide her displeasure. Which good deed of yours weighed on you without your telling anyone?"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "story_id": 2413,
+  "verdict": "keep",
+  "verify_note": "high: The 8 and 9 July 1942 letters were read in the publisher's official German sample (Fischer), so wording is given by meaning. Accounts differ: Version A says a policeman called Margot's name from the door downstairs and handed her mother a card; the published text says Margot first told Anne the call-up was for their father. The pouring rain and the pitying looks are in Version B, written almost two years later; Version A says only that they had to walk to the office. Attribute rain and looks to the diary Anne rewrote. The exact content of the call-up is unknown. Sources differ slightly on when Miep fetched Margot (seven or about half past seven). Do not claim that wearing the clothes was what freed space for the keepsakes; the text does not link them. Kitap kategorisi İlham; toplum-tarih profile chosen because the subject is persecution. Do not compare the reader's move or house clearing with flight, and do not suggest that families who had no hiding place failed to prepare.",
+  "title_changed": {
+    "tr": true,
+    "en": true,
+    "es": true,
+    "de": true
+  },
+  "tr": {
+    "title": "Margot'ya Gelen Çağrı ve Yağmurda Kat Kat Giysi",
+    "description": "Bir temmuz pazarı Frank ailesinin kapısı çalar, SS'ten bir çağrı gelmiştir. Anne okul çantasını toplamaya başlar.",
+    "hook": "Saklanmaya giderken çantasına ilk koyduğu şey günlüğüydü.",
+    "one_minute_summary": "5 Temmuz 1942'de Frank ailesine bir çağrı geldi. Anne önce babasının çağrıldığını sandı, sonra çağrının on altı yaşındaki ablası Margot'ya geldiğini öğrendi. İki kardeş okul çantalarını topladı, Anne önce günlüğünü koydu. Ertesi sabah bavulla göze batmamak için kat kat giyindiler. Margot bisikletle, Anne ile annesi ve babası yürüyerek yola çıktı. Saklanacakları yer babasının iş yerinin bulunduğu binadaydı, çağrı taşınmayı on gün öne almıştı."
+  },
+  "en": {
+    "title": "The Diary Went in First",
+    "description": "On a Sunday afternoon in July 1942, a call-up from the SS reaches the Frank family. Anne and her sister get out their schoolbags.",
+    "hook": "She wore two vests and three pairs of underpants because a suitcase would have given them away.",
+    "one_minute_summary": "On 5 July 1942 a call-up reached the Frank family in Amsterdam. Anne believed it was for her father until Margot told her that she, at sixteen, was the one summoned. The sisters packed their schoolbags, and Anne put her diary in first. The next morning all four dressed in layers, since no Jew in their position would have dared to carry a suitcase of clothes. Margot left by bicycle, the others on foot. The hiding place was in her father's office building, and they were going ten days early."
+  },
+  "es": {
+    "title": "Lo primero fue el diario",
+    "description": "Un domingo de julio de 1942 llega a casa de los Frank una citación de las SS. Anne y su hermana empiezan a llenar las carteras del colegio.",
+    "hook": "Salió de casa con tres bragas y dos abrigos puestos, porque una maleta los habría delatado.",
+    "one_minute_summary": "El 5 de julio de 1942 llegó una citación a casa de los Frank. Anne creyó que era para su padre, hasta que Margot, de dieciséis años, le dijo que la citada era ella. Las hermanas llenaron las carteras y Anne metió primero el diario. A la mañana siguiente los cuatro se pusieron la ropa por capas, porque ningún judío en su situación se habría atrevido a salir con una maleta llena. Margot se fue en bicicleta y los demás, a pie. El escondite estaba en el edificio de la oficina del padre, y llegaban diez días antes de lo previsto."
+  },
+  "de": {
+    "title": "Zuerst das Tagebuch",
+    "description": "An einem Sonntag im Juli 1942 kommt bei den Franks ein Aufruf der SS an. Anne und ihre Schwester packen ihre Schultaschen.",
+    "hook": "Drei Unterhosen und zwei Mäntel trug sie übereinander, denn ein Koffer hätte die Familie verraten.",
+    "one_minute_summary": "Am 5. Juli 1942 kam bei Familie Frank ein Aufruf an. Anne glaubte, er gelte dem Vater, bis Margot ihr sagte, dass sie selbst gemeint war, mit sechzehn Jahren. Die Schwestern packten ihre Schultaschen, und Anne steckte als Erstes ihr Tagebuch ein. Am nächsten Morgen zogen alle vier Schichten von Kleidern an, weil sich kein Jude in ihrer Lage mit einem vollen Koffer aus dem Haus getraut hätte. Margot fuhr mit dem Rad, die anderen gingen zu Fuß. Das Versteck lag im Bürohaus des Vaters, und sie zogen zehn Tage früher ein als geplant."
+  }
+}

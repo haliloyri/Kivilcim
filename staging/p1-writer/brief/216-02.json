@@ -1,0 +1,105 @@
+{
+  "key": "216-02",
+  "story_id": null,
+  "queue_title": "Bilimin En Büyük Sorularını Sorabilmek",
+  "kind": "anecdote",
+  "category_profile": "bilim-saglik",
+  "book": {
+    "title": "A Short History of Nearly Everything",
+    "author": "Bill Bryson",
+    "year": "2003",
+    "list_no": 216
+  },
+  "confidence": "medium",
+  "confidence_note": "Facts 1-9 were read in the publisher's extract of A Really Short History of Nearly Everything, Bryson's own abridged edition for young readers, not in the 2003 text. LitCharts confirms the boring science books and the Pacific flight for the 2003 introduction, but does not mention the diagram. Do not quote longer passages as the wording of the 2003 book. How long the work took is left out: a search summary of a BookPage interview says four years, but the page could not be opened. The date of the flight, the textbook's title and its author are unknown. Oldham (fact 12) is not from the text read here: tell it as plain history, never as 'Bryson writes' and never as something the boy learned. The mother's reaction is Bryson's joking guess ('I expect'), not a remembered event. The boy's idea that the core burns is a child's assumption, not a fact.",
+  "sources": [
+    "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+    "https://publishersweekly.com/pw/print/20030407/37969-a-different-kind-of-journey.html",
+    "https://en.wikipedia.org/wiki/A_Short_History_of_Nearly_Everything",
+    "https://www.lindahall.org/about/news/scientist-of-the-day/richard-oldham/",
+    "https://www.litcharts.com/lit/a-short-history-of-nearly-everything/introduction"
+  ],
+  "facts": [
+    "Bryson names as his starting point a science book he had in fourth or fifth grade at an American elementary school: a standard 1950s schoolbook, battered, unloved and heavy.",
+    "Near the front was a cutaway diagram of the Earth, drawn as if someone had cut into the planet with a large knife and lifted out a wedge of about a quarter of its bulk.",
+    "Bryson suspects that what first held him was a horrifying image: unsuspecting motorists streaming over the edge of a sudden 4,000-mile-high cliff into the centre of the planet.",
+    "The drawing showed the Earth in separate layers, ending in a glowing sphere of iron and nickel that, according to the caption, was as hot as the surface of the Sun.",
+    "Bryson did not doubt the information for an instant. What he remembers thinking, with real wonder, is: 'How do they know that?' He could not conceive how anyone worked out what lay thousands of miles down, where no eye had seen and no X-ray could penetrate.",
+    "Excited, he took the book home that night, opened it before dinner and began to read from the first page. He expects that this made his mother feel his forehead and ask if he was all right.",
+    "The book was not exciting at all, and it answered none of the questions the illustration had stirred up, such as how anyone knew the temperature of the centre, or why the ground underfoot was not hot to touch.",
+    "Bryson writes that it was as if the textbook's author wanted to keep the good stuff secret. He grew up convinced that science was extremely dull, but suspecting that it needn't be.",
+    "Much later, on a long flight across the Pacific, he was staring idly out of the window when it occurred to him that he did not know the first thing about the only planet he was ever going to live on. He did not know, for example, why the oceans are salty.",
+    "For the book he read a great deal and then went to talk to people. In a 2003 interview he said the question he asked most often was: 'I'm sorry, but can you explain that once more?' He called his questions 'really dumb questions'.",
+    "A Short History of Nearly Everything was published in 2003 and won the Aventis Prize for the best general science book in 2004.",
+    "Independent of Bryson's anecdote: the Earth's core was inferred from earthquakes. In 1906 Richard Dixon Oldham noticed that earthquake waves disappeared at about 120 degrees from the epicentre and that one kind reappeared farther on; he concluded that the Earth has a large core. No one had seen it."
+  ],
+  "scene_details": [
+    "a battered, heavy 1950s schoolbook",
+    "a drawing of the Earth with a wedge of about a quarter cut out",
+    "a glowing sphere of iron and nickel at the centre, with a caption comparing its heat to the Sun's surface",
+    "the book opened at home before dinner, from the first page",
+    "Bryson staring idly out of an aircraft window over the Pacific",
+    "the repeated request: 'I'm sorry, but can you explain that once more?'"
+  ],
+  "tension": "The schoolbook states what lies at the centre of the Earth, where nobody has ever been, and says nothing about how anyone found out.",
+  "opening_moves": {
+    "en": {
+      "move": "object",
+      "idea": "A battered 1950s schoolbook, with a drawing near the front of the Earth missing a quarter-wedge."
+    },
+    "es": {
+      "move": "number",
+      "idea": "A cliff 4,000 miles high, with cars going over the edge: what a boy sees in a drawing of the Earth cut open."
+    },
+    "tr": {
+      "move": "oddfact",
+      "idea": "The caption gives the heat of a place no eye has seen and no X-ray can reach."
+    },
+    "de": {
+      "move": "action",
+      "idea": "A boy carries a heavy schoolbook home and opens it before dinner, starting at page one."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The boy had the whole book in front of him and had not yet found the page that said how anyone knew.",
+    "answer_fact": "The book was not exciting at all, and it answered none of the questions the illustration had stirred up, such as how anyone knew the temperature of the centre, or why the ground underfoot was not hot to touch."
+  },
+  "mirror_moment": {
+    "scene": "The boy looks at the drawing, believes it, and still thinks: 'How do they know that?'",
+    "reader_parallel": "The doctor tells you what the blood test shows, and it is easy to nod and leave. If you ask how they can tell, it shows that you don't know, and you may miss half of the answer."
+  },
+  "lessons": [
+    {
+      "idea": "When nobody tells you how something was found out, all you have is a result to memorise.",
+      "anchor": "Bryson believed the page, but the book did not say how anyone knew, and he grew up convinced that science was dull.",
+      "fact": 7,
+      "title_idea": "Giving only the answer ends the curiosity too",
+      "price": "Asking shows that you don't know; not asking leaves you waiting for someone else's sentence next time."
+    }
+  ],
+  "reflect_final": "Which subject that you closed at school with 'not for me' do you miss most in your life today?",
+  "reflect_fact": 8,
+  "use_cases": [
+    {
+      "situation": "You have never wondered how something you use every day works",
+      "hook": "Which thing you do every evening would you give up to learn it?",
+      "context": "self"
+    },
+    {
+      "situation": "Everyone nods as if they understand, and you lost the thread long ago",
+      "hook": "If you stayed silent, what would you be protecting, and in whose eyes?",
+      "context": "meeting"
+    },
+    {
+      "situation": "A child asks you something you don't fully know",
+      "hook": "If you brushed it off, what would you have taught them about asking?",
+      "context": "family"
+    }
+  ],
+  "pocket_idea": "The drawing cut the Earth open down to its core, and the thing it left out was how anyone knew.",
+  "conversation_variants": {
+    "punchline_idea": "The schoolbook gave the temperature of the Earth's centre but not a word on how anyone had taken it.",
+    "thirty_sec_idea": "A boy is captivated by a cutaway Earth, finds no explanation in the book, and as an adult over the Pacific realises he still doesn't know his own planet; he goes and asks the people who do, and writes a book.",
+    "key_contrast_idea": "a book that states the answer versus a person who asks to have it explained once more"
+  }
+}

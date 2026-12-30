@@ -1,0 +1,102 @@
+{
+  "key": "228-02",
+  "story_id": null,
+  "queue_title": "Zebralar Neden Ata Dönüşmedi?",
+  "kind": "concept",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "Guns, Germs, and Steel",
+    "author": "Jared Diamond",
+    "year": "1997",
+    "list_no": 228
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was seen only in short quotations (pp. 171-2 via Econlib, one line via a forum) and a chapter summary. The argument was read in full in Diamond's own 2002 Nature review, which cites the book's tables; the lasso and the six-tests wording come from there, so attribute them to Diamond, not to a page of the book. The tiger comparison and the lasso claim are Diamond's; no independent data was found, so keep 'according to Diamond'. The 2002 text says the bite lasts until the handler is dead; that is hyperbole, leave it out. Accounts disagree on how many zebras pulled Rothschild's carriage and on the year: say only 'zebras' and 'late 19th century'. What Rothschild concluded, and any incident at the palace, is unknown. Taming one animal and domesticating a species are different things; do not write that zebras cannot be tamed. Diamond's explanation is contested: Bryan Caplan says breeders with horses had little reason to spend generations on zebras. Present it as Diamond's argument, not as settled. The six tests must not be used for judging people. Do not retell the 168 Spaniards at Cajamarca. The story is short (queue: 160 ±40 words).",
+  "sources": [
+    "https://faculty.washington.edu/stevehar/Diamond2002-Review%20of%20Domestication.pdf",
+    "https://www.econlib.org/archives/2005/08/building_a_bett.html/",
+    "https://www.litcharts.com/lit/guns-germs-and-steel/chapter-9-zebras-unhappy-marriages-and-the-anna-karenina-principle",
+    "https://www.gutenberg.org/ebooks/11562.txt.utf-8",
+    "https://www.lindahall.org/about/news/scientist-of-the-day/lionel-walter-rothschild",
+    "https://en.wikipedia.org/wiki/Zebra",
+    "https://boards.straightdope.com/t/why-couldnt-humans-tame-zebras/431799?page=6"
+  ],
+  "facts": [
+    "In the late 19th century the zoologist Walter Rothschild drove a carriage pulled by zebras to Buckingham Palace to show that zebras could be tamed. Diamond mentions the drive through the streets of London in the book.",
+    "Horses and donkeys were domesticated, but none of the four zebra species was, although they belong to the same genus and can interbreed with horses and donkeys.",
+    "Diamond counts 148 species of large wild land mammals, plant-eating or omnivorous and weighing 45 kg or more. Only 14 of them were ever domesticated.",
+    "According to Diamond, European horse breeders who settled in South Africa in the 1600s tried to domesticate zebras, as African herders had before them, and gave up after several centuries. In the 19th century zebras were tried there as draft animals.",
+    "Francis Galton wrote in the 19th century that the Boers constantly tried to break zebras to harness and occasionally succeeded to a degree, but that the animal's wild nature 'is always breaking out'.",
+    "Diamond writes in the book that zebras 'have the unpleasant habit of biting a person and not letting go'. He says they injure more zookeepers each year than tigers do.",
+    "According to Diamond, even professional rodeo cowboys cannot lasso a zebra: it sees the rope coming and flicks its head away.",
+    "Diamond names six main obstacles to domestication: diet, slow growth, nasty disposition, reluctance to breed in captivity, no follow-the-leader order, and a tendency to panic. Many species passed five of the six tests and were still not domesticated, because they failed the sixth. For the zebra he points to its disposition.",
+    "Diamond argues that in most cases the obstacle lay with the species itself, not with the people who lived beside it."
+  ],
+  "scene_details": [
+    "a carriage pulled by zebras on its way to Buckingham Palace",
+    "a zebra in harness in South Africa",
+    "a zebra flicking its head away from a rope it sees coming",
+    "a bite that does not let go"
+  ],
+  "tension": "A close relative of the horse could be put in front of a carriage and driven to a palace, yet centuries of attempts never turned zebras into working animals like horses.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "Walter Rothschild drives a carriage through London, and the animals pulling it have stripes."
+    },
+    "es": {
+      "move": "number",
+      "idea": "Of 148 kinds of large plant-eating or omnivorous wild land mammals, only 14 were ever domesticated."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "A farm in South Africa, where a settler is putting a harness meant for a horse on a zebra."
+    },
+    "de": {
+      "move": "oddfact",
+      "idea": "The zebra can interbreed with the horse and the donkey, but only those two ended up in our stables."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "The carriage had reached the palace, but it had not yet shown whether zebras could do a horse's work day after day.",
+    "answer_fact": "Francis Galton wrote in the 19th century that the Boers constantly tried to break zebras to harness and occasionally succeeded to a degree, but that the animal's wild nature 'is always breaking out'."
+  },
+  "mirror_moment": {
+    "scene": "The rope is already in the air when the zebra sees it and flicks its head away.",
+    "reader_parallel": "You fall for a flat because of its kitchen and place the furniture in your mind, without working out the way home from work. After the move you come through the door each evening when the children are already asleep."
+  },
+  "lessons": [
+    {
+      "idea": "When an essential condition is missing, the other good points only make it harder to say no.",
+      "anchor": "The zebra looks like a horse and even pulled a carriage, but according to Diamond its disposition kept it from being domesticated.",
+      "fact": 8,
+      "title_idea": "Many good points hide the one missing condition",
+      "price": "Say no early and you lose the kitchen; say it late and you lose the evenings."
+    }
+  ],
+  "reflect_final": "Which of the things you have worked on for years would you never start if you had to decide again today?",
+  "reflect_fact": 4,
+  "use_cases": [
+    {
+      "situation": "You are starting again on a habit you have dropped many times",
+      "hook": "If you admitted that you always get stuck at the same point, what would you have to give up this time?",
+      "context": "self"
+    },
+    {
+      "situation": "Everyone finds an option perfect, and you can't warm to it",
+      "hook": "Which flaw would you keep to yourself so that nobody calls you ungrateful?",
+      "context": "family"
+    },
+    {
+      "situation": "You are making a big decision, trusting that someone will change with time",
+      "hook": "If they never changed, how many years would you put up with the result?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "The zebra could pull a carriage to the palace; what it lacked was the temper for the next morning's work.",
+  "conversation_variants": {
+    "punchline_idea": "According to Diamond, a zebra sees the lasso coming and moves its head out of the way.",
+    "thirty_sec_idea": "Rothschild drove zebras to Buckingham Palace, while in South Africa people tried for centuries to make working animals of them and gave up; Diamond's explanation is that failing one of six tests is enough.",
+    "key_contrast_idea": "one drive to the palace versus centuries of trying to put zebras to work"
+  }
+}

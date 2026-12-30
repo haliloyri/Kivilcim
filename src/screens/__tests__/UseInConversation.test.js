@@ -35,6 +35,8 @@ jest.mock('../../components/AdOrPremiumSheet', () => (props) => {
 });
 jest.mock('../../utils/analytics', () => ({ ANALYTICS_EVENTS: {}, trackEvent: jest.fn() }));
 jest.mock('../../utils/categoryImages', () => ({ getCategoryTheme: () => ({ accent: '#000' }), getCategoryCover: () => null, getCategoryCoverId: () => 'general', getCategoryCoverColor: () => '#A4431E' }));
+const mockFullStory = { story_id: 7, body: '[[lessons]]\n\n$$**Metinle gelen ders.** Açıklama.$$', body_pending: false };
+jest.mock('../../services/remoteStories', () => ({ loadStory: jest.fn(async () => mockFullStory) }));
 jest.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ isDark: false, lang: 'tr' }) }));
 
 let mockUser;
@@ -111,6 +113,9 @@ test('"I used it" records once and undo removes it', async () => {
   expect(mockUser.recordVariantUsage).toHaveBeenCalledTimes(1);
   expect(mockUser.recordVariantUsage.mock.calls[0][0]).toMatchObject({ action: 'mark_used', variantKey: '7:used' });
   expect(hasText(t('convo_used_title', LANG))).toBe(true);
+  // An accessible parent would hide the sheet's title and buttons from VoiceOver.
+  let parent = tree.root.findAllByType(Text).find((node) => node.props.children === t('convo_used_title', LANG)).parent;
+  while (parent) { expect(parent.props.accessibilityLabel).not.toBe(t('career.close', LANG)); parent = parent.parent; }
   act(() => tree.unmount());
 
   await mount({ variantUsage: [{ storyId: '7', action: 'mark_used', variantId: 'use_meeting', variantKey: '7:used' }] });
@@ -152,4 +157,59 @@ test('deleting a practice recording asks first', async () => {
   await act(async () => { await alert.mock.calls[0][2][1].onPress(); });
   expect(hasText(t('convo_rehearse_note', LANG))).toBe(true);
   alert.mockRestore();
+});
+
+test('fetches the text of a story that is not on the phone yet', async () => {
+  const { loadStory } = require('../../services/remoteStories');
+  mockUser = { isPremium: true, variantUsage: [], isStoryCompleted: () => true, setBadgePresentationBlocked: jest.fn() };
+  const pending = { story_id: 7, title: 'Yeni', body: '', body_pending: true };
+  await act(async () => {
+    tree = TestRenderer.create(
+      <UseInConversationScreen route={{ params: { story: pending } }} navigation={{ addListener: () => () => {} }} />
+    );
+  });
+  expect(loadStory).toHaveBeenCalledTimes(1);
+  expect(loadStory).toHaveBeenCalledWith(7, LANG);
+  expect(hasText('Metinle gelen ders.')).toBe(true);
+});
+
+describe('pocket line', () => {
+  const POCKET = 'Fikri sunumdan önce dinleyin.';
+  const withPocket = { ...story, body: `${story.body}\n\n[[pocket]]\n\n@@${POCKET}@@` };
+  const mountPocket = async (belowStory) => {
+    await mount();
+    act(() => tree.unmount());
+    navigation.getState = () => ({ routes: [
+      belowStory ? { name: 'StoryDetail', params: { story: belowStory } } : { name: 'Tabs' },
+      { name: 'UseInConversation' },
+    ] });
+    await act(async () => {
+      tree = TestRenderer.create(<UseInConversationScreen route={{ params: { story: withPocket } }} navigation={navigation} />);
+    });
+  };
+
+  test('is copied on its own', async () => {
+    await mountPocket(withPocket);
+    expect(hasText(POCKET)).toBe(true);
+    await press(`${t('mv_copy', LANG)}: ${t('storySectionPocket', LANG)}`);
+    expect(require('expo-clipboard').setStringAsync).toHaveBeenLastCalledWith(POCKET);
+    expect(mockUser.recordVariantUsage.mock.calls[0][0]).toMatchObject({ action: 'copy', variantId: 'pocket', variantType: 'POCKET' });
+  });
+
+  test.each([
+    ['returns to the story below', withPocket, true],
+    ['opens the story from Home', null, false],
+    ['does not reuse another story', { story_id: 8 }, false],
+  ])('card editor %s', async (_, below, pop) => {
+    await mountPocket(below);
+    await press(t('createCard', LANG));
+    expect(navigation.navigate).toHaveBeenCalledWith(
+      'StoryDetail', { story: withPocket, openShareModal: true, sharePreset: 'quote' }, { pop },
+    );
+  });
+
+  test('is absent when the story has none', async () => {
+    await mount();
+    expect(hasText(t('storySectionPocket', LANG))).toBe(false);
+  });
 });

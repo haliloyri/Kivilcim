@@ -22,6 +22,8 @@
  *      > text                         quoted line / dialogue
  *    Inline:
  *      **bold**   *italic*
+ *      ##sentence## inside a paragraph is a highlighted moment too; a marked
+ *      part of a sentence stays in its line as a highlighted run.
  *
  * Every consumer (reader, TTS, text share, share card, use-in-conversation)
  * must go through this module so the markers never leak onto the screen.
@@ -57,9 +59,9 @@ export const isP1Content = (text) => P1_DETECT_RE.test(normalizeNewlines(text));
 // ─── inline ────────────────────────────────────────────────────────────────
 
 /**
- * Split a string into styled runs: **bold** and *italic*.
+ * Split a string into styled runs: **bold**, *italic* and ##highlight##.
  * Unmatched markers are kept as literal text.
- * @returns {{text: string, bold: boolean, italic: boolean}[]}
+ * @returns {{text: string, bold: boolean, italic: boolean, highlight?: true}[]}
  */
 const findSingleStar = (src, from) => {
   for (let k = from; k < src.length; k += 1) {
@@ -75,7 +77,15 @@ export const parseInline = (text, base = { bold: false, italic: false }) => {
   let buf = '';
   const flush = () => { if (buf) { runs.push({ text: buf, ...base }); buf = ''; } };
   while (i < src.length) {
-    if (!base.bold && src.startsWith('**', i)) {
+    if (!base.highlight && src.startsWith('##', i)) {
+      const close = src.indexOf('##', i + 2);
+      if (close > i + 2) {
+        flush();
+        runs.push(...parseInline(src.substring(i + 2, close), { ...base, highlight: true }));
+        i = close + 2;
+        continue;
+      }
+    } else if (!base.bold && src.startsWith('**', i)) {
       const close = src.indexOf('**', i + 2);
       if (close > i + 2) {
         flush();
@@ -195,6 +205,29 @@ const blockMarkerAt = (line) => {
   return BLOCK_MARKERS[key] ? key : null;
 };
 
+// A marked sentence stands on its own when the text before it has ended and the
+// text after it starts a new sentence; anything else is part of a sentence.
+const SENTENCE_END_RE = /[.!?…:]["”»“’')*]*$/;
+const CONTINUES_RE = /^[\p{Ll},;:.!?)]/u;
+
+/** Split a paragraph at its ##marked sentences##. */
+const splitHighlights = (paragraph) => {
+  const parts = [];
+  let last = 0;
+  for (const match of paragraph.matchAll(/##([\s\S]+?)##/g)) {
+    const before = paragraph.substring(last, match.index).trim();
+    const end = match.index + match[0].length;
+    const after = paragraph.substring(end).trim();
+    if ((before && !SENTENCE_END_RE.test(before)) || CONTINUES_RE.test(after)) continue;
+    if (before) parts.push({ type: 'text', content: before });
+    parts.push({ type: 'highlight', content: match[1].trim() });
+    last = end;
+  }
+  const rest = paragraph.substring(last).trim();
+  if (rest) parts.push({ type: 'text', content: rest });
+  return parts;
+};
+
 const parseP1 = (text) => {
   const lines = normalizeNewlines(text).split('\n');
   const segments = [];
@@ -204,7 +237,7 @@ const parseP1 = (text) => {
 
   const flushParagraph = () => {
     const joined = paragraph.join('\n').trim();
-    if (joined) segments.push({ type: 'text', section, content: joined });
+    splitHighlights(joined).forEach(({ type, content }) => segments.push({ type, section, content }));
     paragraph = [];
   };
 
@@ -327,7 +360,7 @@ export const toPlainText = (text, { headings } = {}) => {
   return out.filter((s) => s && s.trim()).join('\n\n').trim();
 };
 
-/** Plain text of the narrative only ([[story]] for P1, unmarked text for legacy). */
+/** Plain text of the narrative only ([[story]] with its highlighted moments for P1, unmarked text for legacy). */
 export const getNarrativeText = (text) => {
   const { format, segments } = parseStoryMarkup(text);
   if (format === 'legacy') {
@@ -340,7 +373,7 @@ export const getNarrativeText = (text) => {
       .trim();
   }
   return segments
-    .filter((s) => s.section === 'story' && (s.type === 'text' || s.type === 'quote'))
+    .filter((s) => s.section === 'story' && ['text', 'quote', 'highlight'].includes(s.type))
     .map((s) => stripInline(s.content))
     .join('\n\n')
     .trim();

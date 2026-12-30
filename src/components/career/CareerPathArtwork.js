@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 const ART = {
   exploration: { icon: 'compass-outline', start: '#202D62', end: '#59418C', glow: '#F5C96B', accent: '#9AC8FF' },
-  depth: { icon: 'bulb-outline', start: '#263D42', end: '#285A56', glow: '#EBC77E', accent: '#A9E4CB' },
+  depth: { icon: 'bulb-outline', start: '#172B44', end: '#3A4F7A', glow: '#EBC77E', accent: '#B9CBE6' },
   transfer: { icon: 'chatbubbles-outline', start: '#5C3149', end: '#A45B42', glow: '#FFD28A', accent: '#FFC1AE' },
 };
 

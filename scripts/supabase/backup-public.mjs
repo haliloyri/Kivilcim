@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Dump every row of every user/content table in Supabase `public` to
+// Dump every row of every user/content table in Supabase `public`, plus the
+// auth.users accounts, to
 // supabase/_backups/public-<timestamp>.json (git-ignored: contains user data).
 // Run before any destructive migration. Usage: node scripts/supabase/backup-public.mjs
 import fs from 'node:fs';
@@ -11,7 +12,9 @@ const TABLES = [
   'user_streak_freezes', 'user_favorites', 'user_collections', 'user_variant_usage', 'user_badges',
   'user_career_events', 'user_career_state', 'user_career_nodes', 'user_legacy_badges', 'referrals',
   'stories', 'categories', 'main_categories', 'sub_categories', 'sub_category_translations',
-  'books', 'book_translations',
+  'books', 'book_translations', 'categories_translations', 'subcategories', 'content_seed_versions',
+  'story_translations', 'story_conversation_variants',
+  'agenda_paths', 'agenda_path_translations', 'agenda_path_stories',
 ];
 const PAGE = 1000;
 
@@ -33,6 +36,17 @@ for (const table of TABLES) {
   out.tables[table] = rows;
   console.log(`ok    ${table}: ${rows.length}`);
 }
+
+const users = [];
+for (let page = 1; ; page += 1) {
+  const { data, error } = await sb.auth.admin.listUsers({ page, perPage: PAGE });
+  if (error) throw new Error(`auth.users: ${error.message}`);
+  users.push(...data.users);
+  if (data.users.length < PAGE) break;
+}
+out.auth_users = users;
+console.log(`ok    auth.users: ${users.length}`);
+
 const dir = path.join(ROOT, 'supabase/_backups');
 fs.mkdirSync(dir, { recursive: true });
 const file = path.join(dir, `public-${out.taken_at.replace(/[:.]/g, '-')}.json`);

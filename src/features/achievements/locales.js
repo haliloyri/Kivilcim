@@ -36,7 +36,7 @@ const ROWS = {
     ['Fikir Köprüsü', '10 farklı hikâyeyi paylaş.', '10 farklı hikâyeyi paylaştın.'],
     ['Rota Tamamlayan', 'İlk rotanı tamamla.', 'İlk rotanı tamamladın.'],
     ['Yol Arkadaşı', '3 farklı rotayı tamamla.', '3 farklı rotayı tamamladın.'],
-    ['Ufuk Gezgini', '5 farklı rotayı tamamla.', '5 farklı rotayı tamamladın.'],
+    ['Ufuk Gezgini', '4 farklı rotayı tamamla.', '4 farklı rotayı tamamladın.'],
     ['Yaşayan Kütüphane', '100 hikâye oku, 10 kategori keşfet ve 50 farklı hikâyeyi sohbette kullan.', '100 hikâye okudun, 10 kategori keşfettin ve 50 hikâyeyi sohbete taşıdın.'],
   ],
   en: [
@@ -65,7 +65,7 @@ const ROWS = {
     ['Idea Bridge', 'Share 10 different stories.', 'You shared 10 different stories.'],
     ['Route Finisher', 'Complete your first route.', 'You completed your first route.'],
     ['Fellow Traveller', 'Complete 3 different routes.', 'You completed 3 different routes.'],
-    ['Horizon Wanderer', 'Complete 5 different routes.', 'You completed 5 different routes.'],
+    ['Horizon Wanderer', 'Complete 4 different routes.', 'You completed 4 different routes.'],
     ['Living Library', 'Read 100 stories, explore 10 categories and use 50 different stories in conversation.', 'You read 100 stories, explored 10 categories and brought 50 stories into conversation.'],
   ],
   es: [
@@ -94,7 +94,7 @@ const ROWS = {
     ['Puente de ideas', 'Comparte 10 historias distintas.', 'Compartiste 10 historias distintas.'],
     ['Ruta completa', 'Completa tu primera ruta.', 'Completaste tu primera ruta.'],
     ['Compañía de viaje', 'Completa 3 rutas distintas.', 'Completaste 3 rutas distintas.'],
-    ['Más allá del horizonte', 'Completa 5 rutas distintas.', 'Completaste 5 rutas distintas.'],
+    ['Más allá del horizonte', 'Completa 4 rutas distintas.', 'Completaste 4 rutas distintas.'],
     ['Biblioteca viva', 'Lee 100 historias, explora 10 categorías y usa 50 historias distintas en tus conversaciones.', 'Leíste 100 historias, exploraste 10 categorías y llevaste 50 historias a tus conversaciones.'],
   ],
   de: [
@@ -123,7 +123,7 @@ const ROWS = {
     ['Ideenbrücke', 'Teile 10 verschiedene Geschichten.', 'Du hast 10 verschiedene Geschichten geteilt.'],
     ['Route geschafft', 'Schließe deine erste Route ab.', 'Du hast deine erste Route abgeschlossen.'],
     ['Weggefährten', 'Schließe 3 verschiedene Routen ab.', 'Du hast 3 verschiedene Routen abgeschlossen.'],
-    ['Horizontwanderung', 'Schließe 5 verschiedene Routen ab.', 'Du hast 5 verschiedene Routen abgeschlossen.'],
+    ['Horizontwanderung', 'Schließe 4 verschiedene Routen ab.', 'Du hast 4 verschiedene Routen abgeschlossen.'],
     ['Lebendige Bibliothek', 'Lies 100 Geschichten, entdecke 10 Kategorien und nutze 50 verschiedene Geschichten im Gespräch.', 'Du hast 100 Geschichten gelesen, 10 Kategorien entdeckt und 50 Geschichten in Gespräche getragen.'],
   ],
 };

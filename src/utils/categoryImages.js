@@ -24,8 +24,8 @@ import { CATEGORY_COVERS } from '../constants/categoryCovers';
 export const CAT_STYLES = {
   'Mind & Psychology': { rotate: '0deg', flip: false, tint: 'rgba(26, 41, 128, 0.08)' }, // Midnight Indigo
   'Career & Success': { rotate: '0deg', flip: false, tint: 'rgba(204, 167, 48, 0.12)' }, // Golden Grain
-  'Personal Growth': { rotate: '90deg', flip: true, tint: 'rgba(12, 107, 107, 0.08)' }, // Emerald Deep
-  'Growth': { rotate: '90deg', flip: true, tint: 'rgba(12, 107, 107, 0.08)' }, // Emerald Deep (normalized alias)
+  'Personal Growth': { rotate: '90deg', flip: true, tint: 'rgba(70, 102, 33, 0.08)' }, // Leaf green
+  'Growth': { rotate: '90deg', flip: true, tint: 'rgba(70, 102, 33, 0.08)' }, // Leaf green (normalized alias)
   'Science & Future': { rotate: '180deg', flip: false, tint: 'rgba(139, 106, 48, 0.05)' }, // Bronze Earth
   'Society & World': { rotate: '270deg', flip: true, tint: 'rgba(161, 89, 22, 0.10)' }, // Terracotta
   'Social Skills': { rotate: '0deg', flip: true, tint: 'rgba(186, 26, 26, 0.05)' }, // Crimson Mist
@@ -35,8 +35,8 @@ export const CAT_STYLES = {
 export const CAT_STYLES_DARK = {
   'Mind & Psychology': { rotate: '0deg', flip: false, tint: 'rgba(10, 20, 80, 0.55)' },
   'Career & Success': { rotate: '0deg', flip: false, tint: 'rgba(80, 60, 8, 0.55)' },
-  'Personal Growth': { rotate: '90deg', flip: true, tint: 'rgba(5, 55, 55, 0.55)' },
-  'Growth': { rotate: '90deg', flip: true, tint: 'rgba(5, 55, 55, 0.55)' },
+  'Personal Growth': { rotate: '90deg', flip: true, tint: 'rgba(30, 44, 14, 0.55)' },
+  'Growth': { rotate: '90deg', flip: true, tint: 'rgba(30, 44, 14, 0.55)' },
   'Science & Future': { rotate: '180deg', flip: false, tint: 'rgba(55, 40, 8, 0.50)' },
   'Society & World': { rotate: '270deg', flip: true, tint: 'rgba(65, 28, 5, 0.55)' },
   'Social Skills': { rotate: '0deg', flip: true, tint: 'rgba(75, 8, 8, 0.50)' },
@@ -47,15 +47,15 @@ const CATEGORY_THEME_MAP = {
   // "Tümü" (All) always fills with the app's brand accent, not a per-category
   // colour — it represents the whole app, not one category.
   'Tümü': {
-    // Brand default (Petrol). Screens that know the user's accent pass
+    // Brand default. Screens that know the user's accent pass
     // colors.primary to CategoryPill explicitly for "All".
-    accent: '#1F5F5B',
-    borderColor: '#1F5F5B',
-    lightSoft: '#E2EDEA',
-    lightStrong: 'rgba(31, 95, 91, 0.14)',
-    darkSoft: 'rgba(107, 161, 123, 0.20)',
-    darkStrong: 'rgba(107, 161, 123, 0.30)',
-    darkAccent: '#8CBF98',
+    accent: '#172B44',
+    borderColor: '#172B44',
+    lightSoft: '#F3EBDD',
+    lightStrong: 'rgba(23, 43, 68, 0.14)',
+    darkSoft: 'rgba(255, 192, 133, 0.20)',
+    darkStrong: 'rgba(255, 192, 133, 0.30)',
+    darkAccent: '#FFC085',
   },
   // Category colours follow the eight icon families in DESIGN.md §6.1
   // (same hue as the pill icons and card images). accent/borderColor = light
@@ -864,7 +864,7 @@ const BADGE_BANNER_MAP = {
   icebreaker: require('../../assets/banner/badge/icebreaker.png'),
 };
 
-/** Soft banner background for a badge id (light). Falls back to the neutral paper→petrol banner. */
+/** Soft banner background for a badge id (light). Falls back to the neutral banner. */
 export const getBadgeBanner = (badgeId) => ({ source: BADGE_BANNER_MAP[badgeId] || BANNER_DEFAULT });
 
 export const getCategoryBanner = (catName) => {

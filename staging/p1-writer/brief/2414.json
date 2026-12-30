@@ -1,0 +1,103 @@
+{
+  "key": "2414",
+  "story_id": 2414,
+  "queue_title": "Evde Bırakılan Sahte Adres",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": "1947",
+    "list_no": 413
+  },
+  "confidence": "high",
+  "confidence_note": "The 14 August 1942 letter was read in the publisher's official German sample (Fischer), so wording is given by meaning. What was planted is a slip of paper with an address in Maastricht. The Anne Frank House says it is unclear which address this was, so do not say the address was invented; it was a false trail. It is a different paper from the note about the cat left for the lodger. The published text says Mrs Frank left the slip on purpose. The Anne Frank House timeline says the family told the lodger they were going to Switzerland; in the diary the Switzerland story comes from Mr van Daan. Follow the diary and attribute it. Van Daan is Anne's name for Hermann van Pels. Goldschmidt was arrested in the summer of 1942; no source read links this to the note or the family's disappearance, so do not suggest a link. Whether he believed the story is not stated. Category İlham; toplum-tarih profile chosen because the subject is rumour and persecution. The lesson concerns the people who talked, not cleverness as a way to survive.",
+  "sources": [
+    "https://research.annefrank.org/en/gebeurtenissen/b9781179-f22b-4234-a686-ee696a1c144e/",
+    "https://www.lesen.bayern.de/fileadmin/samples/text/9783596152773.pdf",
+    "https://research.annefrank.org/en/gebeurtenissen/b59c8c6f-eb57-46a8-8ecb-a9d5b05dbbf9/",
+    "https://research.annefrank.org/en/onderwerpen/6f4311e6-168c-4225-8c74-2c25a7f0a957/",
+    "https://research.annefrank.org/en/onderwerpen/2fb11179-54a6-4458-b02a-4f2ceed5147a/",
+    "https://research.annefrank.org/en/personen/3fc12a2a-b048-4a7e-97f6-bd9a9ee6d629"
+  ],
+  "facts": [
+    "On the morning of Monday 6 July 1942 the Frank family left their flat on Merwedeplein in Amsterdam for a hiding place in Otto Frank's office building. Margot had gone ahead by bicycle with Miep Gies; Otto, Edith and Anne went on foot.",
+    "They left the beds stripped back and the breakfast things on the table, and a note asking their lodger, Werner Goldschmidt, to have the cat taken to the neighbours.",
+    "The van Daans joined them a week later, on 13 July, and Mr van Daan told them what had happened in the flat.",
+    "Goldschmidt had telephoned him at nine o'clock that Monday and asked him to come over. Van Daan found him very agitated and afraid that the house would be searched, so they went through all the rooms, cleared the table and tidied up a little.",
+    "On Mrs Frank's desk van Daan saw a slip of paper with an address in Maastricht. He knew she had left it there on purpose, but he acted surprised and alarmed and urged Goldschmidt to burn it.",
+    "He insisted that he knew nothing about the disappearance. Then he said he suddenly remembered a high-ranking officer, a childhood friend of Mr Frank stationed in Maastricht, who had come to the office about six months earlier and promised to help.",
+    "He supposed that the officer had kept his word and brought the Franks to Belgium and from there to Switzerland. He told Goldschmidt to say this to acquaintances who asked, but to leave out Maastricht.",
+    "By the time van Daan reached the hiding place he had already heard this explanation himself from several different people.",
+    "The family found the story very funny, but laughed even more at people's imagination: a family on Merwedeplein had seen all four of them cycle past in the morning, and another woman was certain that they had been loaded onto a military vehicle in the middle of the night.",
+    "The Anne Frank House says the paper was meant to give the impression that the family had left the country, and that it is unclear which address in Maastricht it named.",
+    "Later the helpers misled Johan Broks, a company representative who was curious about where Otto Frank had gone. An envelope addressed in Otto's hand came back to the office with a postmark from a border town, as if he had left for Switzerland.",
+    "Goldschmidt, who was Jewish, was himself arrested in the summer of 1942 and later went into hiding. His hiding place was discovered, he was deported in September 1944, and he died in Bergen-Belsen on 5 February 1945."
+  ],
+  "scene_details": [
+    "a slip of paper with a Maastricht address on Mrs Frank's desk",
+    "breakfast things on the table of an empty flat",
+    "a telephone call at nine on Monday morning",
+    "two men going through all the rooms",
+    "'four people on bicycles' and 'a military vehicle in the middle of the night'"
+  ],
+  "tension": "Three people walked away on foot, yet within weeks neighbours were certain they had seen something else, while the real hiding place was in the same city.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "At nine on Monday morning a lodger telephones a man he hopes can explain an empty flat."
+    },
+    "es": {
+      "move": "place",
+      "idea": "A flat in Amsterdam with the beds stripped back and breakfast still on the table."
+    },
+    "tr": {
+      "move": "number",
+      "idea": "A family on the square is sure it saw four people cycle past that morning."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A slip of paper with an address in Maastricht lies on a desk."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Goldschmidt did not know that the slip had been left there on purpose, and the man beside him did.",
+    "answer_fact": "He insisted that he knew nothing about the disappearance. Then he said he suddenly remembered a high-ranking officer, a childhood friend of Mr Frank stationed in Maastricht, who had come to the office about six months earlier and promised to help."
+  },
+  "mirror_moment": {
+    "scene": "A neighbour states with certainty that she knows how the family left, in a military vehicle in the middle of the night.",
+    "reader_parallel": "The shutters across the street have been down for a week. In the queue at the bakery one person says they have separated, another that the flat is sold, and you hear yourself adding that you saw a van."
+  },
+  "lessons": [
+    {
+      "idea": "A sure voice is not evidence: when people do not know, a rumour gains its details from those who pass it on.",
+      "anchor": "Three members of the family had left on foot, yet one household had seen all four on bicycles and a woman was certain about a military vehicle at night.",
+      "fact": 9
+    }
+  ],
+  "reflect_final": "If you found the flat next door open and empty one morning, who would you ring first?",
+  "use_cases": [
+    {
+      "situation": "Over tea, somebody explains in great detail why a friend of yours quit their job",
+      "hook": "Which of those details would you most like to trace back to its source?",
+      "context": "social"
+    },
+    {
+      "situation": "You're about to pass on some news you've only heard",
+      "hook": "Which part of it did you witness yourself?",
+      "context": "self"
+    },
+    {
+      "situation": "At the residents' meeting, the guesses about an absent neighbour are piling up",
+      "hook": "What would you say to bring everyone back to what's actually known?",
+      "context": "meeting"
+    }
+  ],
+  "pocket_idea": "One slip of paper pointed to Maastricht; the neighbours supplied the bicycles and the military vehicle themselves.",
+  "conversation_variants": {
+    "punchline_idea": "The best witnesses had seen a departure that never took place.",
+    "thirty_sec_idea": "A planted address, a man who acts shocked, a story about an officer; a week later it comes back to him from several people, with extra versions from the neighbours.",
+    "key_contrast_idea": "what was seen versus what was told with certainty"
+  },
+  "reflect_fact": 4
+}

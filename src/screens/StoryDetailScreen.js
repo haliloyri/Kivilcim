@@ -18,10 +18,10 @@ import { reportConfirmedShare } from '../features/achievements/events';
 import { useStories } from '../context/StoriesContext';
 import { FEATURE_FLAGS } from '../config/featureFlags';
 import { t } from '../locales/i18n';
-import { getStoryByLang } from '../db/db';
+import { loadStory } from '../services/remoteStories';
 import { getCategoryTheme, getCategoryPillImage } from '../utils/categoryImages';
 import { getStoryCollection } from '../constants/storyCollections';
-import { DAILY_PALETTE, readableTextOn } from '../theme/theme';
+import { DAILY_PALETTE, SCRIM, SHEET_RADIUS, readableTextOn, withDailyPalette } from '../theme/theme';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
 import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
 import { ShareCardCanvas, ShareCardPreview } from '../components/ShareCardCanvas';
@@ -30,9 +30,10 @@ import { getShareLabel, getShareUrl } from '../utils/share';
 import { hasReachedReadingCompletion, isShortStoryFullyVisible, ONE_MINUTE_SUMMARY_DWELL_MS, SHORT_STORY_DWELL_MS } from '../utils/storyCompletion';
 import { getStoryAudioUrl } from '../utils/storyAudio';
 import { canStartNarration, getFreeNarrationsUsed, recordFreeNarration } from '../utils/narrationQuota';
-import { TEXT_SIZES, loadReaderPrefs } from '../utils/readerPrefs';
+import { loadReaderPrefs, saveReaderPrefs } from '../utils/readerPrefs';
 import { intlLocaleFor, toUpperFor } from '../utils/locale';
 import CardReader from '../components/story/CardReader';
+import StoryBodyStatus from '../components/story/StoryBodyStatus';
 import ReaderPanels from '../components/story/ReaderPanels';
 import ReaderActions from '../components/story/ReaderActions';
 import Reanimated, { useAnimatedRef, useAnimatedStyle, useScrollOffset, useSharedValue } from 'react-native-reanimated';
@@ -45,24 +46,26 @@ const { width, height } = Dimensions.get('window');
 // at share time from the reader's active language).
 // once the app is live.
 // The share card itself (logo, layout, text fitting) lives in
-// components/ShareCardCanvas.js, shared with ShareCardModal.
+// components/ShareCardCanvas.js, also used by the preview.
 
 const StoryDetailScreen = ({ route, navigation }) => {
   const { story } = route.params;
-  const { colors, typography, layout, isDark, lang, themePreference, setThemePreference } = useTheme();
+  const { colors: baseColors, typography, layout, isDark, lang, themePreference, setThemePreference } = useTheme();
+  const colors = React.useMemo(() => withDailyPalette(baseColors, isDark), [baseColors, isDark]);
   const { isFavorite, toggleFavorite, addToHistory, isPremium, incrementShareCount, releasePendingBadge, isStorySavedForLater, toggleReadLater, isStoryCompleted, markStoryCompleted, variantUsage, setBadgePresentationBlocked, saveCareerTakeaway, isCareerTakeawaySaved, recordCareerInsight, updateStoryProgress, inProgressStories } = useUserData();
   const { stories } = useStories();
   const [fontSize, setFontSize] = useState(typography.sizes.body);
-  // Text size and narration speed chosen on the Profile tab.
+  // Text size, line spacing and narration speed: the reader's own choice, kept between stories.
   const narrationRateRef = useRef(1);
   React.useEffect(() => {
     loadReaderPrefs().then((prefs) => {
-      setFontSize(TEXT_SIZES[prefs.textSize]);
+      setFontSize(prefs.fontSize);
+      setLineSpacing(prefs.lineSpacing);
       narrationRateRef.current = prefs.narrationRate;
     });
   }, []);
   const [shareModalVisible, setShareModalVisible] = useState(false);
-  const [shareTheme, setShareTheme] = useState('petrol');
+  const [shareTheme, setShareTheme] = useState('night');
   const [shareContent, setShareContent] = useState(['quote']);
   const [shareFormat, setShareFormat] = useState('post');
   const [shareTextOverride, setShareTextOverride] = useState('');
@@ -100,6 +103,9 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [localLang, setLocalLang] = useState(lang);
   const [localStory, setLocalStory] = useState(story);
+  // 'loading' | 'missing' | 'ready': a story from the server gets its text on open.
+  const [bodyStatus, setBodyStatus] = useState(story.body_pending ? 'loading' : 'ready');
+  const [bodyAttempt, setBodyAttempt] = useState(0);
   const [oneMinuteSummaryOpen, setOneMinuteSummaryOpen] = useState(false);
   const [readerIsActive, setReaderIsActive] = useState(AppState.currentState === 'active');
   const [isTakeawaySaved, setIsTakeawaySaved] = useState(false);
@@ -151,38 +157,18 @@ const StoryDetailScreen = ({ route, navigation }) => {
     player.remove();
   }, []);
 
-  const narrationCapTimerRef = useRef(null);
-  const narrationCapRemainingRef = useRef(0);
-  const narrationCapStartedAtRef = useRef(0);
-
-  const clearNarrationCap = React.useCallback(() => {
-    if (narrationCapTimerRef.current) {
-      clearTimeout(narrationCapTimerRef.current);
-      narrationCapTimerRef.current = null;
-    }
-  }, []);
-
   const stopStoryNarration = React.useCallback(() => {
-    clearNarrationCap();
-    narrationCapRemainingRef.current = 0;
     Speech.stop();
     releaseStoryAudioPlayer();
     setIsSpeaking(false);
     speechStartedAt.current = null;
-  }, [clearNarrationCap, releaseStoryAudioPlayer]);
+  }, [releaseStoryAudioPlayer]);
 
   React.useEffect(() => {
     const blocked = Boolean(shareModalVisible || cardGate || adSheet || storyAdGate || oneMinuteSummaryOpen || readerSettingsOpen);
     setBadgePresentationBlocked('story_detail_overlay', blocked);
     return () => setBadgePresentationBlocked('story_detail_overlay', false);
   }, [shareModalVisible, cardGate, adSheet, storyAdGate, oneMinuteSummaryOpen, readerSettingsOpen, setBadgePresentationBlocked]);
-
-  // Sesli Anlat üst sınırı: 3 dk.
-  const NARRATION_MAX_MS = 3 * 60 * 1000;
-
-  React.useEffect(() => () => {
-    if (narrationCapTimerRef.current) clearTimeout(narrationCapTimerRef.current);
-  }, []);
 
   React.useEffect(() => {
     setIsTakeawaySaved(isCareerTakeawaySaved(story?.story_id));
@@ -243,12 +229,14 @@ const StoryDetailScreen = ({ route, navigation }) => {
   React.useEffect(() => {
     let active = true;
     const fetchTranslation = async () => {
-      const translatedStory = await getStoryByLang(story.story_id, localLang);
-      if (active && translatedStory) setLocalStory({ ...story, ...translatedStory });
+      const translatedStory = await loadStory(story.story_id, localLang);
+      if (!active) return;
+      if (translatedStory) setLocalStory({ ...story, ...translatedStory });
+      setBodyStatus((translatedStory || story).body ? 'ready' : 'missing');
     };
     fetchTranslation();
     return () => { active = false; };
-  }, [localLang, story, lang]);
+  }, [localLang, story, lang, bodyAttempt]);
 
   React.useEffect(() => {
     if (!route.params?.openShareModal) return;
@@ -322,16 +310,18 @@ const StoryDetailScreen = ({ route, navigation }) => {
   const displayLesson = localStory.lesson || '';
   const displaySrc = localStory.source_book || '';
   const displaySourceBook = localStory.source_book || '';
-  const displayCat = t(localStory.cat_display || localStory.cat || story.cat, localLang);
+  const displayCat = t(localStory.parent_cat || story.parent_cat || localStory.cat || story.cat, localLang);
   const displayHook = localStory.hook || story.hook || '';
   const oneMinuteSummary = String(localStory.one_minute_summary || '').trim();
-  const storyCollection = getStoryCollection(story?.version);
+  // Collections are internal batches; only developers can pick them, so only they see the mark.
+  const storyCollection = __DEV__ ? getStoryCollection(story?.version) : null;
   const categoryKey = story.parent_cat_raw || story.parent_cat || localStory.cat || story.cat;
   const baseCategoryTheme = getCategoryTheme(categoryKey, isDark);
   // Category colour marks icon, section bars and small labels only; the main
-  // action stays petrol (DESIGN.md §1, §7).
+  // action keeps the brand colour (DESIGN.md §1, §7).
   const categoryTheme = {
     ...baseCategoryTheme,
+    backgroundColor: colors.cardBackground,
     textAccent: baseCategoryTheme.textColor,
   };
   const categoryPillImage = getCategoryPillImage(categoryKey, isDark).source;
@@ -591,14 +581,6 @@ const StoryDetailScreen = ({ route, navigation }) => {
       : storyAudioAvailable ? 'readerListen' : 'readerListenUnavailable';
 
   const toggleSpeech = async () => {
-    // The cap counts listening time only: paused time is not deducted.
-    const startNarrationCap = (ms = NARRATION_MAX_MS) => {
-      clearNarrationCap();
-      narrationCapRemainingRef.current = ms;
-      narrationCapStartedAtRef.current = Date.now();
-      narrationCapTimerRef.current = setTimeout(stopStoryNarration, ms);
-    };
-
     // Resume from where playback paused (in-app button or lock screen).
     if (!isSpeaking && storyAudioPlayerRef.current) {
       storyAudioPlayerRef.current.play();
@@ -654,17 +636,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
         // a not-yet-started player is never reported as paused.
         if (!status.didJustFinish) {
           if (status.playing) playbackBegan = true;
-          if (playbackBegan) {
-            setIsSpeaking(status.playing);
-            if (!status.playing && narrationCapTimerRef.current) {
-              const elapsed = Date.now() - narrationCapStartedAtRef.current;
-              const remaining = Math.max(narrationCapRemainingRef.current - elapsed, 0);
-              clearNarrationCap();
-              narrationCapRemainingRef.current = remaining;
-            } else if (status.playing && !narrationCapTimerRef.current && narrationCapRemainingRef.current > 0) {
-              startNarrationCap(narrationCapRemainingRef.current);
-            }
-          }
+          if (playbackBegan) setIsSpeaking(status.playing);
           return;
         }
 
@@ -676,7 +648,6 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
       player.setPlaybackRate(narrationRateRef.current);
       player.play();
-      startNarrationCap();
     } catch (error) {
       releaseStoryAudioPlayer();
       setIsSpeaking(false);
@@ -770,8 +741,8 @@ const StoryDetailScreen = ({ route, navigation }) => {
   // --- Share card theme configs ---
   // Illustrated themes only — drawings live in components/ShareCardArt.js
   const SHARE_THEMES = [
-    { id: 'petrol', art: 'petrol', label: t('themePetrolNight', lang), bg: ['#123533', '#1F5F5B'], text: '#F7F3EC', accent: '#E9A94B', sub: '#B9D4CF' },
-    { id: 'notebook', art: 'paper', label: t('themeNotebook', lang), bg: ['#FFFDF9', '#EDE7DD'], text: '#24211E', accent: '#1F5F5B', sub: '#6B625A' },
+    { id: 'night', art: 'night', label: t('themeNight', lang), bg: ['#0D1828', '#1E3046'], text: '#FFF5E6', accent: '#FFBE82', sub: '#C3CFDD' },
+    { id: 'notebook', art: 'paper', label: t('themeNotebook', lang), bg: ['#FFFDF9', '#EDE7DD'], text: '#24211E', accent: '#A4431E', sub: '#625F5C' },
     { id: 'dawn', art: 'dawn', label: t('themeDawn', lang), bg: ['#14263D', '#2F4A63'], text: '#F7F3EC', accent: '#F0C170', sub: '#C9D4E2' },
   ];
 
@@ -1032,6 +1003,9 @@ const StoryDetailScreen = ({ route, navigation }) => {
     ],
   };
 
+  // The "Create card" sheet uses the same palette as the badge share sheet.
+  const sharePalette = DAILY_PALETTE[isDark ? 'dark' : 'light'];
+
   const styles = StyleSheet.create({
     safe: {
       flex: 1,
@@ -1046,13 +1020,13 @@ const StoryDetailScreen = ({ route, navigation }) => {
     },
     modalOverlay: {
       flex: 1,
-      backgroundColor: colors.modalOverlay,
+      backgroundColor: SCRIM,
       justifyContent: 'flex-end',
     },
     modalContent: {
-      backgroundColor: colors.modalSurface,
-      borderTopLeftRadius: 24,
-      borderTopRightRadius: 24,
+      backgroundColor: sharePalette.page,
+      borderTopLeftRadius: SHEET_RADIUS,
+      borderTopRightRadius: SHEET_RADIUS,
       padding: 20,
       paddingBottom: Math.max(insets.bottom, 20),
       maxHeight: '92%',
@@ -1064,14 +1038,14 @@ const StoryDetailScreen = ({ route, navigation }) => {
       marginBottom: 4,
     },
     modalTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
+      fontFamily: 'Lora_700Bold',
       fontSize: 20,
-      color: colors.text,
+      color: sharePalette.title,
     },
     modalSub: {
       fontFamily: 'Inter_400Regular',
       fontSize: 13,
-      color: colors.textSecondary,
+      color: sharePalette.muted,
       marginBottom: 16,
     },
     // --- Content type pills ---
@@ -1084,21 +1058,21 @@ const StoryDetailScreen = ({ route, navigation }) => {
       paddingHorizontal: 14,
       paddingVertical: 7,
       borderRadius: 20,
-      backgroundColor: colors.backgroundDark,
+      backgroundColor: sharePalette.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: sharePalette.divider,
     },
     contentPillActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
+      backgroundColor: sharePalette.primary,
+      borderColor: sharePalette.primary,
     },
     contentPillText: {
       fontFamily: 'Inter_500Medium',
       fontSize: 12,
-      color: colors.textSecondary,
+      color: sharePalette.muted,
     },
     contentPillTextActive: {
-      color: colors.onPrimary,
+      color: sharePalette.onPrimary,
     },
     // --- Theme swatches ---
     themeToggle: {
@@ -1111,10 +1085,10 @@ const StoryDetailScreen = ({ route, navigation }) => {
       height: 36,
       borderRadius: 18,
       borderWidth: 2,
-      borderColor: 'transparent',
+      borderColor: sharePalette.divider,
     },
     themeSwatchActive: {
-      borderColor: colors.primary,
+      borderColor: sharePalette.accent,
     },
     // --- Format toggle ---
     formatRow: {
@@ -1127,33 +1101,33 @@ const StoryDetailScreen = ({ route, navigation }) => {
       paddingVertical: 8,
       borderRadius: 10,
       alignItems: 'center',
-      backgroundColor: colors.backgroundDark,
+      backgroundColor: sharePalette.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: sharePalette.divider,
     },
     formatBtnActive: {
-      borderColor: colors.primary,
-      backgroundColor: colors.primaryContainer,
+      borderColor: sharePalette.primary,
+      backgroundColor: sharePalette.primary,
     },
     formatBtnText: {
       fontFamily: 'Inter_500Medium',
       fontSize: 12,
-      color: colors.textSecondary,
+      color: sharePalette.muted,
     },
     formatBtnTextActive: {
-      color: colors.primaryText,
+      color: sharePalette.onPrimary,
     },
     reelBadge: {
       marginTop: 3,
       paddingHorizontal: 6,
       paddingVertical: 1,
       borderRadius: 6,
-      backgroundColor: colors.primaryContainer,
+      backgroundColor: sharePalette.page,
     },
     reelBadgeText: {
       fontFamily: 'Inter_500Medium',
       fontSize: 9,
-      color: colors.primaryText,
+      color: sharePalette.accent,
       letterSpacing: 0.3,
     },
     // --- Buttons ---
@@ -1173,7 +1147,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
     },
     btnPrimaryText: {
       fontFamily: 'Inter_500Medium',
-      color: colors.onPrimary,
+      color: sharePalette.onPrimary,
       fontSize: typography.sizes.ui + 1
     },
     carouselBtn: {
@@ -1185,12 +1159,12 @@ const StoryDetailScreen = ({ route, navigation }) => {
       height: layout.heights.buttonPrimary,
       borderRadius: layout.radius.button,
       borderWidth: 1.5,
-      borderColor: colors.border || 'rgba(0,0,0,0.12)',
+      borderColor: sharePalette.divider,
       backgroundColor: 'transparent',
     },
     carouselBtnText: {
       fontFamily: 'Inter_500Medium',
-      color: colors.text,
+      color: sharePalette.title,
       fontSize: typography.sizes.ui,
     },
     // --- Share card (capture target) ---
@@ -1233,7 +1207,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
       color: colors.text,
     },
     toolbarAa: {
-      fontFamily: 'PlayfairDisplay_700Bold',
+      fontFamily: 'Lora_700Bold',
       fontSize: 17,
       color: colors.text,
     },
@@ -1341,12 +1315,12 @@ const StoryDetailScreen = ({ route, navigation }) => {
     moreOverlay: {
       flex: 1,
       justifyContent: 'flex-end',
-      backgroundColor: 'rgba(0,0,0,0.4)',
+      backgroundColor: SCRIM,
     },
     moreSheet: {
       backgroundColor: colors.background,
-      borderTopLeftRadius: 20,
-      borderTopRightRadius: 20,
+      borderTopLeftRadius: SHEET_RADIUS,
+      borderTopRightRadius: SHEET_RADIUS,
       paddingTop: 8,
       paddingHorizontal: layout.padding.horizontal,
     },
@@ -1391,7 +1365,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
       color: colors.textSecondary,
     },
     detailTitle: {
-      fontFamily: 'PlayfairDisplay_700Bold',
+      fontFamily: 'Lora_700Bold',
       fontSize: 30,
       color: colors.text,
       lineHeight: 35,
@@ -1729,7 +1703,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
   return (
     <>
-      <SafeAreaView edges={['top', 'left', 'right']} style={[styles.safe, parsedBody.format === 'p1' && { backgroundColor: DAILY_PALETTE[isDark ? 'dark' : 'light'].page }]}>
+      <SafeAreaView edges={['top', 'left', 'right']} style={styles.safe}>
         {/* ===== SHARE MODAL ===== */}
         <Modal
           animationType="slide"
@@ -1743,7 +1717,7 @@ const StoryDetailScreen = ({ route, navigation }) => {
               <View style={styles.modalHeader}>
                 <Text style={styles.modalTitle}>{t('createCard', lang)}</Text>
                 <TouchableOpacity onPress={closeShareModal}>
-                  <Ionicons name="close" size={22} color={colors.text} />
+                  <Ionicons name="close" size={22} color={sharePalette.title} />
                 </TouchableOpacity>
               </View>
               <Text style={styles.modalSub}>{t('shareOnInstagram', lang)}</Text>
@@ -1836,13 +1810,13 @@ const StoryDetailScreen = ({ route, navigation }) => {
               {/* Share button */}
               <TouchableOpacity onPress={onShare} disabled={isCapturing || isSavingCarousel} activeOpacity={0.85}>
                 <LinearGradient
-                  colors={[colors.ctaGradientStart, colors.ctaGradientEnd]}
+                  colors={[sharePalette.primary, sharePalette.primary]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={[styles.btnPrimaryGradient, (isCapturing || isSavingCarousel) && { opacity: 0.7 }]}
                 >
                   <View style={[styles.btnPrimary, { flexDirection: 'row', gap: 10 }]}>
-                    {isCapturing && <ActivityIndicator size="small" color={colors.onPrimary} />}
+                    {isCapturing && <ActivityIndicator size="small" color={sharePalette.onPrimary} />}
                     <Text style={styles.btnPrimaryText}>{t('saveAndShare', lang)}</Text>
                   </View>
                 </LinearGradient>
@@ -1857,8 +1831,8 @@ const StoryDetailScreen = ({ route, navigation }) => {
                   style={[styles.carouselBtn, (isCapturing || isSavingCarousel) && { opacity: 0.6 }]}
                 >
                   {isSavingCarousel
-                    ? <ActivityIndicator size="small" color={colors.text} />
-                    : <Ionicons name="images-outline" size={20} color={colors.text} />}
+                    ? <ActivityIndicator size="small" color={sharePalette.title} />
+                    : <Ionicons name="images-outline" size={20} color={sharePalette.title} />}
                   <Text style={styles.carouselBtnText}>
                     {t('saveCarousel', lang)} ({shareContent.length})
                   </Text>
@@ -1890,7 +1864,15 @@ const StoryDetailScreen = ({ route, navigation }) => {
 
         <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
 
-        {parsedBody.format === 'p1' ? (
+        {bodyStatus !== 'ready' ? (
+          <StoryBodyStatus
+            missing={bodyStatus === 'missing'}
+            title={displayTitle}
+            lang={localLang}
+            onBack={() => navigation.goBack()}
+            onRetry={() => { setBodyStatus('loading'); setBodyAttempt((n) => n + 1); }}
+          />
+        ) : parsedBody.format === 'p1' ? (
           <CardReader
             key={`${story.story_id}:${localLang}`}
             story={story}
@@ -2146,7 +2128,10 @@ const StoryDetailScreen = ({ route, navigation }) => {
         </Modal>
         <ReaderPanels
           settingsVisible={readerSettingsOpen}
-          onCloseSettings={() => setReaderSettingsOpen(false)}
+          onCloseSettings={() => {
+            setReaderSettingsOpen(false);
+            saveReaderPrefs({ fontSize, lineSpacing }).catch((error) => console.warn('[story] reader settings not saved:', error?.message));
+          }}
           summaryVisible={oneMinuteSummaryOpen && isPremium}
           onCloseSummary={handleReadFullStory}
           summary={oneMinuteSummary}

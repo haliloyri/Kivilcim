@@ -107,3 +107,17 @@ it('closes with the question, the first step and one main action', () => {
   expect(text()).toContain('Ana sayfaya dön');
   expect(text()).not.toContain('Hikâyeyi tamamla');
 });
+
+it('shows labelled question layers on their own card and sends the pill there first', () => {
+  const layered = BODY.replace('&&Soru?&&', '**Günlük hayat**\n- Bir?\n- İki?\n\n**Dönüş**\n- Üç?\n\n&&Soru?&&');
+  act(() => tree.update(<CardReader {...props} segments={parseStoryMarkup(layered).segments} />));
+  layoutCards(468);
+  expect(text()).toContain('Bölüm 1 / 5');
+  ['Kendine Sor', 'Günlük hayat', 'Bir?', 'İki?', 'Dönüş', 'Üç?', 'Soru?'].forEach((s) => expect(text()).toContain(s));
+  act(() => button('Sana Özel').props.onPress());
+  expect(scrollTo).toHaveBeenLastCalledWith({ y: 1452, animated: true });
+  scrollToY(1452);
+  expect(text()).toContain('Bölüm 4 / 5');
+  act(() => button('Sana Özel').props.onPress());
+  expect(scrollTo).toHaveBeenLastCalledWith({ y: 1936, animated: true });
+});

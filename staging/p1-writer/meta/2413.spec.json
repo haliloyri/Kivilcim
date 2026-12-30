@@ -1,0 +1,38 @@
+{
+  "book": {
+    "list_no": 413,
+    "author": "Anne Frank",
+    "year": 1947,
+    "category_id": 22,
+    "title": {
+      "tr": "Anne Frank'ın Hatıra Defteri",
+      "en": "The Diary of a Young Girl",
+      "es": "Diario de Ana Frank",
+      "de": "Tagebuch der Anne Frank"
+    },
+    "category_name": {
+      "tr": "İlham",
+      "en": "Inspiration",
+      "es": "Inspiración",
+      "de": "Inspiration"
+    }
+  },
+  "story": {
+    "version": "Opus56",
+    "quality": "strong",
+    "sensitive": 1,
+    "title": {
+      "tr": "Margot'ya Gelen Çağrı ve Yağmurda Kat Kat Giysi",
+      "en": "The Diary Went in First",
+      "es": "Lo primero fue el diario",
+      "de": "Zuerst das Tagebuch"
+    },
+    "description": {
+      "tr": "Bir temmuz pazarı Frank ailesinin kapısı çalar, SS'ten bir çağrı gelmiştir. Anne okul çantasını toplamaya başlar.",
+      "en": "On a Sunday afternoon in July 1942, a call-up from the SS reaches the Frank family. Anne and her sister get out their schoolbags.",
+      "es": "Un domingo de julio de 1942 llega a casa de los Frank una citación de las SS. Anne y su hermana empiezan a llenar las carteras del colegio.",
+      "de": "An einem Sonntag im Juli 1942 kommt bei den Franks ein Aufruf der SS an. Anne und ihre Schwester packen ihre Schultaschen."
+    },
+    "flag_note": "Hassas: Yahudilerin çağrılması ve saklanma"
+  }
+}

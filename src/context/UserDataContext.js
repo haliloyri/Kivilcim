@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DAILY_STORY_PIN_KEY } from '../utils/dailyHome';
 import { useTheme } from './ThemeContext';
-import { recordRead, getTotalReads, getStreak, getLongestStreak, getReadsPerCategory, getReadCountsByStory, recordStreakFreeze, getStreakFreezes, clearStreakFreezes, clearUserReads } from '../db/db';
+import { recordRead, getTotalReads, getStreak, getLongestStreak, getReadsPerCategory, getReadCountsByStory, recordStreakFreeze, getStreakFreezes, clearStreakFreezes, clearUserReads, getSelectedCategories } from '../db/db';
 import { checkBadges } from '../utils/badges';
 import { reportAchievementEvent, resetAchievements } from '../features/achievements/events';
 import { FREE_NARRATIONS_STORAGE_KEY } from '../utils/narrationQuota';
@@ -24,16 +24,18 @@ import {
   getCurrentUser,
   getUserStatsFromServer,
   getStreakFreezesFromServer,
+  selectAllRows,
   recordVariantUsageOnServer,
   removeVariantUsageOnServer,
   getSeenBadgeIdsFromServer,
   markBadgesSeenOnServer,
   deleteAccountOnServer,
 } from '../services/supabase';
-import { enqueueAndSync, hasPendingSync } from '../services/offlineQueue';
+import { enqueueAndSync, hasPendingSync, isTemporaryError } from '../services/offlineQueue';
 import { isOnline } from '../services/connectivity';
+import { onUserDataRestored } from '../services/restoreFromServer';
 import { FEATURE_FLAGS } from '../config/featureFlags';
-import { toLocalDay } from '../utils/localDate';
+import { localToday, streakFromDays } from '../utils/localDate';
 import {
   FREE_DAILY_STORY_QUOTA,
   normalizeRecord as normalizeFreeQuota,
@@ -247,6 +249,9 @@ const normalizeFavoriteCollections = (storedCollections) => {
   );
 };
 
+// Same limit as record_variant_usage in supabase/schema.sql.
+const FREE_DAILY_MARK_USED_LIMIT = 3;
+
 export const UserDataProvider = ({ children }) => {
   const { setSelectedCategories: setGlobalCategories, lang } = useTheme();
   const [favorites, setFavorites] = useState([]);
@@ -317,6 +322,8 @@ export const UserDataProvider = ({ children }) => {
   const [streakFreezeDates, setStreakFreezeDates] = useState([]);
   const [loadErrorMsg, setLoadErrorMsg] = useState(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  // A reload after records arrived from the account must not blank the screen.
+  const silentLoadRef = useRef(false);
 
   // Güvenlik timeout'u: AsyncStorage 3 saniye içinde tamamlanmazsa devam et
   useEffect(() => {
@@ -382,14 +389,21 @@ export const UserDataProvider = ({ children }) => {
           if (user?.id) {
             const serverStats = await getUserStatsFromServer();
             if (serverStats) {
+              // The server counts "today" in UTC, the reader lives in local days:
+              // work these two out from the days themselves.
+              const [readRows, freezes] = await Promise.all([
+                selectAllRows('user_reads', 'read_at', user.id, ['story_id']),
+                getStreakFreezesFromServer(user.id),
+              ]);
+              const readDays = readRows.map((row) => row.read_at);
+              const freezeDays = freezes.map((item) => item.day).filter(Boolean);
               setTotalReads(serverStats.total_reads ?? 0);
-              setStreak(serverStats.streak ?? 0);
               setLongestStreak(serverStats.longest_streak ?? 0);
               setCategoryStats(serverStats.reads_per_category ?? {});
               setReadCountsByStory(serverStats.read_counts_by_story ?? {});
-              setTodayReadsCount(serverStats.today_reads ?? 0);
-              const freezes = await getStreakFreezesFromServer(user.id);
-              setStreakFreezeDates(freezes.map((item) => item.day).filter(Boolean));
+              setStreak(streakFromDays([...readDays, ...freezeDays]));
+              setTodayReadsCount(readDays.filter((day) => day === localToday()).length);
+              setStreakFreezeDates(freezeDays);
               return;
             }
           }
@@ -430,8 +444,9 @@ export const UserDataProvider = ({ children }) => {
     }
   }, []);
 
+  // Local numbers first: a slow or unreachable server must not hold them back.
   useEffect(() => {
-    refreshStats();
+    refreshStats({ preferLocal: true }).then(() => refreshStats());
   }, [refreshStats]);
 
   useEffect(() => {
@@ -446,7 +461,8 @@ export const UserDataProvider = ({ children }) => {
   // Verileri yükle
   useEffect(() => {
     const loadData = async () => {
-      setIsLoading(true);
+      if (!silentLoadRef.current) setIsLoading(true);
+      silentLoadRef.current = false;
       setLoadErrorMsg(null);
       try {
         const storedFavorites = await AsyncStorage.getItem('@albor_favorites');
@@ -568,6 +584,16 @@ export const UserDataProvider = ({ children }) => {
   const retryUserDataLoad = useCallback(() => {
     setLoadAttempt((attempt) => attempt + 1);
   }, []);
+
+  // Records of the reader's account were merged into this phone (accountLink.js).
+  useEffect(() => onUserDataRestored(async () => {
+    silentLoadRef.current = true;
+    retryUserDataLoad();
+    setSeenBadgeIds(JSON.parse((await AsyncStorage.getItem(SEEN_BADGES_STORAGE_KEY)) || '[]'));
+    await setGlobalCategories(await getSelectedCategories());
+    notifyCareerDataChanged();
+    await refreshStats({ preferLocal: true });
+  }), [retryUserDataLoad, refreshStats, setGlobalCategories]);
 
   useEffect(() => {
     const syncCollectionsWithFavorites = async () => {
@@ -693,6 +719,7 @@ export const UserDataProvider = ({ children }) => {
 
   const toggleReadLater = async (storyId) => {
     const strId = String(storyId);
+    if (!isStorySavedForLater(strId)) reportAchievementEvent('saved');
 
     setFavoriteCollections((prev) => {
       const current = Array.isArray(prev?.saved_for_later) ? prev.saved_for_later : [];
@@ -756,7 +783,7 @@ export const UserDataProvider = ({ children }) => {
       // Capture today's date now — if this ends up queued offline and
       // flushed later, it must still record the day the read actually
       // happened, not the day connectivity came back.
-      enqueueAndSync('record_read', { storyId, readAt: new Date().toISOString().split('T')[0] });
+      enqueueAndSync('record_read', { storyId, readAt: localToday() });
 
       setHistory((prev) => {
         const filtered = prev.filter(id => String(id) !== String(storyId));
@@ -923,6 +950,7 @@ export const UserDataProvider = ({ children }) => {
       const nextPrefs = normalizePreferences(candidate);
       setPreferences(nextPrefs);
       await AsyncStorage.setItem('@albor_preferences', JSON.stringify(nextPrefs));
+      if (partialPrefs.categories) enqueueAndSync('set_selected_categories', { categoryIds: nextPrefs.categories });
       enqueueAndSync('upsert_profile', { patch: { preferences: nextPrefs } });
 
       await scheduleDailyNotifications({
@@ -963,12 +991,9 @@ export const UserDataProvider = ({ children }) => {
   // The rules themselves live in utils/freeQuota.js so a UI change can't
   // silently redefine what "3 free stories a day" means.
   // Must never be null: `spentToday` treats an unknown day as "nothing spent",
-  // so a null key would turn the cap into an unlimited tier. `toLocalDay` only
-  // fails if Intl throws, and a UTC day is a correct-enough fallback (it is
-  // already what db.js uses for read bookkeeping).
-  const todayKey = () => toLocalDay(new Date(), {
-    fallback: new Date().toISOString().split('T')[0],
-  });
+  // so a null key would turn the cap into an unlimited tier. `localToday` falls
+  // back to the UTC day if Intl throws.
+  const todayKey = localToday;
 
   // Free reads reset on the local day. Re-read the day when the app comes back
   // to the foreground, so yesterday's spent quota never keeps a screen locked.
@@ -1198,8 +1223,9 @@ export const UserDataProvider = ({ children }) => {
   // when a setting the copy/time actually depends on changes) instead of on
   // every read — `cancelAllScheduledNotificationsAsync` + a full reschedule
   // on every single read event needlessly hammers the OS scheduler.
-  // `totalReads`/`streak`/`shareCount` still refresh the notification copy,
-  // just only once the day (or the relevant settings) actually changes.
+  // `totalReads`/`shareCount` still refresh the notification copy, just only
+  // once the day (or the relevant settings) actually changes. The streak and the
+  // first read of the day do reschedule: they decide the streak reminder's date.
   const lastNotificationScheduleRef = useRef({ day: null, signature: null });
   useEffect(() => {
     if (!isOnboarded || isLoading) return;
@@ -1215,6 +1241,8 @@ export const UserDataProvider = ({ children }) => {
       remindersEnabled: preferences.remindersEnabled,
       dailyStoryTarget: preferences.time.dailyStoryTarget,
       isPremium,
+      streak,
+      readToday: todayReadsCount > 0,
     });
     const last = lastNotificationScheduleRef.current;
     if (last.day === day && last.signature === signature) return;
@@ -1242,6 +1270,7 @@ export const UserDataProvider = ({ children }) => {
     preferences,
     totalReads,
     streak,
+    todayReadsCount,
     shareCount,
     isPremium,
   ]);
@@ -1314,13 +1343,22 @@ export const UserDataProvider = ({ children }) => {
         usedAt: new Date().toISOString(),
       };
       // `mark_used` is quota-controlled by the server. Do not create a local
-      // U credit until that user-visible action was accepted remotely.
+      // U credit until that user-visible action was accepted remotely. When the
+      // server can't be reached, apply the same limit to this device's own log.
       if (action === 'mark_used') {
-        const { error: serverError } = await recordVariantUsageOnServer({
-          storyId, storyTitle, storyCategory, variantType, variantId, variantKey, action, feedbackRating,
-        });
-        if (serverError) {
-          return { saved: false, reason: serverError.message === 'quota_exceeded' ? 'quota_exceeded' : 'sync_failed' };
+        const { error: serverError } = (await isOnline())
+          ? await recordVariantUsageOnServer({
+            storyId, storyTitle, storyCategory, variantType, variantId, variantKey, action, feedbackRating,
+          })
+          : { error: { status: 503 } };
+        if (serverError?.message === 'quota_exceeded') return { saved: false, reason: 'quota_exceeded' };
+        if (serverError && !isTemporaryError(serverError)) return { saved: false, reason: 'sync_failed' };
+        if (serverError && !isPremium) {
+          const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+          const usedToday = variantUsage.filter((item) => (
+            item.action === 'mark_used' && new Date(item.usedAt).getTime() > dayAgo
+          )).length;
+          if (usedToday >= FREE_DAILY_MARK_USED_LIMIT) return { saved: false, reason: 'quota_exceeded' };
         }
       }
       setVariantUsage(prev => {
@@ -1368,7 +1406,7 @@ export const UserDataProvider = ({ children }) => {
       console.error('Varyant kullanım kayıt hatası:', error);
       return { saved: false, reason: 'sync_failed' };
     }
-  }, [lang]);
+  }, [lang, isPremium, variantUsage]);
 
   const isCareerTakeawaySaved = useCallback((storyId) => Boolean(careerTakeaways[String(storyId)]), [careerTakeaways]);
 
@@ -1669,7 +1707,7 @@ export const UserDataProvider = ({ children }) => {
     [earnedBadges, seenBadgeIds]
   );
 
-  const useStreakFreeze = useCallback(async (dateStr = new Date().toISOString().split('T')[0]) => {
+  const useStreakFreeze = useCallback(async (dateStr = localToday()) => {
     if (!isPremium || streakFreezeCredits <= 0 || streakFreezeDates.includes(dateStr)) {
       return { success: false };
     }

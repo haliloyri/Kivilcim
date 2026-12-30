@@ -1,0 +1,35 @@
+{
+  "story_id": 2414,
+  "verdict": "keep",
+  "verify_note": "high: The 14 August 1942 letter was read in the publisher's official German sample (Fischer), so wording is given by meaning. What was planted is a slip of paper with an address in Maastricht. The Anne Frank House says it is unclear which address this was, so do not say the address was invented; it was a false trail. It is a different paper from the note about the cat left for the lodger. The published text says Mrs Frank left the slip on purpose. The Anne Frank House timeline says the family told the lodger they were going to Switzerland; in the diary the Switzerland story comes from Mr van Daan. Follow the diary and attribute it. Van Daan is Anne's name for Hermann van Pels. Goldschmidt was arrested in the summer of 1942; no source read links this to the note or the family's disappearance, so do not suggest a link. Whether he believed the story is not stated. Category İlham; toplum-tarih profile chosen because the subject is rumour and persecution. The lesson concerns the people who talked, not cleverness as a way to survive.",
+  "title_changed": {
+    "tr": true,
+    "en": true,
+    "es": true,
+    "de": true
+  },
+  "tr": {
+    "title": "Masada Bırakılan Adres",
+    "description": "Frank ailesi evden ayrıldıktan sonra kiracı, masada Maastricht'te bir adres yazılı bir kâğıtla karşılaşır. Mahallede söylenti yayılmaya başlar.",
+    "hook": "Komşular, yürüyerek giden aileyi bisiklette ve askerî araçta gördüğünü anlatıyordu.",
+    "one_minute_summary": "Frank ailesi 6 Temmuz 1942'de saklanmak için evden ayrıldı. Bayan Frank masada bilerek, üzerinde Maastricht'te bir adres olan bir kâğıt bıraktı. Van Daan kiracı Goldschmidt'e kâğıdı yaktırmaya çalıştı ve aileyi bir subayın İsviçre'ye geçirmiş olabileceğini anlattı. Bir hafta sonra saklanma yerine geldiğinde bu açıklamayı birkaç kişiden dinlemişti. Komşular da kendi ayrıntılarını eklemişti: Bir aile dördünü bisikletle geçerken gördüğünü, bir kadın gece yarısı askerî araca bindirildiklerini söylüyordu. Oysa aile aynı şehirdeydi."
+  },
+  "en": {
+    "title": "An Address in Maastricht",
+    "description": "The Franks have vanished from their flat, and a slip of paper lies on the desk. One of the two men in the room knows why it's there.",
+    "hook": "The neighbours had seen them leave by bicycle and by military vehicle, and most of the family had walked.",
+    "one_minute_summary": "When the Franks went into hiding on 6 July 1942, Mrs Frank left a slip on her desk with an address in Maastricht. Mr van Daan, who knew it was deliberate, told their lodger Goldschmidt that an officer had probably got the family to Switzerland. A week later several people had already given him the same explanation. The neighbours had added their own versions, with four bicycles and a military vehicle at night. The Franks were still in Amsterdam, in Otto Frank's office building."
+  },
+  "es": {
+    "title": "Una dirección en Maastricht",
+    "description": "Los Frank han desaparecido de su casa y en el escritorio queda un papel. De los dos hombres que lo miran, solo uno sabe por qué está ahí.",
+    "hook": "Los vecinos los vieron irse en bicicleta y en un vehículo militar, y casi todos habían salido a pie.",
+    "one_minute_summary": "Al esconderse, el 6 de julio de 1942, la señora Frank dejó a propósito un papel con una dirección de Maastricht. El señor van Daan, que lo sabía, le contó al inquilino Goldschmidt que un oficial habría llevado a la familia a Suiza. Una semana después, varias personas ya le habían dado a él la misma explicación. Los vecinos añadieron detalles propios: cuatro bicicletas por la mañana, un vehículo militar en plena noche. Los Frank no habían salido de Ámsterdam. Estaban en el edificio de la oficina de Otto Frank."
+  },
+  "de": {
+    "title": "Eine Adresse in Maastricht",
+    "description": "Die Franks sind aus ihrer Wohnung verschwunden, auf dem Schreibtisch liegt ein Zettel. Von den zwei Männern im Zimmer weiß nur einer, warum.",
+    "hook": "Die Nachbarn wollten Fahrräder und ein Militärfahrzeug gesehen haben, dabei gingen drei der vier zu Fuß.",
+    "one_minute_summary": "Als die Franks am 6. Juli 1942 ins Versteck gingen, ließ Frau Frank absichtlich einen Zettel mit einer Adresse in Maastricht liegen. Herr van Daan wusste davon und erzählte dem Untermieter Goldschmidt, ein Offizier habe die Familie wohl in die Schweiz gebracht. Eine Woche später hatte er diese Geschichte selbst schon von mehreren Leuten gehört. Nachbarn steuerten eigene Einzelheiten bei, vier Fahrräder am Morgen und ein Militärfahrzeug in der Nacht. Die Franks waren in Amsterdam geblieben, im Firmengebäude von Otto Frank."
+  }
+}

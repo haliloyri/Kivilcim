@@ -1,0 +1,140 @@
+{
+  "key": "why-fish-dont-exist-01",
+  "story_id": null,
+  "queue_title": "David Starr Jordan'ın Depremde Dağılan Balık Koleksiyonu",
+  "kind": "anecdote",
+  "category_profile": "bilim-saglik",
+  "book": {
+    "title": "Why Fish Don't Exist",
+    "author": "Lulu Miller",
+    "year": "2020",
+    "list_no": null
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not read; facts come from Miller's interviews and reviews. Sources differ on the number of fish that lost their names (nearly a thousand / over a thousand): write about a thousand. Salon and Kirkus say Jordan sewed the tags himself; Miller, retelling how she first heard it, says whoever was in charge. Where on the body the tags were sewn, how many fish were saved and any hosing or alcohol are not given. The link between the needle and his eugenics is the story's reading, built on Miller's remark about clinging to beliefs. Jane Stanford's death and Miller's suicide attempt are left out on purpose.",
+  "sources": [
+    "https://radiolab.org/podcast/why-fish-dont-exist/transcript",
+    "https://www.salon.com/2020/04/15/why-fish-dont-exist-lulu-miller-david-starr-jordan",
+    "https://behavioralscientist.org/?p=23647",
+    "https://www.michiganpublic.org/2020-04-17/learning-lessons-from-inspiration-despite-complexity-in-why-fish-dont-exist",
+    "https://www.thebeliever.net/logger/an-interview-with-lulu-miller/",
+    "https://www.kirkusreviews.com/book-reviews/lulu-miller/why-fish-dont-exist/"
+  ],
+  "facts": [
+    "David Starr Jordan, founding president of Stanford University, spent some 30 years catching fish, naming them and putting them in jars.",
+    "He is credited with discovering a full fifth of the fish species known in his day.",
+    "An earlier part of his fish work had been struck by lightning and burned to the ground.",
+    "Each fish went into a jar with a tin tag carrying its identifying information; the jars were stacked high at Stanford.",
+    "On a spring day in 1906 the San Francisco earthquake broke the jars; glass was strewn over the floor and about a thousand fish were separated from their names.",
+    "Jordan took needle and thread and stitched the tin tags directly onto as many fish as his memory could match.",
+    "When Lulu Miller first heard of the man with the needle, her thought was: what a foolish human, trying to keep order in a world ruled by chaos.",
+    "Years later she had wrecked a relationship she loved and felt lonely and unsure of the path ahead; she went back to find out how he had kept going.",
+    "She found that Jordan was one of the earliest, loudest and most powerful proponents of eugenics.",
+    "He believed traits he linked to poverty and criminality could be purged from society through sterilization.",
+    "Miller looked for remorse in his autobiography and could not find any.",
+    "Miller says his worst fault was clinging too tightly to his beliefs.",
+    "Many taxonomists no longer accept 'fish' as one sound category: lungfish are closer to cows than to salmon."
+  ],
+  "scene_details": [
+    "jars stacked high at Stanford",
+    "broken glass and fish all over the floor",
+    "tin name tags lying apart from the fish",
+    "needle and thread going through the fish",
+    "lungfish closer to a cow than to a salmon"
+  ],
+  "tension": "Miller goes to a man who would not give up to learn how to go on, and finds what else he would not give up.",
+  "opening_moves": {
+    "en": {
+      "move": "object",
+      "idea": "A tin tag on the floor, and no way to tell which fish it belongs to."
+    },
+    "es": {
+      "move": "action",
+      "idea": "A man threads a needle to sew a name onto a fish."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "Jars fall from the shelves; fish on one side, their names on the other."
+    },
+    "de": {
+      "move": "number",
+      "idea": "Thirty years of work, about a thousand fish without a name."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Miller hoped the man with the needle would teach her how to go on after ruin; she had not yet read the rest of his life.",
+    "answer_fact": "She found that Jordan was one of the earliest, loudest and most powerful proponents of eugenics."
+  },
+  "mirror_moment": {
+    "scene": "Jordan sews the tag straight onto the fish so that it cannot come off.",
+    "reader_parallel": "A name given to someone years ago, the lazy one, the difficult one, that they still carry at every family table."
+  },
+  "lessons": [
+    {
+      "title_idea": "Order is rebuilt one piece at a time",
+      "idea": "After ruin the hand needs one small job.",
+      "anchor": "Jordan starts by matching one tag with one fish.",
+      "fact": 6,
+      "mirror": "The first drawer tidied after everything fell apart."
+    },
+    {
+      "title_idea": "Persistence does not ask what it serves",
+      "idea": "The same trait holds up a good cause and a bad one.",
+      "anchor": "The man who would not give up his fish would not give up eugenics.",
+      "fact": 9,
+      "mirror": "Finishing something only because of the years already in it."
+    },
+    {
+      "title_idea": "A label sewn onto a person hides the person",
+      "idea": "Once named, nobody looks again.",
+      "anchor": "Jordan sorted people into those worth continuing and those not.",
+      "fact": 10,
+      "mirror": "The cousin still called lazy at every meal."
+    },
+    {
+      "title_idea": "Certainty leaves no room for regret",
+      "idea": "Whoever never doubts never looks back.",
+      "anchor": "Miller finds no remorse in his autobiography.",
+      "fact": 11,
+      "mirror": "A story told for years in which one is always right."
+    }
+  ],
+  "questions": {
+    "daily": [
+      "What do you still keep in order the old way although it broke long ago?",
+      "What was the first small job your hand went to after your last collapse?"
+    ],
+    "judgement": [
+      "Whom did you label years ago and never look at again?",
+      "Which label sewn onto you do you still answer to?"
+    ],
+    "return": [
+      "Which belief are you proud of never having changed, and when did you last test it?"
+    ]
+  },
+  "reflect_final": "If you had to unpick one label with your own hands, whose would it be, and what would you see underneath?",
+  "reflect_fact": 12,
+  "use_cases": [
+    {
+      "situation": "You are pushing on with something only because you have given it years",
+      "hook": "If I met this today for the first time, would I start it?",
+      "context": "self"
+    },
+    {
+      "situation": "At a family meal the same person gets the same old name again",
+      "hook": "When did we last see them do that?",
+      "context": "family"
+    },
+    {
+      "situation": "A friend's plan has collapsed and they do not know where to begin",
+      "hook": "Which single piece could you pick up first today?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "The needle holds the name in place, not the truth.",
+  "conversation_variants": {
+    "punchline_idea": "The hand that would not let go of the fish's name would not let go of the label it gave people; not giving up asks you to look at what you hold.",
+    "thirty_sec_idea": "Quake, needle, admiration, then eugenics, and fish turn out not to be one group.",
+    "key_contrast_idea": "persistence versus fixation"
+  }
+}

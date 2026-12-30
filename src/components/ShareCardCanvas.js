@@ -2,7 +2,7 @@
  * ShareCardCanvas
  *
  * The social-share card itself (1080×1080 post, 1080×1920 story/reel), shared
- * by StoryDetail's inline "Create card" sheet and ShareCardModal so both
+ * by the preview and the capture target of StoryDetail's "Create card" sheet so both
  * render — and capture — exactly the same image.
  *
  * Layout: compact brand row / content zone / footer strip.

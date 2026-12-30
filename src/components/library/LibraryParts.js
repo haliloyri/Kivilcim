@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
-import { DAILY_PALETTE } from '../../theme/theme';
+import { DAILY_PALETTE, SCRIM, SHEET_RADIUS } from '../../theme/theme';
 import { t } from '../../locales/i18n';
 import LucideIcon from '../icons/LucideIcon';
 import StoryCover from '../home/StoryCover';
@@ -374,8 +374,8 @@ const styles = StyleSheet.create({
   statusTitle: { fontFamily: 'Lora_700Bold', fontSize: 23, lineHeight: 29, textAlign: 'center' },
   statusBody: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 21, textAlign: 'center' },
   sheetRoot: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { backgroundColor: 'rgba(5, 10, 18, 0.62)' },
-  sheet: { borderTopLeftRadius: 26, borderTopRightRadius: 26, maxHeight: '88%' },
+  backdrop: { backgroundColor: SCRIM },
+  sheet: { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, maxHeight: '88%' },
   handle: { alignSelf: 'center', width: 46, height: 4, borderRadius: 2, marginTop: 12 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 64 },
   sheetTitle: { fontFamily: 'Lora_700Bold', fontSize: 23, lineHeight: 29, flexShrink: 1 },

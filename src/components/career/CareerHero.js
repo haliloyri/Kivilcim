@@ -12,14 +12,14 @@ const CareerHero = ({ p, pathChip, eyebrow, title, copy, next, cta, onShare, sha
   <View style={[styles.card, { backgroundColor: p.surfaceSoft, borderColor: p.amber }]}>
     {onShare ? (
       <TouchableOpacity accessibilityRole="button" accessibilityLabel={shareLabel} onPress={onShare} style={styles.share}>
-        <Ionicons name="share-outline" size={20} color={p.petrol} />
+        <Ionicons name="share-outline" size={20} color={p.brand} />
       </TouchableOpacity>
     ) : null}
     <View style={[styles.chip, { backgroundColor: p.amberTrack }]}>
       {pathChip ? <Ionicons name={pathChip.icon} size={14} color={p.amberText} /> : null}
       <Text selectable style={[styles.chipText, { color: p.amberText }]}>{pathChip ? pathChip.label : eyebrow}</Text>
     </View>
-    <Text selectable style={[styles.title, { color: p.petrol }]}>{title}</Text>
+    <Text selectable style={[styles.title, { color: p.text }]}>{title}</Text>
     <Text selectable style={[styles.copy, { color: p.text }]}>{copy}</Text>
 
     {next ? (

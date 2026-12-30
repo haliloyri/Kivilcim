@@ -1,17 +1,18 @@
-import TabHero from '../components/TabHero';
+import TabHero, { useStatusBackdrop } from '../components/TabHero';
 import { useUserData } from '../context/UserDataContext';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Pressable, StatusBar, StyleSheet, Text, View,
+  ActivityIndicator, FlatList, Pressable, StatusBar, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useScrollToTop } from '@react-navigation/native';
 import { t } from '../locales/i18n';
+import { filterByStoryCollections } from '../constants/storyCollections';
 import useLibraryData from '../hooks/useLibraryData';
 import LucideIcon from '../components/icons/LucideIcon';
 import {
   BookRow, BottomSheet, Chip, Divider, LinkButton, PrimaryButton, SectionHeader, StatusMessage,
-  BookmarkButton, topicLabelOf, TopicTile, useLibraryTheme,
+  BookmarkButton, StoryArt, topicLabelOf, TopicTile, useLibraryTheme,
 } from '../components/library/LibraryParts';
 import {
   BOOK_SORTS, EMPTY_STORY_FILTER, READ_STATES, filterStories, sortBooks,
@@ -27,6 +28,7 @@ const READ_LABELS = { all: 'libAll', unread: 'libUnread', read: 'libRead' };
 const SORT_LABELS = { stories: 'libSortStories', title: 'libSortTitle', author: 'libSortAuthor' };
 const TOPIC_PREVIEW = 6;
 const TOPIC_GAP = 14;
+const STORY_THUMB = 64;
 const BOTTOM_SPACE = 32;
 const HERO = {
   light: require('../../assets/library/library-light.webp'),
@@ -34,8 +36,13 @@ const HERO = {
 };
 const LibraryScreen = ({ navigation, route }) => {
   const { c, isDark, lang, gutter, columns, width } = useLibraryTheme();
+  const { fontScale } = useWindowDimensions();
+  // Very large text needs the full row width for the title.
+  const showThumb = (fontScale || 1) < 1.6;
+  // Three side-by-side labels: the icon moves above the label before words would break.
+  const stackShortcuts = (fontScale || 1) >= 1.3;
   const data = useLibraryData(navigation);
-  const { careerTakeaways, inProgressStories } = useUserData();
+  const { careerTakeaways, inProgressStories, preferences } = useUserData();
   const [notesOnly, setNotesOnly] = useState(false);
   const progress = useMemo(() => new Map((inProgressStories || []).map(item => [String(item.id), item.progress])), [inProgressStories]);
 
@@ -51,6 +58,7 @@ const LibraryScreen = ({ navigation, route }) => {
   const booksRef = useRef(null);
   const topicsRef = useRef(null);
   const listRefs = { stories: storiesRef, books: booksRef, topics: topicsRef };
+  const backdrops = { stories: useStatusBackdrop(c), books: useStatusBackdrop(c), topics: useStatusBackdrop(c) };
   // Tapping the Library tab again scrolls the visible list to the top.
   const activeList = useRef({ scrollToTop: () => {} });
   activeList.current.scrollToTop = () => listRefs[tab].current?.scrollToOffset?.({ offset: 0, animated: true });
@@ -64,11 +72,14 @@ const LibraryScreen = ({ navigation, route }) => {
     navigation.setParams({ tab: undefined });
   }, [navigation, requestedTab]);
 
+  // The collection setting narrows the list; the reader's own read stories and notes stay whole.
   const filteredStories = useMemo(
     () => {
-      const result = filterStories(data.stories, filter, data.readIds);
+      const ownList = notesOnly || filter.readState === 'read';
+      const source = ownList ? data.stories : filterByStoryCollections(data.stories, preferences?.storyCollections);
+      const result = filterStories(source, filter, data.readIds);
       return notesOnly ? result.filter(item => careerTakeaways?.[item.story_id]) : result;
-    }, [data.stories, filter, data.readIds, notesOnly, careerTakeaways],
+    }, [data.stories, filter, data.readIds, notesOnly, careerTakeaways, preferences?.storyCollections],
   );
   const sortedBooks = useMemo(() => sortBooks(data.books, bookSort, lang), [data.books, bookSort, lang]);
   const filterCount = (filter.readState !== 'all' ? 1 : 0) + filter.topicIds.length;
@@ -119,7 +130,7 @@ const LibraryScreen = ({ navigation, route }) => {
                 onPress={() => setTab(id)}
                 style={styles.tab}
               >
-                <Text style={[styles.tabText, { color: selected ? c.accent : c.muted, fontFamily: selected ? 'Inter_700Bold' : 'Inter_400Regular' }]}>
+                <Text maxFontSizeMultiplier={1.3} style={[styles.tabText, { color: selected ? c.accent : c.muted, fontFamily: selected ? 'Inter_700Bold' : 'Inter_400Regular' }]}>
                   {t(TAB_LABELS[id], lang)}
                 </Text>
                 <View style={[styles.tabLine, { backgroundColor: selected ? c.accent : 'transparent' }]} />
@@ -160,6 +171,8 @@ const LibraryScreen = ({ navigation, route }) => {
       <View testID="library-tab-stories" style={[styles.flex, tab !== 'stories' && styles.hiddenTab]}>
         <FlatList
           ref={storiesRef}
+          onScroll={backdrops.stories.onScroll}
+          scrollEventThrottle={16}
           data={status ? [] : filteredStories}
           ListHeaderComponent={(
             <>
@@ -170,13 +183,13 @@ const LibraryScreen = ({ navigation, route }) => {
                     {[
                       ['libRead', 'CircleCheck', filter.readState === 'read', () => setFilter(prev => ({ ...prev, readState: prev.readState === 'read' ? 'all' : 'read' }))],
                       ['libSaved', 'Bookmark', false, () => navigation.navigate('LibrarySaved')],
-                      ['libMyNotes', 'PenLine', notesOnly, () => setNotesOnly(prev => !prev)],
+                      ['libMyNotes', 'Lightbulb', notesOnly, () => setNotesOnly(prev => !prev)],
                     ].map(([key, icon, active, onPress]) => (
                       <Pressable key={key} accessibilityRole="button" accessibilityLabel={t(key, lang)}
                         accessibilityState={{ selected: active }} onPress={onPress}
-                        style={({ pressed }) => [styles.shortcut, pressed && styles.pressed, active && { backgroundColor: c.surface }]}>
+                        style={({ pressed }) => [styles.shortcut, stackShortcuts && styles.shortcutStacked, pressed && styles.pressed, active && { backgroundColor: c.surface }]}>
                         <LucideIcon name={icon} size={18} color={c.accent} />
-                        <Text style={[styles.shortLabel, { color: active ? c.accent : c.title }]}>{t(key, lang)}</Text>
+                        <Text maxFontSizeMultiplier={1.3} style={[styles.shortLabel, { color: active ? c.accent : c.title }]}>{t(key, lang)}</Text>
                       </Pressable>
                     ))}
                   </View>
@@ -217,17 +230,20 @@ const LibraryScreen = ({ navigation, route }) => {
             return (
               <View style={[styles.storyRow, { marginHorizontal: gutter, borderColor: c.divider }]}>
                 <Pressable accessibilityRole="button" accessibilityLabel={[topic, item.title].filter(Boolean).join(', ')}
-                  accessibilityHint={meta} onPress={() => openStory(item)} style={({ pressed }) => [styles.flex, pressed && styles.pressed]}>
-                  <Text style={[styles.storyTitle, { color: c.title }]}>{item.title}</Text>
-                  <Text style={[styles.meta, { color: c.muted }]}>
-                    <Text style={{ color: c.accent, fontFamily: 'Inter_700Bold' }}>{topic}</Text>
-                    {topic && meta ? ' · ' : ''}{meta}
-                  </Text>
-                  {percent > 0 && (
-                    <View style={[styles.track, { backgroundColor: c.divider }]}>
-                      <View style={{ height: 3, borderRadius: 2, width: `${percent}%`, backgroundColor: c.accent }} />
-                    </View>
-                  )}
+                  accessibilityHint={meta} onPress={() => openStory(item)} style={({ pressed }) => [styles.storyMain, pressed && styles.pressed]}>
+                  {showThumb ? <StoryArt story={item} width={STORY_THUMB} height={STORY_THUMB} radius={12} /> : null}
+                  <View style={styles.flex}>
+                    <Text style={[styles.storyTitle, { color: c.title }]}>{item.title}</Text>
+                    <Text style={[styles.meta, { color: c.muted }]}>
+                      <Text style={{ color: c.accent, fontFamily: 'Inter_700Bold' }}>{topic}</Text>
+                      {topic && meta ? ' · ' : ''}{meta}
+                    </Text>
+                    {percent > 0 && (
+                      <View style={[styles.track, { backgroundColor: c.divider }]}>
+                        <View style={{ height: 3, borderRadius: 2, width: `${percent}%`, backgroundColor: c.accent }} />
+                      </View>
+                    )}
+                  </View>
                 </Pressable>
                 <BookmarkButton story={item} saved={data.isSaved(item.story_id)} onToggle={data.toggleSave} size={20} />
               </View>
@@ -239,6 +255,8 @@ const LibraryScreen = ({ navigation, route }) => {
       <View testID="library-tab-books" style={[styles.flex, tab !== 'books' && styles.hiddenTab]}>
         <FlatList
           ref={booksRef}
+          onScroll={backdrops.books.onScroll}
+          scrollEventThrottle={16}
           data={status ? [] : sortedBooks}
           keyExtractor={(book) => book.id}
           ListHeaderComponent={(
@@ -271,6 +289,8 @@ const LibraryScreen = ({ navigation, route }) => {
       <View testID="library-tab-topics" style={[styles.flex, tab !== 'topics' && styles.hiddenTab]}>
         <FlatList
           ref={topicsRef}
+          onScroll={backdrops.topics.onScroll}
+          scrollEventThrottle={16}
           key={`topics-${topicColumns}`}
           data={status ? [] : data.topics}
           numColumns={topicColumns}
@@ -292,6 +312,8 @@ const LibraryScreen = ({ navigation, route }) => {
           )}
         />
       </View>
+
+      {backdrops[tab].backdrop}
 
       <BottomSheet
         visible={filterOpen}
@@ -358,14 +380,16 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   shortcuts: { flexDirection: 'row', borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 4 },
   shortcut: { flexGrow: 1, flexShrink: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 10 },
+  shortcutStacked: { flexBasis: 0, flexDirection: 'column', paddingVertical: 6 },
   shortLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, flexShrink: 1, textAlign: 'center' },
   storyRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14, gap: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  storyMain: { flex: 1, flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   storyTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24 },
   meta: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, marginTop: 4 },
   track: { marginTop: 8, width: '85%', borderRadius: 2 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 10, marginTop: 4 },
   searchText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 19 },
-  tabs: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 4 },
+  tabs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginTop: 4 },
   tab: { minHeight: 48, justifyContent: 'flex-end', paddingHorizontal: 9 },
   tabText: { fontSize: 15, lineHeight: 20, paddingBottom: 10 },
   tabLine: { height: 2.4, borderRadius: 1.2 },

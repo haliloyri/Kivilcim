@@ -1,0 +1,105 @@
+{
+  "book_no": 304,
+  "title": "The Richest Man in Babylon",
+  "authors": [
+    "George S. Clason"
+  ],
+  "year": "1926",
+  "sources": [
+    "https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon/Chapter_2",
+    "https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon_and_Other_Stories/The_Richest_Man_In_Babylon",
+    "https://en.wikisource.org/wiki/The_Richest_Man_In_Babylon/Chapter_3"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "In George S. Clason's parable, set in ancient Babylon, the rich man Arkad tells old friends how he began: as a scribe in the hall of records, writing on clay tablets for long hours each day.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "In the parable: Month after month he had nothing to show for his pay. Food, clothing, penance to the gods, and other things he could no longer remember absorbed all of it.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "In the parable: Algamish, a rich money lender, ordered a copy of the Ninth Law and offered him two coppers if it was done in two days. The law was long, and when Algamish returned the copy was unfinished.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "In the parable: Arkad offered a bargain: he would carve all night and finish by sunrise if Algamish told him how to become rich too. Algamish called him forward, but agreed.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "In the parable: He carved all night. His back pained him and the smell of the lamp wick made his head ache. At sunup the tablets were complete.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "In the parable: Algamish paid with one sentence: 'I found the road to wealth when I decided that a part of all I earned was mine to keep.' He added, 'And so will you,' then said no more. Arkad asked, 'Is that all?'",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "In the parable: Arkad objected that surely everything he earned was his to keep. 'Far from it,' said Algamish: he paid the garment-maker, the sandal-maker and for his food. 'You pay to everyone but yourself.'",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "In the parable: Algamish named the size of the share: not less than a tenth, however little Arkad earned, and set aside first. What he bought from the clothes-maker and the sandal-maker had to be paid for out of the rest.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "In the parable: Arkad tried it. Each time he was paid he took one copper from every ten and hid it away. He says he was no shorter of funds than before and noticed little difference.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "In the parable: The habit did not protect the money. He gave the first year's savings to Azmur, a brickmaker who was going to buy jewels in Tyre, and Azmur was sold worthless bits of glass. Arkad went back to saving each tenth copper, and by then it was no longer difficult.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "In the parable: Years later Arkad advises his friends not to strain or try to save too much: if a tenth is as much as they can comfortably keep, they should be content with that and enjoy life.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "In the parable: a twelfth month after giving his advice Algamish returns, hears that Arkad trusted a brickmaker about jewels, and tells him to ask a jewel merchant about jewels and a herdsman about sheep.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "In the parable: in the next stage Arkad lends his savings to Agger the shieldmaker, who pays him every fourth month, and spends that income on feasts and a scarlet tunic. Algamish tells him he is eating the children of his savings.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "In the parable: after four years of saving a tenth, Arkad is asked by Algamish to look after his lands in Nippur, becomes his partner and later shares in his estate.",
+      "source": "Chapter 2 (Wikisource, 1926 text and 1930 excerpt)",
+      "confidence": "high"
+    },
+    {
+      "id": "f15",
+      "claim": "According to the book, what people call their 'necessary expenses' always grows to equal their income unless they protest to the contrary; Arkad's students earned different amounts, yet all their purses were equally lean.",
+      "source": "Chapter 3 (Wikisource)",
+      "confidence": "high"
+    }
+  ]
+}

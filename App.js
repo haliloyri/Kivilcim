@@ -12,7 +12,7 @@ import { setupNotificationHandler, registerAndSavePushToken, WEEKLY_RECAP_NOTIFI
 import { ANALYTICS_EVENTS, trackEvent, initAnalytics, setAnalyticsContext } from './src/utils/analytics';
 import { initAds } from './src/utils/ads';
 import { initInstallGrace } from './src/utils/installGrace';
-import { DEFAULT_LANG } from './src/utils/locale';
+import { getDeviceLang } from './src/utils/locale';
 
 setupNotificationHandler();
 
@@ -46,6 +46,7 @@ import { CareerPathProvider } from './src/context/CareerPathContext';
 import { AchievementsProvider } from './src/features/achievements/AchievementsContext';
 import CareerPromotionModal from './src/components/career/CareerPromotionModal';
 import AgendaPageModal from './src/components/career/AgendaPageModal';
+import RecoveryPrompt from './src/components/RecoveryPrompt';
 import LearningMilestoneModal from './src/components/career/LearningMilestoneModal';
 import { appNavigationRef } from './src/navigation/AppNavigator';
 
@@ -55,6 +56,7 @@ import { initDb, seedData } from './src/db/db';
 import { initUserDb } from './src/db/userDb';
 import { ensureDeviceSession, claimReferral, getCachedDeviceUserId } from './src/services/supabase';
 import { migrateLocalToServer } from './src/services/migrateLocalToServer';
+import { findPreviousRecords, removeReplacedAccount } from './src/services/accountLink';
 import { initOfflineQueueFlush } from './src/services/offlineQueue';
 import { isOnline, onReconnect } from './src/services/connectivity';
 
@@ -87,6 +89,8 @@ const parseShareAttribution = (url) => {
 
 function Main() {
   const { applyReferralBonus } = useUserData();
+  // Records from before a reinstall, waiting for the reader's answer.
+  const [previousRecords, setPreviousRecords] = useState(null);
 
   // Capture share-link attribution: track the open, and (once per device)
   // claim the referral reward through the server RPC — never granted
@@ -138,9 +142,9 @@ function Main() {
   // Initialize DB and seed data on first run
   useEffect(() => {
     const startup = async () => {
-      // Same default as ThemeContext (English): a different default here would
+      // Same default as ThemeContext: a different default here would
       // mislabel the language on every first-run event (onboarding included).
-      let savedLang = DEFAULT_LANG;
+      let savedLang = getDeviceLang();
       try {
         const stored = await AsyncStorage.getItem('lang');
         if (stored) {
@@ -174,6 +178,7 @@ function Main() {
           if (!sessionStarted) {
             sessionStarted = true;
             setAnalyticsContext({ userId: user.id });
+            findPreviousRecords().then(setPreviousRecords);
             // Send writes marked pending while offline, then again on every
             // foreground / reconnect.
             initOfflineQueueFlush();
@@ -186,7 +191,10 @@ function Main() {
           // finish (e.g. the connection drops), the next reconnect retries it.
           const result = await migrateLocalToServer();
           backfillDone = result.migrated || result.reason === 'already_migrated' || result.reason === 'not_live';
-          if (backfillDone) stopReconnectWatch();
+          if (backfillDone) {
+            stopReconnectWatch();
+            removeReplacedAccount();
+          }
         } catch (e) {
           console.warn('connectToServer error:', e?.message);
         } finally {
@@ -208,7 +216,10 @@ function Main() {
       if (response?.notification?.request?.content?.data?.type !== WEEKLY_RECAP_NOTIFICATION_TYPE) return;
       const go = (attempt = 0) => {
         if (appNavigationRef.current?.isReady?.()) {
-          appNavigationRef.current.navigate('MainTabs', { screen: 'ProgressTab', params: { openWeeklyRecap: Date.now() } });
+          appNavigationRef.current.navigate('MainTabs', {
+            screen: 'ProgressTab',
+            params: { screen: 'YolumHome', params: { openWeeklyRecap: Date.now() }, pop: true },
+          }, { pop: true });
         } else if (attempt < 20) {
           setTimeout(() => go(attempt + 1), 250);
         }
@@ -272,6 +283,9 @@ function Main() {
   return (
     <View style={{ flex: 1 }}>
       <AppNavigator fontsReady={appReady} />
+      {appReady && previousRecords ? (
+        <RecoveryPrompt records={previousRecords} onClose={() => setPreviousRecords(null)} />
+      ) : null}
     </View>
   );
 }

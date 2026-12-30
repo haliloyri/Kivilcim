@@ -1,4 +1,4 @@
-import TabHero from '../components/TabHero';
+import TabHero, { useStatusBackdrop } from '../components/TabHero';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View, Text, ScrollView, Pressable, StyleSheet, StatusBar, Platform, Switch, Alert,
@@ -10,7 +10,7 @@ import Constants from 'expo-constants';
 import * as StoreReview from 'expo-store-review';
 import * as Clipboard from 'expo-clipboard';
 import { useTheme } from '../context/ThemeContext';
-import { DAILY_PALETTE, HOME_PALETTE } from '../theme/theme';
+import { DAILY_PALETTE, HOME_PALETTE, SCRIM, SHEET_RADIUS } from '../theme/theme';
 import { useUserData } from '../context/UserDataContext';
 import { useStories } from '../context/StoriesContext';
 import { STORY_COLLECTIONS, DEFAULT_STORY_COLLECTIONS } from '../constants/storyCollections';
@@ -22,6 +22,9 @@ import {
   DEFAULT_READER_PREFS, NARRATION_RATES, TEXT_SIZES, loadReaderPrefs, saveReaderPrefs,
 } from '../utils/readerPrefs';
 import LucideIcon from '../components/icons/LucideIcon';
+import AccountLinkSection from '../components/AccountLinkSection';
+import { getLinkedAccount } from '../services/accountLink';
+import { SUPABASE_LIVE } from '../services/supabase';
 
 // Profile = "how do I want to read?" (Albor-Profil design kit). The page lists
 // the preferences; each one opens a bottom panel that edits a draft and only
@@ -123,7 +126,7 @@ const Stepper = ({ c, label, value, disabled, onStep }) => (
 
 const ProfileScreen = ({ navigation }) => {
   const {
-    colors, isDark, lang, setLang, themeMode, themePreference, setThemePreference,
+    isDark, lang, setLang, themeMode, themePreference, setThemePreference,
     selectedCategories, setSelectedCategories, resetAppSettings,
   } = useTheme();
   const { parentCategories } = useStories();
@@ -137,6 +140,7 @@ const ProfileScreen = ({ navigation }) => {
   const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
   const danger = HOME_PALETTE[isDark ? 'dark' : 'light'].danger;
   const gutter = width < 360 ? COMPACT_GUTTER : GUTTER;
+  const { onScroll, backdrop } = useStatusBackdrop(c);
   const largeText = (fontScale || 1) >= 1.3;
   const stackValue = largeText || width < 340;
 
@@ -180,9 +184,12 @@ const ProfileScreen = ({ navigation }) => {
 
   useEffect(() => {
     let active = true;
-    loadReaderPrefs().then((prefs) => { if (active) setReaderPrefs(prefs); });
-    return () => { active = false; };
-  }, []);
+    const load = () => loadReaderPrefs().then((prefs) => { if (active) setReaderPrefs(prefs); });
+    load();
+    // The reader changes the text size too.
+    const unsubscribe = navigation.addListener?.('focus', load);
+    return () => { active = false; unsubscribe?.(); };
+  }, [navigation]);
 
   // ── Notification permission (refresh when returning from system settings) ──
   const refreshPermission = useCallback(async () => {
@@ -217,7 +224,10 @@ const ProfileScreen = ({ navigation }) => {
 
   const SAVE = {
     edit: (name) => updateUserProfile({ displayName: name.trim() }),
-    topics: (ids) => setSelectedCategories(ids),
+    topics: async (ids) => {
+      await setSelectedCategories(ids);
+      await updatePreferences({ categories: ids });
+    },
     lang: (code) => setLang(code),
     theme: (value) => setThemePreference(value),
     size: async (textSize) => setReaderPrefs(await saveReaderPrefs({ textSize })),
@@ -333,8 +343,9 @@ const ProfileScreen = ({ navigation }) => {
     ]);
   };
 
-  const handleDeleteAccount = () => {
-    Alert.alert(t('profileDeleteAccountTitle', lang), t('profileDeleteAccountSub', lang), [
+  const handleDeleteAccount = async () => {
+    const linked = await getLinkedAccount();
+    Alert.alert(t('profileDeleteAccountTitle', lang), t(linked ? 'profileDeleteLinkedAccountSub' : 'profileDeleteAccountSub', lang), [
       { text: t('profileCancel', lang), style: 'cancel' },
       {
         text: t('profileDeleteAccountCta', lang), style: 'destructive',
@@ -488,6 +499,7 @@ const ProfileScreen = ({ navigation }) => {
       case 'account':
         return (
           <>
+            {SUPABASE_LIVE ? <AccountLinkSection c={c} lang={lang} isDark={isDark} /> : null}
             {isPremium
               ? actionRow(t('profileManageSubscription', lang), manageSubscription)
               : actionRow(t('profileGoPremium', lang), openPaywall)}
@@ -518,7 +530,7 @@ const ProfileScreen = ({ navigation }) => {
     <View style={[styles.flex, { backgroundColor: c.page }]}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      <ScrollView onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
         <TabHero title={t('navProfile', lang)} source={HERO[isDark ? 'dark' : 'light']} c={c} gutter={gutter} portraitArt />
         {identity}
 
@@ -572,11 +584,12 @@ const ProfileScreen = ({ navigation }) => {
           )}
         </View>
       </ScrollView>
+      {backdrop}
 
       {/* ── Alt panel (tek Modal; iOS'ta iç içe Modal açma) ── */}
       <Modal visible={panel !== null} transparent animationType="fade" statusBarTranslucent onRequestClose={closePanel}>
         {/* Keeps the field and the actions above the keyboard. */}
-        <KeyboardAvoidingView style={[styles.overlay, { backgroundColor: colors.modalOverlay }]} behavior="padding">
+        <KeyboardAvoidingView style={[styles.overlay, { backgroundColor: SCRIM }]} behavior="padding">
           <Pressable
             style={StyleSheet.absoluteFill}
             onPress={closePanel}
@@ -682,7 +695,7 @@ const styles = StyleSheet.create({
 
   // Panel
   overlay: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 26 },
+  sheet: { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingTop: 26 },
   sheetTitle: { fontFamily: 'Lora_700Bold', fontSize: 23, lineHeight: 29, marginBottom: 8 },
   sheetBody: { flexShrink: 1 },
   option: { flexDirection: 'row', alignItems: 'center', minHeight: 48, borderBottomWidth: StyleSheet.hairlineWidth },

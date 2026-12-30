@@ -71,9 +71,9 @@ export const HomeCategoryChips = ({ categories = [], activeFilter, onSelectFilte
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
               accessibilityLabel={item.label}
-              style={[styles.chip, { backgroundColor: active ? c.petrol : c.card, borderColor: active ? c.petrol : c.border }]}
+              style={[styles.chip, { backgroundColor: active ? c.brand : c.card, borderColor: active ? c.brand : c.border }]}
             >
-              <Text style={[styles.chipText, { color: active ? c.onPetrol : c.petrol }]}>{item.label}</Text>
+              <Text style={[styles.chipText, { color: active ? c.onBrand : c.brand }]}>{item.label}</Text>
               {active ? <View style={[styles.chipDot, { backgroundColor: c.amber }]} /> : null}
             </TouchableOpacity>
           );
@@ -127,8 +127,8 @@ export const HomeRankedList = ({ stories = [], getCategoryLabel, isLocked, isFav
               accessibilityLabel={`${index + 1}. ${story.title}, ${metaFor(story, getCategoryLabel)}`}
               style={styles.rankedMain}
             >
-              <View style={[styles.rankNumber, { backgroundColor: c.petrol }]}>
-                <Text style={[styles.rankNumberText, { color: c.onPetrol }]}>{index + 1}</Text>
+              <View style={[styles.rankNumber, { backgroundColor: c.brand }]}>
+                <Text style={[styles.rankNumberText, { color: c.onBrand }]}>{index + 1}</Text>
               </View>
               <StoryCover story={story} width={62} height={46} radius={9} />
               <View style={styles.rankedCopy}>
@@ -144,7 +144,7 @@ export const HomeRankedList = ({ stories = [], getCategoryLabel, isLocked, isFav
               accessibilityLabel={`${t('readerFavorite', lang)}: ${story.title}`}
               style={styles.bookmark}
             >
-              <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={19} color={saved ? c.amber : c.petrol} />
+              <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={19} color={saved ? c.amber : c.brand} />
             </TouchableOpacity>
           </View>
         );

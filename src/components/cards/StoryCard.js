@@ -7,6 +7,7 @@ import { t } from '../../locales/i18n';
 import { getCategoryImage, getCategoryTheme } from '../../utils/categoryImages';
 import { getStoryImage } from '../../utils/storyImages';
 import { intlLocaleFor } from '../../utils/locale';
+import { localToday } from '../../utils/localDate';
 
 const { width } = Dimensions.get('window');
 
@@ -63,7 +64,7 @@ const StoryCard = ({ story, locked, isRead, onPress, type = 'standard', hideCate
   const isSmallPhone = width < 390;
   const isVerySmallPhone = width < 360;
   
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = localToday();
   const isSaved = Boolean(
     story?.isSaved || story?.saved || story?.savedForLater || story?.isFavorite || story?.favorite || story?.bookmarked || story?.saved_for_later
   );

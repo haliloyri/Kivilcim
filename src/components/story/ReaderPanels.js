@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, Text, View, StyleSheet } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
+import { DAILY_PALETTE, SCRIM, SHEET_RADIUS } from '../../theme/theme';
 import { t } from '../../locales/i18n';
 
 // Match the app's existing modal presentation without adding a native dependency.
@@ -10,13 +11,14 @@ export default function ReaderPanels({
   settingsVisible, onCloseSettings, summaryVisible, onCloseSummary, summary, title,
   fontSize, setFontSize, lineSpacing, setLineSpacing, themePreference, setThemePreference, lang,
 }) {
-  const { colors } = useTheme();
+  const { isDark } = useTheme();
+  const c = DAILY_PALETTE[isDark ? 'dark' : 'light'];
   const insets = useSafeAreaInsets();
-  const styles = makeStyles(colors);
+  const styles = makeStyles(c);
   const button = (label, onPress, { selected, disabled = false, accessibilityLabel = label } = {}) => (
     <Pressable key={label} onPress={onPress} disabled={disabled} accessibilityRole="button"
       accessibilityLabel={accessibilityLabel} accessibilityState={{ selected, disabled }}
-      style={[styles.option, selected && { borderColor: colors.readerAccentText }, disabled && { opacity: 0.4 }]}>
+      style={[styles.option, selected && { borderColor: c.accent }, disabled && { opacity: 0.4 }]}>
       <Text style={styles.label}>{label}</Text>
     </Pressable>
   );
@@ -28,7 +30,7 @@ export default function ReaderPanels({
           <View style={styles.headingRow}>
             <Text accessibilityRole="header" style={styles.heading}>{heading}</Text>
             <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel={t('career.close', lang)}>
-              <Ionicons name="close" size={24} color={colors.text} />
+              <Ionicons name="close" size={24} color={c.title} />
             </Pressable>
           </View>
           <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 16, paddingBottom: 8 }}>
@@ -60,21 +62,21 @@ export default function ReaderPanels({
     {sheet(summaryVisible, onCloseSummary, t('oneMinuteSummaryCta', lang), <>
       <Text selectable style={[styles.heading, { fontSize: 22 }]}>{title}</Text>
       <Text style={styles.secondary}>{t('oneMinuteSummarySubtitle', lang)}</Text>
-      <Text selectable style={{ fontFamily: 'Inter_400Regular', fontSize, lineHeight: Math.round(fontSize * lineSpacing), color: colors.text }}>{summary}</Text>
+      <Text selectable style={{ fontFamily: 'Inter_400Regular', fontSize, lineHeight: Math.round(fontSize * lineSpacing), color: c.body }}>{summary}</Text>
       {button(t('oneMinuteSummaryFullStory', lang), onCloseSummary)}
     </>)}
   </>;
 }
 
-const makeStyles = colors => StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.modalOverlay },
-  sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, maxHeight: '90%' },
+const makeStyles = c => StyleSheet.create({
+  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: SCRIM },
+  sheet: { backgroundColor: c.page, borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, padding: 20, maxHeight: '90%' },
   headingRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 },
-  heading: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 24, color: colors.text, flexShrink: 1 },
+  heading: { fontFamily: 'Lora_700Bold', fontSize: 24, color: c.title, flexShrink: 1 },
   close: { marginLeft: 'auto', minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-  option: { minHeight: 44, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.backgroundDark },
-  label: { fontFamily: 'Inter_500Medium', fontSize: 14, color: colors.text },
-  value: { fontFamily: 'Inter_600SemiBold', fontSize: 18, color: colors.text, minWidth: 36, textAlign: 'center' },
-  secondary: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, color: colors.textSecondary },
+  option: { minHeight: 44, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: c.divider, borderRadius: 12, backgroundColor: c.surface },
+  label: { fontFamily: 'Inter_500Medium', fontSize: 14, color: c.title },
+  value: { fontFamily: 'Inter_600SemiBold', fontSize: 18, color: c.title, minWidth: 36, textAlign: 'center' },
+  secondary: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, color: c.muted },
 });

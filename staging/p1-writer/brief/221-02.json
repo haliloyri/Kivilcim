@@ -1,0 +1,108 @@
+{
+  "key": "221-02",
+  "story_id": null,
+  "queue_title": "Şikago Fuarındaki Beyaz Şehir ve Karanlık Sır",
+  "kind": "anecdote",
+  "category_profile": "toplum-tarih",
+  "book": {
+    "title": "The Devil in the White City",
+    "author": "Erik Larson",
+    "year": "2003",
+    "list_no": 221
+  },
+  "confidence": "medium",
+  "confidence_note": "The book's own text was not reached (Google Books quota error, Open Library full-text error, publisher excerpt 403). What the book says comes from study guides and Wikipedia; what the records show comes from researcher Adam Selzer (Salon, Time Out, A&E, History.com). The two disagree, so keep them apart: attribute the working hotel and the vanishing guests to the book, and the unfinished hotel and the furniture to Selzer. The furniture explanation is not known to be in the book; do not credit Larson with it. Do not say Holmes was harmless or that the murders were invented. No method, no device, no count beyond fact 9, no description of victims. Do not use: 200 victims, 27 confessed killings (some named people were alive), torture rooms, a hotel built to trap fairgoers. Left out because only seen in a search snippet: a bribed janitor revealing one walled-up room. Left out because sources conflict: construction year, number of electric lamps, fairground area, origin of the 'hundreds' claim. Do not retell the DB story 1731 (Ferris wheel, answer to Eiffel). Do not state what readers of the March 1893 article thought, or that the city ignored it.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Devil_in_the_White_City",
+    "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+    "https://en.wikipedia.org/wiki/H._H._Holmes",
+    "https://www.history.com/articles/murder-castle-h-h-holmes-chicago",
+    "https://www.salon.com/2019/04/22/the-making-of-the-white-city-devil-how-h-h-holmes-became-a-serial-killer-legend",
+    "https://timeout.com/chicago/blog/is-all-that-stuff-about-h-h-holmes-true-081115",
+    "https://www.aetv.com/articles/h-h-holmes-murder-castle-hotel",
+    "https://www.gradesaver.com/the-devil-in-the-white-city/study-guide/summary",
+    "https://www.litcharts.com/lit/the-devil-in-the-white-city/quotes",
+    "https://www.shmoop.com/study-guides/devil-in-the-white-city/part-3-chapter-20-summary.html"
+  ],
+  "facts": [
+    "Larson's book follows two men around the 1893 Chicago World's Fair: Daniel Burnham, the architect behind the fair, and H. H. Holmes, a swindler and murderer who owned a building in the Englewood neighbourhood.",
+    "The fair's nearly 200 new buildings were temporary. Their facades were staff, a mix of plaster, cement and jute fibre, sprayed white with compressed air on the advice of the painter Francis Millet. The fair became known as the White City.",
+    "The fair was open from 1 May to 30 October 1893 and drew more than 27 million visits.",
+    "Holmes's building had shops on the first floor and long-term apartments on the second. In 1892 he added a third floor and told investors and suppliers it would be a hotel for fair visitors.",
+    "Larson portrays the building as a working hotel during the fair, from which guests sometimes vanished without notice. According to researcher Adam Selzer, the third floor was never finished, furnished or opened to the public as a hotel.",
+    "In March 1893, before the fair opened, the Chicago Tribune reported on hidden rooms in the building: Holmes had been caught using them to hide furniture he had bought on credit and never paid for.",
+    "Selzer says doors were wallpapered over 'really just for hiding stolen furniture, more than anything else', and that people who lived and worked in the building knew about the passages.",
+    "In the book's account, a collection agency's attorney brought Holmes together with his creditors. The debt was put at at least $50,000. Holmes left Chicago when he learned they were leaning toward having him arrested.",
+    "Holmes was arrested in Boston in November 1894 and convicted in 1895 of murdering his associate Benjamin Pitezel. Selzer says about nine killings can be linked to him with some confidence, all of people he already knew.",
+    "During the 1895 investigation, newspapers filled the building with sensational features. The World, Joseph Pulitzer's paper, printed a floor plan of it that was fictional.",
+    "Selzer says there is no evidence that Holmes trapped strangers from the fair in a hotel to kill them; that tale rests largely on a few tabloid and pulp articles.",
+    "Selzer calls Larson's book closer to a novel than to nonfiction, and adds that its endnotes are open about how much of the Holmes material is imagined."
+  ],
+  "scene_details": [
+    "white paint sprayed by compressed air onto walls of plaster, cement and jute fibre",
+    "doors covered over with wallpaper",
+    "furniture bought on credit, stored in hidden rooms of a building with shops on the first floor",
+    "a printed newspaper floor plan of the building that was fictional"
+  ],
+  "tension": "The hidden rooms were real and so were the murders, but the rooms had already been reported as a place for unpaid furniture two years before newspapers turned them into something else.",
+  "opening_moves": {
+    "en": {
+      "move": "action",
+      "idea": "Workers spray white paint with compressed air onto walls made of plaster, cement and jute fibre."
+    },
+    "es": {
+      "move": "number",
+      "idea": "Nearly 200 new buildings go up for one fair, and they are meant to be temporary."
+    },
+    "tr": {
+      "move": "place",
+      "idea": "A building in Chicago's Englewood neighbourhood: shops at street level, apartments above, and a new third floor its owner says is for fair visitors."
+    },
+    "de": {
+      "move": "object",
+      "idea": "A door in a Chicago apartment building disappears under wallpaper."
+    }
+  },
+  "midpoint_turn": {
+    "open_point": "Suppliers had delivered furniture on credit and had not been paid, and the papered-over doors had not yet made the newspaper.",
+    "answer_fact": "In March 1893, before the fair opened, the Chicago Tribune reported on hidden rooms in the building: Holmes had been caught using them to hide furniture he had bought on credit and never paid for."
+  },
+  "mirror_moment": {
+    "scene": "In 1895 a newspaper prints a fictional floor plan of a building whose hidden rooms had been reported as furniture storage two years earlier.",
+    "reader_parallel": "An alarming story someone sends you names a street you know, and you believe the rest. The first report turns out to be much shorter and much duller."
+  },
+  "lessons": [
+    {
+      "idea": "It is easy to believe a whole account because some of its parts are true.",
+      "anchor": "The hidden rooms existed and Holmes was a murderer, but the floor plan the World printed was fictional.",
+      "fact": 10,
+      "title_idea": "An invented story stands on true details",
+      "price": "Choosing the true version means giving up the story that would have silenced the table."
+    }
+  ],
+  "reflect_final": "When you put money or work into a shining plan someone described to you, which warning did you brush aside because you didn't want to hear it?",
+  "reflect_fact": 4,
+  "use_cases": [
+    {
+      "situation": "You have a story about yourself that gets better each time and makes everyone laugh",
+      "hook": "If you took out what you added, what would be left that embarrasses you?",
+      "context": "self"
+    },
+    {
+      "situation": "Everyone in the group blames one person, and you are already angry with them",
+      "hook": "If you weren't angry, which detail would you doubt?",
+      "context": "social"
+    },
+    {
+      "situation": "You learn that something striking you told many people is wrong",
+      "hook": "Whom would you call first to correct it, and whom would you avoid calling?",
+      "context": "oneonone"
+    }
+  ],
+  "pocket_idea": "Behind the wallpaper was unpaid furniture; the fictional floor plan came two years later, from a newspaper.",
+  "conversation_variants": {
+    "punchline_idea": "Chicago's most notorious hidden rooms first made the news over unpaid furniture.",
+    "thirty_sec_idea": "While the White City went up in painted plaster, Holmes hid furniture he had not paid for behind papered-over doors; the Tribune reported it before the fair opened, and in 1895 the papers turned the same rooms into a legend, though the man was a convicted murderer.",
+    "key_contrast_idea": "what the 1893 report found in the rooms versus what the 1895 newspapers put in them"
+  }
+}

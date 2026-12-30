@@ -1,0 +1,92 @@
+{
+  "book_no": 214,
+  "title": "The Republic",
+  "authors": [
+    "Plato"
+  ],
+  "year": "c. 375 BCE",
+  "sources": [
+    "http://classics.mit.edu/Plato/republic.8.vii.html",
+    "https://en.wikipedia.org/wiki/Allegory_of_the_cave"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The cave is an image Socrates builds aloud for Glaucon in Book VII of The Republic. It is imagined, not a report of a real event.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "People have lived in an underground den since childhood with their legs and necks chained, so they can only look at the wall in front of them. A fire burns behind and above them.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "Between the fire and the prisoners runs a low wall. Other people walk along it carrying vessels, statues and figures of animals made of wood and stone; the prisoners see only the shadows. When a carrier speaks, they take the voice to come from the passing shadow.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "Glaucon says: 'You have shown me a strange image, and they are strange prisoners.' Socrates answers: 'Like ourselves.'",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "In the passage no prisoner asks to leave. One is released, by someone Socrates never identifies, and is compelled to stand up, turn his neck and look toward the light.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "The glare hurts him. Made to look straight at the light, he turns away to the shadows, which he can see and which seem clearer and truer to him than the things he is now being shown.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "He is then 'reluctantly dragged up a steep and rugged ascent' and held fast until he is out in the sunlight, where at first he is dazzled and cannot make out any of the real things around him.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "His sight comes back in stages: first shadows, then reflections in water, then the things themselves, then the moon and stars by night, and last the sun.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "Remembering the den, he counts himself lucky and pities the others. The prisoners used to give honours to whoever was quickest to spot the passing shadows and best at guessing which would come next; he no longer cares for those prizes.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "Socrates then supposes that the man goes back to his old seat. His eyes are full of darkness, getting used to it again may take a considerable time, and he has to compete at judging shadows with prisoners who never left. He looks ridiculous.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "The others say that 'up he went and down he came without his eyes', and that it is 'better not even to think of ascending'. If anyone tried to free another and lead him up, and they could catch him, they would put him to death.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html; Wikipedia, Allegory of the cave",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Socrates adds that eyes are confused in two ways, by coming out of the light and by going into it, and that a sensible person who sees someone confused will first ask which of the two it is, and not be quick to laugh.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "Socrates concludes that education does not put sight into blind eyes: the power to learn is already in the soul, and has to be turned toward the light, as an eye that could only turn together with the whole body.",
+      "source": "Book VII, Jowett translation, http://classics.mit.edu/Plato/republic.8.vii.html",
+      "confidence": "high"
+    }
+  ]
+}

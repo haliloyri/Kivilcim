@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStories } from '../context/StoriesContext';
 import { useUserData } from '../context/UserDataContext';
 import { useCareerPath } from '../context/CareerPathContext';
+import { showDailyLimit } from '../components/DailyLimitHost';
 import { YOLUM_ROUTES, getYolumRoute } from '../constants/yolumRoutes';
 import { loadActiveRoute, saveActiveRoute } from '../services/yolumRouteStore';
 import {
@@ -85,7 +86,7 @@ const useYolum = (navigation) => {
     if (!story) return;
     const allowed = await consumeFreeRead(story.story_id);
     if (!allowed) {
-      navigation.navigate('Paywall', { reason: 'free_limit_reached', source: `${source}_locked` });
+      showDailyLimit(`${source}_locked`, story.story_id);
       return;
     }
     navigation.navigate('StoryDetail', { story });

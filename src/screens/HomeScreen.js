@@ -15,7 +15,7 @@ import { resolveCareerActionDestination } from '../utils/careerNavigation';
 import { getCareerPathIconName } from '../utils/careerProgress';
 import { buildHomePath } from '../utils/homePath';
 import { buildHomeSections, orderHomeStories } from '../utils/homeSections';
-import { toLocalDay } from '../utils/localDate';
+import { localToday, toLocalDay } from '../utils/localDate';
 import { ONBOARDING_SAMPLE_KEY } from './OnboardingScreen';
 import { REMINDER_OFFER_KEY } from './ReadingReminderScreen';
 import { getSelectedCategories } from '../db/db';
@@ -24,13 +24,14 @@ import NativeAdCard from '../components/cards/NativeAdCard';
 import useNativeAdsEnabled from '../hooks/useNativeAdsEnabled';
 import { insertAdSlots, isAdSlot } from '../utils/adSlots';
 import CategoryPill from '../components/CategoryPill';
-import AdOrPremiumSheet from '../components/AdOrPremiumSheet';
+import { buildStats, collectReadIds } from '../utils/yolumData';
+import { showDailyLimit } from '../components/DailyLimitHost';
 import DawnGlow from '../components/DawnGlow';
 import Albi from '../components/Albi';
 import HomeDaily from '../components/home/HomeDaily';
 import useDailyStoryPin from '../hooks/useDailyStoryPin';
 import {
-  STORY_CARD_STATES, buildDailyHome, getStoryCardState, pickDiscoveryStory, pinWithDaily, pinWithDiscovery,
+  STORY_CARD_STATES, buildDailyHome, getStoryCardState, pickNextDiscovery, pinWithDaily, pinWithDiscovery,
   pinWithPrevious, remainingMinutes, resolveDailyStoryId,
 } from '../utils/dailyHome';
 import { Ionicons } from '@expo/vector-icons';
@@ -39,7 +40,8 @@ import Svg, { Circle, Line } from 'react-native-svg';
 import { t, getGreeting } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import { ANALYTICS_EVENTS, trackEvent } from '../utils/analytics';
-import { getStoryCollectionId, DEFAULT_STORY_COLLECTIONS } from '../constants/storyCollections';
+import { filterByStoryCollections } from '../constants/storyCollections';
+import { isPublishedByYear } from '../utils/publishYear';
 import { getCategoryImage, getCategoryTheme, getCategoryBanner, getBadgeBanner, getCategoryPillImage } from '../utils/categoryImages';
 import { getStoryImage } from '../utils/storyImages';
 import BadgeIcon, { BADGE_MAP } from '../components/BadgeIcon';
@@ -301,7 +303,7 @@ const EMPTY_BADGE_PROGRESS = Object.freeze({ total: 0, earned: 0, completionRati
 
 const HomeScreen = ({ navigation }) => {
   const { colors, typography, layout, isDark, lang, setLang, selectedCategories, setSelectedCategories } = useTheme();
-  const { isPremium, inProgressStories, history, readCountsByStory, totalReads, todayReadsCount, streak, categoryStats, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite, variantUsage, removeVariantUsage, isStorySavedForLater, toggleReadLater, favoriteCollections } = useUserData();
+  const { isPremium, inProgressStories, history, readCountsByStory, completedStories, totalReads, todayReadsCount, streak, categoryStats, favorites, preferences, userProfile, updateUserProfile, isStoryCompleted, markStoryCompleted, openBadgeModal, freeDailyQuota, freeQuotaRemaining, isStoryUnlockedToday, canOpenStoryFree, consumeFreeRead, isFavorite, toggleFavorite, variantUsage, removeVariantUsage, isStorySavedForLater, toggleReadLater, favoriteCollections } = useUserData();
   const { stories, storiesLoading, categories, parentCategories, errorMsg, isOffline, refreshStories } = useStories();
   const { career, careerEvents, requestConditions } = useCareerPath();
   const insets = useSafeAreaInsets();
@@ -515,7 +517,7 @@ const HomeScreen = ({ navigation }) => {
   useFocusEffect(
     React.useCallback(() => {
       let isActive = true;
-      const todayKey = new Date().toISOString().split('T')[0];
+      const todayKey = localToday();
       const DAILY_PANEL_KEY = `@albor_daily_panel_${todayKey}`;
       const FEATURED_PANEL_KEY = `@albor_featured_panel_${todayKey}`;
 
@@ -534,7 +536,7 @@ const HomeScreen = ({ navigation }) => {
 
         setShowFirstSessionPrompt(promptFlag === 'true');
 
-        const today = new Date().toISOString().split('T')[0];
+        const today = localToday();
         setIsPersonalizedModuleDismissed(false);
         setIsPersonalizedModuleSnoozed(Boolean(moduleSnoozeUntil && moduleSnoozeUntil >= today));
 
@@ -571,28 +573,9 @@ const HomeScreen = ({ navigation }) => {
     }, [])
   );
   
-  // Bugünü al (dinamik)
-  const todayStr = new Date().toISOString().split('T')[0];
-
   // 1. Profilde seçilen içerik sürümünü ve yayın tarihini uygula.
-  const selectedStoryCollections = preferences?.storyCollections?.length
-    ? preferences.storyCollections
-    : DEFAULT_STORY_COLLECTIONS;
-  const collectionStories = (stories || []).filter((story) => {
-    const collectionId = getStoryCollectionId(story.version);
-    return !collectionId || selectedStoryCollections.includes(collectionId);
-  });
-  // Supabase decides which stories are active; never let a stale collection
-  // preference hide all of them.
-  const versionStories = collectionStories.length ? collectionStories : (stories || []);
-  // publishDate may be a full date string ("2018-01-01") or just a year integer (2018 from Supabase).
-  // Normalize to a 4-digit year string for safe comparison.
-  const publishedStories = versionStories.filter(s => {
-    const pd = s.publishDate;
-    if (pd == null) return true;
-    const yearStr = String(pd).slice(0, 4); // "2018-01-01" → "2018", 2018 → "2018"
-    return yearStr <= todayStr.slice(0, 4);
-  });
+  const versionStories = filterByStoryCollections(stories, preferences?.storyCollections);
+  const publishedStories = versionStories.filter((s) => isPublishedByYear(s.publishDate));
 
   // Keep the story flow and category pills aligned with selected interests.
   let prefFiltered = publishedStories;
@@ -755,7 +738,7 @@ const HomeScreen = ({ navigation }) => {
     if (!bypassQuota) {
       const allowed = await consumeFreeRead(story.story_id);
       if (!allowed) {
-        openPaywallFromFreeLimit(source || 'home_feed_locked', story.story_id);
+        showDailyLimit(source || 'home_feed_locked', story.story_id);
         return false;
       }
     }
@@ -773,23 +756,6 @@ const HomeScreen = ({ navigation }) => {
     });
     await openStory(story, { source: 'home_for_you_locked' });
   };
-
-  // ─── Premium sheet state ───────────────────────────────────────────────────
-  const [adSheet, setAdSheet] = useState({ visible: false, source: null, storyId: null });
-
-  const openAdOrPremiumSheet = (source, storyId = null) => {
-    trackEvent(ANALYTICS_EVENTS.FREE_LIMIT_TO_PAYWALL, { source, storyId, lang });
-    setAdSheet({ visible: true, source, storyId });
-  };
-
-  const handleAdSheetGoPremium = () => {
-    trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: adSheet.source, choice: 'premium' });
-    setAdSheet({ visible: false, source: null, storyId: null });
-    navigation.navigate('Paywall', { reason: 'free_limit_reached', source: adSheet.source });
-  };
-
-  // Keep old name as alias so existing callsites work without change
-  const openPaywallFromFreeLimit = openAdOrPremiumSheet;
 
   const paginatedStories = remainingStories.slice(0, visibleCount);
 
@@ -1020,6 +986,11 @@ const HomeScreen = ({ navigation }) => {
     });
     return labels;
   }, [publishedStories]);
+  // The same count Yolum shows, from every read record.
+  const finishedCount = React.useMemo(() => buildStats({
+    stories,
+    readIds: collectReadIds({ history, readCountsByStory, completedStories, careerEvents }),
+  }).stories, [stories, history, readCountsByStory, completedStories, careerEvents]);
   const dailyView = React.useMemo(() => buildDailyHome({
     dailyStory: activeStory,
     isComplete: isActiveDone,
@@ -1029,11 +1000,11 @@ const HomeScreen = ({ navigation }) => {
     inProgress: inProgressStories,
     history,
     shownIds: isDiscoveryCard && dailyStoryId ? [dailyStoryId] : [],
-    totalReads,
+    totalReads: finishedCount,
     categoryStats,
     topicLabels: dailyTopicLabels,
     today: homePathToday,
-  }), [activeStory, isActiveDone, homePathRecommended, storyByIdAll, homeReadIds, inProgressStories, history, isDiscoveryCard, dailyStoryId, totalReads, categoryStats, dailyTopicLabels, homePathToday]);
+  }), [activeStory, isActiveDone, homePathRecommended, storyByIdAll, homeReadIds, inProgressStories, history, isDiscoveryCard, dailyStoryId, finishedCount, categoryStats, dailyTopicLabels, homePathToday]);
   // Stores the new pin first and swaps the card only after the write lands; a
   // failed write keeps the current story and its progress.
   const discoverStory = async () => {
@@ -1057,9 +1028,7 @@ const HomeScreen = ({ navigation }) => {
         categoryStats,
         storyById: storyByIdAll,
       };
-      // With today's free reads spent nothing is "openable"; offer an unread
-      // story anyway: opening it goes through the usual paywall rule.
-      const next = pickDiscoveryStory(input) || pickDiscoveryStory({ ...input, canOpen: () => true });
+      const next = pickNextDiscovery(input);
       if (!next) {
         setDiscoveryNotice('allDiscovered');
         return;
@@ -1391,7 +1360,7 @@ const HomeScreen = ({ navigation }) => {
   const snoozePersonalizedModule = async () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowStr = tomorrow.toISOString().split('T')[0];
+    const tomorrowStr = toLocalDay(tomorrow);
     trackEvent(ANALYTICS_EVENTS.MODULE_DISMISSED, {
       moduleType: personalizedModule.type,
       storyId: personalizedModuleCard.story?.story_id,
@@ -1413,7 +1382,7 @@ const HomeScreen = ({ navigation }) => {
   };
 
   const persistDailyPanelState = React.useCallback((clickedIds, collapsed) => {
-    const todayKey = new Date().toISOString().split('T')[0];
+    const todayKey = localToday();
     const DAILY_PANEL_KEY = `@albor_daily_panel_${todayKey}`;
     AsyncStorage.setItem(DAILY_PANEL_KEY, JSON.stringify({
       clickedIds: [...clickedIds],
@@ -1422,7 +1391,7 @@ const HomeScreen = ({ navigation }) => {
   }, []);
 
   const persistFeaturedPanelState = React.useCallback((collapsed, auto) => {
-    const todayKey = new Date().toISOString().split('T')[0];
+    const todayKey = localToday();
     AsyncStorage.setItem(`@albor_featured_panel_${todayKey}`, JSON.stringify({ collapsed, auto })).catch(() => {});
   }, []);
 
@@ -2210,7 +2179,7 @@ const HomeScreen = ({ navigation }) => {
     resumeAuthor: {
       fontFamily: 'Inter_400Regular',
       fontSize: 13,
-      color: '#BFD6D1',
+      color: '#AFBED0',
       marginTop: 4,
     },
     resumeProgressRow: {
@@ -3092,7 +3061,7 @@ const HomeScreen = ({ navigation }) => {
                         activeOpacity={0.85}
                         onPress={() => {
                           if (isLocked) {
-                            openPaywallFromFreeLimit('home_featured_story_locked', story.story_id);
+                            showDailyLimit('home_featured_story_locked', story.story_id);
                           } else {
                             openPersonalizedStory(story, idx);
                           }
@@ -3294,7 +3263,7 @@ const HomeScreen = ({ navigation }) => {
                               <TouchableOpacity
                                 style={[styles.dailyStoryRow, isClicked && styles.dailyStoryRowClicked]}
                                 onPress={() => isLocked
-                                  ? openPaywallFromFreeLimit('home_daily_panel_locked', story.story_id)
+                                  ? showDailyLimit('home_daily_panel_locked', story.story_id)
                                   : handleDailyStoryPress(story, panelStories.length)
                                 }
                                 activeOpacity={0.7}
@@ -3422,7 +3391,7 @@ const HomeScreen = ({ navigation }) => {
                         locked
                         hideCategory={activeFilter !== 'all'}
                         supportText={t('homeFreemiumTeaserHint', lang)}
-                        onPress={() => openPaywallFromFreeLimit('home_feed_teaser', story.story_id)}
+                        onPress={() => showDailyLimit('home_feed_teaser', story.story_id)}
                       />
                     );
                   }
@@ -3435,7 +3404,7 @@ const HomeScreen = ({ navigation }) => {
                         locked
                         supportText={t('homeFreemiumPremiumBenefit', lang)}
                         hideCategory={activeFilter !== 'all'}
-                        onPress={() => openPaywallFromFreeLimit('home_feed_locked', story.story_id)}
+                        onPress={() => showDailyLimit('home_feed_locked', story.story_id)}
                       />
                     );
                   }
@@ -3535,17 +3504,6 @@ const HomeScreen = ({ navigation }) => {
           </View>
         </View>
       )}
-
-      {/* Ad or Premium Sheet */}
-      <AdOrPremiumSheet
-        visible={adSheet.visible}
-        onClose={() => {
-          trackEvent(ANALYTICS_EVENTS.AD_OR_PREMIUM_CHOICE, { source: adSheet.source, choice: 'dismiss' });
-          setAdSheet({ visible: false, source: null, storyId: null });
-        }}
-        onGoPremium={handleAdSheetGoPremium}
-        lang={lang}
-      />
     </SafeAreaView>
   );
 };

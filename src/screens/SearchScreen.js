@@ -47,8 +47,8 @@ const SearchScreen = ({ navigation, route }) => {
   }, [query]);
 
   const results = useMemo(
-    () => searchLibrary({ query: debouncedQuery, stories: data.stories, books: data.books, lang }),
-    [debouncedQuery, data.stories, data.books, lang],
+    () => searchLibrary({ query: debouncedQuery, stories: data.listedStories, books: data.books, lang }),
+    [debouncedQuery, data.listedStories, data.books, lang],
   );
 
   const persistRecentSearch = (term) => {

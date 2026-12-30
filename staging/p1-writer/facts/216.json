@@ -1,0 +1,102 @@
+{
+  "book_no": 216,
+  "title": "A Short History of Nearly Everything",
+  "authors": [
+    "Bill Bryson"
+  ],
+  "year": "2003",
+  "sources": [
+    "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+    "https://publishersweekly.com/pw/print/20030407/37969-a-different-kind-of-journey.html",
+    "https://en.wikipedia.org/wiki/A_Short_History_of_Nearly_Everything",
+    "https://www.lindahall.org/about/news/scientist-of-the-day/richard-oldham/",
+    "https://www.litcharts.com/lit/a-short-history-of-nearly-everything/introduction",
+    "https://www.rnz.co.nz/life/books/bill-bryson-goes-back-in-time-to-update-his-science-classic"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Bryson names as his starting point a science book he had in fourth or fifth grade at an American elementary school: a standard 1950s schoolbook, battered, unloved and heavy.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "Near the front was a cutaway diagram of the Earth, drawn as if someone had cut into the planet with a large knife and lifted out a wedge of about a quarter of its bulk.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "Bryson suspects that what first held him was a horrifying image: unsuspecting motorists streaming over the edge of a sudden 4,000-mile-high cliff into the centre of the planet.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "The drawing showed the Earth in separate layers, ending in a glowing sphere of iron and nickel that, according to the caption, was as hot as the surface of the Sun.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "Bryson did not doubt the information for an instant. What he remembers thinking, with real wonder, is: 'How do they know that?' He could not conceive how anyone worked out what lay thousands of miles down, where no eye had seen and no X-ray could penetrate.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "Excited, he took the book home that night, opened it before dinner and began to read from the first page. He expects that this made his mother feel his forehead and ask if he was all right.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "The book was not exciting at all, and it answered none of the questions the illustration had stirred up, such as how anyone knew the temperature of the centre, or why the ground underfoot was not hot to touch.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "Bryson writes that it was as if the textbook's author wanted to keep the good stuff secret. He grew up convinced that science was extremely dull, but suspecting that it needn't be.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "Much later, on a long flight across the Pacific, he was staring idly out of the window when it occurred to him that he did not know the first thing about the only planet he was ever going to live on. He did not know, for example, why the oceans are salty.",
+      "source": "https://lovereading.co.uk/extract/2914/A-Really-Short-History-Of-Nearly-Everything-by-Bill-Bryson.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f10",
+      "claim": "For the book he read a great deal and then went to talk to people. In a 2003 interview he said the question he asked most often was: 'I'm sorry, but can you explain that once more?' He called his questions 'really dumb questions'.",
+      "source": "https://publishersweekly.com/pw/print/20030407/37969-a-different-kind-of-journey.html",
+      "confidence": "high"
+    },
+    {
+      "id": "f11",
+      "claim": "A Short History of Nearly Everything was published in 2003 and won the Aventis Prize for the best general science book in 2004.",
+      "source": "https://en.wikipedia.org/wiki/A_Short_History_of_Nearly_Everything",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "Independent of Bryson's anecdote: the Earth's core was inferred from earthquakes. In 1906 Richard Dixon Oldham noticed that earthquake waves disappeared at about 120 degrees from the epicentre and that one kind reappeared farther on; he concluded that the Earth has a large core. No one had seen it.",
+      "source": "https://www.lindahall.org/about/news/scientist-of-the-day/richard-oldham/",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "LitCharts' summary of the original 2003 introduction also has Bryson finding science books boring and technical as a child and realising on a long Pacific flight how little he knew about the Earth.",
+      "source": "https://www.litcharts.com/lit/a-short-history-of-nearly-everything/introduction",
+      "confidence": "medium"
+    },
+    {
+      "id": "f14",
+      "claim": "The original had sold over 2 million copies when Bryson came out of retirement to update it; the second edition appeared in late 2025.",
+      "source": "https://www.rnz.co.nz/life/books/bill-bryson-goes-back-in-time-to-update-his-science-classic ; https://en.wikipedia.org/wiki/A_Short_History_of_Nearly_Everything",
+      "confidence": "medium"
+    }
+  ]
+}

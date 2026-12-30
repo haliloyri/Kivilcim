@@ -5,7 +5,8 @@
  *   home      – story hero, "Where will you use it?" segmented tabs built from
  *               the story's [[use]] cards, the situation, the line to say with
  *               its estimated speaking time and Copy, a link to the 30-second
- *               retelling, and a dock: Practice (premium) + I used it.
+ *               retelling, the pocket line with Copy and Create card, and a
+ *               dock: Practice (premium) + I used it.
  *   short     – the 30-second retelling with Copy and a practice button.
  *   rehearse  – voice practice: ready → recording → review (listen / retry).
  *               The recording is temporary: it stays on the device, is deleted
@@ -48,7 +49,8 @@ import * as Haptics from 'expo-haptics';
 import { useTheme } from '../context/ThemeContext';
 import { useUserData } from '../context/UserDataContext';
 import { holdAchievements, reportConfirmedShare } from '../features/achievements/events';
-import { DAILY_PALETTE } from '../theme/theme';
+import { DAILY_PALETTE, SCRIM, SHEET_RADIUS } from '../theme/theme';
+import { loadStory } from '../services/remoteStories';
 import { t } from '../locales/i18n';
 import { toUpperFor } from '../utils/locale';
 import Albi from '../components/Albi';
@@ -88,7 +90,7 @@ const buildLines = (story) => {
   });
   if (cards.length) return cards;
   const parts = extractShareParts(story?.body || '');
-  const body = (story?.conversation_punchline || '').trim() || parts.lesson || parts.quote;
+  const body = parts.lesson || parts.quote;
   return body ? [{ id: 'punchline', type: 'PUNCHLINE', context: null, situation: '', body }] : [];
 };
 
@@ -278,7 +280,11 @@ const MetaRow = ({ ui, text, style }) => {
 // ─── screen ─────────────────────────────────────────────────────────────────
 
 const UseInConversationScreen = ({ route, navigation }) => {
-  const { story, initialContext, entrySource } = route.params;
+  const { initialContext, entrySource } = route.params;
+  const openedStory = route.params.story;
+  // The same story with its text, when that had to be fetched first.
+  const [loadedStory, setLoadedStory] = useState(null);
+  const story = loadedStory && loadedStory.story_id === openedStory?.story_id ? loadedStory : openedStory;
   const { isDark, lang } = useTheme();
   const {
     isPremium, recordVariantUsage, removeVariantUsage, variantUsage, incrementShareCount,
@@ -291,8 +297,20 @@ const UseInConversationScreen = ({ route, navigation }) => {
   const largeText = fontScale >= 1.3;
   const styles = useMemo(() => buildStyles(P, gutter, insets), [P, gutter, insets]);
 
+  // Opened from Home, a story from the server may not have its text yet.
+  useEffect(() => {
+    let active = true;
+    if (openedStory?.body_pending) {
+      loadStory(openedStory.story_id, lang)
+        .then((full) => { if (active && full?.body) setLoadedStory({ ...openedStory, ...full }); })
+        .catch(() => {}); // the conversation card alone still works
+    }
+    return () => { active = false; };
+  }, [openedStory, lang]);
+
   const lines = useMemo(() => buildLines(story), [story]);
   const shortText = useMemo(() => buildShortText(story), [story]);
+  const pocketText = useMemo(() => extractShareParts(story?.body || '').pocket, [story]);
   const storyCompleted = isStoryCompleted(story?.story_id);
   const displayCat = t(story.parent_cat || story.cat || '', lang);
   const categoryTheme = getCategoryTheme(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
@@ -395,27 +413,38 @@ const UseInConversationScreen = ({ route, navigation }) => {
     setView('rehearse');
   }, [isPremium, story?.story_id, line?.type, lang]);
 
-  // ── copy / share: always the active text ──
-  const handleCopy = useCallback(async () => {
-    if (!activeText) return;
+  // ── copy / share: the active text; the pocket line has its own buttons ──
+  const copyText = useCallback(async (text, variant) => {
+    if (!text) return;
     const Clipboard = require('expo-clipboard');
-    await Clipboard.setStringAsync(activeText);
+    await Clipboard.setStringAsync(text);
     trackEvent(ANALYTICS_EVENTS.MICRO_VARIANT_COPIED, {
       storyId: story?.story_id,
-      variantType: activeVariant.type,
-      variantId: activeVariant.id,
+      variantType: variant.type,
+      variantId: variant.id,
       lang,
     });
     recordVariantUsage({
       storyId: story?.story_id,
       storyTitle: story?.title,
       storyCategory: story?.parent_cat || story?.cat || null,
-      variantType: activeVariant.type,
-      variantId: activeVariant.id,
+      variantType: variant.type,
+      variantId: variant.id,
       action: 'copy',
     });
     showToast(t('mv_copy_toast', lang));
-  }, [activeText, activeVariant.id, activeVariant.type, story, lang, recordVariantUsage, showToast]);
+  }, [story, lang, recordVariantUsage, showToast]);
+  const handleCopy = () => copyText(activeText, activeVariant);
+  const handleCopyPocket = () => copyText(pocketText, { id: 'pocket', type: 'POCKET' });
+
+  // The card editor lives on the story screen, which also runs the premium
+  // gate. Go back to that story when it is right below; otherwise open it.
+  const handlePocketCard = () => {
+    const routes = navigation.getState()?.routes || [];
+    const below = routes[routes.length - 2];
+    const pop = below?.name === 'StoryDetail' && below.params?.story?.story_id === story?.story_id;
+    navigation.navigate('StoryDetail', { story, openShareModal: true, sharePreset: 'quote' }, { pop });
+  };
 
   const handleShare = useCallback(async () => {
     if (!activeText) return;
@@ -630,6 +659,29 @@ const UseInConversationScreen = ({ route, navigation }) => {
         <Ionicons name="headset-outline" size={18} color={P.accent} />
         <Text style={styles.btnAccentText}>{t('readerRecord', lang)}</Text>
       </Pressable>
+
+      {pocketText && pocketText !== line?.body ? (
+        <View style={styles.pocket}>
+          <Text style={styles.section} accessibilityRole="header">{t('storySectionPocket', lang)}</Text>
+          <Text selectable style={styles.pocketText}>{pocketText}</Text>
+          <View style={styles.pocketActions}>
+            <Pressable
+              onPress={handleCopyPocket}
+              style={styles.pocketBtn}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('mv_copy', lang)}: ${t('storySectionPocket', lang)}`}
+            >
+              <Ionicons name="copy-outline" size={19} color={P.accent} />
+              <Text style={styles.btnAccentText}>{t('mv_copy', lang)}</Text>
+            </Pressable>
+            <Pressable onPress={handlePocketCard} style={styles.pocketBtn} accessibilityRole="button" accessibilityLabel={t('createCard', lang)}>
+              <Ionicons name="image-outline" size={19} color={P.accent} />
+              <Text style={styles.btnAccentText}>{t('createCard', lang)}</Text>
+              {!isPremium ? <Ionicons name="star" size={12} color={P.accent} /> : null}
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
     </>
   );
 
@@ -807,16 +859,18 @@ const UseInConversationScreen = ({ route, navigation }) => {
       />
 
       <Modal visible={usedSheet} transparent animationType="fade" onRequestClose={() => setUsedSheet(false)}>
-        <Pressable style={styles.sheetBackdrop} onPress={() => setUsedSheet(false)} accessibilityLabel={t('career.close', lang)}>
-          <Pressable style={styles.sheet} onPress={() => {}} accessibilityViewIsModal>
+        <View style={styles.sheetBackdrop}>
+          {/* Beside the sheet, not around it: an accessible parent hides its children from VoiceOver. */}
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setUsedSheet(false)} accessibilityRole="button" accessibilityLabel={t('career.close', lang)} />
+          <View style={styles.sheet} onAccessibilityEscape={() => setUsedSheet(false)}>
             <View style={styles.sheetHandle} />
             <Ionicons name="checkmark-circle-outline" size={44} color={P.accent} style={{ alignSelf: 'center' }} />
             <Text style={styles.sheetTitle} accessibilityRole="header">{t('convo_used_title', lang)}</Text>
             <Text style={styles.sheetSub}>{story.title}</Text>
             <ConvoButton ui={ui} label={t('convoBackToStory', lang)} onPress={handleFinish} />
             <ConvoButton ui={ui} kind="link" label={t('convo_used_undo', lang)} onPress={handleUndoUsed} />
-          </Pressable>
-        </Pressable>
+          </View>
+        </View>
       </Modal>
     </SafeAreaView>
   );
@@ -864,6 +918,11 @@ const buildStyles = (P, gutter, insets) => StyleSheet.create({
   moreTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24, color: P.title, marginBottom: 3 },
   linkRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, alignSelf: 'flex-start', marginTop: 4 },
 
+  pocket: { marginTop: 18, paddingTop: 20, borderTopWidth: 1, borderTopColor: P.divider },
+  pocketText: { fontFamily: 'Lora_400Regular', fontSize: 18, lineHeight: 26, color: P.title, marginTop: 10 },
+  pocketActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, marginTop: 8 },
+  pocketBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+
   center: { flexGrow: 1, alignItems: 'center', paddingTop: 12 },
   centerTitle: { fontFamily: 'Lora_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.5, color: P.title, textAlign: 'center' },
   centerEyebrow: { marginTop: 14, textAlign: 'center' },
@@ -895,8 +954,8 @@ const buildStyles = (P, gutter, insets) => StyleSheet.create({
   toast: { position: 'absolute', alignSelf: 'center', bottom: Math.max(insets.bottom, 16) + 108, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, backgroundColor: P.primary, maxWidth: '86%' },
   toastText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, color: P.onPrimary, textAlign: 'center' },
 
-  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(7,21,41,0.58)' },
-  sheet: { backgroundColor: P.page, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: gutter, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 16) + 12, gap: 4 },
+  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: SCRIM },
+  sheet: { backgroundColor: P.page, borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS, paddingHorizontal: gutter, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 16) + 12, gap: 4 },
   sheetHandle: { alignSelf: 'center', width: 48, height: 4, borderRadius: 2, backgroundColor: P.divider, marginBottom: 32 },
   sheetTitle: { fontFamily: 'Lora_700Bold', fontSize: 25, lineHeight: 31, color: P.title, textAlign: 'center', marginTop: 18 },
   sheetSub: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 21, color: P.body, textAlign: 'center', marginTop: 10, marginBottom: 24 },

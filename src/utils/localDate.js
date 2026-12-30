@@ -21,6 +21,39 @@ export const toLocalDay = (value, { timeZone, fallback = null } = {}) => {
   }
 };
 
+/** Today's local calendar day. Falls back to the UTC day only if Intl fails. */
+export const localToday = () => toLocalDay(new Date(), { fallback: new Date().toISOString().split('T')[0] });
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+// Calendar days have no time zone: counting them in UTC keeps every step exactly
+// 24 hours, so a daylight-saving change never adds or drops a day.
+const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / DAY_MS;
+
+/** Moves a YYYY-MM-DD day by whole calendar days. */
+export const shiftDay = (day, days) => new Date((dayNumber(day) + days) * DAY_MS).toISOString().slice(0, 10);
+
+const uniqueDays = (days) => [...new Set((days || []).filter(Boolean))].sort();
+
+/** Consecutive days up to now. The run is alive if it reached today or yesterday. */
+export const streakFromDays = (days, today = localToday()) => {
+  const list = uniqueDays(days).reverse();
+  if (!list.length || list[0] < shiftDay(today, -1)) return 0;
+  let streak = 1;
+  while (streak < list.length && dayNumber(list[streak - 1]) - dayNumber(list[streak]) === 1) streak += 1;
+  return streak;
+};
+
+/** Longest run of consecutive days ever. */
+export const longestStreakFromDays = (days) => {
+  let longest = 0;
+  let current = 0;
+  uniqueDays(days).forEach((day, index, list) => {
+    current = index > 0 && dayNumber(day) - dayNumber(list[index - 1]) === 1 ? current + 1 : 1;
+    longest = Math.max(longest, current);
+  });
+  return longest;
+};
+
 export const hoursBetween = (a, b) => {
   const first = asDate(a);
   const second = asDate(b);

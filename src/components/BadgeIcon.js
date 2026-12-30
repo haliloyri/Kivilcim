@@ -41,13 +41,13 @@ export const BADGE_MAP = {
   sage:            { icon: 'leaf',                colors: ['#7A19FF', '#5610B3'] },
   bookworm:        { icon: 'library',             colors: ['#38A169', '#246B46'] },
   streak_7:        { icon: 'flame',               colors: ['#E53E3E', '#992929'] },
-  cat_variety_3:   { icon: 'map',                 colors: ['#65A89E', '#215A52'] },
-  cat_variety_5:   { icon: 'earth',               colors: ['#288CB3', '#0C4A61'] },
+  cat_variety_3:   { icon: 'map',                 colors: ['#6F8DB5', '#2B4263'] },
+  cat_variety_5:   { icon: 'earth',               colors: ['#3F6FA8', '#1B3558'] },
   cat_variety_10:  { icon: 'globe',               colors: ['#1F6A99', '#0A314D'] },
   cat_master_5:    { icon: 'git-merge',           colors: ['#A0A0A0', '#4A4A4A'] },
   cat_master_10:   { icon: 'medal',               colors: ['#D4AF37', '#8C701B'] },
   cat_master_25:   { icon: 'ribbon',              colors: ['#D4AF37', '#8C701B'] },
-  cat_master_50:   { icon: 'diamond',             colors: ['#00E5FF', '#007A8C'] },
+  cat_master_50:   { icon: 'diamond',             colors: ['#9AC8FF', '#2B4A73'] },
   cat_master_100:  { icon: 'planet',              colors: ['#FF5E99', '#8C1C45'] },
   philosopher:     { icon: 'book',                colors: ['#605B56', '#1F1E1C'] },
   save_5:          { icon: 'bookmark',            colors: ['#FFB6C1', '#A6557F'] },
@@ -194,7 +194,7 @@ export const ACTION_ICON_COLORS = {
   reading:   ['#4776E6', '#8E54E9'],   // blue-purple
   streak:    ['#E53E3E', '#992929'],   // red (matches streak_7 badge)
   badge:     ['#D4AF37', '#8C701B'],   // gold (matches trophy)
-  category:  ['#288CB3', '#0C4A61'],   // teal-blue
+  category:  ['#3F6FA8', '#1B3558'],   // blue
   complete:  ['#38A169', '#246B46'],   // green
   protected: ['#2563EB', '#1E3A8A'],   // blue
 };

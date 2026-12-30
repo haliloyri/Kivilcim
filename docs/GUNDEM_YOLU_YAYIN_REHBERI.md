@@ -114,13 +114,11 @@ Bu dosya sunucudaki yolların tek kaynağıdır. `--apply` dosyada olmayan yolla
 Yol tanımı sunucudan iner. Hikâyeler ise cihaza iki yoldan gelir:
 
 - Uygulamayla gelen `assets/albor.db`. Mağazadaki sürümde bulunan her hikâye cihazdadır.
-- Katalog eşitlemesi. `scripts/supabase/import-content.mjs --apply` yalnızca `version = 'Opus55'` olan hikâyeleri (ve onların çevirilerini, sohbet varyantlarını) sunucuya yükler.
+- Katalog eşitlemesi. `scripts/supabase/import-content.mjs --apply` yeni ve değişen bütün hikâyeleri sunucuya yükler, vaka hikâyeleri dahil. Yüklü uygulama bir sonraki açılışta bunların başlık ve özet bilgisini yalnızca aktif dilde çeker. Hikâyenin metni, sayfası açılınca iner ve cihazda kalır.
 
-Şimdiye kadarki vaka hikâyeleri `VAKA1` sürümünde. `import-content.mjs` bunları yüklemez. Mağazadaki uygulamada olmayan bir vaka hikâyesi bu yüzden cihazlara ulaşmaz ve onu içeren yol hiçbir cihazda görünmez. **Bugün yeni bir vaka hikâyesi cihaza yalnızca onu içeren bir uygulama sürümüyle gelir.**
+`DB_VERSION` artan her sürümü mağazaya göndermeden önce bu yüklemeyi çalıştır. Yükleme, o sürümün hangi hikâyeleri içerdiğini sunucuya yazar. Yazılmazsa uygulama bütün listeyi yeniden çeker.
 
-Vaka hikâyesini yüklensin diye `Opus55` sürümüne çevirme. Eşitleme `is_case`, `sources` ve `brand_tags` alanlarını taşımaz. Hikâye cihaza vaka işareti ve kaynakları olmadan, sıradan hikâye olarak iner.
-
-Aşağıdaki yol yalnızca vaka olmayan, `Opus55` sürümündeki yeni hikâyeler içindir. Önce hikâyeyi yayınla, sonra yolu. Önce kuru koşu:
+Önce hikâyeyi yayınla, sonra yolu. Önce kuru koşu:
 
 ```bash
 node scripts/supabase/import-content.mjs

@@ -6,7 +6,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#1D4A47",
+    "backgroundColor": "#172B44",
     "icon": "./assets/logo/albor_app_icon_bookmark.png",
     "locales": {
       "en": "./ios-locales/en.json",
@@ -16,6 +16,7 @@
     },
     "ios": {
       "supportsTablet": false,
+      "usesAppleSignIn": true,
       "bundleIdentifier": "com.alborapp.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -24,6 +25,14 @@
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyCollectedDataTypes": [
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
+          },
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeName",
             "NSPrivacyCollectedDataTypeLinked": true,
@@ -173,11 +182,19 @@
         "expo-notifications",
         {
           "icon": "./assets/logo/notification-icon.png",
-          "color": "#1F5F5B"
+          "color": "#A4431E"
         }
       ],
       "expo-sharing",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ]
     ],
     "extra": {
       "eas": {
@@ -212,7 +229,7 @@
         }
       },
       "supabase": {
-        "enabled": false,
+        "enabled": true,
         "url": "https://lyhrmjmaffazoayrurls.supabase.co",
         "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5aHJtam1hZmZhem9heXJ1cmxzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NjgwNjYsImV4cCI6MjA5ODE0NDA2Nn0.9DaH852ymGEBUYmtfk-JAnNTxCuWxlMlTl7eMG3NbZ0"
       },

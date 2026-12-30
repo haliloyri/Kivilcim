@@ -1,13 +1,38 @@
-import React from 'react';
-import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useRef } from 'react';
+import { Animated, Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+
+const heroHeightFor = (height, top) => Math.max(Math.round(height / 5), top + 60);
+
+/**
+ * Page colour behind the status bar once the title scrolls under it.
+ * Pass `onScroll` to the scroll view and render `backdrop` after it.
+ */
+export const useStatusBackdrop = (c) => {
+  const { height } = useWindowDimensions();
+  const { top } = useSafeAreaInsets();
+  const scrollY = useRef(new Animated.Value(0)).current;
+  // The centred 40-point title line reaches the status bar at this offset.
+  const covered = Math.max(1, (heroHeightFor(height, top) - top - 40) / 2);
+  const opacity = scrollY.interpolate({ inputRange: [0, covered], outputRange: [0, 1], extrapolate: 'clamp' });
+  return {
+    onScroll: Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false }),
+    backdrop: (
+      <Animated.View
+        testID="status-backdrop"
+        pointerEvents="none"
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, height: top, backgroundColor: c.page, opacity }}
+      />
+    ),
+  };
+};
 
 export default function TabHero({ title, source, c, gutter, portraitArt = false }) {
   const { height, width } = useWindowDimensions();
   const { top } = useSafeAreaInsets();
   // Include the status bar in the 20% budget. Leave room for the title in landscape.
-  const heroHeight = Math.max(Math.round(height / 5), top + 60);
+  const heroHeight = heroHeightFor(height, top);
   const art = Image.resolveAssetSource(source);
   const artWidth = art?.height ? heroHeight * art.width / art.height : width;
   const imageWidth = portraitArt ? artWidth : Math.max(width, artWidth);

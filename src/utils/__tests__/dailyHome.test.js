@@ -4,6 +4,7 @@ import {
   getStoryCardState,
   parseDailyPin,
   pickDiscoveryStory,
+  pickNextDiscovery,
   pinWithDaily,
   pinWithDiscovery,
   pinWithPrevious,
@@ -192,15 +193,15 @@ describe('buildDailyHome', () => {
 
   it('uses only localized conversation text and shows the life action after completion only', () => {
     const daily = story(1, {
-      conversation_punchline: 'Opener', conversation_punchline_localized: 1,
+      conversation_thirty_sec: 'Short version',
       conversation_question: 'Ask this?', conversation_question_localized: 1,
     });
     expect(buildDailyHome({ ...base, dailyStory: daily }).lifeAction).toBe('');
     const done = buildDailyHome({ ...base, dailyStory: daily, isComplete: true });
-    expect(done).toMatchObject({ hasConversation: true, conversationOpener: 'Opener', lifeAction: 'Ask this?' });
-    const fallback = { ...daily, conversation_punchline_localized: 0, conversation_question_localized: 0 };
+    expect(done).toMatchObject({ hasConversation: true, lifeAction: 'Ask this?' });
+    const fallback = { ...daily, conversation_question_localized: 0 };
     expect(buildDailyHome({ ...base, dailyStory: fallback, isComplete: true })).toMatchObject({
-      hasConversation: true, conversationOpener: '', lifeAction: '',
+      hasConversation: true, lifeAction: '',
     });
     expect(buildDailyHome({ ...base, dailyStory: story(1), isComplete: true }).hasConversation).toBe(false);
   });
@@ -224,5 +225,24 @@ describe('buildDailyHome', () => {
     expect(buildDailyHome({ ...base, totalReads: 9, categoryStats: { Decision: 4, Health: 2 }, topicLabels }).journey)
       .toEqual({ count: 9, topic: 'karar verme' });
     expect(buildDailyHome({ ...base, totalReads: 2, categoryStats: {} }).journey).toEqual({ count: 2, topic: null });
+  });
+});
+
+describe('pickNextDiscovery', () => {
+  const stories = [1, 2, 3, 4].map((id) => story(id, { parent_cat_id: id }));
+  const pick = (input) => pickNextDiscovery({ stories, random: () => 0, ...input })?.story_id;
+
+  it('stays with stories the reader may open while some are new today', () => {
+    expect(pick({ canOpen: (id) => ['1', '2'].includes(id), currentId: 1, seenIds: ['1'] })).toBe(2);
+  });
+
+  it('does not go round the opened stories once the free ones are spent', () => {
+    const next = pick({ canOpen: (id) => ['1', '2'].includes(id), currentId: 1, seenIds: ['1', '2'] });
+    expect([3, 4]).toContain(next);
+  });
+
+  it('starts over only when every unread story was shown', () => {
+    expect(pick({ canOpen: () => true, currentId: 1, seenIds: ['1', '2', '3', '4'] })).toBeTruthy();
+    expect(pick({ canOpen: () => true, readIds: new Set(['1', '2', '3', '4']) })).toBeUndefined();
   });
 });

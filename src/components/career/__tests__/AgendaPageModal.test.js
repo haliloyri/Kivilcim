@@ -3,7 +3,7 @@ jest.mock('expo-haptics', () => ({ notificationAsync: jest.fn(() => Promise.reso
 jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Circle: 'Circle', Line: 'Line' }));
 jest.mock('../../BadgeShareSheet', () => 'BadgeShareSheet');
 jest.mock('../../../hooks/useReducedMotion', () => () => false);
-jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { primary: '#134E5E', text: '#222', textSecondary: '#777', border: '#E4DBCB', modalSurface: '#FFF', dawn: '#E8A33C', dawnText: '#8A5A0B', primaryContainer: '#E6EFF1', success: '#2E7D32', surfaceContainerHigh: '#EEE' }, isDark: false, lang: 'tr' }) }));
+jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { primary: '#172B44', text: '#222', textSecondary: '#777', border: '#E4DBCB', modalSurface: '#FFF', dawn: '#E8A33C', dawnText: '#8A5A0B', primaryContainer: '#F3EBDD', success: '#2E7D32', surfaceContainerHigh: '#EEE' }, isDark: false, lang: 'tr' }) }));
 jest.mock('../../../context/UserDataContext', () => ({ useUserData: () => mockUserData }));
 jest.mock('../../../context/CareerPathContext', () => ({ useCareerPath: () => mockCareer }));
 jest.mock('../../../context/StoriesContext', () => ({ useStories: () => ({ storiesLoading: false }) }));
@@ -58,7 +58,7 @@ test('ilk yüklemede tamamlanmış yol varsa ekran açılmaz', () => {
   mockAgenda = { ...mockAgenda, pages: [page('p1')] };
   const tree = render();
   expect(shownModal(tree)).toHaveLength(0);
-  expect(texts(tree)).not.toContain('Deftere yeni bir sayfa');
+  expect(texts(tree)).not.toContain('DEFTERE YENİ BİR SAYFA');
   // A later render with the same pages still opens nothing.
   mockAgenda = { ...mockAgenda, pages: [page('p1')] };
   rerender(tree);
@@ -81,7 +81,7 @@ test('pages bugün tamamlanan yeni bir yol kazanınca ekran açılır', () => {
   rerender(tree);
   expect(shownModal(tree)).toHaveLength(1);
   const shown = texts(tree);
-  expect(shown).toContain('Deftere yeni bir sayfa');
+  expect(shown).toContain('DEFTERE YENİ BİR SAYFA');
   expect(shown).toContain('Yol p2');
   expect(shown).toContain('Fikir p2');
   expect(shown).toContain('“Ders p2-b”');

@@ -30,13 +30,19 @@ jest.mock('../notificationImages', () => ({
 
 import * as Notifications from 'expo-notifications';
 import { scheduleDailyNotifications } from '../notifications';
+import { getReadHistory } from '../../db/db';
 import { getNotificationAttachments, clearNotificationImageCache } from '../notificationImages';
 
+// Wednesday noon: tonight's streak reminder is still ahead.
 beforeEach(() => {
+  jest.useFakeTimers({ now: new Date(2026, 11, 30, 12, 0), doNotFake: ['nextTick', 'queueMicrotask', 'setImmediate', 'setTimeout', 'setInterval'] });
   jest.clearAllMocks();
+  getReadHistory.mockResolvedValue([]);
   mockAttachmentCount = 0;
   getNotificationAttachments.mockImplementation(mockAttachmentImpl);
 });
+
+afterEach(() => jest.useRealTimers());
 
 const run = (options = {}) => scheduleDailyNotifications({
   lang: 'tr', reminderWindows: ['evening'], streak: 3, totalReads: 5, ...options,
@@ -86,4 +92,36 @@ test('skips the streak reminder when streak is below 2', async () => {
 test('a picked reminder time schedules one daily reminder in place of the windows', async () => {
   await run({ reminderTime: { hour: 20, minute: 0 }, streak: 0, totalReads: 0 });
   expect(scheduled().map((request) => request.trigger)).toEqual([{ type: 'daily', hour: 20, minute: 0 }]);
+});
+
+const streakTriggers = () => withPose('dark_mode').map((request) => request.trigger);
+const readOn = (day) => getReadHistory.mockResolvedValue([{ day, count: 1 }]);
+
+test('the streak reminder is a single one tonight when nothing was read today', async () => {
+  readOn('2026-12-29');
+  await run({ streak: 2 });
+  expect(streakTriggers()).toEqual([{ type: 'date', date: new Date(2026, 11, 30, 22, 30) }]);
+  expect(withPose('dark_mode')[0].content.body).toContain('2 günlük');
+});
+
+test('after reading today the streak reminder moves to tomorrow', async () => {
+  readOn('2026-12-30');
+  await run();
+  expect(streakTriggers()).toEqual([{ type: 'date', date: new Date(2026, 11, 31, 22, 30) }]);
+});
+
+test('no streak reminder is left once tonight has passed', async () => {
+  jest.setSystemTime(new Date(2026, 11, 30, 23, 0));
+  readOn('2026-12-29');
+  await run();
+  expect(streakTriggers()).toEqual([]);
+});
+
+test('overlapping runs never schedule a reminder twice', async () => {
+  const log = [];
+  Notifications.cancelAllScheduledNotificationsAsync.mockImplementation(async () => { log.length = 0; });
+  Notifications.scheduleNotificationAsync.mockImplementation(async (request) => { log.push(request); });
+  await Promise.all([run({ streak: 0 }), run()]);
+  expect(log.filter((request) => request.trigger.type === 'date')).toHaveLength(1);
+  expect(log.filter((request) => request.content.data?.type === 'weekly_recap')).toHaveLength(1);
 });

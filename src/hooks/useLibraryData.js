@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useStories } from '../context/StoriesContext';
 import { useUserData } from '../context/UserDataContext';
+import { filterByStoryCollections } from '../constants/storyCollections';
+import { showDailyLimit } from '../components/DailyLimitHost';
 import { buildBooks, buildTopics, resolveSaved } from '../utils/libraryData';
 
 const SAVE_LOCK_MS = 400;
@@ -13,7 +15,7 @@ const SAVE_LOCK_MS = 400;
 const useLibraryData = (navigation) => {
   const { stories, parentCategories, storiesLoading, errorMsg, refreshStories, contentLang } = useStories();
   const {
-    history, readCountsByStory, completedStories, favoriteCollections, toggleReadLater, consumeFreeRead,
+    history, readCountsByStory, completedStories, favoriteCollections, toggleReadLater, consumeFreeRead, preferences,
   } = useUserData();
   const saveLocks = useRef(new Set());
 
@@ -30,8 +32,15 @@ const useLibraryData = (navigation) => {
   const savedIdList = favoriteCollections?.saved_for_later;
   const savedIds = useMemo(() => new Set((savedIdList || []).map(String)), [savedIdList]);
   const savedStories = useMemo(() => resolveSaved(savedIdList || [], storyById), [savedIdList, storyById]);
-  const books = useMemo(() => buildBooks(list), [list]);
-  const topics = useMemo(() => buildTopics(parentCategories || [], list), [parentCategories, list]);
+  // Books, topics and search follow the collection setting like the story list;
+  // stories the reader has read or saved stay reachable.
+  const collections = preferences?.storyCollections;
+  const listedStories = useMemo(() => {
+    const listed = new Set(filterByStoryCollections(list, collections));
+    return list.filter((story) => listed.has(story) || readIds.has(String(story.story_id)) || savedIds.has(String(story.story_id)));
+  }, [list, collections, readIds, savedIds]);
+  const books = useMemo(() => buildBooks(listedStories), [listedStories]);
+  const topics = useMemo(() => buildTopics(parentCategories || [], listedStories), [parentCategories, listedStories]);
 
   const isSaved = useCallback((storyId) => savedIds.has(String(storyId)), [savedIds]);
 
@@ -52,7 +61,7 @@ const useLibraryData = (navigation) => {
     if (!story) return;
     const allowed = await consumeFreeRead(story.story_id);
     if (!allowed) {
-      navigation.navigate('Paywall', { reason: 'free_limit_reached', source: `${source}_locked` });
+      showDailyLimit(`${source}_locked`, story.story_id);
       return;
     }
     navigation.navigate('StoryDetail', { story });
@@ -60,6 +69,7 @@ const useLibraryData = (navigation) => {
 
   return {
     stories: list,
+    listedStories,
     storyById,
     books,
     topics,

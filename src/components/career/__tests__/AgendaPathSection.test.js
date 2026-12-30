@@ -9,8 +9,8 @@ import { toUpperFor } from '../../../utils/locale';
 const eyebrow = (text) => toUpperFor(text, 'tr');
 
 const p = {
-  background: '#F6F1E7', surfaceSoft: '#FBF8F2', hairline: '#E5DEC9', petrol: '#134E5E', onPetrol: '#FFFFFF',
-  amber: '#E87A24', onAmber: '#FFFFFF', amberText: '#A8500C', amberTrack: '#EADFCB', text: '#0B2B33', textSecondary: '#5B6078',
+  background: '#F6F1E7', surfaceSoft: '#FBF8F2', hairline: '#E5DEC9', brand: '#172B44', onBrand: '#FFFFFF',
+  amber: '#E87A24', onAmber: '#FFFFFF', amberText: '#A8500C', amberTrack: '#EADFCB', text: '#182335', textSecondary: '#5B6078',
 };
 
 const story = (id) => ({ story_id: id, title: `Hikaye ${id}` });

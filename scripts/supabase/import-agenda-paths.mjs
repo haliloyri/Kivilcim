@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { ROOT, SQLITE_DB, createServiceClient } from './lib.mjs';
+import { ROOT, SQLITE_DB, createServiceClient, storyUuid } from './lib.mjs';
 import agendaPathsFile from './agendaPathsFile.js';
 
 const { validateAgendaPathsFile, LANGS } = agendaPathsFile;
@@ -28,7 +28,7 @@ const translationRows = paths.flatMap((p) => LANGS.map((lang) => ({
   path_id: p.id, lang_code: lang, title: p.translations?.[lang]?.title, idea: p.translations?.[lang]?.idea,
 })));
 const storyRows = paths.flatMap((p) => (p.storyIds || []).map((storyId, i) => ({
-  path_id: p.id, story_id: storyId, position: i + 1,
+  path_id: p.id, story_id: storyUuid(storyId), position: i + 1,
 })));
 
 console.log(`${apply ? 'APPLY' : 'DRY RUN'} — ${paths.length} paths\n`);

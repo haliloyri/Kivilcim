@@ -5,21 +5,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
 import { toUpperFor } from '../../utils/locale';
-import { DAILY_PALETTE } from '../../theme/theme';
+import { DAILY_PALETTE, SCRIM } from '../../theme/theme';
 import { ALBI_CANVAS, MEDAL_IN_ALBI, albiFor } from '../../features/achievements/visuals';
 
 // Celebration window (Yolum design kit, prompts/02-Modal-UX.md): a category
 // scene on top, Albi holding the emblem in the medal disk, paper body below.
-const SURFACE = { light: '#FFF9EF', dark: '#1E3046' };
+export const SURFACE = { light: '#FFF9EF', dark: '#1E3046' };
 const SCENE_TINT = { light: 'rgba(16, 30, 48, 0.06)', dark: 'rgba(16, 30, 48, 0.54)' };
 const HERO = { width: 346, height: 224 };
 const ALBI_SIZE = 204;
 const hidden = { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
 
-const paletteOf = (isDark) => DAILY_PALETTE[isDark ? 'dark' : 'light'];
+export const paletteOf = (isDark) => DAILY_PALETTE[isDark ? 'dark' : 'light'];
 
 /** Scene, tint, fade to the card surface, and Albi with the emblem in the medal disk. */
-const CelebrationHero = ({ scene, pose, emblem, width, height, surface, isDark }) => {
+export const CelebrationHero = ({ scene, pose, emblem, width, height, surface, isDark }) => {
   const albi = albiFor(pose);
   const albiSize = Math.min(ALBI_SIZE, height - 10);
   const scale = albiSize / ALBI_CANVAS;
@@ -30,7 +30,7 @@ const CelebrationHero = ({ scene, pose, emblem, width, height, surface, isDark }
       {scene ? <Image source={scene} resizeMode="cover" style={StyleSheet.absoluteFill} /> : null}
       {scene ? <View style={[StyleSheet.absoluteFill, { backgroundColor: SCENE_TINT[isDark ? 'dark' : 'light'] }]} /> : null}
       {scene ? (
-        <LinearGradient pointerEvents="none" colors={[`${surface}00`, surface]} locations={[0.53, 1]} style={StyleSheet.absoluteFill} />
+        <LinearGradient pointerEvents="none" colors={[`${surface}00`, surface]} locations={[0.53, 0.97]} style={StyleSheet.absoluteFill} />
       ) : null}
       {albi ? (
         <View style={[styles.albi, { width: albiSize, height: albiSize, marginLeft: -albiSize / 2 }]}>
@@ -144,6 +144,13 @@ export const CelebrationStats = ({ items }) => {
   );
 };
 
+/** Icon emblem for Albi's medal disk: navy disc with a gold ring. */
+export const CelebrationIconEmblem = ({ icon, size = 30 }) => (
+  <View accessible={false} style={styles.iconEmblem}>
+    <Ionicons name={icon} size={size} color="#FFF9EF" />
+  </View>
+);
+
 /** Buttons. variant: "primary" (filled, the single main action) | "secondary" (outlined) | "text". */
 export const CelebrationButton = ({ variant = 'primary', icon, label, onPress, tone = 'neutral', disabled }) => {
   const { isDark } = useTheme();
@@ -173,13 +180,14 @@ export const CelebrationButton = ({ variant = 'primary', icon, label, onPress, t
   );
 };
 
-/** Quote block with a petrol bar. */
+/** Quote block with an accent bar. */
 export const CelebrationQuote = ({ quote, author }) => {
-  const { colors } = useTheme();
+  const { isDark } = useTheme();
+  const p = paletteOf(isDark);
   return (
-    <View style={[styles.quote, { backgroundColor: colors.primaryContainer, borderLeftColor: colors.primary }]}>
-      <Text style={[styles.quoteText, { color: colors.text }]}>{`“${quote}”`}</Text>
-      <Text style={[styles.quoteAuthor, { color: colors.textSecondary }]}>{`— ${author}`}</Text>
+    <View style={[styles.quote, { backgroundColor: isDark ? p.page : p.surface, borderLeftColor: p.accent }]}>
+      <Text style={[styles.quoteText, { color: p.title }]}>{`“${quote}”`}</Text>
+      <Text style={[styles.quoteAuthor, { color: p.muted }]}>{`— ${author}`}</Text>
     </View>
   );
 };
@@ -191,7 +199,7 @@ export const celebrationBackdrop = () => ({
   alignItems: 'center',
   paddingHorizontal: 20,
   paddingVertical: 24,
-  backgroundColor: 'rgba(3, 13, 32, 0.67)',
+  backgroundColor: SCRIM,
 });
 
 const styles = StyleSheet.create({
@@ -215,8 +223,9 @@ const styles = StyleSheet.create({
   actions: { alignSelf: 'stretch', gap: 4, marginTop: 16 },
   btn: { minHeight: 48, borderRadius: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   btnText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
+  iconEmblem: { flex: 1, alignSelf: 'stretch', backgroundColor: '#172B44', borderWidth: 3, borderColor: '#C9893F', borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   quote: { alignSelf: 'stretch', marginTop: 18, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, borderLeftWidth: 3 },
-  quoteText: { fontFamily: 'PlayfairDisplay_400Regular_Italic', fontSize: 15, lineHeight: 22 },
+  quoteText: { fontFamily: 'Lora_400Regular_Italic', fontSize: 15, lineHeight: 22 },
   quoteAuthor: { fontFamily: 'Inter_500Medium', fontSize: 12, marginTop: 6 },
 });
 

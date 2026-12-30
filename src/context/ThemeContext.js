@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { typography, layout, buildPalette, ACCENTS, DEFAULT_ACCENT } from '../theme/theme';
-import { DEFAULT_LANG } from '../utils/locale';
+import { getDeviceLang } from '../utils/locale';
 
 const ThemeContext = createContext();
 const THEME_MODE_STORAGE_KEY = 'themeMode';
@@ -52,7 +52,7 @@ export const ThemeProvider = ({ children }) => {
     })();
   }, [systemColorScheme]);
   
-  // Load saved language on mount; fall back to English
+  // Load saved language on mount; fall back to the phone's language
   React.useEffect(() => {
     (async () => {
       try {
@@ -60,10 +60,10 @@ export const ThemeProvider = ({ children }) => {
         if (['tr', 'en', 'es', 'de'].includes(saved)) {
           setLangState(saved);
         } else {
-          setLangState(DEFAULT_LANG);
+          setLangState(getDeviceLang());
         }
       } catch (e) {
-        setLangState(DEFAULT_LANG);
+        setLangState(getDeviceLang());
       }
     })();
   }, []);
@@ -75,7 +75,7 @@ export const ThemeProvider = ({ children }) => {
     }
   };
 
-  // --- Accent colour (brand default: Petrol). The picker UI is not built yet;
+  // --- Accent colour (brand default: navy). The picker UI is not built yet;
   // setAccent() is the single entry point it will call.
   const [accent, setAccentState] = useState(DEFAULT_ACCENT);
   React.useEffect(() => {
@@ -187,7 +187,7 @@ export const ThemeProvider = ({ children }) => {
 
     setThemeModeState('light');
     setThemePreferenceState('light');
-    setLangState(DEFAULT_LANG);
+    setLangState(getDeviceLang());
     setAccentState(DEFAULT_ACCENT);
     await updateSelectedCategories([]);
   };

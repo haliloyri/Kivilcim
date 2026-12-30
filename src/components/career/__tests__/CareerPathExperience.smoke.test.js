@@ -2,7 +2,7 @@ jest.mock('@react-native-async-storage/async-storage', () => require('@react-nat
 jest.mock('@expo/vector-icons', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(() => Promise.resolve(false)), shareAsync: jest.fn() }));
-jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { primary: '#C89B3C', text: '#222', textSecondary: '#777', background: '#FFF', backgroundDark: '#F5F0E6', border: '#E4DBCB', onPrimary: '#FFF', danger: '#c00', success: '#2C8068' }, layout: { padding: { horizontal: 20 } }, isDark: false, lang: 'tr' }) }));
+jest.mock('../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: { primary: '#C89B3C', text: '#222', textSecondary: '#777', background: '#FFF', backgroundDark: '#F5F0E6', border: '#E4DBCB', onPrimary: '#FFF', danger: '#c00', success: '#172B44' }, layout: { padding: { horizontal: 20 } }, isDark: false, lang: 'tr' }) }));
 jest.mock('../../../context/UserDataContext', () => ({ useUserData: () => ({ todayReadsCount: 1, streak: 3, totalReads: 9, longestStreak: 4, isPremium: false, streakFreezeCredits: 0, streakFreezeDates: [], useStreakFreeze: jest.fn(), setBadgePresentationBlocked: jest.fn(), consumeFreeRead: (...args) => mockConsumeFreeRead(...args), userProfile: { displayName: 'Halil' } }) }));
 const mockConsumeFreeRead = jest.fn(() => Promise.resolve(true));
 let mockCareer = null;

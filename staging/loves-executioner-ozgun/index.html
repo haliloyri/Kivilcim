@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Özgün Kitap Hikâyeleri — Albor Önizleme</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #fffdf9;
+      --surface-soft: #f0ebe3;
+      --text: #1f1d1a;
+      --muted: #6b6358;
+      --border: #e4ddd2;
+      --accent: #8b3a2e;
+      --accent-soft: #f4e6e2;
+      --gold: #a9782f;
+      --gold-soft: #f8f0df;
+      --teal: #276363;
+      --teal-soft: #e6f0ef;
+      --shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --surface: #1d1b18;
+      --surface-soft: #26231f;
+      --text: #f0ebe3;
+      --muted: #a69d91;
+      --border: #332f29;
+      --accent: #d97a66;
+      --accent-soft: #2f201d;
+      --gold: #dfad5c;
+      --gold-soft: #2d2518;
+      --teal: #63b3ad;
+      --teal-soft: #1a2928;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { position: static; }
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px 10px;
+    }
+
+    .story-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .story-tab {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .story-tab:hover { background: var(--surface-soft); }
+
+    .story-tab.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .story-tab-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .story-tab-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+      display: block;
+    }
+
+    .story-tab-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .book-pill {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .book-pill strong { color: var(--text); }
+
+    .reader {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px clamp(20px, 4vw, 44px);
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge.accent { background: var(--accent-soft); color: var(--accent); }
+
+    .story-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3.6vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .story-desc {
+      margin: 10px 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hook-box {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hook-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-card {
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .open-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--text);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-block { margin-bottom: 30px; }
+
+    .section-heading {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .story-p {
+      margin: 0 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.82;
+    }
+
+    .story-quote {
+      margin: 22px 0;
+      padding: 14px 20px;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 17.5px;
+      background: color-mix(in srgb, var(--surface-soft) 50%, transparent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .highlight-box {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 12px 12px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .lesson-card {
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--teal-soft);
+      border-left: 5px solid var(--teal);
+    }
+
+    .lesson-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--teal);
+    }
+
+    .lesson-body {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+
+    .reflect-card {
+      padding: 20px 22px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .use-card {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ctx-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .use-label {
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .use-line {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .pocket-box {
+      padding: 22px 24px;
+      border-left: 6px solid var(--text);
+      border-bottom: 2px solid var(--text);
+      background: var(--surface-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(19px, 2.6vw, 23px);
+      font-weight: 700;
+      line-height: 1.45;
+      border-radius: 0 12px 0 0;
+    }
+
+    .variants-panel {
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 2px solid var(--border);
+    }
+
+    .variant-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .variant-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .variant-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contrast-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .contrast-pill {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .contrast-pill.before { color: var(--muted); }
+    .book-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .book-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .book-btn:hover { border-color: var(--accent); }
+
+    .book-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .book-btn .b-title { font-weight: 700; font-size: 14px; display: block; }
+    .book-btn .b-meta { font-size: 11.5px; opacity: 0.8; display: block; }
+
+    .contrast-pill.after { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 35%, transparent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Albor · DB'de Olmayan Kitap Önizlemesi</div>
+        <h1 id="headerTitle">Aşkın Celladı — Irvin D. Yalom</h1>
+        <p class="subtitle" id="headerSubtitle"></p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Koyu Tema</button>
+    </header>
+
+    <div class="book-switcher" id="bookSwitcher"></div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title" id="sidebarTitle">5 Hikâye</div>
+        <nav class="story-nav" id="storyNav"></nav>
+        <div class="book-pill" id="bookPill"></div>
+      </aside>
+
+      <main class="reader" id="reader"></main>
+    </div>
+  </div>
+
+  <script src="books-data.js"></script>
+  <script>
+    const CONTEXT_LABELS = {
+      meeting: "Toplantı",
+      oneonone: "Birebir",
+      family: "Aile",
+      social: "Sosyal",
+      self: "Kendime"
+    };
+
+    const BOOKS = window.BOOKS || [];
+    let activeBookIdx = BOOKS.length - 1; // Open directly on the latest added book
+    let activeId = 1;
+    let mode = "full";
+
+    const switcherEl = document.getElementById("bookSwitcher");
+    const headerTitleEl = document.getElementById("headerTitle");
+    const headerSubtitleEl = document.getElementById("headerSubtitle");
+    const sidebarTitleEl = document.getElementById("sidebarTitle");
+    const bookPillEl = document.getElementById("bookPill");
+    const navEl = document.getElementById("storyNav");
+    const readerEl = document.getElementById("reader");
+    const themeBtn = document.getElementById("themeToggle");
+
+    function getBook() {
+      return BOOKS[activeBookIdx] || BOOKS[0];
+    }
+
+    function renderSwitcher() {
+      switcherEl.innerHTML = BOOKS.map((b, idx) => `
+        <button class="book-btn ${idx === activeBookIdx ? "active" : ""}" data-idx="${idx}" type="button">
+          <span class="b-title">${b.title}</span>
+          <span class="b-meta">${b.author} · ${b.category} · ${b.stories.length} hikâye</span>
+        </button>
+      `).join("");
+
+      switcherEl.querySelectorAll(".book-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBookIdx = Number(btn.dataset.idx);
+          activeId = 1;
+          mode = "full";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderHeaderAndMeta() {
+      const b = getBook();
+      headerTitleEl.textContent = `${b.title} — ${b.author}`;
+      headerSubtitleEl.innerHTML = `<em>${b.subtitle}</em> (${b.year}) · ${b.category} · Tamamen özgün ${b.stories.length} hikâye.`;
+      sidebarTitleEl.textContent = `${b.stories.length} Hikâye`;
+      bookPillEl.innerHTML = `<strong>Durum:</strong> ${b.statusNote}<br /><strong>MD dosyası:</strong> <code>${b.mdPath}</code>`;
+    }
+
+    function renderNav() {
+      const b = getBook();
+      navEl.innerHTML = b.stories.map((s) => `
+        <button class="story-tab ${s.id === activeId ? "active" : ""}" data-id="${s.id}" type="button">
+          <span class="story-tab-num">Hikâye ${s.id} · ${s.character}</span>
+          <span class="story-tab-title">${s.title}</span>
+          <span class="story-tab-meta">${s.readMinutes} dk okuma</span>
+        </button>
+      `).join("");
+
+      navEl.querySelectorAll(".story-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeId = Number(btn.dataset.id);
+          renderNav();
+          renderReader();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderStoryBlock(block) {
+      if (block.type === "quote") return `<blockquote class="story-quote">${block.text}</blockquote>`;
+      if (block.type === "highlight") return `<div class="highlight-box">${block.text}</div>`;
+      return `<p class="story-p">${block.text}</p>`;
+    }
+
+    function renderReader() {
+      const b = getBook();
+      const s = b.stories.find((x) => x.id === activeId) || b.stories[0];
+      readerEl.innerHTML = `
+        <div class="meta-row">
+          <span class="badge accent">Hikâye ${s.id} / ${b.stories.length}</span>
+          <span class="badge">${s.character}</span>
+          <span class="badge">${s.readMinutes} dk okuma</span>
+          <span class="badge">${b.category} · ${b.year}</span>
+        </div>
+
+        <h2 class="story-title">${s.title}</h2>
+        <p class="story-desc">${s.description}</p>
+
+        <div class="hook-box">
+          <span class="hook-label">Hook (Giriş Çengeli)</span>
+          ${s.hook}
+        </div>
+
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn ${mode === "full" ? "active" : ""}" data-mode="full" type="button">Tam Hikâye</button>
+          <button class="mode-btn ${mode === "summary" ? "active" : ""}" data-mode="summary" type="button">1 Dakikalık Özet</button>
+        </div>
+
+        ${mode === "summary" ? `
+          <div class="section-block">
+            <h3 class="section-heading">1 Dakikalık Özet <span class="tag">one_minute_summary</span></h3>
+            <div class="summary-card">${s.summary}</div>
+          </div>
+        ` : `
+          <div class="open-text">${s.open}</div>
+
+          <section class="section-block">
+            <h3 class="section-heading">Hikâye <span class="tag">[[story]]</span></h3>
+            ${s.story.map(renderStoryBlock).join("")}
+          </section>
+
+          <section class="section-block">
+            <h3 class="section-heading">Bu hikâyeden ne çıkarıyoruz? <span class="tag">[[lessons]]</span></h3>
+            <div class="lesson-card">
+              <div class="lesson-title">${s.lesson.title}</div>
+              <p class="lesson-body">${s.lesson.body}</p>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <h3 class="section-heading">Şimdi size dönelim <span class="tag">[[reflect]]</span></h3>
+            <div class="reflect-card">${s.reflect}</div>
+          </section>
+
+          <section class="section-block">
+            <h3 class="section-heading">Bu hikâyeyi nerede kullanabilirsiniz? <span class="tag">[[use]]</span></h3>
+            <div class="use-grid">
+              ${s.uses.map((u) => `
+                <article class="use-card">
+                  <span class="ctx-badge">${CONTEXT_LABELS[u.context] || u.context} · ${u.context}</span>
+                  <div class="use-label">${u.label}</div>
+                  <p class="use-line">${u.line}</p>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="section-block">
+            <h3 class="section-heading">Cebinize koyun <span class="tag">[[pocket]]</span></h3>
+            <div class="pocket-box">${s.pocket}</div>
+          </section>
+        `}
+
+        <section class="variants-panel">
+          <h3 class="section-heading">Sohbette Kullan <span class="tag">story_conversation_variants</span></h3>
+          <div class="variant-grid">
+            <div class="variant-card">
+              <div class="variant-label">Tek Cümle (punchline)</div>
+              <div>${s.variants.punchline}</div>
+            </div>
+            <div class="variant-card">
+              <div class="variant-label">30 Saniyelik Özet (thirty_sec)</div>
+              <div>${s.variants.thirtySec}</div>
+            </div>
+            <div class="variant-card">
+              <div class="variant-label">Önce / Sonra Karşıtlığı (key_contrast)</div>
+              <div class="contrast-cols">
+                <div class="contrast-pill before">${s.variants.before}</div>
+                <div class="contrast-pill after">${s.variants.after}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      readerEl.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          renderReader();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderSwitcher();
+      renderHeaderAndMeta();
+      renderNav();
+      renderReader();
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeBtn.textContent = "Koyu Tema";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Açık Tema";
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

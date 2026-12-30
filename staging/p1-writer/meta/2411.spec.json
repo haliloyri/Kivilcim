@@ -1,0 +1,37 @@
+{
+  "book": {
+    "list_no": 413,
+    "author": "Anne Frank",
+    "year": 1947,
+    "category_id": 22,
+    "title": {
+      "tr": "Anne Frank'ın Hatıra Defteri",
+      "en": "The Diary of a Young Girl",
+      "es": "Diario de Ana Frank",
+      "de": "Tagebuch der Anne Frank"
+    },
+    "category_name": {
+      "tr": "İlham",
+      "en": "Inspiration",
+      "es": "Inspiración",
+      "de": "Inspiration"
+    }
+  },
+  "story": {
+    "version": "Opus56",
+    "quality": "strong",
+    "sensitive": 0,
+    "title": {
+      "tr": "Kitty: Hiç Olmayan Arkadaşa Yazılan Mektuplar",
+      "en": "Dear Kitty, Who Never Existed",
+      "es": "Querida Kitty, la amiga inventada",
+      "de": "Liebe Kitty, die es nie gab"
+    },
+    "description": {
+      "tr": "Arka Ev'de saklanan Anne Frank biriyle mektuplaşmak ister ve günlüğünü mektuplara çevirir. Yazdığı arkadaşların hiçbiri gerçek değildir.",
+      "en": "In hiding, Anne Frank wishes she could write to somebody. She turns her diary into letters and starts inventing the people who will get them.",
+      "es": "Escondida en Ámsterdam, Anne Frank quiere cartearse con alguien. Convierte su diario en cartas y se inventa a quienes van a recibirlas.",
+      "de": "Im Versteck wünscht sich Anne Frank jemanden, dem sie Briefe schreiben kann. Also macht sie aus ihrem Tagebuch Post an erfundene Freunde."
+    }
+  }
+}

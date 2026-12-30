@@ -47,7 +47,7 @@ const CareerMap = ({ career, activePathDefinition, p, isDark, lang, summitLabel,
             {current ? <Text selectable style={[styles.here, { color: p.amberText }]}>{t('career.map.here', lang)}</Text> : null}
           </View>
           <Text selectable style={[styles.rowSub, { color: p.textSecondary }]}>{stateLabel}</Text>
-          {current ? <View style={[styles.track, { backgroundColor: p.amberTrack }]}><View style={[styles.fill, { width: `${Math.max(4, progress)}%`, backgroundColor: p.petrol }]} /></View> : null}
+          {current ? <View style={[styles.track, { backgroundColor: p.amberTrack }]}><View style={[styles.fill, { width: `${Math.max(4, progress)}%`, backgroundColor: p.brand }]} /></View> : null}
         </View>
         <Ionicons name="chevron-forward" size={17} color={p.textSecondary} />
       </TouchableOpacity>

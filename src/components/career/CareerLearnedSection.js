@@ -33,7 +33,7 @@ const CareerLearnedSection = ({ summary, onOpenStory, onOpenMilestone }) => {
         {isEmpty ? (
           <View style={styles.emptyRow}>
             <View style={[styles.emptyIcon, { backgroundColor: p.amberTrack }]}>
-              <Ionicons name="library-outline" size={20} color={p.petrol} />
+              <Ionicons name="library-outline" size={20} color={p.brand} />
             </View>
             <Text style={[styles.body, { color: p.textSecondary, flex: 1 }]}>{t('career.learned.empty', lang)}</Text>
           </View>
@@ -51,7 +51,7 @@ const CareerLearnedSection = ({ summary, onOpenStory, onOpenMilestone }) => {
             {summary.nextBookMilestone ? (
               <View style={styles.milestone}>
                 <View style={[styles.track, { backgroundColor: p.amberTrack }]}>
-                  <View style={[styles.fill, { backgroundColor: p.petrol, width: `${Math.round((summary.books / summary.nextBookMilestone.target) * 100)}%` }]} />
+                  <View style={[styles.fill, { backgroundColor: p.brand, width: `${Math.round((summary.books / summary.nextBookMilestone.target) * 100)}%` }]} />
                 </View>
                 <Text style={[styles.caption, { textAlign: 'right', color: p.textSecondary }]}>
                   {t('career.learned.nextBooks', lang, { target: summary.nextBookMilestone.target, remaining: summary.nextBookMilestone.remaining })}
@@ -65,7 +65,7 @@ const CareerLearnedSection = ({ summary, onOpenStory, onOpenMilestone }) => {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
                   {reachedMilestones.map((milestone) => {
                     const isBooks = milestone.type === 'books';
-                    const accent = isBooks ? p.petrol : getCategoryTheme(milestone.categoryRaw || milestone.category, isDark).accent;
+                    const accent = isBooks ? p.brand : getCategoryTheme(milestone.categoryRaw || milestone.category, isDark).accent;
                     const art = isBooks ? null : getCategoryImage(milestone.categoryRaw || milestone.category, isDark).source;
                     const label = isBooks ? t('career.milestone.booksChip', lang, { count: milestone.count }) : milestone.category;
                     const a11y = isBooks

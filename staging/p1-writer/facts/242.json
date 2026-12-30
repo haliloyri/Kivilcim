@@ -1,0 +1,113 @@
+{
+  "book_no": 242,
+  "title": "A Brief History of Time",
+  "authors": [
+    "Stephen Hawking"
+  ],
+  "year": "1988",
+  "sources": [
+    "https://ar5iv.labs.arxiv.org/html/2102.11209",
+    "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture",
+    "https://arxiv.org/pdf/2002.03185",
+    "https://www.sciencefriday.com/articles/how-stephen-hawking-got-sucked-into-black-holes/",
+    "https://en.wikipedia.org/wiki/Hawking_radiation"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "In 1970, a few days after his daughter Lucy was born, Hawking was getting into bed, which his disability made a slow process, when he realised that the area of a black hole's event horizon, its boundary, always increases when matter or radiation falls in.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture ; https://www.sciencefriday.com/articles/how-stephen-hawking-got-sucked-into-black-holes/",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "In 1972 Jacob Bekenstein, a graduate student at Princeton, proposed that a black hole has entropy (a measure of how many hidden inner arrangements fit the same outside) and that it is tied to the horizon's area.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture ; https://ar5iv.labs.arxiv.org/html/2102.11209",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "Hawking saw what looked like a fatal flaw: anything with entropy also has a temperature, anything with a temperature gives off radiation, and by definition nothing gets out of a black hole.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture ; https://arxiv.org/pdf/2002.03185",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "In 1973 Hawking published a paper with James Bardeen and Brandon Carter which stated that the effective temperature of a black hole is zero. The physicist John Wheeler later recalled that Bekenstein's argument had seemed so implausible to Hawking that the paper was written to prove it wrong.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2102.11209",
+      "confidence": "medium"
+    },
+    {
+      "id": "f5",
+      "claim": "In the early 1970s Hawking was gradually losing the ability to write. Martin Rees, who worked in the same building, recalled opening a book on quantum theory for him; Hawking sat hunched over it for hours and could not turn the pages without help.",
+      "source": "https://arxiv.org/pdf/2002.03185",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "Rees wondered at the time whether Hawking's powers were failing. Within a year Hawking had what Rees calls his best idea.",
+      "source": "https://arxiv.org/pdf/2002.03185",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "In September 1973 Hawking met the Soviet physicists Yakov Zel'dovich and Alexei Starobinsky, who pointed out to him that a spinning black hole should give off particles.",
+      "source": "https://arxiv.org/pdf/2002.03185",
+      "confidence": "medium"
+    },
+    {
+      "id": "f8",
+      "claim": "A few months later Hawking did his own calculation of how particles behave near a black hole under quantum theory. It showed that even black holes that do not spin give off particles at a steady rate.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2102.11209 ; https://arxiv.org/pdf/2002.03185",
+      "confidence": "high"
+    },
+    {
+      "id": "f9",
+      "claim": "In A Brief History of Time Hawking writes that he found this 'to my surprise and annoyance'. He first took it as a sign that one of his approximations was not valid.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2102.11209",
+      "confidence": "medium"
+    },
+    {
+      "id": "f10",
+      "claim": "In the same passage he admits he was afraid that Bekenstein would find out and use the result as a further argument for his ideas about black hole entropy, which Hawking still did not like.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2102.11209",
+      "confidence": "medium"
+    },
+    {
+      "id": "f11",
+      "claim": "Hawking said in a later lecture that he put a lot of effort into getting rid of the embarrassing effect, but the more he thought about it, the more it refused to go away.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture",
+      "confidence": "high"
+    },
+    {
+      "id": "f12",
+      "claim": "What finally convinced him was that the outgoing particles had exactly the spectrum of a hot body: the black hole behaved like an ordinary warm object with a temperature. That made Bekenstein's proposal consistent.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture ; https://arxiv.org/pdf/2002.03185",
+      "confidence": "high"
+    },
+    {
+      "id": "f13",
+      "claim": "Hawking told his colleague Dennis Sciama on 4 January 1974. Sciama told Roger Penrose, who phoned Hawking during his birthday dinner. Hawking talked for so long that his goose was spoiled.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture",
+      "confidence": "high"
+    },
+    {
+      "id": "f14",
+      "claim": "A black hole with the mass of the sun would leak particles so slowly that they could not be detected. The radiation is widely accepted in theory, but it has not been directly observed from a black hole in space.",
+      "source": "https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture ; https://en.wikipedia.org/wiki/Hawking_radiation",
+      "confidence": "high"
+    },
+    {
+      "id": "f15",
+      "claim": "Sources disagree on where Hawking met Zel'dovich and Starobinsky in 1973: the Royal Society memoir says a cosmology meeting in Krakow in September, Wikipedia says Moscow.",
+      "source": "https://arxiv.org/pdf/2002.03185 ; https://en.wikipedia.org/wiki/Hawking_radiation",
+      "confidence": "high"
+    },
+    {
+      "id": "f16",
+      "claim": "The date of the discovery varies in Hawking's own accounts: the end of 1973 in his 60th birthday lecture, early in 1974 in his Penrose lecture.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2102.11209 ; https://hawking.org.uk/in-words/speeches/roger-penrose-public-lecture",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const mockCreateClient = jest.fn(() => ({ auth: {} }));
+const mockCreateClient = jest.fn(() => ({ auth: { onAuthStateChange: jest.fn() } }));
 
 jest.mock('react-native-url-polyfill/auto', () => ({}));
 jest.mock('@supabase/supabase-js', () => ({ createClient: (...args) => mockCreateClient(...args) }));

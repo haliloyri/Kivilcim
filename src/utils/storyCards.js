@@ -11,19 +11,30 @@ const KIND_BY_SECTION = {
   open: 'open', story: 'story', lessons: 'lesson', reflect: 'apply', use: 'apply', pocket: 'apply',
 };
 
+// A line of [[reflect]] that is bold from end to end names a layer of questions.
+export const isLayerLabel = (seg) => (
+  seg.section === 'reflect' && seg.type === 'text' && /^\*\*[^*]+\*\*$/.test(seg.content)
+);
+
 const textLength = (seg) => (
   seg.type === 'contrast' ? seg.before.length + seg.after.length : String(seg.content || '').length
 );
 
 /**
  * @param {object[]} segments from parseStoryMarkup(...).segments (format 'p1')
- * @returns {{kind: 'open'|'story'|'lesson'|'apply', segments: object[]}[]}
+ * @returns {{kind: 'open'|'story'|'lesson'|'questions'|'apply', segments: object[]}[]}
+ *   'questions' holds the labelled layers of [[reflect]]; its closing &&question&&
+ *   stays on the 'apply' card.
  */
 export const buildStoryCards = (segments) => {
   const cards = [];
   let length = 0;
+  // Layered only when a label has a question under it, so no card is left empty.
+  const layered = segments.some((seg, i) => isLayerLabel(seg) && segments[i + 1]?.type === 'bullet');
   segments.forEach((seg) => {
-    const kind = KIND_BY_SECTION[seg.section] || 'open';
+    const kind = layered && seg.section === 'reflect' && seg.type !== 'reflection'
+      ? 'questions'
+      : KIND_BY_SECTION[seg.section] || 'open';
     const size = textLength(seg);
     const current = cards[cards.length - 1];
     const splits = kind === 'story' || kind === 'lesson';

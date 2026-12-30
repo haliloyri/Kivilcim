@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { t } from '../../locales/i18n';
 import { toUpperFor } from '../../utils/locale';
 
-// Brand motif: sun rising over a petrol card (same drawing as Home/Profile). Decorative only.
+// Brand motif: sun rising over a navy card (same drawing as Home/Profile). Decorative only.
 const HeroSun = ({ color }) => (
   <Svg
     width={150}
@@ -27,7 +27,7 @@ const HeroSun = ({ color }) => (
 );
 
 const HERO_TEXT = '#F5F1E8';
-const HERO_SUB = '#D5E4E0';
+const HERO_SUB = '#D6DCE4';
 
 // "Kaldığın yerden" card. All cards are equal peers (same surface, same CTA):
 // the reader may pick any of them, so none is visually preferred.

@@ -39,7 +39,7 @@ export const ACHIEVEMENTS = Object.freeze([
   { id: 'share_10', slot: 'share_10', group: 'sharing', metric: 'shared', target: 10, level: 1, priority: 21, pose: 'hold', scene: 'sharing', metal: 'silver', journey: false },
   { id: 'rota', slot: 'rota', group: 'route', metric: 'routes', target: 1, level: 0, priority: 70, pose: 'raise', scene: 'route', metal: 'bronze', journey: true },
   { id: 'route_3', slot: 'route_3', group: 'route', metric: 'routes', target: 3, level: 1, priority: 71, pose: 'hold', scene: 'route', metal: 'silver', journey: false },
-  { id: 'route_5', slot: 'route_5', group: 'route', metric: 'routes', target: 5, level: 2, priority: 72, pose: 'raise', scene: 'route', metal: 'gold', journey: false },
+  { id: 'route_5', slot: 'route_5', group: 'route', metric: 'routes', target: 4, level: 2, priority: 72, pose: 'raise', scene: 'route', metal: 'gold', journey: false },
   { id: 'living_library', slot: 'living_library', group: 'legendary', metric: 'all', target: { read: 100, categories: 10, used: 50 }, level: 4, priority: 98, pose: 'jump', scene: 'legendary', metal: 'midnight', journey: true },
   { id: 'history_1', slot: 'history', group: 'depth', metric: 'readByCategory', target: 1, level: 0, priority: 55, pose: 'hold', scene: 'history', metal: 'bronze', journey: false },
   { id: 'history_5', slot: 'history', group: 'depth', metric: 'readByCategory', target: 5, level: 1, priority: 56, pose: 'hold', scene: 'history', metal: 'silver', journey: false },
