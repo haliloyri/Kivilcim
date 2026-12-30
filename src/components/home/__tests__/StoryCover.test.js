@@ -54,6 +54,18 @@ describe('StoryCover', () => {
     expect(tree.root.findAllByType(Image)).toHaveLength(0);
   });
 
+  it('shows the book cover for a story without its own image, then the category cover on error', () => {
+    mount({ story: { story_id: '10', book_no: 381, parent_cat: 'Psikoloji' }, width: 72, height: 72 });
+    expect(image().props.source.uri).toBe('https://img.alborapp.com/books/381/381-1x1.webp');
+    fail();
+    expect(image().props.source).toBe(CATEGORY_COVERS.psychology.source);
+  });
+
+  it('prefers the story image over the book cover', () => {
+    mount({ story: { story_id: '1456', book_no: 381, parent_cat: 'Psikoloji' } });
+    expect(image().props.source.uri).toContain('/stories/1456/');
+  });
+
   it('starts again from the first source for a new story and ignores a late error from the old one', () => {
     mount({ story: { story_id: '1456', parent_cat: 'Psikoloji' } });
     const staleError = image().props.onError;

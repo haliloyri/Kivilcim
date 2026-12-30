@@ -58,7 +58,7 @@ import { StyleSheet, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import LibraryScreen from '../LibraryScreen';
 import LibrarySavedScreen from '../LibrarySavedScreen';
-import { StoryArt } from '../../components/library/LibraryParts';
+import { BookGridCard, BookRow, StoryArt } from '../../components/library/LibraryParts';
 import SearchScreen, { SEARCH_DEBOUNCE_MS } from '../SearchScreen';
 
 const STORIES = [
@@ -109,6 +109,21 @@ describe('LibraryScreen', () => {
     const large = render(screen);
     expect(large.root.findAllByType(StoryArt)).toHaveLength(0);
     expect(visibleStoryTitles(large)).toHaveLength(3);
+    dimensions.mockRestore();
+  });
+
+  it('shows books as a cover grid, and as rows with very large text', () => {
+    const dimensions = jest.spyOn(require('react-native'), 'useWindowDimensions');
+    const window = { width: 390, height: 844, scale: 3 };
+    dimensions.mockReturnValue({ ...window, fontScale: 1 });
+    const screen = <LibraryScreen navigation={makeNavigation()} route={{ params: {} }} />;
+    const grid = render(screen);
+    expect(grid.root.findAllByType(BookGridCard).map((node) => node.props.book.id)).toEqual(['11', '10']);
+    expect(grid.root.findAllByType(BookRow)).toHaveLength(0);
+    dimensions.mockReturnValue({ ...window, fontScale: 1.6 });
+    const large = render(screen);
+    expect(large.root.findAllByType(BookGridCard)).toHaveLength(0);
+    expect(large.root.findAllByType(BookRow)).toHaveLength(2);
     dimensions.mockRestore();
   });
 

@@ -319,6 +319,7 @@ const UseInConversationScreen = ({ route, navigation }) => {
     HERO_RATIO,
     isDark,
     story?.parent_cat_raw || story?.parent_cat || story?.cat,
+    story?.book_no,
   );
   const titleBelowHero = !heroArt || largeText || (story.title || '').length > LONG_TITLE;
 

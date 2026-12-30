@@ -17,14 +17,15 @@ export const CATEGORY_COVERS = {
 
 /**
  * Ordered picture sources for a story cover: the story's own artwork, then its
- * category cover, then the general Albor cover. Callers try them in order and
+ * book's cover, its category cover and the general Albor cover. Callers try them in order and
  * move to the next one when an image fails to load.
  */
-export const coverPlan = ({ storyUri, categoryId, isDark = false } = {}) => {
+export const coverPlan = ({ storyUri, bookUri, categoryId, isDark = false } = {}) => {
   const id = String(categoryId ?? '').trim();
   const key = Object.prototype.hasOwnProperty.call(CATEGORY_COVERS, id) ? id : 'general';
   const sources = [];
   if (typeof storyUri === 'string' && storyUri.trim()) sources.push({ uri: storyUri.trim() });
+  if (bookUri) sources.push({ uri: bookUri });
   if (key !== 'general') sources.push(CATEGORY_COVERS[key].source);
   sources.push(CATEGORY_COVERS.general.source);
   return { key, color: CATEGORY_COVERS[key][isDark ? 'dark' : 'light'], sources };

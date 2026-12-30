@@ -3049,7 +3049,7 @@ const HomeScreen = ({ navigation }) => {
                   .sort((x, y) => Number(x.locked) - Number(y.locked))
                   .map(({ story, idx, locked: isLocked }) => {
                     const catTheme = getCategoryTheme(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
-                    const storyImage = getStoryImage(story.story_id, 1, story.parent_cat_raw || story.parent_cat || story.cat);
+                    const storyImage = getStoryImage(story.story_id, 1, story.parent_cat_raw || story.parent_cat || story.cat, story.book_no);
                     const catImg = storyImage ? { source: storyImage } : getCategoryImage(story.parent_cat_raw || story.parent_cat || story.cat, isDark);
                     const displayCat = toPascalCase(t(story.parent_cat || story.cat, lang) || '');
                     const isRead = checkIfRead(story.story_id);

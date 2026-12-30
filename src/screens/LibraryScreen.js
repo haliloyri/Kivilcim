@@ -11,8 +11,8 @@ import { filterByStoryCollections } from '../constants/storyCollections';
 import useLibraryData from '../hooks/useLibraryData';
 import LucideIcon from '../components/icons/LucideIcon';
 import {
-  BookRow, BottomSheet, Chip, Divider, LinkButton, PrimaryButton, SectionHeader, StatusMessage,
-  BookmarkButton, StoryArt, topicLabelOf, TopicTile, useLibraryTheme,
+  BookGridCard, BookRow, BottomSheet, Chip, Divider, LinkButton, PrimaryButton, SectionHeader, StatusMessage,
+  BookmarkButton, STORY_GAP, StoryArt, topicLabelOf, TopicTile, useLibraryTheme,
 } from '../components/library/LibraryParts';
 import {
   BOOK_SORTS, EMPTY_STORY_FILTER, READ_STATES, filterStories, sortBooks,
@@ -162,6 +162,7 @@ const LibraryScreen = ({ navigation, route }) => {
 
   const topicColumns = columns > 1 ? 2 : 1;
   const topicWidth = Math.floor((width - gutter * 2 - TOPIC_GAP * (topicColumns - 1)) / topicColumns);
+  const bookWidth = Math.floor((width - gutter * 2 - STORY_GAP) / 2);
   const visibleTopicChoices = allTopicsOpen ? data.topics : data.topics.slice(0, TOPIC_PREVIEW);
 
   return (
@@ -257,7 +258,10 @@ const LibraryScreen = ({ navigation, route }) => {
           ref={booksRef}
           onScroll={backdrops.books.onScroll}
           scrollEventThrottle={16}
+          key={`books-${columns}`}
           data={status ? [] : sortedBooks}
+          numColumns={columns}
+          columnWrapperStyle={columns > 1 ? { gap: STORY_GAP, paddingHorizontal: gutter } : undefined}
           keyExtractor={(book) => book.id}
           ListHeaderComponent={(
             <>
@@ -277,12 +281,12 @@ const LibraryScreen = ({ navigation, route }) => {
           )}
           ListEmptyComponent={status}
           ListFooterComponent={footer}
-          ItemSeparatorComponent={() => <Divider style={{ marginHorizontal: gutter }} />}
-          renderItem={({ item }) => (
+          ItemSeparatorComponent={() => (columns > 1 ? <View style={styles.bookGap} /> : <Divider style={{ marginHorizontal: gutter }} />)}
+          renderItem={({ item }) => (columns > 1 ? <BookGridCard book={item} width={bookWidth} onPress={openBook} /> : (
             <View style={{ paddingHorizontal: gutter }}>
               <BookRow book={item} onPress={openBook} />
             </View>
-          )}
+          ))}
         />
       </View>
 
@@ -387,6 +391,7 @@ const styles = StyleSheet.create({
   storyTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24 },
   meta: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, marginTop: 4 },
   track: { marginTop: 8, width: '85%', borderRadius: 2 },
+  bookGap: { height: 28 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 10, marginTop: 4 },
   searchText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 19 },
   tabs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginTop: 4 },

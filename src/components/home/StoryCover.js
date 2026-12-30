@@ -4,11 +4,11 @@ import { useTheme } from '../../context/ThemeContext';
 import { DAILY_PALETTE } from '../../theme/theme';
 import { coverPlan } from '../../constants/categoryCovers';
 import { getCategoryCoverId } from '../../utils/categoryImages';
-import { getStoryArtworkUri } from '../../utils/storyImages';
+import { getBookCoverUri, getStoryArtworkUri } from '../../utils/storyImages';
 
 /**
- * Story artwork: the story's own image, else its category cover, else the
- * general Albor cover. A picture that fails to load gives way to the next one;
+ * Story artwork: the story's own image, else its book's cover, else its
+ * category cover, else the general Albor cover. A picture that fails to load gives way to the next one;
  * when all fail, the plain surface stays.
  */
 const StoryCover = ({ story, width = '100%', height, radius = 0 }) => {
@@ -16,11 +16,12 @@ const StoryCover = ({ story, width = '100%', height, radius = 0 }) => {
   const boxWidth = typeof width === 'number' ? width : Infinity;
   const catName = story?.parent_cat_raw || story?.parent_cat || story?.cat;
   const storyUri = getStoryArtworkUri(story?.story_id, boxWidth / height);
-  const { sources } = coverPlan({ storyUri, categoryId: getCategoryCoverId(catName) });
+  const bookUri = getBookCoverUri(story?.book_no, boxWidth / height);
+  const { sources } = coverPlan({ storyUri, bookUri, categoryId: getCategoryCoverId(catName) });
 
   // A new story starts again from its first source; a late error from the
   // previous story's image carries the old key and is ignored.
-  const key = `${story?.story_id ?? ''}|${storyUri ?? ''}|${catName ?? ''}`;
+  const key = `${story?.story_id ?? ''}|${storyUri ?? ''}|${bookUri ?? ''}|${catName ?? ''}`;
   const [failed, setFailed] = useState({ key, index: 0 });
   const index = failed.key === key ? failed.index : 0;
   const source = sources[index];

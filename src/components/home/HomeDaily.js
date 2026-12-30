@@ -35,10 +35,10 @@ const LOCAL_ART = {
   2401: { light: require('../../../assets/stories/Kodak.png') },
 };
 
-export const getDailyArt = (storyId, ratio, isDark, catName) => {
+export const getDailyArt = (storyId, ratio, isDark, catName, bookNo) => {
   const local = LOCAL_ART[Number(storyId)];
   if (local) return (isDark && local.dark) || local.light;
-  return getStoryImage(storyId, ratio, catName);
+  return getStoryImage(storyId, ratio, catName, bookNo);
 };
 
 const Thumb = ({ story, size, isDark }) => {

@@ -44,7 +44,7 @@ export const buildBooks = (stories = []) => {
     const title = String(story?.source_book || '').trim();
     if (bookId == null || !title) return;
     const key = String(bookId);
-    if (!byId.has(key)) byId.set(key, { id: key, title, author: String(story.author || '').trim(), storyIds: new Set() });
+    if (!byId.has(key)) byId.set(key, { id: key, bookNo: story.book_no, title, author: String(story.author || '').trim(), storyIds: new Set() });
     byId.get(key).storyIds.add(idOf(story));
   });
   return [...byId.values()].map(({ storyIds, ...book }) => ({ ...book, storyCount: storyIds.size }));

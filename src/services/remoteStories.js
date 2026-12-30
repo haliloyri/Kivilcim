@@ -65,6 +65,7 @@ const toStory = (row, { booksByNo, subById, categoryById }) => {
     story_id: String(row.local_id),
     version: row.version ?? 1,
     source_book_id: book?.id ?? null,
+    book_no: row.book_no ?? null,
     author: book?.author ?? null,
     publishDate: book?.publish_year ?? null,
     source_book: book?.book_translations[0]?.title || '',

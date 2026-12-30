@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import {
   FlatList, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
@@ -9,12 +9,17 @@ import { t } from '../../locales/i18n';
 import LucideIcon from '../icons/LucideIcon';
 import StoryCover from '../home/StoryCover';
 import { getDailyArt } from '../home/HomeDaily';
+import { getBookCoverUri } from '../../utils/storyImages';
 import useReducedMotion from '../../hooks/useReducedMotion';
 
 export const GUTTER = 22;
 export const COMPACT_GUTTER = 16;
 export const STORY_GAP = 16;
 export const COVER_RATIO = 1.25;
+const BOOK_COVER_RATIO = 1.4;
+// Cloth colours for books without a picture; the same in both themes, all dark enough for cream text.
+const BOOK_CLOTHS = ['#2C4A6E', '#7A3B22', '#35523F', '#5A3A4E', '#6B4E1F'];
+const BOOK_CLOTH_TEXT = '#FFF9EF';
 
 export const useLibraryTheme = () => {
   const { isDark, lang } = useTheme();
@@ -103,11 +108,17 @@ export const StoryListRow = ({ story, topic, saved, onPress, onToggleSave }) => 
   );
 };
 
-export const BookCover = () => {
+/** Square book picture; the book icon shows when there is none or it fails to load. */
+export const BookCover = ({ bookNo }) => {
   const { c } = useLibraryTheme();
+  const uri = getBookCoverUri(bookNo, 1);
+  const [failedUri, setFailedUri] = useState(null);
   return (
     <View {...hidden} style={[styles.bookCover, { backgroundColor: c.surface }]}>
       <LucideIcon name="BookOpen" size={28} color={c.accent} />
+      {uri && uri !== failedUri ? (
+        <Image source={{ uri }} resizeMode="cover" onError={() => setFailedUri(uri)} style={StyleSheet.absoluteFill} />
+      ) : null}
     </View>
   );
 };
@@ -122,13 +133,51 @@ export const BookRow = ({ book, onPress }) => {
       onPress={() => onPress?.(book)}
       style={(state) => [styles.bookRow, pressed(state)]}
     >
-      <BookCover />
+      <BookCover bookNo={book.bookNo} />
       <View style={styles.flex}>
         <Text style={[styles.bookTitle, { color: c.title }]}>{book.title}</Text>
         {book.author ? <Text style={[styles.author, { color: c.muted }]}>{book.author}</Text> : null}
         <Text style={[styles.count, { color: c.accent }]}>{count}</Text>
       </View>
       <LucideIcon name="ChevronRight" size={20} color={c.muted} />
+    </Pressable>
+  );
+};
+
+/**
+ * Portrait book cover for the Books tab: the book's picture, or its title on a
+ * plain cloth colour. The title stays underneath while the picture loads or if it fails.
+ */
+const PortraitBookCover = ({ book, width, height }) => {
+  const uri = getBookCoverUri(book.bookNo, width / height);
+  const [failedUri, setFailedUri] = useState(null);
+  const color = BOOK_CLOTHS[(Number(book.bookNo ?? book.id) || 0) % BOOK_CLOTHS.length];
+  return (
+    <View {...hidden} style={[styles.portraitCover, { width, height, backgroundColor: color }]}>
+      <Text maxFontSizeMultiplier={1.2} numberOfLines={6} style={styles.portraitTitle}>{book.title}</Text>
+      {uri && uri !== failedUri ? (
+        <Image source={{ uri }} resizeMode="cover" onError={() => setFailedUri(uri)} style={StyleSheet.absoluteFill} />
+      ) : null}
+      <View style={styles.portraitSpine} />
+    </View>
+  );
+};
+
+/** Books tab card: portrait cover with the title, author and story count below. */
+export const BookGridCard = ({ book, width, onPress }) => {
+  const { c, lang } = useLibraryTheme();
+  const count = t(book.storyCount === 1 ? 'libStoryCountOne' : 'libStoryCount', lang, { count: book.storyCount });
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[book.title, book.author, count].filter(Boolean).join(', ')}
+      onPress={() => onPress?.(book)}
+      style={(state) => [{ width }, pressed(state)]}
+    >
+      <PortraitBookCover book={book} width={width} height={Math.round(width * BOOK_COVER_RATIO)} />
+      <Text numberOfLines={2} style={[styles.gridBookTitle, { color: c.title }]}>{book.title}</Text>
+      {book.author ? <Text numberOfLines={1} style={[styles.author, { color: c.muted }]}>{book.author}</Text> : null}
+      <Text style={[styles.count, { color: c.accent }]}>{count}</Text>
     </Pressable>
   );
 };
@@ -350,11 +399,15 @@ const styles = StyleSheet.create({
   listRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16 },
   meta: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
   rowTitle: { fontFamily: 'Lora_700Bold', fontSize: 17, lineHeight: 22 },
-  bookCover: { width: 69, height: 92, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  bookCover: { width: 72, height: 72, borderRadius: 13, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   bookRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16 },
   bookTitle: { fontFamily: 'Lora_700Bold', fontSize: 17.5, lineHeight: 23 },
   author: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 19 },
   count: { fontFamily: 'Inter_700Bold', fontSize: 12.5, lineHeight: 17, marginTop: 4 },
+  portraitCover: { borderTopLeftRadius: 4, borderBottomLeftRadius: 4, borderTopRightRadius: 12, borderBottomRightRadius: 12, overflow: 'hidden' },
+  portraitTitle: { fontFamily: 'Lora_700Bold', fontSize: 18, lineHeight: 24, color: BOOK_CLOTH_TEXT, paddingTop: 20, paddingLeft: 24, paddingRight: 12 },
+  portraitSpine: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 10, backgroundColor: 'rgba(0,0,0,0.22)' },
+  gridBookTitle: { fontFamily: 'Lora_700Bold', fontSize: 16, lineHeight: 21, marginTop: 12, marginBottom: 2 },
   topic: { minHeight: 79, borderRadius: 14, paddingHorizontal: 15, paddingVertical: 12, justifyContent: 'space-between', gap: 10 },
   topicName: { fontFamily: 'Lora_700Bold', fontSize: 16, lineHeight: 21 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 24, marginBottom: 16 },
